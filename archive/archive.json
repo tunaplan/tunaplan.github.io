@@ -213,7 +213,8 @@
   "date": "2026-12-11",
   "acct": "tu:na",
   "thumb": "pub-ph-x01",
-  "raw": "pub-ph-x01"
+  "raw": "pub-ph-x01",
+  "free": 0
  },
  "ph-03": {
   "title": "네 번째 잔",
@@ -245,7 +246,8 @@
   "date": "2026-12-11",
   "acct": "tu:na",
   "thumb": "pub-ph-x07",
-  "raw": "pub-ph-x07"
+  "raw": "pub-ph-x07",
+  "free": 0
  },
  "ph-09": {
   "title": "단풍 길",
@@ -570,7 +572,8 @@
   "date": "2026-12-12",
   "acct": "tu:na",
   "thumb": "pub-ph-x45",
-  "raw": "pub-ph-x45"
+  "raw": "pub-ph-x45",
+  "free": 0
  },
  "ph-46": {
   "title": "밤과 잎으로 쓴 글자",
@@ -714,7 +717,8 @@
   "date": "2026-12-12",
   "acct": "tu:na",
   "thumb": "pub-ph-x64",
-  "raw": "pub-ph-x64"
+  "raw": "pub-ph-x64",
+  "free": 0
  },
  "ph-65": {
   "title": "아무도 없는 사유의숲",
@@ -850,7 +854,8 @@
   "date": "2026-12-12",
   "acct": "tu:na",
   "thumb": "pub-ph-x68",
-  "raw": "pub-ph-x68"
+  "raw": "pub-ph-x68",
+  "free": 0
  },
  "ph-69": {
   "title": "참.토 번호표",
