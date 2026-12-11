@@ -621,5 +621,155 @@
   "acct": "tu:na",
   "thumb": "pub-ph-x53",
   "raw": "pub-ph-x53"
+ },
+ "ph-54": {
+  "title": "고요, 벽 글자",
+  "kind": "사진",
+  "cat": "공간",
+  "date": "2026-12-12",
+  "acct": "tu:na",
+  "thumb": "pub-ph-x54",
+  "raw": "pub-ph-x54"
+ },
+ "ph-55": {
+  "title": "새벽의 집 지붕 글자",
+  "kind": "사진",
+  "cat": "공간",
+  "date": "2026-12-12",
+  "acct": "tu:na",
+  "thumb": "pub-ph-x55",
+  "raw": "pub-ph-x55"
+ },
+ "ph-56": {
+  "title": "트러스 천장",
+  "kind": "사진",
+  "cat": "공간",
+  "date": "2026-12-12",
+  "acct": "tu:na",
+  "thumb": "pub-ph-x56",
+  "raw": "pub-ph-x56"
+ },
+ "ph-58": {
+  "title": "비상구 쪽 복도",
+  "kind": "사진",
+  "cat": "공간",
+  "date": "2026-12-12",
+  "acct": "tu:na",
+  "thumb": "pub-ph-x58",
+  "raw": "pub-ph-x58"
+ },
+ "ph-59": {
+  "title": "구름 아래 벗어 둔 신발",
+  "kind": "사진",
+  "cat": "자연",
+  "season": "여름",
+  "when": "낮",
+  "date": "2026-12-12",
+  "acct": "tu:na",
+  "thumb": "pub-ph-x59",
+  "raw": "pub-ph-x59"
+ },
+ "ph-60": {
+  "title": "얼음물 위 원두",
+  "kind": "사진",
+  "cat": "음식",
+  "date": "2026-12-12",
+  "acct": "tu:na",
+  "thumb": "pub-ph-x60",
+  "raw": "pub-ph-x60"
+ },
+ "ph-61": {
+  "title": "눈 온 아침 길",
+  "kind": "사진",
+  "cat": "자연",
+  "season": "겨울",
+  "when": "아침",
+  "date": "2026-12-12",
+  "acct": "tu:na",
+  "thumb": "pub-ph-x61",
+  "raw": "pub-ph-x61"
+ },
+ "ph-62": {
+  "title": "연필 깎은 자리",
+  "kind": "사진",
+  "cat": "물건",
+  "date": "2026-12-12",
+  "acct": "tu:na",
+  "thumb": "pub-ph-x62",
+  "raw": "pub-ph-x62"
+ },
+ "ph-63": {
+  "title": "새가 앉은 열쇠고리",
+  "kind": "사진",
+  "cat": "물건",
+  "date": "2026-12-12",
+  "acct": "tu:na",
+  "thumb": "pub-ph-x63",
+  "raw": "pub-ph-x63"
+ },
+ "ph-64": {
+  "title": "온습도계",
+  "kind": "사진",
+  "cat": "물건",
+  "date": "2026-12-12",
+  "acct": "tu:na",
+  "thumb": "pub-ph-x64",
+  "raw": "pub-ph-x64"
+ },
+ "ph-65": {
+  "title": "아무도 없는 사유의숲",
+  "kind": "사진",
+  "cat": "공간",
+  "date": "2026-12-12",
+  "acct": "tu:na",
+  "thumb": "pub-ph-x65",
+  "raw": "pub-ph-x65"
+ },
+ "ph-66": {
+  "title": "기억은 장소에 남는다",
+  "kind": "POP · 그림",
+  "cat": "책",
+  "date": "2026-12-12",
+  "acct": "tu:na",
+  "thumb": "pub-ph-x66",
+  "raw": "pub-ph-x66"
+ },
+ "ph-67": {
+  "title": "주의 깊게 바라보는 것은",
+  "kind": "POP · 그림",
+  "cat": "책",
+  "date": "2026-12-12",
+  "acct": "tu:na",
+  "thumb": "pub-ph-x67",
+  "raw": "pub-ph-x67"
+ },
+ "ph-71": {
+  "title": "러프 네 잔",
+  "kind": "사진",
+  "cat": "음식",
+  "when": "저녁",
+  "date": "2026-12-12",
+  "acct": "tu:na",
+  "thumb": "pub-ph-x71",
+  "raw": "pub-ph-x71"
+ },
+ "ph-72": {
+  "title": "분필 자국과 열쇠고리",
+  "kind": "사진",
+  "cat": "물건",
+  "date": "2026-12-12",
+  "acct": "tu:na",
+  "thumb": "pub-ph-x72",
+  "raw": "pub-ph-x72"
+ },
+ "vid-kjy": {
+  "title": "바다도 숲의 안부를 궁금해하는데",
+  "kind": "영상 릴스",
+  "date": "2026-12-12",
+  "acct": "tu:na",
+  "thumb": "pub-vid-kjy",
+  "cat": "책",
+  "season": "겨울",
+  "video": "pub-kjy-v"
  }
 }
