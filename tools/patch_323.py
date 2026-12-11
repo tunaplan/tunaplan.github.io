@@ -19,6 +19,8 @@ if len(uris) == 2 and uris[0] == uris[1]:
 
 # ── 2. 스타일
 CSS = r'''<style id="v323">
+/* 숨긴 것은 어디서나 숨긴다(PC에서 우연 화면이 다른 화면 아래에 비치던 것) */
+[hidden]{display:none!important}
 /* 단추 위계: 화면마다 주 단추 하나만 파랑 면. 나머지는 회색, 덜 중요한 것은 글자만 */
 .bt.pri{background:var(--deep)!important;color:#fff!important}
 .bt.txt{background:none!important;color:var(--sub)!important;padding:8px 4px!important}
@@ -45,6 +47,14 @@ main.wrap{padding-bottom:92px}
 .planb .plr b{font-weight:500;display:flex;align-items:center;gap:7px}
 .planb .plr b::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--sig)}
 .planb .plr span{color:#BFD9F2}
+/* 파랑 면 안에 파랑을 또 두지 않는다(12/12 「촌스럽다」): 파랑 위에는 사진 · 흰 종이 · 흰 글자만 */
+.shelf{background:var(--plane)!important}.shelf:empty{background:none!important}
+.shelf>div{background:var(--white)!important}
+.wgrid .ph{background:#F5F6F5!important}
+.wgrid .ph .tx{color:var(--ink)!important}.wgrid .ph .tx small{color:var(--sub)!important}
+.wgrid .next .ph{background:none!important;outline:1px dashed rgba(234,241,251,.5);outline-offset:-1px}
+.wgrid .next:active .ph{background:rgba(255,255,255,.1)!important}
+.dice b{background:none!important}
 @media(min-width:768px){.planb canvas{height:150px}.gcols{columns:3}.gt.big{margin:0 0 20px;width:100%}.gt.big em{padding-left:1px}.planb{width:100%;margin:0 0 14px}}
 </style>
 </head>'''
