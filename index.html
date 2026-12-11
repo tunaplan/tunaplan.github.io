@@ -553,7 +553,7 @@ header{padding-top:30px;padding-bottom:6px}
       <button id="wavb" class="bt"><span class="t">음악 저장</span></button>
       <button id="buf" class="bt" hidden><span class="t">Buffer</span></button>
       <button id="insta" class="bt"><span class="t">인스타에 올리기</span></button><button id="done" class="bt"><span class="t">올림 완료</span></button>
-      <button id="viralb" class="bt"><span class="t">퍼뜨리기</span></button>
+      <button id="viralb" class="bt"><span class="t">문장</span></button>
     </div>
     <div class="fb vfix"><span class="lab">말로 고치기</span><input id="vtext" placeholder="예: 제목 짧게, 틀은 펜 선, 이건 좋다" aria-label="고칠 말"><button id="vmic" class="bt"><span class="t">말하기</span></button><button id="vgo" class="bt"><span class="t">보내기</span></button></div>
     <div class="fb"><span class="lab">평가</span><button id="fbgood" class="bt"><span class="t">좋다</span></button><button id="fbbad" class="bt"><span class="t">아니다</span></button><input id="fbword" placeholder="왜? (없어도 됩니다)" aria-label="평가 한마디"></div>
@@ -621,7 +621,7 @@ header{padding-top:30px;padding-bottom:6px}
   <details class="kit" id="kit"><summary><span>계정 설정 · <span id="kitname"></span></span><span class="lab"></span></summary>
     <div class="grid">
       <label for="k-name">계정 이름</label><input id="k-name">
-      <label for="k-about">어떤 곳</label><textarea id="k-about" placeholder="글 쓸 때 읽어요. 사실만."></textarea>
+      <label for="k-about">어떤 곳</label><textarea id="k-about" placeholder="글 쓸 때 읽습니다. 사실만."></textarea>
       <label for="k-info">아래 띠 기본</label><input id="k-info">
       <label for="k-contact">알림 방법</label><input id="k-contact" placeholder="예약 · 문의 방법">
       <label for="k-tags">해시태그</label><input id="k-tags"><label for="k-insta">인스타 계정</label><input id="k-insta" placeholder="예: tuna.daily (@ 없이)">
@@ -863,7 +863,7 @@ $('#acct').onchange=e=>{K=kits.find(k=>k.id===e.target.value)||K;postId=null;app
 $('#k-logo').onchange=e=>{const f=e.target.files[0];if(!f)return;if(f.size>180000){msg('로고 파일은 180KB 이하 PNG · SVG로 넣어 주세요.');return}const r=new FileReader();r.onload=()=>{K.logo=r.result;applyKit()};r.readAsDataURL(f)};
 $('#k-save').onclick=async()=>{for(const f of ['name','about','info','contact','tags','insta','rules','sign','paper','ink','deep','point','serif','sans'])K[f]=$('#k-'+f).value.trim();
  document.querySelectorAll('#k-plan select').forEach(s=>K.plan[s.dataset.d]=s.value);applyKit();
- if(db){try{await db.doc('kits/'+K.id).set({...K});msg('설정 저장했습니다.')}catch(e){msg('키트를 앗! 저장이 안 됐어요.')}}else msg('이 화면에서만 바뀌었어요. claude.ai에서 열어 주세요.')};
+ if(db){try{await db.doc('kits/'+K.id).set({...K});msg('설정 저장했습니다.')}catch(e){msg('설정을 저장하지 못했습니다.')}}else msg('이 화면에서만 바뀌었습니다. claude.ai에서 열어 주세요.')};
 $('#k-new').onclick=()=>{const id='k'+Date.now().toString(36);const k={...PRESETS[0],id,name:'새 계정',sign:'',logo:'',plan:{...PRESETS[0].plan}};kits.push(k);K=k;postId=null;applyKit();$('#kit').open=true;$('#k-name').focus()};
 $('#appname').addEventListener('change',e=>{document.title=e.target.value;try{localStorage.setItem('appname',e.target.value)}catch(_){}if(db)db.doc('settings/app').set({name:e.target.value}).catch(()=>{})});
 try{const n=localStorage.getItem('appname');if(n&&!['작업대','그린토마토'].includes(n)){$('#appname').value=n;document.title=n}}catch(e){}
@@ -903,14 +903,14 @@ const TASTE=`[나의 감성 — 02 지침 요약]
 사진과 메모에 없는 사실(날짜 · 가격 · 이름 · 수상 · 인용)은 만들지 않는다. 사람 얼굴로 누구인지 추측하지 않는다. 책 문장은 짧게만.`;
 async function think(my){
  if(!sample){fallback();after();return}
- msg('잠시만 기다려 주세요... 사진 보는 중');$('#cap').textContent='';
+ msg('사진 보는 중');$('#cap').textContent='';
  const mine=logs.filter(l=>l.kit===K.id).slice(0,10);const learned=(notes.length?'\n[함께 배운 결 — 지침보다 우선]\n'+notes.map((n,i)=>(i+1)+'. '+n).join('\n'):'')+(mine.length?'\n[최근에 사람이 고친 예 — AI안 → 고친안]\n'+mine.map(l=>`- 틀 ${l.from.style}→${l.to.style}, 음악 ${l.from.mood}→${l.to.mood}, 제목 「${l.from.title}」→「${l.to.title}」${l.from.caption!==l.to.caption?`, 캡션 첫 줄 「${(l.from.caption||'').split('\n')[0]}」→「${(l.to.caption||'').split('\n')[0]}」`:''}`).join('\n'):'');
  const brief=`${TASTE}${EXTRA()}${learned}\n\n[계정] ${K.name}${K.about?' — '+K.about:''}\n[계정 규칙] ${K.rules||'없음'}\n[기본 아래 띠] ${K.info||'없음'}\n[알림 방법] ${K.contact||'없음'}\n[해시태그 기본] ${K.tags||'없음'}\n[오늘] ${now.getFullYear()}년 ${now.getMonth()+1}월 ${now.getDate()}일 ${WD[now.getDay()]}요일, 오늘의 기본 틀 ${K.plan[now.getDay()]}\n[메모] ${$('#memo').value.trim()||'(없음)'}\n\n사진(영상이면 그 한 장면)을 보고 틀과 음악 결을 고르고, 이미지 글과 캡션을 쓴다. label 8자 안팎(없으면 빈칸), title 18자 안팎 한 문장, line 22자 안팎(없으면 빈칸, notice면 혜택), info 25자 안팎(notice면 방법, 아니면 장소나 출처, 모르면 기본 아래 띠). caption 끝에 빈 줄 뒤 해시태그 5개 이하.\n소재 cat은 공간 · 사람 · 책 · 음식 · 물건 · 자연 · 움직이는 것 중 사진에서 가장 큰 것 하나, tags는 사진에 보이는 것 두세 단어.\nJSON 하나만 출력: {"style":"","mood":"","label":"","title":"","line":"","info":"","caption":"","cat":"","tags":[]}`;
  try{const lim=sample.limits?await sample.limits():{images:true};
   const r=await sample(brief,{images:lim&&lim.images&&photoBlob?[photoBlob]:undefined,modelTier:'default'});
   if(my!==job)return;const j=JSON.parse(r.text.slice(r.text.indexOf('{'),r.text.lastIndexOf('}')+1));
   D={clean:D.clean,style:STY[j.style]?j.style:D.style,mood:MOOD[j.mood]?j.mood:MOOD_OF[j.style]||D.mood,label:clean(j.label),title:clean(j.title),line:clean(j.line),info:clean(j.info),caption:clean(j.caption),cat:CATS.includes(j.cat)?j.cat:'',tags:Array.isArray(j.tags)?j.tags.slice(0,3).map(t=>clean(String(t)).slice(0,12)):[]};msg('')}
- catch(e){if(e&&e.code==='not_granted')sample=null;fallback();msg('글은 일단 채워 뒀어요. ▶ 고치기에서 바꾸면 됩니다.')}
+ catch(e){if(e&&e.code==='not_granted')sample=null;fallback();msg('글은 채워 두었습니다. 고칠 곳은 고치기에서.')}
  after()}
 const CATS=['공간','사람','책','음식','물건','자연','움직이는 것'];
 const OLDCAT={행사:'사람',전시:'공간'};
@@ -950,7 +950,7 @@ function animate(my){const t0=performance.now();const loop=()=>{if(my!==job)retu
 
 /* ---------- save · copy · POP · music ---------- */
 const fname=k=>{const d=key(new Date(shot)).slice(2).replace(/-/g,'');const t=(D.title||'').replace(/[^\p{L}\p{N} ]/gu,'').trim().slice(0,16);return [d,whenOf(shot),D.cat||'',t,k].filter(Boolean).join('_').replace(/ +/g,'_')};
-async function save(blob,fn){if(!dl){msg('여기선 저장이 막혀 있어요. 그림을 길게 눌러 저장하세요.');return}try{await dl.save({filename:fn,data:blob});msg('저장했습니다.')}catch(e){msg('앗! 저장이 안 됐어요.')}}
+async function save(blob,fn){if(!dl){msg('여기서는 저장이 막혀 있습니다. 그림을 길게 눌러 저장해 주세요.');return}try{await dl.save({filename:fn,data:blob});msg('저장했습니다.')}catch(e){msg('저장하지 못했습니다.')}}
 $('#sf').onclick=()=>{paint();cf.toBlob(b=>save(b,fname('피드.png')),'image/png')};
 $('#sv').onclick=()=>video&&save(video.blob,fname('릴스.'+video.ext));
 $('#pop').onclick=()=>{const W=2480,H=3508,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');const s=W/1080;x.scale(s,s);FR[D.style](x,1080,H/s,1);c.toBlob(b=>save(b,fname('A4_POP.png')),'image/png')};
@@ -964,18 +964,18 @@ $('#done').onclick=async()=>{doneLabel(true);await store('올림');msg('올림 �
 let feedTimer;function feedUp(){if(!assets)return;clearTimeout(feedTimer);feedTimer=setTimeout(()=>{paint();cf.toBlob(async b=>{try{const r=await assets.upload(new File([b],fname('피드.jpg'),{type:'image/jpeg'}));feedId=r.id;store()}catch(e){}},'image/jpeg',.88)},1500)}
 let saving=Promise.resolve();
 function store(status){if(!db)return Promise.resolve();saving=saving.then(async()=>{const doc={kit:K.id,style:D.style,mood:D.mood,label:D.label,title:D.title,line:D.line,info:D.info,caption:D.caption,memo:$('#memo').value.trim(),photoId:photoId||'',feedId:feedId||'',seed:D.seed||0,kind:isVid?'video':srcKind,medium:isVid?'영상':srcKind==='draw'?'그림':'사진',when:whenOf(shot),season:seasonOf(shot),shot,clean:!!D.clean,cat:D.cat||'',tags:D.tags||[],hash:hashOf[postId]||(posts.find(p=>p.id===postId)||{}).hash||(postId?'':curSig),created:createdOf[postId]||(posts.find(p=>p.id===postId)||{}).created||(postId?0:Date.now()),date:key(now),status:status||(posts.find(p=>p.id===postId)||{}).status||'초안',updated:Date.now()};
- try{if(postId)await db.doc('posts/'+postId).set(doc);else{const r=await db.collection('posts').add(doc);postId=r.id;hashOf[postId]=doc.hash;createdOf[postId]=doc.created}}catch(e){if(e&&e.code==='quota_exceeded')msg('보관함이 꽉 찼어요.')}});return saving}
+ try{if(postId)await db.doc('posts/'+postId).set(doc);else{const r=await db.collection('posts').add(doc);postId=r.id;hashOf[postId]=doc.hash;createdOf[postId]=doc.created}}catch(e){if(e&&e.code==='quota_exceeded')msg('보관이 가득 찼습니다.')}});return saving}
 
 /* ---------- learning together ---------- */
 function renderNotes(){$('#notes').innerHTML=notes.map((n,i)=>`<li><span>${esc(n)}</span><button data-i="${i}" aria-label="이 줄 지우기">지우기</button></li>`).join('');
  const n=logs.filter(l=>l.kit===K.id).length;$('#lcount').textContent=n?`지금까지 ${n}번 고쳐 올렸습니다.`:''}
 async function saveNotes(){if(db)try{await db.doc('tastenotes/'+K.id).set({notes,updated:Date.now()})}catch(e){}}
 $('#notes').onclick=e=>{const b=e.target.closest('button');if(!b)return;notes.splice(+b.dataset.i,1);renderNotes();saveNotes()};
-$('#learn').onclick=async()=>{const mine=logs.filter(l=>l.kit===K.id).slice(0,40);if(!sample){msg('claude.ai에서 열어 주세요.');return}if(mine.length<2){msg('고쳐서 올린 게 두 개는 있어야 배워요.');return}
- const b=$('#learn');b.disabled=true;msg('잠시만 기다려 주세요... 고친 것 읽는 중');
+$('#learn').onclick=async()=>{const mine=logs.filter(l=>l.kit===K.id).slice(0,40);if(!sample){msg('claude.ai에서 열어 주세요.');return}if(mine.length<2){msg('고쳐서 올린 것이 둘은 있어야 배웁니다.');return}
+ const b=$('#learn');b.disabled=true;msg('고친 것 읽는 중');
  try{const r=await sample(`${TASTE}\n\n[지금까지 배운 결]\n${notes.join('\n')||'없음'}\n\n[사람이 AI안을 고친 기록]\n${mine.map(l=>JSON.stringify({AI:l.from,사람:l.to})).join('\n')}\n\n고친 기록에서 반복되는 취향만 뽑아, 다음 글과 디자인에 쓸 규칙을 8줄 이하로 다시 쓴다. 지침과 같은 말은 빼고, 한 번만 나온 것은 빼고, 사람이 실제로 바꾼 방향만. 한 줄은 25자 안팎, 담백하게. JSON 배열 하나만 출력: ["",""]`,{modelTier:'default'});
   const arr=JSON.parse(r.text.slice(r.text.indexOf('['),r.text.lastIndexOf(']')+1));if(Array.isArray(arr)){notes=arr.map(clean).filter(Boolean).slice(0,8);renderNotes();await saveNotes();msg('메모했습니다. 아닌 줄은 지워 주세요.')}}
- catch(e){msg('앗! 다시 눌러 주세요.')}b.disabled=false};
+ catch(e){msg('다시 눌러 주세요.')}b.disabled=false};
 function loadTaste(){if(!db)return;db.doc('tastenotes/'+K.id).get().then(s=>{notes=s.exists&&Array.isArray(s.data().notes)?s.data().notes:[];renderNotes()}).catch(()=>{})}
 
 /* ---------- Google Drive 보관 ---------- */
@@ -986,12 +986,12 @@ async function archive(){if(!buf||!drv)return;const n=k=>fname(k);let ok=0,fail=
  try{paint();const fb=await new Promise(r=>cf.toBlob(r,'image/png'));await up(n('피드.png'),'image/png',fb);ok++}catch(e){fail.push('피드')}
  if(video){try{if(video.blob.size>12e6)throw 0;await up(n('릴스.'+video.ext),video.blob.type||'video/mp4',video.blob);ok++}catch(e){fail.push('영상')}}
  try{await up(n('캡션.txt'),'text/plain',null,$('#cap').textContent);ok++}catch(e){fail.push('캡션')}
- msg(fail.length?`Drive에 ${ok}개 보관. ${fail.join(' · ')}는 못 올렸어요.`:`Drive에 보관했습니다.`)}
+ msg(fail.length?`Drive에 ${ok}개 보관. ${fail.join(' · ')}는 올리지 못했습니다.`:`Drive에 보관했습니다.`)}
 
 /* ---------- Buffer ---------- */
 $('#buf').onclick=async()=>{if(!buf||!orgId)return;const b=$('#buf');b.disabled=true;
  try{await buf.callTool('Buffer','create_idea',{organizationId:orgId,content:{title:D.title||STY[D.style],text:D.caption,date:`${key(now)}T19:00:00+09:00`,services:['instagram']}});
-  msg('Buffer로 글 보냈습니다. 사진 · 영상은 Buffer 앱에서 붙여 주세요.')}catch(e){msg('앗! Buffer로 못 보냈어요.')}b.disabled=false};
+  msg('Buffer로 글 보냈습니다. 사진 · 영상은 Buffer 앱에서 붙여 주세요.')}catch(e){msg('Buffer로 보내지 못했습니다.')}b.disabled=false};
 
 /* ---------- grid ---------- */
 function board(){const mine=posts.filter(p=>(p.kit||'me')===K.id),mon=new Date(now);mon.setDate(now.getDate()-((now.getDay()+6)%7));
@@ -1079,17 +1079,17 @@ async function useImage(el,blob,kind){try{ac=ac||new AudioContext();ac.resume()}
  $('#paduse').onclick=()=>{dlg.hidden=true;pc.toBlob(b=>{const i=new Image();i.onload=()=>useImage(i,b,'draw');i.src=URL.createObjectURL(b)},'image/png')}})();
 
 /* ---------- 말하기 ---------- */
-$('#mic').onclick=()=>{if(!dict){msg('여기선 말하기가 안 돼요. 적어 주세요.');return}
+$('#mic').onclick=()=>{if(!dict){msg('여기서는 말하기가 되지 않습니다. 적어 주세요.');return}
  if($('#mic').dataset.on==='1'){dict.stop().catch(()=>{});return}
- dict.start().catch(e=>{msg(e&&e.code==='not_granted'?'마이크가 꺼져 있어요. 적어 주세요.':'앗! 다시 눌러 주세요.')})};
+ dict.start().catch(e=>{msg(e&&e.code==='not_granted'?'마이크가 꺼져 있습니다. 적어 주세요.':'다시 눌러 주세요.')})};
 
 /* ---------- 바이럴 세트 · 생각 못 한 제안 ---------- */
-$('#viralb').onclick=async()=>{if(!sample){msg('claude.ai에서 열어 주세요.');return}const b=$('#viralb');b.disabled=true;msg('잠시만 기다려 주세요... 퍼질 말 찾는 중');$('#viral').hidden=false;$('#viral').innerHTML='<p class="vwait">잠시만 기다려 주세요...</p>';
+$('#viralb').onclick=async()=>{if(!sample){msg('claude.ai에서 열어 주세요.');return}const b=$('#viralb');b.disabled=true;msg('문장 고르는 중');$('#viral').hidden=false;$('#viral').innerHTML='<p class="vwait">잠시만 기다려 주세요...</p>';
  try{const lim=sample.limits?await sample.limits():{images:true};
   const r=await sample(`${TASTE}${EXTRA()}\n\n[계정] ${K.name}${K.about?' — '+K.about:''}\n[계정 규칙] ${K.rules||'없음'}\n[메모] ${$('#memo').value.trim()||'(없음)'}\n[지금 글] 제목 「${D.title}」 / 캡션 「${D.caption}」\n\n${STRANGE()}\n\n이 사진(그림)을 사람들이 저장하고 보내고 찾아오게 만들 말을 쓴다. 목적은 작품이 아니라 「궁금하다 → 뭉클하거나 웃기다 → 가 봐야겠다 · 해 봐야겠다」. 사진에 실제로 보이는 것에서만 출발하고, 없는 사실(가격 · 날짜 · 이름 · 수상)은 만들지 않는다. 비교 · 최상급 · 판매 말투 · 주제 이모지 나열 금지.\nJSON 하나만: {"hooks":["릴스 첫 2초에 띄울 한 줄 3개, 15자 안팎, 질문이나 말 건네기"],"copies":[{"angle":"뭉클","title":"이미지 제목","line":"한 줄","caption":"캡션 3~5줄"},{"angle":"재미",...},{"angle":"궁금",...}],"ideas":[{"what":"생각 못 한 제안(형식을 넘어: 진열 · POP · 모임 · 협업 · 굿즈 · 영상 장치 등)","from":"빌려 온 다른 분야 한 단어(예: 요리 · 과학 · 영화 · 우체국 · 놀이터)","why":"왜 퍼지는지 한 줄"} 3개],"device":"이 사진에서 빌릴 수 있는 장치 하나(사람 같은 포인트: 일부러 어긋난 한 곳)"}`,{images:lim&&lim.images&&photoBlob?[photoBlob]:undefined,modelTier:'complex'});
   const j=JSON.parse(r.text.slice(r.text.indexOf('{'),r.text.lastIndexOf('}')+1));V=j;renderViral();msg('');
   if(db&&postId)db.doc('posts/'+postId).update({viral:j}).catch(()=>{})}
- catch(e){$('#viral').innerHTML='';$('#viral').hidden=true;msg(e&&e.code==='rate_limited'?'앗! 잠시 뒤에 다시 눌러 주세요.':'앗! 다시 눌러 주세요.')}b.disabled=false};
+ catch(e){$('#viral').innerHTML='';$('#viral').hidden=true;msg(e&&e.code==='rate_limited'?'잠시 뒤에 다시 눌러 주세요.':'다시 눌러 주세요.')}b.disabled=false};
 let V=null,STR=[],POOL=[];
 const STRANGE=()=>{const tried=STR.filter(x=>x.v==='써 봄').slice(0,12),passed=STR.filter(x=>x.v==='패스').slice(0,12);
  const fromOk={};tried.forEach(x=>{if(x.from)fromOk[x.from]=(fromOk[x.from]||0)+1});const fromNo={};passed.forEach(x=>{if(x.from)fromNo[x.from]=(fromNo[x.from]||0)+1});
@@ -1098,7 +1098,7 @@ const STRANGE=()=>{const tried=STR.filter(x=>x.v==='써 봄').slice(0,12),passed
  s+='\n- 안 통한 거리: '+(Object.entries(fromNo).map(([k,n])=>k+'×'+n).join(', ')||'아직 없음');
  if(POOL.length)s+='\n- 이번 주 밖에서 들여온 낯선 참고(하나는 여기서 빌린다): '+POOL.slice(0,6).map(p=>p.what+(p.field?' ('+p.field+')':'')).join(' / ');
  s+='\n- 규칙: 세 제안 중 하나는 통했던 거리 근처, 하나는 한 번도 안 가 본 분야, 하나는 밖에서 들여온 참고에서. 같은 분야를 두 번 연달아 쓰지 않는다.';return s};
-function renderViral(){if(!V)return;const h=(V.hooks||[]).map(x=>`<li>${esc(clean(x))}</li>`).join(''),cp=(V.copies||[]).map((x,i)=>`<li><span class="lab">${esc(x.angle||'')}</span><b>${esc(clean(x.title))}</b><span>${esc(clean(x.line||''))}</span><button data-c="${i}" class="bt"><span class="t">이 말로</span></button></li>`).join(''),id=(V.ideas||[]).map((x,i)=>`<li><b>${esc(clean(x.what))}</b><span>${x.from?esc(x.from)+' 에서 빌림 · ':''}${esc(clean(x.why||''))}</span><span class="sv"><button data-s="${i}" data-v="써 봄" class="bt"><span class="t">써 봄</span></button><button data-s="${i}" data-v="패스" class="bt"><span class="t">패스</span></button></span></li>`).join('');
+function renderViral(){if(!V)return;const h=(V.hooks||[]).map(x=>`<li>${esc(clean(x))}</li>`).join(''),cp=(V.copies||[]).map((x,i)=>`<li><span class="lab">${esc(x.angle||'')}</span><b>${esc(clean(x.title))}</b><span>${esc(clean(x.line||''))}</span><button data-c="${i}" class="bt"><span class="t">이 말로</span></button></li>`).join(''),id=(V.ideas||[]).map((x,i)=>`<li><b>${esc(clean(x.what))}</b><span>${x.from?esc(x.from)+' 에서 빌림 · ':''}${esc(clean(x.why||''))}</span><span class="sv"><button data-s="${i}" data-v="써 봄" class="bt"><span class="t">써 봄</span></button><button data-s="${i}" data-v="패스" class="bt"><span class="t">넘김</span></button></span></li>`).join('');
  $('#viral').innerHTML=`<div class="lab">첫 2초</div><ol class="vl">${h}</ol><div class="lab">카피</div><ol class="vl vc">${cp}</ol><div class="lab">엉뚱한 제안</div><ol class="vl">${id}</ol>${V.device?`<p class="vdev"><span class="lab">사람 같은 한 곳</span> ${esc(clean(V.device))}</p>`:''}`}
 $('#viral').addEventListener('click',async e=>{const b=e.target.closest('button[data-s]');if(!b||!V)return;const x=(V.ideas||[])[+b.dataset.s];if(!x)return;
  b.closest('.sv').textContent=b.dataset.v==='써 봄'?'써 봄 ✔':'패스 ✔';
@@ -1107,7 +1107,7 @@ $('#viral').onclick=e=>{const b=e.target.closest('button[data-c]');if(!b||!V)ret
 
 /* ---------- 좋다 · 아니다 ---------- */
 async function verdict(v){const word=$('#fbword').value.trim();$('#fbword').value='';if(!db){msg('claude.ai에서 열어 주세요.');return}
- try{await db.collection('feedback').add({kit:K.id,verdict:v,word,title:D.title||'',style:D.style,mood:D.mood,post:postId||'',at:Date.now(),date:key(now)});msg(v==='좋다'?'좋다 — 적었습니다.':'아니다 — 적었습니다. 다음엔 피할게요.')}catch(e){msg('앗! 못 적었어요. 다시 눌러 주세요.')}}
+ try{await db.collection('feedback').add({kit:K.id,verdict:v,word,title:D.title||'',style:D.style,mood:D.mood,post:postId||'',at:Date.now(),date:key(now)});msg(v==='좋다'?'좋다 — 적었습니다.':'아니다 — 적었습니다. 다음엔 피할게요.')}catch(e){msg('적지 못했습니다. 다시 눌러 주세요.')}}
 $('#fbgood').onclick=()=>verdict('좋다');$('#fbbad').onclick=()=>verdict('아니다');
 
 /* ---------- 작업물 (birdcall식 목록 + 대출카드) ---------- */
@@ -1150,7 +1150,7 @@ $('#wcats').onclick=e=>{const b=e.target.closest('button[data-k]');if(!b)return;
 $('#wside').onclick=e=>{const b=e.target.closest('[data-s]');if(!b)return;wside=b.dataset.s;$('#card').hidden=true;renderWorks()};
 $('#wtable').onclick=e=>{if(picking){const b=e.target.closest('[data-w]');if(b){const id=b.dataset.w;picked.has(id)?picked.delete(id):picked.add(id);b.setAttribute('aria-pressed',picked.has(id));wtoolsState()}return}const n=e.target.closest('[data-next]');if(n){const [t,c,m]=n.dataset.next.split('|');go('desk');$('#memo').value=`${t}의 ${c}`;$('#memo').focus();msg(`${t} / ${c} / ${m}`);return}const b=e.target.closest('[data-w]');if(b)showCard(b.dataset.w)};
 $('#card').addEventListener('change',async e=>{const i=e.target.closest('input[data-r]');if(!i||!db)return;const x=allWorks().find(w=>w.id===cardId);if(!x)return;
- const r={...((x.p||x.w).reach||{})};r[i.dataset.r]=i.value.replace(/[^\d]/g,'');try{await db.doc((x.p?'posts/':'works/')+(x.p||x.w).id).update({reach:r});msg('적었습니다.')}catch(e){msg('앗! 못 적었어요.')}});
+ const r={...((x.p||x.w).reach||{})};r[i.dataset.r]=i.value.replace(/[^\d]/g,'');try{await db.doc((x.p?'posts/':'works/')+(x.p||x.w).id).update({reach:r});msg('적었습니다.')}catch(e){msg('적지 못했습니다.')}});
 $('#card').onclick=e=>{const dl_=e.target.closest('#cdel');if(dl_){if(!dl_.classList.contains('arm')){dl_.classList.add('arm');dl_.querySelector('.t').textContent='한 번 더 — 지우기';setTimeout(()=>{if(dl_.isConnected){dl_.classList.remove('arm');dl_.querySelector('.t').textContent='지우기'}},3500);return}const id=cardId;if(history.state&&history.state.card){try{history.back()}catch(_){}}closeCard();softDelete([id]);return}if(e.target.closest('#cclose')){if(history.state&&history.state.card){try{history.back();return}catch(_){}}closeCard();return}if(e.target.closest('#copen')){const x=allWorks().find(w=>w.id===cardId);if(!x||!x.p)return;
  const k=kits.find(k=>k.id===(x.p.kit||'me'));if(k&&k!==K){K=k;applyKit()}go('desk');board();setTimeout(()=>{const el=document.querySelector(`#shelf [data-id="${CSS.escape(x.p.id)}"]`);if(el)el.click()},60)}};
 /* ---------- v3.21 보관: 정렬 · 고르기 · 지우기 · 중복 건너뛰기 · 도면 ---------- */
@@ -1168,7 +1168,7 @@ $('#wtools').onclick=e=>{const b=e.target.closest('[data-o]');if(b){if(wo===b.da
  if(e.target.closest('#wpick')){picking=!picking;picked.clear();$('#card').hidden=true;renderWorks();return}
  if(e.target.closest('#wplan'))openPlan();if(e.target.closest('#wprog')){$('#pform').hidden=!$('#pform').hidden;if(!$('#pform').hidden)$('#pform').title.focus()}};
 $('#pcancel').onclick=()=>{$('#pform').hidden=true};
-$('#pform').onsubmit=async e=>{e.preventDefault();const f=e.target,v=k=>f[k].value.trim();if(!db){msg('claude.ai 앱에서 넣을 수 있어요.');return}const d={kind:'프로그램',title:v('title'),start:v('start'),date:v('start'),acct:'참토',status:'완성'};['end','time','place','role','note'].forEach(k=>{if(v(k))d[k]=v(k)});try{await db.collection('works').add(d);f.reset();f.hidden=true;wo='medium';msg('프로그램을 넣었습니다.');logE('program')}catch(_){msg('앗! 못 넣었어요.')}};
+$('#pform').onsubmit=async e=>{e.preventDefault();const f=e.target,v=k=>f[k].value.trim();if(!db){msg('claude.ai 앱에서 넣을 수 있습니다.');return}const d={kind:'프로그램',title:v('title'),start:v('start'),date:v('start'),acct:'참토',status:'완성'};['end','time','place','role','note'].forEach(k=>{if(v(k))d[k]=v(k)});try{await db.collection('works').add(d);f.reset();f.hidden=true;wo='medium';msg('프로그램을 넣었습니다.');logE('program')}catch(_){msg('넣지 못했습니다.')}};
 try{const s=(localStorage.getItem('tuna-wo')||'').split('|');if(['time','subj','medium'].includes(s[0])){wo=s[0];wdir=+s[1]||-1}}catch(_){}
 $('#wpcancel').onclick=()=>{picking=false;picked.clear();renderWorks()};
 $('#wdel').onclick=()=>{if(!picked.size)return;const ids=[...picked];picking=false;picked.clear();softDelete(ids)};
@@ -1183,7 +1183,7 @@ async function flushDelete(){clearTimeout(undoT);undoT=null;const ids=undoIds;un
  const all=allWorks(true),keep=all.filter(x=>!ids.includes(x.id)),used=new Set();
  keep.forEach(x=>{const o=x.p||x.w;[o.photoId,o.feedId,o.raw,o.thumb,o.video].forEach(a=>a&&used.add(a))});
  for(const id of ids){const x=all.find(w=>w.id===id);if(!x)continue;const o=x.p||x.w;
-  try{await db.doc((x.p?'posts/':'works/')+o.id).delete()}catch(e){gone.delete(id);msg('앗! 일부를 못 지웠어요.');continue}
+  try{await db.doc((x.p?'posts/':'works/')+o.id).delete()}catch(e){gone.delete(id);msg('일부를 지우지 못했습니다.');continue}
   if(assets&&assets.delete)for(const a of [o.photoId,o.feedId,o.raw,o.thumb,o.video])if(a&&/^[\w-]+$/.test(a)&&!used.has(a)){used.add(a);try{Promise.resolve(assets.delete(a)).catch(()=>{})}catch(_){}}}}
 addEventListener('pagehide',()=>{if(undoIds.length)flushDelete()});
 /* 같은 사진은 다시 올리지 않는다: 사진은 모양으로(64칸 지문), 영상은 크기와 날짜로 */
@@ -1306,7 +1306,7 @@ function openPlan(){logE('plan');let pl=$('#plan');if(!pl){pl=document.createEle
 function closePlan(fromPop){const pl=$('#plan');if(!pl||pl.hidden)return;pl.hidden=true;planAnim++;document.documentElement.style.overflow='';if(!fromPop&&history.state&&history.state.plan){try{history.back()}catch(_){}}}
 addEventListener('popstate',()=>{if(!(history.state&&history.state.plan))closePlan(true)});
 async function planPng(){logE('png');const c=document.createElement('canvas');c.width=3508;c.height=4961;msg('도면을 A3로 그리는 중...');await drawPlan(c,true);
- c.toBlob(b=>{if(b)save(b,`tuna_도면_${key(new Date()).replace(/-/g,'').slice(2)}_A3.png`);else msg('앗! 그리지 못했어요.')},'image/png')}
+ c.toBlob(b=>{if(b)save(b,`tuna_도면_${key(new Date()).replace(/-/g,'').slice(2)}_A3.png`);else msg('그리지 못했습니다.')},'image/png')}
 
 const VIEWS=['desk','play','relay','write','works','about'];
 function relayOpen(){const f=$('#relayf'),loc=/github\.io$|^localhost$|^127\./.test(location.hostname);let seen=false;try{seen=sessionStorage.getItem('tuna-rg')==='1'}catch(_){}if(!loc||!seen){f.hidden=true;$('#rguide').hidden=false;if(!loc)return true;window.__rgPending=true;return true}$('#rguide').hidden=true;f.hidden=false;
@@ -1383,7 +1383,7 @@ $('#wmake').onclick=async()=>{if(!sample){const j=weave(wk);if(!j){$('#wnote').t
   const w={kind:wk,title:clean(j.title||''),body:clean(j.body||'')+(r.truncated?'\n\n(여기서 멈췄습니다)':''),from:use.map(b=>b.t),at:Date.now(),date:key(now),kit:K.id};if(!w.body)throw 0;
   WRITES.unshift(w);if(db)db.collection('writings').add(w).catch(()=>{});
   renderWrites();showWrite(w);$('#wnote').textContent=`${use.length} · ${w.body.length}자`}
- catch(e){$('#wnote').textContent=e&&e.code==='rate_limited'?'앗! 잠시 뒤에 다시 눌러 주세요.':'앗! 다시 눌러 주세요.'}
+ catch(e){$('#wnote').textContent=e&&e.code==='rate_limited'?'잠시 뒤에 다시 눌러 주세요.':'다시 눌러 주세요.'}
  $('#wmake').disabled=false};
 
 
@@ -1429,7 +1429,7 @@ $('#wbook').onclick=async()=>{const title=$('#btitle').value.trim()||`tu:na ${WK
   $('#bookprev').hidden=false;$('#bookprev').innerHTML='';pages.slice(0,4).forEach(p=>{const im=new Image();im.src=p.c.toDataURL('image/jpeg',.6);im.alt='';$('#bookprev').appendChild(im)});
   const pdf=await pdfFrom(pages);const d=key(now).slice(2).replace(/-/g,'');await save(pdf,`${d}_${title.replace(/[^\p{L}\p{N} ]/gu,'').trim().replace(/ +/g,'_')}_A5_${pages.length}쪽.pdf`);
   $('#wnote').textContent=`A5 · ${pages.length}p · 300dpi`}
- catch(e){$('#wnote').textContent='앗! 책을 못 만들었어요. 다시 눌러 주세요.'}};
+ catch(e){$('#wnote').textContent='책을 만들지 못했습니다. 다시 눌러 주세요.'}};
 
 var VOICE=[];
 const pick=a=>a[Math.floor(Math.random()*a.length)];
@@ -1451,7 +1451,7 @@ function renderIns(){let el=document.getElementById('ins');if(!el){el=document.c
  el.innerHTML=`<p class="lab">기록</p><dl>${row('방문',vis.length?`오늘 <i>${today}</i> · 7일 <i>${vis7.length}</i> · 전체 <i>${vis.length}</i>`:'')}${row('기기',list(dev))}${row('많이 연 작업',list(opened))}${row('많이 간 곳',list(views))}${row('내려받고 나눈 것',list(got))}${row('잘 닿은 결',list(L.tone.slice(0,3)))}${row('잘 닿은 형식',list(L.form.slice(0,3)))}</dl>`}
 
 
-$('#wmic').onclick=()=>{if(!dict){$('#wnote').textContent='여기선 말하기를 쓸 수 없어요. 아래 칸에 적어도 됩니다.';$('#wvoice').hidden=false;$('#wvrow').hidden=false;return}if($('#wmic').dataset.on==='1'){dict.stop();return}dmode='write';$('#wvoice').hidden=false;try{dict.start()}catch(_){}};
+$('#wmic').onclick=()=>{if(!dict){$('#wnote').textContent='여기서는 말하기가 되지 않습니다. 아래 칸에 적어 주세요.';$('#wvoice').hidden=false;$('#wvrow').hidden=false;return}if($('#wmic').dataset.on==='1'){dict.stop();return}dmode='write';$('#wvoice').hidden=false;try{dict.start()}catch(_){}};
 $('#wvclr').onclick=()=>{$('#wvoice').value='';$('#wvrow').hidden=true};
 $('#wvgo').onclick=async()=>{const said=$('#wvoice').value.trim();if(!said)return;const b=$('#wvgo');b.disabled=true;$('#wnote').textContent='말을 원고로 옮기는 중';let w={kind:wk,title:said.split(/[.\n?!]/)[0].slice(0,18),body:said,from:['말'],at:Date.now(),date:key(now),kit:K.id};
  if(sample){try{const r=await sample(`참토가 말로 한 원고다. ${WK[wk]} 형식으로 옮긴다. 말한 단어와 순서를 최대한 지키고, 군말(음, 그러니까)과 반복만 덜어 낸다. 새 내용을 지어내지 않는다. ${wk==='poem'?'행갈이는 숨에 맞춰.':'문단은 장면이 바뀔 때.'} 감정 이름으로 설명하지 않는다.\n[말]\n${said}\nJSON 하나만: {"title":"","body":""}`,{modelTier:'default'});const j=JSON.parse(r.text.slice(r.text.indexOf('{'),r.text.lastIndexOf('}')+1));if(j.body){w.title=clean(j.title||w.title);w.body=String(j.body)}}catch(_){}}
@@ -1533,12 +1533,12 @@ async function uRec(dur){const cv=$('#ucv');if(!window.MediaRecorder||!cv.captur
  await new Promise(r=>{const t0=performance.now();const f=n=>{const t=(n-t0)/1000/dur;uFrame(Math.min(t,1));t<1?requestAnimationFrame(f):setTimeout(r,300)};requestAnimationFrame(f)});rec.stop();await new Promise(r=>rec.onstop=r);if(ac)ac.close().catch(()=>{});return new Blob(ch,{type:(type||'video/webm').split(';')[0]})}
 function uButtons(on){['usave','ushare','ukeep'].forEach(id=>{$('#'+id).hidden=!on});$('#usnd').hidden=!(on&&U&&U.vid);$('#usnd').setAttribute('aria-pressed',uSound);$('#ubusy').hidden=on}
 $('#usnd').onclick=async()=>{if(!U||!U.vid)return;uSound=!uSound;try{localStorage.setItem('tuna-snd',uSound?'1':'0')}catch(_){}uButtons(false);$('#ubusy').textContent=uSound?'소리 넣는 중':'소리 빼는 중';U.blob=await uRec(6);uFrame(1);uButtons(true)};
-$('#throw').onclick=async()=>{const pool=uPool();if(!pool.length){$('#pnote').textContent='보관에 사진이 하나는 있어야 우연이 생깁니다.';return}
+$('#throw').onclick=async()=>{const pool=uPool();if(!pool.length){$('#pnote').textContent='보관에 사진이 아직 없습니다.';return}
  let LK;const my=++uJob,b=[...document.querySelectorAll('#dice b')];LK=uLiked();const _x=0,tone=wpick(TONES,LK.tone),form=wpick(FORMS,LK.form);const a=pick(pool),bb=pool.length>1?pick(pool.filter(y=>y.id!==a.id)):null;const items=['공식','엽서'].includes(form)&&bb?[a,bb]:[a];
  const fin=[tone,form,items.map(i=>i.title||'무제').join(' + ').slice(0,14)],pools=[TONES,FORMS,pool.map(i=>i.title||'무제')];uButtons(false);$('#ubusy').textContent='고르는 중';$('#uwrap').hidden=true;
  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;await Promise.all(b.map((el,i)=>new Promise(r=>{const stop=reduce?0:7+i*5+Math.floor(Math.random()*4);let k=0;const tick=()=>{if(k>=stop){el.textContent=fin[i];el.classList.add('on');return r()}el.classList.remove('on');el.textContent=String(pick(pools[i])).slice(0,8);k++;setTimeout(tick,38+k*8)};tick()})));
  $('#ubusy').textContent='그리는 중';const [ims,txt]=await Promise.all([Promise.all(items.map(i=>loadIm(th(i.raw||i.made)||th(i.made)))),uThink(tone,form,items)]);if(my!==uJob)return;
- U={tone,form,items,ims:ims.filter(Boolean),txt,n:Math.floor(Math.random()*90)+1,blob:null,vid:VIDF.includes(form)};if(!U.ims.length){$('#ubusy').textContent='사진을 못 열었어요. 한 장 더 눌러 주세요.';return}
+ U={tone,form,items,ims:ims.filter(Boolean),txt,n:Math.floor(Math.random()*90)+1,blob:null,vid:VIDF.includes(form)};if(!U.ims.length){$('#ubusy').textContent='사진을 열지 못했습니다. 한 장 더 눌러 주세요.';return}
  if(['펜 선','반반','설계도'].includes(form))U.edges=uEdges(U.ims[0]);$('#uwrap').hidden=false;$('#ucap').textContent=txt.cap||'';$('#pnote').textContent='';
  if(U.vid){$('#ubusy').textContent='찍는 중';U.blob=await uRec(6);if(my!==uJob)return;uFrame(1)}else{uFrame(1);U.blob=await new Promise(r=>$('#ucv').toBlob(r,'image/jpeg',.92))}
  uButtons(true);$('#usave').querySelector('.t').textContent=U.vid&&U.blob?'영상 저장':'저장'};
@@ -1546,9 +1546,9 @@ const uName=()=>`tuna_우연_${U.tone}_${U.form.replace(/\s/g,'')}_${key(new Dat
 $('#usave').onclick=async()=>{if(!U||!U.blob)return;logE('save',{tone:U.tone,form:U.form});if(dl){save(U.blob,uName());return}const a=document.createElement('a');a.href=URL.createObjectURL(U.blob);a.download=uName();a.click()};
 $('#ushare').onclick=async()=>{if(!U||!U.blob)return;logE('share',{tone:U.tone,form:U.form});const cap=[U.txt.cap||U.txt.line.replace('\n',' '),'tu:na',...(U.vid&&U.music?[`Music: ${MUS[U.music]} (Uppbeat)`]:[])].join('\n');try{await navigator.clipboard.writeText(cap)}catch(_){}
  const f=new File([U.blob],uName(),{type:U.blob.type});if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],text:cap});msg('공유했습니다. 글은 복사해 두었습니다.')}catch(_){}}else{$('#usave').click();$('#pnote').textContent='공유창이 없는 곳이라 저장했습니다. 글은 복사해 두었습니다.'}};
-$('#ukeep').onclick=async()=>{if(!U||!U.blob||!db||!assets){$('#pnote').textContent='claude.ai 앱에서 보관할 수 있어요.';return}const btn=$('#ukeep');btn.disabled=true;
+$('#ukeep').onclick=async()=>{if(!U||!U.blob||!db||!assets){$('#pnote').textContent='claude.ai 앱에서 보관할 수 있습니다.';return}const btn=$('#ukeep');btn.disabled=true;
  try{let thumb='',video='';if(U.vid){video=(await assets.upload(new File([U.blob],uName(),{type:U.blob.type}))).id;const tb=await new Promise(r=>$('#ucv').toBlob(r,'image/jpeg',.88));thumb=(await assets.upload(new File([tb],'우연_표지.jpg',{type:'image/jpeg'}))).id}else thumb=(await assets.upload(new File([U.blob],uName(),{type:'image/jpeg'}))).id;
-  logE('keep',{tone:U.tone,form:U.form});await db.collection('works').add({kind:U.vid?'우연 영상':'우연',title:U.txt.line.replace('\n',' '),date:key(new Date()),thumb,video,cat:U.items[0].subj||'',acct:'참토',note:`${U.tone} · ${U.form} · ${U.items.map(i=>i.title).join(' + ')}`,status:'완성'});$('#pnote').textContent='보관에 넣었습니다.'}catch(e){$('#pnote').textContent='앗! 보관에 못 넣었어요.'}btn.disabled=false};
+  logE('keep',{tone:U.tone,form:U.form});await db.collection('works').add({kind:U.vid?'우연 영상':'우연',title:U.txt.line.replace('\n',' '),date:key(new Date()),thumb,video,cat:U.items[0].subj||'',acct:'참토',note:`${U.tone} · ${U.form} · ${U.items.map(i=>i.title).join(' + ')}`,status:'완성'});$('#pnote').textContent='보관에 넣었습니다.'}catch(e){$('#pnote').textContent='보관에 넣지 못했습니다.'}btn.disabled=false};
 
 
 /* ---------- 인스타: 앱이 곧 인스타. 휴대폰 공유창으로 바로 ---------- */
@@ -1557,7 +1557,7 @@ $('#insta').onclick=async()=>{paint();const cap=$('#cap').textContent||'';
  const blob=video&&video.ext==='mp4'&&video.blob.size<40e6?video.blob:await new Promise(r=>cf.toBlob(r,'image/jpeg',.92));
  const f=new File([blob],fname(blob.type.startsWith('video')?'릴스.mp4':'피드.jpg'),{type:blob.type});
  if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],text:cap});msg('공유창에서 인스타그램을 고르세요. 글은 복사해 두었습니다.');store('올림');doneLabel(true);return}catch(e){if(e&&e.name==='AbortError')return}}
- await save(f,f.name);msg('저장했습니다. 글은 복사해 두었어요. 인스타그램에서 붙여 넣으세요.');
+ await save(f,f.name);msg('저장했습니다. 글은 복사해 두었습니다. 인스타그램에서 붙여 넣으세요.');
  const ig=(K.insta||'').replace(/^@/,'').trim();setTimeout(()=>{try{window.open(/^[\w.]{1,30}$/.test(ig)?`https://www.instagram.com/${ig}/`:'https://www.instagram.com/','_blank','noopener')}catch(e){}},400)};
 
 /* ---------- 말로 그리기: 본 것 · 생각을 말하면 펜 선 그림으로 ---------- */
@@ -1566,15 +1566,15 @@ function cleanSVG(txt){const doc=new DOMParser().parseFromString(txt.slice(txt.i
  doc.querySelectorAll('path,line,polyline,circle,ellipse').forEach(el=>{const t=el.tagName.toLowerCase(),a=ok[t];if(!a)return;let at='';for(const k of a){const v=el.getAttribute(k);if(v==null)return;if(!/^[\d\s.,\-MLHVCSQTAZmlhvcsqtaz]+$/.test(v))return;at+=` ${k}="${v}"`}const w=Math.max(1.5,Math.min(10,parseFloat(el.getAttribute('stroke-width'))||(2+Math.random()*6)));out+=`<${t}${at} stroke-width="${w}"/>`});
  return out?`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1350" width="1080" height="1350"><rect width="1080" height="1350" fill="#FFFFFF"/><g fill="none" stroke="#0B3A8C" stroke-linecap="round" stroke-linejoin="round">${out}</g></svg>`:''}
 async function sketch(){const said=$('#memo').value.trim();if(!said)return;if(!sample){msg('claude.ai에서 열어 주세요.');return}
- msg('잠시만 기다려 주세요... 그리는 중 「'+said.slice(0,30)+'」');
+ msg('그리는 중 「'+said.slice(0,30)+'」');
  try{const r=await sample(`참부장이 본 것과 생각: 「${said}」\n\n이 시선을 펜 선 그림 한 장으로 그린다. 참부장은 그림을 못 그려 글로만 써 왔고, 너는 그의 손이다. 설명 그림이 아니라 그가 본 장면 · 마음이 보이게.\n- SVG viewBox 0 0 1080 1350, 검은 펜 선만(fill 없음), 글자 · 숫자 · 기호 없음.\n- 큰 대상 하나와 여백. 사람이 있으면 하나, 단순한 선으로. 사물은 실제 모양이 알아보이게.\n- path 15~45개. 선은 곧게(L 위주, 필요한 곳만 곡선), 그러나 굵기는 같지 않게: stroke-width를 2~9 사이에서 선마다 다르게. 완전한 원은 피한다.\n- 화면 위 70% 안에 그림, 아래는 비운다.\nSVG 하나만 출력.`,{modelTier:'default'});
-  const svg=cleanSVG(r.text);if(!svg){msg('앗! 그림이 안 나왔어요. 한 번 더 말해 주세요.');return}
+  const svg=cleanSVG(r.text);if(!svg){msg('그림이 나오지 않았습니다. 한 번 더 말해 주세요.');return}
   const b=new Blob([svg],{type:'image/svg+xml'}),u=URL.createObjectURL(b),i=new Image();
   await new Promise((ok,no)=>{i.onload=ok;i.onerror=no;i.src=u});
   const cv=document.createElement('canvas');cv.width=1080;cv.height=1350;cv.getContext('2d').drawImage(i,0,0);
   cv.toBlob(pb=>{const im=new Image();im.onload=()=>useImage(im,pb,'draw');im.src=URL.createObjectURL(pb)},'image/png');
   if(db)db.collection('voicelog').add({kit:K.id,said,say:'말로 그리기',at:Date.now(),date:key(now)}).catch(()=>{})}
- catch(e){msg(e&&e.code==='rate_limited'?'앗! 잠시 뒤에 다시 눌러 주세요.':'앗! 다시 눌러 주세요.')}}
+ catch(e){msg(e&&e.code==='rate_limited'?'잠시 뒤에 다시 눌러 주세요.':'다시 눌러 주세요.')}}
 $('#sayb').onclick=()=>{if($('#memo').value.trim()){sketch();return}
  if(!dict){msg('보이는 것과 생각을 한마디 칸에 적고 다시 눌러 주세요.');$('#memo').focus();return}
  drawAfter=true;dmode='memo';msg('말해 주세요. 멈추면 그립니다.');dict.start().catch(()=>{drawAfter=false;msg('한마디 칸에 적고 다시 눌러 주세요.');$('#memo').focus()})};
@@ -1583,7 +1583,7 @@ $('#sayb').onclick=()=>{if($('#memo').value.trim()){sketch();return}
 let dmode='memo';
 async function voiceEdit(said){said=String(said||'').trim();if(!said)return;
  if(!sample){msg('claude.ai에서 열어 주세요.');return}
- msg('잠시만 기다려 주세요... 「'+said.slice(0,40)+'」');
+ msg('「'+said.slice(0,40)+'」');
  try{const r=await sample(`${TASTE}${EXTRA()}\n\n[지금 결과물] ${JSON.stringify({style:D.style,mood:D.mood,label:D.label,title:D.title,line:D.line,info:D.info,caption:D.caption,cat:D.cat||''})}\n[틀 이름] ${JSON.stringify(STY)}\n[음악 결] ${JSON.stringify(MOOD)}\n[분류] ${CATS.join(', ')}\n[참부장이 말한 것] ${said}\n\n참부장의 말대로 고친다. 말에 없는 칸은 그대로 둔다(빼고 돌려준다). 좋다 · 아니다 같은 평가가 섞여 있으면 verdict와 why에 담는다. 없는 사실은 만들지 않는다.\nJSON 하나만: {"edit":{"style":"","mood":"","label":"","title":"","line":"","info":"","caption":"","cat":""},"verdict":"좋다|아니다|","why":"","say":"무엇을 바꿨는지 12자 안팎"}`,{modelTier:'default'});
   const j=JSON.parse(r.text.slice(r.text.indexOf('{'),r.text.lastIndexOf('}')+1)),e=j.edit||{};
   if(e.style&&STY[e.style])D.style=e.style;if(e.mood&&MOOD[e.mood])D.mood=e.mood;if(e.cat&&CATS.includes(e.cat))D.cat=e.cat;
@@ -1592,12 +1592,12 @@ async function voiceEdit(said){said=String(said||'').trim();if(!said)return;
   if(j.verdict==='좋다'||j.verdict==='아니다'){if(db)db.collection('feedback').add({kit:K.id,verdict:j.verdict,word:clean(j.why||said).slice(0,120),title:D.title||'',style:D.style,mood:D.mood,post:postId||'',at:Date.now(),date:key(now),by:'말'}).catch(()=>{})}
   if(db)db.collection('voicelog').add({kit:K.id,said,say:j.say||'',post:postId||'',at:Date.now(),date:key(now)}).catch(()=>{});
   $('#vtext').value='';msg((clean(j.say||'고쳤습니다.'))+(j.verdict?' · 평가: '+j.verdict:''))}
- catch(err){msg(err&&err.code==='rate_limited'?'앗! 잠시 뒤에 다시 눌러 주세요.':'앗! 다시 말해 주세요.')}}
+ catch(err){msg(err&&err.code==='rate_limited'?'잠시 뒤에 다시 눌러 주세요.':'다시 말해 주세요.')}}
 $('#vgo').onclick=()=>voiceEdit($('#vtext').value);
 $('#vtext').addEventListener('keydown',e=>{if(e.key==='Enter')voiceEdit($('#vtext').value)});
-$('#vmic').onclick=()=>{if(!dict){msg('여기선 말하기가 안 돼요. 적고 [보내기]를 눌러 주세요.');$('#vtext').focus();return}
+$('#vmic').onclick=()=>{if(!dict){msg('여기서는 말하기가 되지 않습니다. 적고 보내기를 눌러 주세요.');$('#vtext').focus();return}
  if($('#vmic').dataset.on==='1'){dict.stop().catch(()=>{});return}
- dmode='edit';$('#vtext').value='';dict.start().catch(e=>{dmode='memo';msg(e&&e.code==='not_granted'?'마이크가 꺼져 있어요. 적어 주세요.':'앗! 다시 눌러 주세요.')})};
+ dmode='edit';$('#vtext').value='';dict.start().catch(e=>{dmode='memo';msg(e&&e.code==='not_granted'?'마이크가 꺼져 있습니다. 적어 주세요.':'다시 눌러 주세요.')})};
 
 applyKit();
 
