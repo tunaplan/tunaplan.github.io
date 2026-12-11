@@ -673,7 +673,7 @@ header{padding-top:30px;padding-bottom:6px}
  <section id="playv" class="play" hidden>
   <div class="dice" id="dice"><b data-a="tone">결</b><b data-a="form">형식</b><b data-a="mat">재료</b></div>
   <div class="uwrap" id="uwrap" hidden><canvas id="ucv" width="1080" height="1350" aria-label="우연"></canvas><p class="ucap" id="ucap"></p></div>
-  <p class="acts"><button id="throw" class="bt"><span class="t">던지기</span></button><button id="usave" class="bt" hidden><span class="t">저장</span></button><button id="ushare" class="bt" hidden><span class="t">공유</span></button><button id="usnd" class="bt" hidden aria-pressed="false"><span class="t">소리</span></button><button id="ukeep" class="bt" hidden><span class="t">보관에</span></button><span id="ubusy" class="lab" hidden></span></p>
+  <p class="acts"><button id="throw" class="bt"><span class="t">한 장</span></button><button id="usave" class="bt" hidden><span class="t">저장</span></button><button id="ushare" class="bt" hidden><span class="t">공유</span></button><button id="usnd" class="bt" hidden aria-pressed="false"><span class="t">소리</span></button><button id="ukeep" class="bt" hidden><span class="t">보관에</span></button><span id="ubusy" class="lab" hidden></span></p>
   <p class="pnote" id="pnote"></p>
  </section>
  <section id="aboutv" class="about" hidden>
@@ -1535,10 +1535,10 @@ function uButtons(on){['usave','ushare','ukeep'].forEach(id=>{$('#'+id).hidden=!
 $('#usnd').onclick=async()=>{if(!U||!U.vid)return;uSound=!uSound;try{localStorage.setItem('tuna-snd',uSound?'1':'0')}catch(_){}uButtons(false);$('#ubusy').textContent=uSound?'소리 넣는 중':'소리 빼는 중';U.blob=await uRec(6);uFrame(1);uButtons(true)};
 $('#throw').onclick=async()=>{const pool=uPool();if(!pool.length){$('#pnote').textContent='보관에 사진이 하나는 있어야 우연이 생깁니다.';return}
  let LK;const my=++uJob,b=[...document.querySelectorAll('#dice b')];LK=uLiked();const _x=0,tone=wpick(TONES,LK.tone),form=wpick(FORMS,LK.form);const a=pick(pool),bb=pool.length>1?pick(pool.filter(y=>y.id!==a.id)):null;const items=['공식','엽서'].includes(form)&&bb?[a,bb]:[a];
- const fin=[tone,form,items.map(i=>i.title||'무제').join(' + ').slice(0,14)],pools=[TONES,FORMS,pool.map(i=>i.title||'무제')];uButtons(false);$('#ubusy').textContent='굴리는 중';$('#uwrap').hidden=true;
+ const fin=[tone,form,items.map(i=>i.title||'무제').join(' + ').slice(0,14)],pools=[TONES,FORMS,pool.map(i=>i.title||'무제')];uButtons(false);$('#ubusy').textContent='고르는 중';$('#uwrap').hidden=true;
  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;await Promise.all(b.map((el,i)=>new Promise(r=>{const stop=reduce?0:7+i*5+Math.floor(Math.random()*4);let k=0;const tick=()=>{if(k>=stop){el.textContent=fin[i];el.classList.add('on');return r()}el.classList.remove('on');el.textContent=String(pick(pools[i])).slice(0,8);k++;setTimeout(tick,38+k*8)};tick()})));
  $('#ubusy').textContent='그리는 중';const [ims,txt]=await Promise.all([Promise.all(items.map(i=>loadIm(th(i.raw||i.made)||th(i.made)))),uThink(tone,form,items)]);if(my!==uJob)return;
- U={tone,form,items,ims:ims.filter(Boolean),txt,n:Math.floor(Math.random()*90)+1,blob:null,vid:VIDF.includes(form)};if(!U.ims.length){$('#ubusy').textContent='사진을 못 열었어요. 다시 던져 주세요.';return}
+ U={tone,form,items,ims:ims.filter(Boolean),txt,n:Math.floor(Math.random()*90)+1,blob:null,vid:VIDF.includes(form)};if(!U.ims.length){$('#ubusy').textContent='사진을 못 열었어요. 한 장 더 눌러 주세요.';return}
  if(['펜 선','반반','설계도'].includes(form))U.edges=uEdges(U.ims[0]);$('#uwrap').hidden=false;$('#ucap').textContent=txt.cap||'';$('#pnote').textContent='';
  if(U.vid){$('#ubusy').textContent='찍는 중';U.blob=await uRec(6);if(my!==uJob)return;uFrame(1)}else{uFrame(1);U.blob=await new Promise(r=>$('#ucv').toBlob(r,'image/jpeg',.92))}
  uButtons(true);$('#usave').querySelector('.t').textContent=U.vid&&U.blob?'영상 저장':'저장'};
