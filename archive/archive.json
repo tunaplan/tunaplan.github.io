@@ -415,5 +415,113 @@
   "acct": "tu:na",
   "thumb": "pub-ph-x34",
   "raw": "pub-ph-x34"
+ },
+ "ph-02": {
+  "title": "여름은, 세 장",
+  "kind": "사진",
+  "cat": "책",
+  "when": "낮",
+  "season": "여름",
+  "date": "2026-12-11",
+  "acct": "tu:na",
+  "thumb": "pub-ph-x02",
+  "raw": "pub-ph-x02"
+ },
+ "ph-21": {
+  "title": "식물의 이름으로",
+  "kind": "사진",
+  "cat": "책",
+  "when": "낮",
+  "date": "2026-12-11",
+  "acct": "tu:na",
+  "thumb": "pub-ph-x21",
+  "raw": "pub-ph-x21"
+ },
+ "ph-25": {
+  "title": "지금의 책장",
+  "kind": "POP · 그림",
+  "cat": "책",
+  "date": "2026-12-11",
+  "acct": "tu:na",
+  "thumb": "pub-ph-x25",
+  "raw": "pub-ph-x25"
+ },
+ "ph-26": {
+  "title": "지금의 책장, 평대",
+  "kind": "사진",
+  "cat": "책",
+  "when": "낮",
+  "date": "2026-12-11",
+  "acct": "tu:na",
+  "thumb": "pub-ph-x26",
+  "raw": "pub-ph-x26"
+ },
+ "ph-29": {
+  "title": "평대와 서가",
+  "kind": "사진",
+  "cat": "책",
+  "when": "낮",
+  "date": "2026-12-11",
+  "acct": "tu:na",
+  "thumb": "pub-ph-x29",
+  "raw": "pub-ph-x29"
+ },
+ "ph-30": {
+  "title": "소원 나무",
+  "kind": "사진",
+  "cat": "물건",
+  "when": "낮",
+  "date": "2026-12-11",
+  "acct": "tu:na",
+  "thumb": "pub-ph-x30",
+  "raw": "pub-ph-x30"
+ },
+ "ph-32": {
+  "title": "집 없는 사람처럼 걷기",
+  "kind": "사진",
+  "cat": "책",
+  "date": "2026-12-11",
+  "acct": "tu:na",
+  "thumb": "pub-ph-x32",
+  "raw": "pub-ph-x32"
+ },
+ "ph-33": {
+  "title": "다시 걷게 하고 싶은 책들",
+  "kind": "사진",
+  "cat": "책",
+  "when": "낮",
+  "date": "2026-12-11",
+  "acct": "tu:na",
+  "thumb": "pub-ph-x33",
+  "raw": "pub-ph-x33"
+ },
+ "ph-35": {
+  "title": "더숲, 가을",
+  "kind": "POP · 그림",
+  "cat": "자연",
+  "season": "가을",
+  "date": "2026-12-11",
+  "acct": "tu:na",
+  "thumb": "pub-ph-x35",
+  "raw": "pub-ph-x35"
+ },
+ "ph-36": {
+  "title": "에이도스",
+  "kind": "POP · 그림",
+  "cat": "책",
+  "date": "2026-12-11",
+  "acct": "tu:na",
+  "thumb": "pub-ph-x36",
+  "raw": "pub-ph-x36"
+ },
+ "ph-37": {
+  "title": "coming soon",
+  "kind": "사진",
+  "cat": "공간",
+  "season": "가을",
+  "date": "2026-12-11",
+  "acct": "tu:na",
+  "thumb": "pub-ph-x37",
+  "raw": "pub-ph-x37"
  }
 }
