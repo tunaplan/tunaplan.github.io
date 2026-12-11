@@ -771,5 +771,103 @@
   "cat": "책",
   "season": "겨울",
   "video": "pub-kjy-v"
+ },
+ "ph-39": {
+  "title": "이 사람, 누구일까요",
+  "kind": "POP · 그림",
+  "cat": "책",
+  "date": "2026-12-12",
+  "acct": "tu:na",
+  "thumb": "pub-ph-x39",
+  "raw": "pub-ph-x39"
+ },
+ "ph-42": {
+  "title": "C3 좌석표",
+  "kind": "사진",
+  "cat": "물건",
+  "when": "낮",
+  "date": "2026-12-12",
+  "acct": "tu:na",
+  "thumb": "pub-ph-x42",
+  "raw": "pub-ph-x42"
+ },
+ "ph-43": {
+  "title": "가장 긴 계절의 시작",
+  "kind": "POP · 그림",
+  "cat": "책",
+  "season": "가을",
+  "date": "2026-12-12",
+  "acct": "tu:na",
+  "thumb": "pub-ph-x43",
+  "raw": "pub-ph-x43"
+ },
+ "ph-49": {
+  "title": "불 켜진 사유의숲",
+  "kind": "사진",
+  "cat": "공간",
+  "when": "밤",
+  "date": "2026-12-12",
+  "acct": "tu:na",
+  "thumb": "pub-ph-x49",
+  "raw": "pub-ph-x49"
+ },
+ "ph-50": {
+  "title": "강가 해 질 녘",
+  "kind": "사진",
+  "cat": "공간",
+  "when": "저녁",
+  "season": "여름",
+  "date": "2026-12-12",
+  "acct": "tu:na",
+  "thumb": "pub-ph-x50",
+  "raw": "pub-ph-x50"
+ },
+ "ph-52": {
+  "title": "노란 수영복",
+  "kind": "사진",
+  "cat": "사람",
+  "when": "어릴 적",
+  "season": "여름",
+  "date": "2026-12-12",
+  "acct": "tu:na",
+  "thumb": "pub-ph-x52",
+  "raw": "pub-ph-x52"
+ },
+ "ph-57": {
+  "title": "STILL HUMAN 카드",
+  "kind": "사진",
+  "cat": "물건",
+  "date": "2026-12-12",
+  "acct": "tu:na",
+  "thumb": "pub-ph-x57",
+  "raw": "pub-ph-x57"
+ },
+ "ph-68": {
+  "title": "문 너머 지나가는 사람",
+  "kind": "사진",
+  "cat": "공간",
+  "when": "밤",
+  "date": "2026-12-12",
+  "acct": "tu:na",
+  "thumb": "pub-ph-x68",
+  "raw": "pub-ph-x68"
+ },
+ "ph-69": {
+  "title": "참.토 번호표",
+  "kind": "사진",
+  "cat": "물건",
+  "date": "2026-12-12",
+  "acct": "tu:na",
+  "thumb": "pub-ph-x69",
+  "raw": "pub-ph-x69"
+ },
+ "ph-70": {
+  "title": "손가락 사이 골목",
+  "kind": "사진",
+  "cat": "움직이는 것",
+  "date": "2026-12-12",
+  "acct": "tu:na",
+  "thumb": "pub-ph-x70",
+  "raw": "pub-ph-x70"
  }
 }
