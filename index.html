@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-<script>(function(){var h=location.hash,q=location.search;if(/[#&]k=/.test(h)||/[?&](roll|demo|card)\b/.test(q))location.replace('/relay/'+q+h)})();</script>
+<script>(function(){var h=location.hash,q=location.search,m=h.match(/[#&]k=([\w-]+)/);if(m){try{localStorage.setItem('nn-key',m[1])}catch(e){}history.replaceState(null,'','/#relay')}else if(/[?&](roll|demo|card)\b/.test(q)){window.__relayQ=q.slice(1);history.replaceState(null,'','/#relay')}})();</script>
 <script src="/local.js"></script>
-<link rel="icon" href="/icon-192.png"><link rel="apple-touch-icon" href="/icon-180.png"><meta name="theme-color" content="#FFFFFF">
+<link rel="icon" href="/icon-192.png"><link rel="apple-touch-icon" href="/icon-180.png"><meta name="theme-color" content="#FFFFFF"><link rel="manifest" href="/manifest.webmanifest"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="tu:na">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>tu:na</title>
@@ -378,6 +378,26 @@ header .mark img{height:28px!important}
 .abspec dd{margin:0;font:400 12.5px/1.8 "IBM Plex Sans KR",sans-serif;color:var(--sub)}
 
 .navx{font:500 12.5px "IBM Plex Sans KR",sans-serif;color:var(--gray);text-decoration:none;padding:2px 0;min-height:26px;display:inline-flex;align-items:center}
+/* v40 — 구조: 머리 · 본문 · 꼬리 · 이동이 모든 화면에서 같은 자리 */
+:root{--s1:4px;--s2:8px;--s3:12px;--s4:16px;--s6:24px;--s8:32px;--pg:56px}
+html,body{min-height:100%}
+body{min-height:100vh;min-height:100dvh;display:flex!important;flex-direction:column}
+body>main{flex:1 0 auto;width:100%}
+body>header,body>footer{flex:none;width:100%}
+.sitefoot{margin-top:var(--s8)!important;padding-bottom:calc(var(--pg) + var(--s6))!important}
+body.inrelay .sitefoot{display:none}
+body.inrelay main{padding-bottom:0!important}
+.relayv{margin:var(--s3) -20px 0;line-height:0}
+#relayf{display:block;width:100%;border:0;background:var(--paper)}
+.pager{position:fixed;left:50%;bottom:calc(var(--s3) + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:40;display:flex;align-items:center;gap:2px;padding:3px;border-radius:999px;background:color-mix(in srgb,var(--paper) 88%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 0 0 1px rgba(22,23,22,.06),0 6px 18px rgba(22,23,22,.08)}
+.pager button{width:46px;height:40px;min-height:0!important;padding:0!important;border:0;background:none!important;border-radius:999px;display:grid;place-items:center;color:var(--ink);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.pager button:active{background:var(--plane)!important}
+.pager svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:square;stroke-linejoin:miter}
+.pager button:disabled{color:var(--gray);opacity:.45}
+.pager #pgh i{display:block;width:9px;height:9px;border-radius:50%;background:var(--sig);box-shadow:0 0 0 4px color-mix(in srgb,var(--deep) 12%,transparent)}
+.pager #pgh:active i{transform:scale(.8)}
+.pager button::before{display:none!important}
+.inst{margin:var(--s6) 0 0;display:flex;align-items:center;gap:var(--s3);font:12px "IBM Plex Sans KR",sans-serif;color:var(--sub)}
 </style><script>(function(){try{const d=new Date(),k=d.getFullYear()*400+d.getMonth()*31+d.getDate();const B=['#0B3A8C','#0A2F72','#103F96','#0C3580','#0E3A82'],Y=['#F5C518','#F2B90F','#F7CF3A','#F0C21E'];const r=document.documentElement.style;r.setProperty('--deep',B[k%B.length]);r.setProperty('--sig',Y[(k*7)%Y.length])}catch(e){}})();</script>
 <style id="standalone">
 #sayb,#vfix,.vfix,#viral,.viral,#mic,[data-v="write"]{display:none!important}
@@ -410,7 +430,7 @@ header{padding-top:30px;padding-bottom:6px}
     <label class="acct"><span class="lab">계정</span><select id="acct"></select></label>
   </div>
   <p id="today"></p>
-  <nav id="nav" class="nav"><button data-v="desk" aria-current="page">작업</button><a class="navx" href="/relay/">잇기</a><button data-v="play" aria-current="false">조건</button><button data-v="write" aria-current="false">원고</button><button data-v="works" aria-current="false">보관</button><button data-v="about" aria-current="false">정보</button></nav>
+  <nav id="nav" class="nav"><button data-v="desk" aria-current="page">작업</button><button data-v="relay" aria-current="false">잇기</button><button data-v="play" aria-current="false">조건</button><button data-v="write" aria-current="false">원고</button><button data-v="works" aria-current="false">보관</button><button data-v="about" aria-current="false">정보</button></nav>
 </header>
 <main class="wrap">
  <div id="deskv">
@@ -534,9 +554,10 @@ header{padding-top:30px;padding-bottom:6px}
     <div class="row"><button id="k-save" class="bt"><span class="t">설정 저장</span></button><button id="k-new" class="bt"><span class="t">계정 추가</span></button></div>
   </details>
  </div>
+ <section id="relayv" class="relayv" hidden><iframe id="relayf" title="잇기"></iframe></section>
  <section id="worksv" class="works" hidden>
   
-  <div class="wside" id="wside"><button data-s="raw">원본</button><button data-s="made">결과</button><span id="wcount"></span></div>
+  <div class="wside" id="wside"><button data-s="made">결과</button><button data-s="raw">원본</button><span id="wcount"></span></div>
   <details class="wfold"><summary>필터</summary><div class="wfil" id="wcats"></div></details>
   <div class="wgrid" id="wtable"></div>
   <div id="card" class="card" hidden></div>
@@ -571,8 +592,10 @@ header{padding-top:30px;padding-bottom:6px}
    <dt>색</dt><dd>깊은 바다 파랑 · 노랑 조금, 날마다 다름</dd>
    <dt>시작</dt><dd>2026 겨울 · 서울</dd>
   </dl>
+  <p class="inst" id="inst" hidden><button class="bt" id="instb"><span class="t">홈 화면에 두기</span></button><span id="insth"></span></p>
  </section>
 </main>
+<nav id="pager" class="pager" aria-label="이동"><button id="pgb" aria-label="뒤로"><svg viewBox="0 0 24 24"><path d="M15 5 8 12l7 7"/></svg></button><button id="pgh" aria-label="처음으로"><i></i></button><button id="pgf" aria-label="앞으로"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></nav>
 <footer class="sitefoot wrap" id="sitefoot">
  <div class="fl"><b>tu<span class="sig">:</span>na</b><span>보는 것을 그려 주는 손</span></div>
  <div class="fg"><div><i>만든 사람</i>참토</div><div><i>문의</i><span id="fcontact">DM</span></div><div><i>주소</i>서울</div><div><i>시작</i>2026년 겨울</div><span id="fver" hidden></span></div>
@@ -1035,8 +1058,22 @@ $('#card').addEventListener('change',async e=>{const i=e.target.closest('input[d
  const r={...((x.p||x.w).reach||{})};r[i.dataset.r]=i.value.replace(/[^\d]/g,'');try{await db.doc((x.p?'posts/':'works/')+(x.p||x.w).id).update({reach:r});msg('적었습니다.')}catch(e){msg('앗! 못 적었어요.')}});
 $('#card').onclick=e=>{if(e.target.closest('#cclose')){$('#card').hidden=true;return}if(e.target.closest('#copen')){const x=allWorks().find(w=>w.id===cardId);if(!x||!x.p)return;
  const k=kits.find(k=>k.id===(x.p.kit||'me'));if(k&&k!==K){K=k;applyKit()}go('desk');board();setTimeout(()=>{const el=document.querySelector(`#shelf [data-id="${CSS.escape(x.p.id)}"]`);if(el)el.click()},60)}};
-function go(v){$('#deskv').hidden=v!=='desk';$('#worksv').hidden=v!=='works';$('#playv').hidden=v!=='play';$('#writev').hidden=v!=='write';if(v==='write')renderWrites();$('#aboutv').hidden=v!=='about';if(v==='about'||v==='play')foot();document.querySelectorAll('#nav [data-v]').forEach(b=>b.setAttribute('aria-current',b.dataset.v===v?'page':'false'));if(v==='works')renderWorks();window.scrollTo({top:0})}
+const VIEWS=['desk','relay','play','write','works','about'];
+function relayOpen(){const f=$('#relayf'),loc=/github\.io$|^localhost$|^127\./.test(location.hostname);if(!loc){window.open('https://tunaplan.github.io/relay/','_blank','noopener');return false}
+ if(!f.src){f.src='/relay/?in=1'+(window.__relayQ?'&'+window.__relayQ.replace(/^\?/,''):'')}fitRelay();return true}
+function fitRelay(){const f=$('#relayf');if(!f||$('#relayv').hidden)return;const top=f.getBoundingClientRect().top+scrollY,pg=$('#pager').offsetHeight||0;f.style.height=Math.max(420,innerHeight-top-pg)+'px'}
+addEventListener('resize',fitRelay);
+function go(v,how){if(!VIEWS.includes(v))v='desk';if(v==='relay'&&!relayOpen())return;
+ $('#deskv').hidden=v!=='desk';$('#relayv').hidden=v!=='relay';$('#worksv').hidden=v!=='works';$('#playv').hidden=v!=='play';$('#writev').hidden=v!=='write';if(v==='write')renderWrites();$('#aboutv').hidden=v!=='about';if(v==='about'||v==='play')foot();
+ document.body.classList.toggle('inrelay',v==='relay');document.body.dataset.view=v;
+ document.querySelectorAll('#nav [data-v]').forEach(b=>b.setAttribute('aria-current',b.dataset.v===v?'page':'false'));if(v==='works')renderWorks();window.scrollTo({top:0});
+ try{if(how!=='pop'){const st={v,n:(history.state&&history.state.n||0)+(how==='init'?0:1)};how==='init'?history.replaceState(st,'','#'+v):history.pushState(st,'','#'+v)}}catch(_){}
+ if(v==='relay')setTimeout(fitRelay,0);pagerState()}
+let maxN=0;function pagerState(){const n=(history.state&&history.state.n)||0;maxN=Math.max(maxN,n);$('#pgb').disabled=n<=0;$('#pgf').disabled=n>=maxN}
+addEventListener('popstate',e=>{const v=(e.state&&e.state.v)||location.hash.slice(1)||'desk';go(v,'pop')});
+$('#pgb').onclick=()=>{try{history.back()}catch(_){}};$('#pgf').onclick=()=>{try{history.forward()}catch(_){}};$('#pgh').onclick=()=>go('desk');
 $('#nav').onclick=e=>{const b=e.target.closest('[data-v]');if(b)go(b.dataset.v)};
+setTimeout(()=>{const h=location.hash.slice(1);go(VIEWS.includes(h)?h:'desk','init')},0);
 
 /* ---------- 연결: 프로젝트 ↔ 앱 ---------- */
 if(window.claude&&claude.use){
@@ -1209,5 +1246,10 @@ if(window.claude&&claude.use){
 }
 }
 </script>
+<script>(function(){let ev=null;const $i=id=>document.getElementById(id);const ios=/iphone|ipad/i.test(navigator.userAgent),solo=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+if(solo||!/github\.io$|^localhost$/.test(location.hostname))return;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e;$i('inst').hidden=false});
+if(ios){$i('inst').hidden=false;$i('instb').hidden=true;$i('insth').textContent='공유 → 홈 화면에 추가'}
+$i('instb').onclick=async()=>{if(!ev)return;ev.prompt();try{await ev.userChoice}catch(_){}ev=null;$i('inst').hidden=true};})();</script>
 </body>
 </html>

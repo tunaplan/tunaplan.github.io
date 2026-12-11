@@ -112,16 +112,28 @@
     wrap.appendChild(caps);
     return wrap;
   }
+  function sayHTML(busy){
+    const first = !rows.length;
+    if(busy) return `<div class="say"><b>누군가 잇는 중</b><span>잠시 뒤에 이어집니다</span></div>`;
+    if(canPlace) return `<div class="say"><b>${first ? '첫 장을 그리는 자리' : '여기에 이어 그리기'}</b><span>${first ? '무엇이든 그리거나 사진을 놓으세요' : '위 장의 끝 한 줄만 보고 이어 갑니다'}</span><i>${first ? '그리기' : '잇기'}</i></div>`;
+    return `<div class="say"><b>다음 장이 놓일 자리</b><span>초대받은 사람이 잇습니다. 받은 링크로 열면 여기서 바로 그릴 수 있어요</span></div>`;
+  }
+  function howHTML(){
+    const o = document.createElement('ol'); o.className = 'how';
+    o.innerHTML = '<li><b>01</b><span>앞 장의 끝 한 줄만 본다</span></li><li><b>02</b><span>이어 그리거나 사진을 놓는다</span></li><li><b>03</b><span>누군가 마치면 모두 펼쳐진다</span></li>';
+    return o;
+  }
   function render(){
     chain.innerHTML = '';
     navs.forEach(a => a.classList.toggle('on', a.dataset.v === view));
     if(view === 'made') return renderMade();
-    if(view === 'book') return renderShelf();
+    if(view === 'book') view = 'make';
     // 진행 중인 폭
     const no = (board.closed.length && !board.closed[0].example ? board.closed[0].id : 0) + 1;   // 다음 폭의 id
     const head = document.createElement('div'); head.className = 'roll current';
     head.innerHTML = `<span>폭 ${board.open ? rno(board.open.id) : rno(no)}</span><em></em><time>${rows.length ? pad2(rows.length) + '장' : ''}</time>`;
     chain.appendChild(head);
+    chain.appendChild(howHTML());
     const form = board.open && rows.length ? formOf(board.open) : 'line';
     if(form === 'snake') return renderSnakeMake(form);
     rows.forEach((row, i) => chain.appendChild(sheetItem(row, i === rows.length-1)));
@@ -134,6 +146,7 @@
       next.innerHTML = `<svg viewBox="0 0 40 170" class="${busy ? 'busy' : ''}"><path d="M20 0 Q12 70 26 120" fill="none" stroke="${IND}" stroke-width="1.15" stroke-linecap="round"/>`+
         `<line x1="22" y1="112" x2="29" y2="150" stroke="#a9aeb3" stroke-width="1.3" stroke-linecap="round"/></svg>`;
     }
+    next.insertAdjacentHTML('beforeend', sayHTML(busy));
     next.addEventListener('click', ()=>{
       if(canPlace && !busy) return openCompose();
       if(DEMO){                                                  // 예시: 다음 장이 놓인 순간처럼 마지막 장을 펼친다
@@ -151,6 +164,7 @@
       next.innerHTML = `<svg viewBox="0 0 40 170" class="${busy ? 'busy' : ''}"><path d="M20 0 Q12 70 26 120" fill="none" stroke="${IND}" stroke-width="1.15" stroke-linecap="round"/>`+
         `<line x1="22" y1="112" x2="29" y2="150" stroke="#a9aeb3" stroke-width="1.3" stroke-linecap="round"/></svg>`;
     }
+    next.insertAdjacentHTML('beforeend', sayHTML(busy));
     next.addEventListener('click', ()=>{
       if(canPlace && !busy) return openCompose();
       if(DEMO){ const ls = chain.querySelector('.sheet.last'); if(!ls) return;

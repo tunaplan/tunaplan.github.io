@@ -1,5 +1,5 @@
 // tu:na: /_blob/… 은 이 기기에 저장해 둔 사진 · 영상 · 그림을 돌려준다. 나머지는 네트워크 먼저.
-const C='tuna-v2';
+const C='tuna-v3';
 self.addEventListener('install',e=>{self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C&&k!=='tuna-blobs').map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{

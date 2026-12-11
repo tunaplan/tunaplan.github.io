@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
+<script>if(/[?&]in=1/.test(location.search)){document.documentElement.classList.add("in");addEventListener("DOMContentLoaded",function(){var a=document.querySelector('.bar nav a[data-v="make"]');if(a)a.textContent="진행"})}</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#FFFFFF">
@@ -360,10 +361,25 @@
   .bar nav a.on::before{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--sig);margin-right:6px;vertical-align:middle;transform:translateY(-1px)}
   .ctitle,.crolltitle,.roll .t,.cap .t{font-family:"Gowun Batang",serif!important}
 </style>
+<style id="tuna-in">
+  html.in .bar .home,html.in .bar .here{display:none}
+  html.in .bar{justify-content:flex-start;padding-left:20px!important;height:44px!important}
+  html.in .how{padding-top:8px}
+  .how{list-style:none;margin:0;padding:14px 20px 18px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;font:400 11.5px/1.5 "IBM Plex Sans KR",sans-serif;color:var(--ink)}
+  .how li{display:flex;flex-direction:column;gap:6px}
+  .how b{font:500 10.5px "IBM Plex Sans KR",sans-serif;letter-spacing:.14em;color:rgb(11,58,140)}
+  .how span{color:#5C605D;word-break:keep-all}
+  .next{background:#F2F3F2}
+  .next .say{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;padding:0 18%;pointer-events:none}
+  .next .say b{font:400 19px/1.35 "Gowun Batang",serif;color:var(--ink);word-break:keep-all}
+  .next .say span{font:400 11.5px/1.6 "IBM Plex Sans KR",sans-serif;color:#7A7E7B;word-break:keep-all}
+  .next .say i{display:inline-flex;align-items:center;justify-content:center;margin-top:6px;height:36px;padding:0 18px;border-radius:999px;background:rgb(11,58,140);color:#fff;font:500 12.5px "IBM Plex Sans KR",sans-serif;font-style:normal;letter-spacing:.04em}
+  .grid .cell .next .say b{font-size:14px}.grid .cell .next .say{padding:0 8%}
+</style>
 </head>
 <body>
 
-<main id="app"><header class="bar"><a class="home" href="/">tu:na</a><nav><a data-v="make">잇기</a><a data-v="made">완성</a><a data-v="book">책</a></nav><span class="here">서울</span></header><div id="chain"></div></main>
+<main id="app"><header class="bar"><a class="home" href="/">tu:na</a><nav><a data-v="make">잇기</a><a data-v="made">완성</a></nav><span class="here">서울</span></header><div id="chain"></div></main>
 
 <div id="book"><button class="bx" aria-label="닫기">×</button><a class="pr" target="_blank" rel="noopener">인쇄</a><div class="pages"></div><div class="pn"></div></div>
 
