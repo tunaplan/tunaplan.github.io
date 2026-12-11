@@ -115,7 +115,7 @@ window.NN_GIFT = (function(){
     x.strokeRect(cx + cw*.07, cy + ch + 46, cw*.86, cw*.86*120/750); x.restore();
     // 서명
     text(x, 'n.n.', 120, H - 150, 34, INK, 200, 'left', 10);
-    text(x, 'tunaplan.github.io', W - 120, H - 150, 22, FAINT, 300, 'right', 3);
+    text(x, 'tunaplan.github.io/relay', W - 120, H - 150, 22, FAINT, 300, 'right', 3);
     grain(x, W, H);
     return blobOf(c);
   }
@@ -142,7 +142,7 @@ window.NN_GIFT = (function(){
     text(x, r.title || '', 120, H - 230, 40, INK, 200, 'left', 2);
     text(x, `${r.from} — ${r.to}`, 120, H - 180, 22, FAINT, 300, 'left', 3);
     text(x, 'n.n.', 120, H - 110, 30, INK, 200, 'left', 10);
-    text(x, 'tunaplan.github.io', W - 120, H - 110, 22, FAINT, 300, 'right', 3);
+    text(x, 'tunaplan.github.io/relay', W - 120, H - 110, 22, FAINT, 300, 'right', 3);
     grain(x, W, H);
     return blobOf(c);
   }

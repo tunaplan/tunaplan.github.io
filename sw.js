@@ -1,10 +1,11 @@
-// 홈 화면 앱용: 사이트 파일은 네트워크 먼저, 안 되면 저장해 둔 것. (장 데이터는 건드리지 않음)
-const C = 'nn-v24';
-self.addEventListener('install', e => { e.waitUntil(caches.open(C).then(c => c.addAll(['./', 'chain.js', 'edge.js', 'gift.js', 'demo.js', 'print.html', 'icon-192.png']))); self.skipWaiting(); });
-self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== C).map(k => caches.delete(k))))); self.clients.claim(); });
-self.addEventListener('fetch', e => {
-  const u = new URL(e.request.url);
-  if (e.request.method !== 'GET' || u.origin !== location.origin) return;
-  e.respondWith(fetch(e.request).then(r => { const cp = r.clone(); caches.open(C).then(c => c.put(e.request, cp)); return r; })
-    .catch(() => caches.match(e.request).then(r => r || caches.match('./'))));
+// tu:na: /_blob/… 은 이 기기에 저장해 둔 사진 · 영상 · 그림을 돌려준다. 나머지는 네트워크 먼저.
+const C='tuna-v1';
+self.addEventListener('install',e=>{self.skipWaiting()});
+self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C&&k!=='tuna-blobs').map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
+self.addEventListener('fetch',e=>{
+  const u=new URL(e.request.url);
+  if(e.request.method!=='GET'||u.origin!==location.origin)return;
+  if(u.pathname.startsWith('/_blob/')){e.respondWith(caches.open('tuna-blobs').then(c=>c.match(u.pathname)).then(r=>r||new Response('',{status:404})));return}
+  if(u.pathname.startsWith('/relay/'))return;
+  e.respondWith(fetch(e.request).then(r=>{const cp=r.clone();caches.open(C).then(c=>c.put(e.request,cp));return r}).catch(()=>caches.match(e.request)));
 });

@@ -1,0 +1,27 @@
+/* tu:na — Claude 밖에서 쓰는 판. 기록은 이 기기(브라우저)에만 남는다. AI 기능은 없다. */
+(function(){
+  const LS='tuna:'; const subs=new Set();
+  const read=c=>{try{return JSON.parse(localStorage.getItem(LS+c)||'{}')}catch(e){return {}}};
+  const write=(c,o)=>{try{localStorage.setItem(LS+c,JSON.stringify(o))}catch(e){console.warn('저장 공간이 가득 찼습니다')}subs.forEach(f=>{try{f(c)}catch(e){}})};
+  const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+  const snap=(id,d)=>({id,exists:!!d,data:()=>d?JSON.parse(JSON.stringify(d)):undefined});
+  function query(c,field,dir,n){
+    const run=()=>{let a=Object.entries(read(c)).map(([id,d])=>({id,d}));if(field)a.sort((x,y)=>{const p=x.d[field],q=y.d[field];return (p>q?1:p<q?-1:0)*(dir==='desc'?-1:1)});if(n)a=a.slice(0,n);return {docs:a.map(x=>snap(x.id,x.d)),size:a.length,empty:!a.length}};
+    return {orderBy:(f,d)=>query(c,f,d,n),limit:k=>query(c,field,dir,k),get:async()=>run(),
+      onSnapshot(cb){const f=k=>{if(k===c)cb(run())};subs.add(f);setTimeout(()=>cb(run()),0);return()=>subs.delete(f)}};
+  }
+  const db={
+    collection:c=>Object.assign(query(c),{add:async o=>{const id=uid(),all=read(c);all[id]=o;write(c,all);return {id}},doc:id=>db.doc(c+'/'+id)}),
+    doc(path){const i=path.lastIndexOf('/'),c=path.slice(0,i),id=path.slice(i+1);return {id,
+      get:async()=>snap(id,read(c)[id]),
+      set:async(o,opt)=>{const all=read(c);all[id]=opt&&opt.merge?{...(all[id]||{}),...o}:o;write(c,all)},
+      update:async o=>{const all=read(c);all[id]={...(all[id]||{}),...o};write(c,all)},
+      delete:async()=>{const all=read(c);delete all[id];write(c,all)}}}
+  };
+  const assets={async upload(file){const id='a'+uid();const c=await caches.open('tuna-blobs');await c.put('/_blob/'+id,new Response(file,{headers:{'Content-Type':file.type||'application/octet-stream'}}));return {id,url:'/_blob/'+id}}};
+  const downloads={async save({filename,data}){const u=URL.createObjectURL(data);const a=document.createElement('a');a.href=u;a.download=filename||'tuna';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}};
+  const caps={db,assets,downloads};
+  const ready=('serviceWorker' in navigator)?navigator.serviceWorker.register('/sw.js').then(()=>navigator.serviceWorker.ready).catch(()=>null):Promise.resolve();
+  window.claude={use:name=>ready.then(()=>caps[name]||null)};
+  window.TUNA_LOCAL=true;
+})();

@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#f2f3f1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>n.n.</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-title" content="n.n.">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@200;300&family=Nanum+Pen+Script&display=swap" rel="stylesheet">
+<style>
+  :root{ --paper:#f2f3f1; --ink:#44474c; --faint:#a2a7ac; }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+  html,body{height:100%;overflow:hidden;background:var(--paper);
+    font-family:"Noto Serif KR",serif;font-weight:200;color:var(--ink)}
+
+  /* 안쪽 — 앞면(잠금)의 반전: 손 → 규칙. 같은 서체·종이·실, 정반대의 태도.
+     꽉 찬 화면, 기울임 없음, 1px 선, 번호와 날짜, 즉시 전환, 한 장씩 딱 멈춤. */
+  #app{position:fixed;inset:0;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;background:var(--paper);
+    opacity:0;touch-action:pan-y;scroll-snap-type:y mandatory;scroll-padding-top:var(--bar)}
+  :root{--bar:44px;--line:rgba(68,71,76,.28);--sw:min(100vw,480px)}
+  body.opened #app{opacity:1}
+  .bar{position:sticky;top:0;z-index:6;height:var(--bar);display:flex;align-items:center;justify-content:space-between;
+    padding:0 18px;background:var(--paper);border-bottom:1px solid var(--line);
+    font-size:11px;font-weight:300;letter-spacing:.18em;color:var(--ink);font-variant-numeric:tabular-nums}
+  /* 메뉴 셋: 지금 있는 곳만 먹색, 아래 남색 홈질 한 줄(가까이 봐야 실땀) */
+  .bar nav{display:flex;gap:18px}
+  .bar nav a{position:relative;color:var(--faint);text-decoration:none;cursor:pointer;padding:6px 0;letter-spacing:.12em}
+  .bar nav a.on{color:var(--ink)}
+  .bar nav a.on::after{content:"";position:absolute;left:0;right:.12em;bottom:1px;height:1px;
+    background:repeating-linear-gradient(90deg,rgba(40,62,104,.75) 0 3px,transparent 3px 5px)}
+  /* 책처럼: 책장 — 판지 표지들이 두 줄로 */
+  .shelf{display:grid;grid-template-columns:1fr 1fr;gap:28px 14px;padding:26px 18px 0;
+    --pw:calc((min(100vw,480px) - 36px - 14px) / 2);--mm:calc(var(--pw) / 100)}
+  .shelf .bk-item{cursor:pointer}
+  .shelf .pc{width:var(--pw);cursor:pointer}
+  .shelf .meta{margin-top:12px;font-size:10px;letter-spacing:.12em;color:var(--ink);font-weight:300;font-variant-numeric:tabular-nums;line-height:1.7}
+  .shelf .meta span{color:var(--faint)}
+  .empty{padding:60px 18px;font-size:11px;letter-spacing:.14em;color:var(--faint)}
+  #chain{position:relative;width:var(--sw);margin:0 auto;padding-bottom:30vh;transform-origin:50% 0;
+    transition:transform .5s cubic-bezier(.2,0,0,1)}
+  body.far #app{overflow:hidden}
+  body.far #chain{transform:scale(var(--fs,1))}
+  .item{scroll-snap-align:start}
+  /* 장 사이 기록 한 줄: 번호 · 실땀 · 날짜 */
+  .label{height:30px;display:flex;align-items:center;justify-content:space-between;padding:0 18px;
+    border-top:1px solid var(--line);font-size:10px;font-weight:300;letter-spacing:.16em;color:var(--ink);
+    font-variant-numeric:tabular-nums;background:var(--paper)}
+  .label time{color:var(--faint);flex:none}
+  .label span{flex:none;margin-right:16px}
+  .label em{flex:1;min-width:0;font-style:normal;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:.06em}
+  /* 닫힌 폭의 머리: 폭 번호 · 이름 · 기간 · 장 수 */
+  .roll{display:flex;align-items:baseline;gap:16px;padding:34px 18px 12px;border-top:1px solid rgba(68,71,76,.55);
+    font-size:11px;font-weight:300;letter-spacing:.14em;color:var(--ink);font-variant-numeric:tabular-nums;scroll-snap-align:start}
+  .roll em{flex:1;font-style:normal;letter-spacing:.06em;font-size:13px}
+  .roll time{color:var(--faint);font-size:10px}
+  .roll.current{padding-top:22px;border-top:0}
+  .sheet{position:relative;width:100%;aspect-ratio:3/4;background:#f7f8f6;overflow:hidden}
+  /* 기록 줄과 장이 맞닿은 선: 멀리선 그냥 선, 가까이 보면 남색 실의 홈질 */
+  .sheet::before,.next::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;z-index:2;
+    background:repeating-linear-gradient(90deg,rgba(40,62,104,.5) 0 3.2px,rgba(40,62,104,.14) 3.2px 4.6px)}
+  .sheet img.pic{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .sheet img.strip{position:absolute;left:0;right:0;bottom:0;width:100%;height:12%;object-fit:cover;object-position:50% 100%}
+  /* 맨 끝 장: 종이를 접어 가린다 — 아래 12%만 남기고, 접힌 선이 또렷하게 */
+  .fold{position:absolute;left:0;right:0;top:0;bottom:12%;background:#eceeeb;transform-origin:50% 100%;
+    transition:transform .38s cubic-bezier(.5,0,.2,1)}
+  .fold::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:rgba(68,71,76,.45);
+    box-shadow:0 1px 0 rgba(255,255,255,.7), 0 3px 4px rgba(68,71,76,.10)}
+  .fold.lift{transform:scaleY(0)}
+  /* 두 줄 굽이: 2열 격자. 맞닿은 이음매만 남색 홈질 */
+  .snake{scroll-snap-align:start}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--paper)}
+  .grid .cell{position:relative;background:var(--paper)}
+  .grid .cell .sheet{width:100%}
+  .grid .cell .sheet::before,.grid .cell .next::before{display:none}
+  .grid .cell .next{width:100%;box-shadow:inset 0 0 0 .5px rgba(162,167,172,.45)}
+  .grid .cell .next svg{right:18%;width:28px;height:120px}
+  .cell.j-top::after,.cell.j-left::after,.cell.j-right::after{content:"";position:absolute;z-index:3;pointer-events:none;
+    background:repeating-linear-gradient(var(--sd,90deg),rgba(40,62,104,.45) 0 3.2px,rgba(40,62,104,.1) 3.2px 4.6px)}
+  .cell.j-top::after{left:0;right:0;top:-1px;height:1px}
+  .cell.j-left::after{top:0;bottom:0;left:-1px;width:1px;--sd:0deg}
+  .cell.j-right::after{top:0;bottom:0;right:-1px;width:1px;--sd:0deg}
+  /* 옆 가장자리로 접힌 장 */
+  .sheet img.strip.er{left:auto;right:0;top:0;bottom:0;width:12%;height:100%;object-position:100% 50%}
+  .sheet img.strip.el{left:0;right:auto;top:0;bottom:0;width:12%;height:100%;object-position:0 50%}
+  .fold.fr{top:0;bottom:0;left:0;right:12%;transform-origin:100% 50%}
+  .fold.fl{top:0;bottom:0;left:12%;right:0;transform-origin:0 50%}
+  .fold.fr::after{left:auto;right:0;top:0;bottom:0;width:1px;height:auto}
+  .fold.fl::after{left:0;top:0;bottom:0;width:1px;height:auto}
+  .fold.fr.lift,.fold.fl.lift{transform:scaleX(0)}
+  /* 캡션 목록: 작품 옆 벽의 이름표처럼 */
+  .caps{list-style:none;padding:14px 18px 6px;font-size:10px;font-weight:300;letter-spacing:.12em;color:var(--ink);
+    font-variant-numeric:tabular-nums;display:grid;grid-template-columns:1fr 1fr;column-gap:18px}
+  .caps li{display:flex;gap:10px;align-items:baseline;line-height:2;border-bottom:1px solid rgba(68,71,76,.08);min-width:0}
+  .caps em{flex:1;min-width:0;font-style:normal;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:.04em}
+  .caps time{color:var(--faint);font-size:9px;letter-spacing:.06em}
+  .caps li.nx time{color:var(--faint)}
+
+  /* 다음 자리 */
+  .next{position:relative;width:100%;aspect-ratio:3/4;cursor:pointer}
+  .next svg{position:absolute;right:22%;top:0;width:40px;height:170px;overflow:visible}
+  /* 책: 닫힌 폭을 엽서 크기 책처럼 — 표지부터 한 쪽씩 옆으로. 흑백. */
+  .roll.closed{cursor:pointer}
+  .roll .bk{flex:none;color:var(--faint);font-size:10px;letter-spacing:.2em;margin-left:10px}
+  #book{position:fixed;inset:0;z-index:16;background:#e6e7e4;opacity:0;pointer-events:none;transition:opacity .18s linear;
+    --pw:min(78vw, calc((100svh - 140px) * 100 / 148));--mm:calc(var(--pw) / 100)}
+  body.reading #book{opacity:1;pointer-events:auto}
+  #book .pages{position:absolute;inset:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;
+    scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  #book .pages::-webkit-scrollbar{display:none}
+  #book .pg{flex:none;width:100vw;height:100%;display:flex;align-items:center;justify-content:center;gap:calc(var(--mm)*6);
+    scroll-snap-align:center;perspective:1400px}
+  /* 엽서 한 장: 앞(그린 것) / 뒤(본 것 + 기록). 누르면 뒤집힌다. 실제 책과 같은 mm 격자. */
+  .pc{position:relative;width:var(--pw);aspect-ratio:100/148;transform-style:preserve-3d;transition:transform .5s cubic-bezier(.4,0,.2,1);cursor:pointer}
+  .pc.flip{transform:rotateY(180deg)}
+  .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:#f6f6f3;overflow:hidden;
+    box-shadow:0 0 0 .5px rgba(68,71,76,.16), 0 2px 10px rgba(68,71,76,.08);color:var(--ink);font-weight:300;font-variant-numeric:tabular-nums}
+  .face::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;mix-blend-mode:multiply;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .42  0 0 0 0 .44  0 0 0 0 .47  0 0 0 .07 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+  .face.back{transform:rotateY(180deg)}
+  .face img{filter:grayscale(1) contrast(1.03)}
+  /* 모서리 구멍(지름 4mm, 중심 7mm·7mm) — 앞은 왼쪽 위, 뒤는 오른쪽 위 */
+  .hole{position:absolute;top:calc(var(--mm)*5);left:calc(var(--mm)*5);width:calc(var(--mm)*4);height:calc(var(--mm)*4);border-radius:50%;
+    background:#e6e7e4;box-shadow:inset 0 .5px 1px rgba(40,44,52,.25);z-index:2}
+  .back .hole{left:auto;right:calc(var(--mm)*5)}
+  .hole{background:#e6e7e4}
+  .t{position:absolute;font-size:calc(var(--mm)*2.6);letter-spacing:.14em;line-height:1.5}
+  .f{color:var(--faint)}
+  /* 앞: 장 86×115mm, 위 14mm */
+  .face .pic{position:absolute;left:calc(var(--mm)*7);top:calc(var(--mm)*14);width:calc(var(--mm)*86);aspect-ratio:3/4;overflow:hidden;
+    box-shadow:0 0 0 .5px rgba(68,71,76,.12)}
+  .face .pic img{width:100%;height:100%;object-fit:cover}
+  .cap{left:calc(var(--mm)*7);right:calc(var(--mm)*7);bottom:calc(var(--mm)*8);display:flex;gap:1.4em;align-items:baseline}
+  .cap em{flex:1;font-style:normal;letter-spacing:.04em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  /* 뒤: 맨 위에 본 것(같은 높이 14mm), 아래 엽서 뒷면 */
+  .seen{position:absolute;left:calc(var(--mm)*7);top:calc(var(--mm)*14);width:calc(var(--mm)*86);aspect-ratio:750/120;overflow:hidden;
+    box-shadow:0 0 0 .5px rgba(68,71,76,.1)}
+  .seen img{width:100%;height:100%;object-fit:cover}
+  .seen.none{box-shadow:none;border-top:.5px dashed rgba(68,71,76,.25);height:0;aspect-ratio:auto}
+  .pcrule{position:absolute;left:50%;top:calc(var(--mm)*14);bottom:calc(var(--mm)*14);width:.5px;background:rgba(68,71,76,.22)}
+  .addr{position:absolute;left:calc(50% + var(--mm)*4);right:calc(var(--mm)*7);height:.5px;background:rgba(68,71,76,.22)}
+  .stamp{position:absolute;right:calc(var(--mm)*7);top:calc(var(--mm)*14);width:calc(var(--mm)*16);height:calc(var(--mm)*20);
+    border:.5px dashed rgba(68,71,76,.3)}
+  .rec{left:calc(50% + var(--mm)*4);top:calc(var(--mm)*44);width:calc(var(--mm)*38)}
+  .rec b small{font-size:.45em;color:var(--faint);letter-spacing:.1em}
+  .face .pms{position:absolute;right:calc(var(--mm)*14);top:calc(var(--mm)*11);display:flex;gap:calc(var(--mm)*.5);z-index:2}
+  .face .pms .pm{width:calc(var(--mm)*15);height:calc(var(--mm)*15)}
+  .face .to{left:calc(50% + var(--mm)*4);top:calc(var(--mm)*92)}
+  /* 엽서 한 면: 폭 전체 그림 — 내 칸만 남색 점선 */
+  .whole{position:absolute;left:calc(var(--mm)*7);top:calc(var(--mm)*14);display:grid;gap:calc(var(--mm)*.5);z-index:1}
+  .whole i{position:relative;display:block;overflow:hidden;background:#f7f8f6;box-shadow:0 0 0 .5px rgba(68,71,76,.22)}
+  .whole i img{width:100%;height:100%;object-fit:cover}
+  .whole i.empty{background:none;box-shadow:none;outline:.5px dashed rgba(68,71,76,.3);outline-offset:-.5px}
+  .whole i.me::after{content:"";position:absolute;inset:0;border:1px dashed rgb(40,62,104)}
+  .rec b{display:block;font-weight:300;font-size:1.6em;letter-spacing:.06em;margin-bottom:.6em}
+  /* 표지: 회색 판지, 잉크 없이 눌러 찍은 이름(형압) */
+  .deboss{text-shadow:0 -.5px 0 rgba(40,44,52,.32), 0 .6px 0 rgba(255,255,255,.55)}
+  .cv-name{left:calc(var(--mm)*12);right:calc(var(--mm)*12);bottom:calc(var(--mm)*22);font-size:calc(var(--mm)*5.6);font-weight:200;letter-spacing:.04em;line-height:1.4}
+  .stack{position:absolute;left:calc(var(--mm)*7);right:calc(var(--mm)*7);top:calc(var(--mm)*14);bottom:calc(var(--mm)*20);display:flex;flex-direction:column;gap:calc(var(--mm)*1.2)}
+  .stack div{width:100%;flex:0 1 calc(var(--mm)*13.76);min-height:0;overflow:hidden}
+  .stack img{width:100%;height:100%;object-fit:cover}
+  /* 링: 구멍(중심 7mm·7mm)을 지나 카드 바깥 왼쪽 위로 */
+  .ring{position:absolute;left:calc(var(--mm)*-12);top:calc(var(--mm)*-12);width:calc(var(--mm)*30);height:calc(var(--mm)*30);
+    transform:translateZ(1px);pointer-events:none;overflow:visible}
+  /* 표지: 거친 회색 판지 + 아래로 겹친 엽서들의 가장자리 */
+  .face.board{background:#d3d4d1}
+  .face.board::after{opacity:1;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.55 1.3' numOctaves='3' seed='7' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .32  0 0 0 0 .33  0 0 0 0 .35  0 0 0 .16 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+  .pc.cover .face.front{box-shadow:0 0 0 .5px rgba(68,71,76,.22), 1px 1.5px 0 #f3f3f0, 1.5px 2.5px 0 rgba(68,71,76,.18),
+    2.5px 3.5px 0 #f3f3f0, 3px 4.5px 0 rgba(68,71,76,.16), 4px 6px 12px rgba(68,71,76,.12)}
+  .deboss{color:#d3d4d1}
+  /* 가로로 돌리면 앞·뒤를 나란히 — 펼쳐 보듯 */
+  @media (orientation:landscape){
+    #book{--pw:min(40vw, calc((100svh - 70px) * 100 / 148))}
+    .pc{display:flex;gap:calc(var(--mm)*6);width:calc(var(--pw)*2 + var(--mm)*6);transform:none!important;cursor:default}
+    .pc .face{position:relative;width:var(--pw);flex:none;transform:none}
+  }
+  #book .bx{position:absolute;top:calc(env(safe-area-inset-top) + 10px);right:12px;z-index:2;background:none;border:0;
+    font:inherit;font-size:22px;font-weight:200;color:var(--faint);padding:8px;cursor:pointer}
+  #book .pr{position:absolute;right:18px;bottom:calc(env(safe-area-inset-bottom) + 12px);z-index:2;font-size:10px;letter-spacing:.2em;color:var(--faint);text-decoration:none;padding:6px}
+  #book .pn{position:absolute;bottom:calc(env(safe-area-inset-bottom) + 16px);left:0;right:0;text-align:center;
+    font-size:10px;letter-spacing:.2em;color:var(--faint);font-variant-numeric:tabular-nums;pointer-events:none}
+
+  /* 놓는 순간 내 장이 스스로 접힌다 */
+  .cfold{position:absolute;z-index:4;background:#eceeeb;transition:transform .6s cubic-bezier(.5,0,.15,1)}
+  .cfold::after{content:"";position:absolute;background:rgba(68,71,76,.45)}
+  .cfold.fb{left:0;right:0;top:0;bottom:12%;transform-origin:50% 0;transform:scaleY(0)}
+  .cfold.fb::after{left:0;right:0;bottom:0;height:1px}
+  .cfold.fr{top:0;bottom:0;left:0;right:12%;transform-origin:0 50%;transform:scaleX(0)}
+  .cfold.fr::after{top:0;bottom:0;right:0;width:1px}
+  .cfold.fl{top:0;bottom:0;right:0;left:12%;transform-origin:100% 50%;transform:scaleX(0)}
+  .cfold.fl::after{top:0;bottom:0;left:0;width:1px}
+  .cfold.go{transform:none}
+  /* 폭이 닫히는 순간: 장들이 차례로 놓이고 이음매가 꿰매진다 */
+  .snake.reveal .cell{animation:lay .45s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i) * 140ms)}
+  .snake.reveal .cell::after{animation:sew-in .5s ease both;animation-delay:calc(var(--i) * 140ms + 300ms)}
+  @keyframes lay{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  @keyframes sew-in{from{opacity:0}to{opacity:1}}
+  .roll .mk:not(.mine){color:var(--faint)}
+
+  /* 보상: 번호 매긴 엽서 */
+  #gift{position:fixed;inset:0;z-index:25;background:#e6e7e4;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    opacity:0;pointer-events:none;transition:opacity .25s linear;--pw:min(78vw, calc((100svh - 190px) * 100 / 148));--mm:calc(var(--pw) / 100)}
+  body.gifting #gift{opacity:1;pointer-events:auto}
+  .g-stage{perspective:1400px}
+  .g-pc{position:relative;width:var(--pw);aspect-ratio:100/148;transform-style:preserve-3d;transition:transform .5s cubic-bezier(.4,0,.2,1);cursor:pointer}
+  body.gifting .g-pc{animation:arrive .7s cubic-bezier(.2,.7,.2,1)}
+  @keyframes arrive{from{transform:translateY(40px) rotate(-2deg);opacity:0}to{transform:none;opacity:1}}
+  .g-pc.flip{transform:rotateY(180deg)}
+  .g-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:#f7f8f6;overflow:hidden;
+    box-shadow:0 0 0 .5px rgba(68,71,76,.16), 0 6px 22px rgba(68,71,76,.14);color:var(--ink);font-weight:300;font-variant-numeric:tabular-nums}
+  .g-back{transform:rotateY(180deg)}
+  .g-pic{position:absolute;left:calc(var(--mm)*7);top:calc(var(--mm)*14);width:calc(var(--mm)*86);aspect-ratio:3/4;overflow:hidden;box-shadow:0 0 0 .5px rgba(68,71,76,.12)}
+  .g-pic img{width:100%;height:100%;object-fit:cover}
+  .g-cap{position:absolute;left:calc(var(--mm)*7);right:calc(var(--mm)*7);bottom:calc(var(--mm)*8);display:flex;gap:1.2em;align-items:baseline;
+    font-size:calc(var(--mm)*2.6);letter-spacing:.12em}
+  .g-cap em{flex:1;min-width:0;font-style:normal;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:.04em}
+  .g-cap time{color:var(--faint)}
+  .g-seen{position:absolute;left:calc(var(--mm)*7);top:calc(var(--mm)*14);width:calc(var(--mm)*86);aspect-ratio:750/120;overflow:hidden;box-shadow:0 0 0 .5px rgba(68,71,76,.1)}
+  .g-seen img{width:100%;height:100%;object-fit:cover}
+  .g-seen.none{box-shadow:none;border-top:.5px dashed rgba(68,71,76,.25);height:0;aspect-ratio:auto}
+  .g-rule{position:absolute;left:50%;top:calc(var(--mm)*14);bottom:calc(var(--mm)*14);width:.5px;background:rgba(68,71,76,.22)}
+  .g-rec{position:absolute;left:calc(50% + var(--mm)*4);top:calc(var(--mm)*44);width:calc(var(--mm)*38);font-size:calc(var(--mm)*2.6);letter-spacing:.12em;line-height:1.7}
+  .g-rec b{display:block;font-weight:200;font-size:calc(var(--mm)*7);letter-spacing:.04em;line-height:1.2;margin-bottom:.4em}
+  .g-rec b small{font-size:.45em;color:var(--faint);letter-spacing:.1em}
+  .g-rec span{color:var(--faint)}
+  .g-pms{position:absolute;right:calc(var(--mm)*6);top:calc(var(--mm)*12);display:flex;gap:calc(var(--mm)*1)}
+  .g-pms .pm{width:calc(var(--mm)*17);height:calc(var(--mm)*17)}
+  .g-stamp{display:block;width:calc(var(--mm)*16);height:calc(var(--mm)*20);border:.5px dashed rgba(68,71,76,.3)}
+  .g-to{position:absolute;left:calc(50% + var(--mm)*4);right:calc(var(--mm)*7);top:calc(var(--mm)*92);border-bottom:.5px solid rgba(68,71,76,.22);
+    padding-bottom:calc(var(--mm)*1.5);font-size:calc(var(--mm)*3);letter-spacing:.14em}
+  .g-to span{color:var(--faint);font-size:.8em;margin-right:.8em}
+  .g-tools{display:flex;gap:30px;margin-top:22px;font-size:12px;letter-spacing:.25em;color:var(--faint)}
+  .g-tools button{background:none;border:0;font:inherit;font-weight:300;color:inherit;letter-spacing:inherit;padding:6px 2px;cursor:pointer}
+  .g-tools .g-save{color:var(--ink)}
+  .g-hint{margin-top:8px;height:14px;font-size:10px;letter-spacing:.1em;color:var(--faint)}
+  /* 내 장(이 폰이 기억하는 것): 남색 홈질 테두리 — 나에게만 보인다 */
+  .sheet.mine::after{content:"";position:absolute;inset:0;z-index:4;pointer-events:none;
+    border:1.5px dashed rgba(40,62,104,.55)}
+  .roll.closed{flex-wrap:wrap;row-gap:4px}
+  .roll.closed em{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+  .roll.closed time{order:5;flex-basis:100%}
+  .roll .mk{flex:none;color:rgb(40,62,104);font-size:10px;letter-spacing:.2em;margin-left:10px;cursor:pointer}
+  #solo .undo{margin-top:10px;font-size:11px;letter-spacing:.25em;color:var(--faint);background:none;border:0;font-family:inherit;font-weight:300;cursor:pointer;display:none}
+  #solo.canundo .undo{display:block}
+  #solo .undo.sure{color:var(--ink)}
+  #solo .mycard{margin-top:14px;font-size:11px;letter-spacing:.25em;color:var(--ink);background:none;border:0;font-family:inherit;font-weight:300;cursor:pointer;display:none}
+  #solo.ismine .mycard{display:block}
+
+  /* 한 장만 */
+  #solo{position:fixed;inset:0;z-index:15;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    background:var(--paper);opacity:0;pointer-events:none;transition:opacity .18s linear}
+  body.solo #solo{opacity:1;pointer-events:auto}
+  #solo img{width:100vw;max-width:480px;aspect-ratio:3/4;object-fit:cover;background:#f7f8f6;
+    border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  #solo .meta{width:100vw;max-width:480px;display:flex;justify-content:space-between;padding:10px 18px;
+    font-size:10px;font-weight:300;letter-spacing:.16em;color:var(--ink);font-variant-numeric:tabular-nums}
+  #solo .meta time{color:var(--faint)}
+
+  /* 한 장 놓기: 앞 장의 아래 한 줄만 보고 잇는다 */
+  #compose{position:fixed;inset:0;z-index:20;background:var(--paper);display:flex;flex-direction:column;
+    align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .18s linear;
+    --pw:min(84vw, calc((100svh - 300px) * .75))}
+  body.composing #compose{opacity:1;pointer-events:auto}
+  .cstage{display:flex;flex-direction:column;align-items:stretch}
+  .cstrip{display:block;width:var(--pw);aspect-ratio:750/120;object-fit:cover;object-position:50% 100%;opacity:.9}
+  /* 옆으로 잇는 장: 앞 장의 세로 띠가 맞닿는 옆에 */
+  .cstage.from-left,.cstage.from-right{flex-direction:row;--pw:min(74vw, calc((100svh - 300px) * .75))}
+  .cstage.from-right{flex-direction:row-reverse}
+  .cstage.from-left .cstrip,.cstage.from-right .cstrip{width:calc(var(--pw) * .12);aspect-ratio:auto;height:calc(var(--pw) * 4 / 3)}
+  .cstage.from-left .cstrip{object-position:100% 50%}
+  .cstage.from-right .cstrip{object-position:0 50%}
+  .cstage.from-top .cpaper{border-top:.5px dashed rgba(40,62,104,.5)}
+  .cstage.from-left .cpaper{border-left:.5px dashed rgba(40,62,104,.5)}
+  .cstage.from-right .cpaper{border-right:.5px dashed rgba(40,62,104,.5)}
+  .cpaper{position:relative;width:var(--pw);aspect-ratio:3/4;background:#f7f8f6;
+    box-shadow:0 0 0 .5px rgba(68,71,76,.14), 0 1px 3px rgba(68,71,76,.05)}
+  .cphoto{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+  .cink{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+  .ctools{display:flex;gap:30px;margin-top:22px;font-size:12px;letter-spacing:.25em;color:var(--faint)}
+  .ctools button,.ctools label{background:none;border:0;font:inherit;font-weight:300;color:inherit;letter-spacing:inherit;padding:6px 2px;cursor:pointer}
+  .ctools .cplace{color:var(--ink)}
+  .ctools input{display:none}
+  .cfields{width:var(--pw);margin-top:12px}
+  .crow{display:flex;align-items:baseline;gap:14px;height:30px;border-bottom:1px solid rgba(68,71,76,.18);
+    font-size:11px;font-weight:300;letter-spacing:.14em;color:var(--faint);font-variant-numeric:tabular-nums}
+  .crow input{flex:1;min-width:0;border:0;background:none;outline:none;font:inherit;font-size:12px;letter-spacing:.06em;
+    color:var(--ink);padding:0;user-select:text;-webkit-user-select:text}
+  .crow input::placeholder{color:rgba(162,167,172,.75)}
+  .cno{color:var(--ink)}
+  .csize b{font-weight:300;color:var(--faint);padding:0 4px;cursor:pointer}
+  .csize b.on{color:var(--ink);border-bottom:1px solid rgb(40,62,104)}
+  .crow.csize,.crow.croll,.crow.cform,.crow.cpm{display:none}
+  #compose.hasphoto .cpm{display:flex}
+  .cpm b{font-weight:300;color:var(--faint);padding:0 4px;cursor:pointer}
+  .cpm b.on{color:var(--ink);border-bottom:1px solid rgb(40,62,104)}
+  #compose.tracing .cphoto{opacity:.28;filter:grayscale(1)}
+  .cstart{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+  .cstart line{stroke:rgba(40,62,104,.6);stroke-width:1.6;stroke-linecap:round;vector-effect:non-scaling-stroke}
+  #compose.first .cform,#compose.final .croll{display:flex}
+  .crow.cend{display:flex}
+  .cend .endtoggle{font-weight:300;color:var(--faint);cursor:pointer;padding:0 2px}
+  #compose.final .cend .endtoggle{color:var(--ink);border-bottom:1px solid rgb(40,62,104)}
+  .cform b{font-weight:300;color:var(--faint);padding:0 4px;cursor:pointer}
+  .cform b.on{color:var(--ink);border-bottom:1px solid rgb(40,62,104)}
+  .ctime{position:absolute;top:calc(env(safe-area-inset-top) + 22px);left:18px;font-size:10px;letter-spacing:.18em;color:var(--faint);font-variant-numeric:tabular-nums}
+  /* 누가 잇는 중: 빈 자리의 바늘이 천천히 들락날락 */
+  .next svg.busy{animation:sew 2.4s ease-in-out infinite}
+  @keyframes sew{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+  .cconsent{position:absolute;bottom:calc(env(safe-area-inset-bottom) + 12px);font-size:9px;letter-spacing:.12em;color:rgba(162,167,172,.8)}
+  .cnote{height:16px;margin-top:8px;font-size:11px;letter-spacing:.12em;color:var(--faint)}
+  .cclose{position:absolute;top:calc(env(safe-area-inset-top) + 12px);right:14px;background:none;border:0;
+    font:inherit;font-size:22px;font-weight:200;color:var(--faint);padding:8px;cursor:pointer}
+
+  /* 잠금: 얇은 종이 한 장 */
+  #lock{position:fixed;inset:0;background:var(--paper);
+    transition:opacity .9s cubic-bezier(.5,0,.2,1) .15s, transform 1s cubic-bezier(.5,0,.2,1) .15s, filter .9s ease .15s}
+  /* 종이 결: 고운 입자 + 가장자리가 아주 살짝 어두운 빛 */
+  #lock::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.55;mix-blend-mode:multiply;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .42  0 0 0 0 .44  0 0 0 0 .47  0 0 0 .09 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");}
+  #lock::after{content:"";position:absolute;inset:0;pointer-events:none;
+    background:radial-gradient(120% 90% at 50% 45%, rgba(255,255,255,.16) 0%, rgba(255,255,255,0) 70%, rgba(90,96,104,.05) 100%);}
+  /* 열릴 때: 얇은 천이 비치며 걷힌다 */
+  body.opened #lock{opacity:0;transform:translateY(-3%) scale(1.03);filter:blur(3px);pointer-events:none}
+
+  canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;z-index:2}
+
+  /* 종이에 눌려 남은 글씨 자국 */
+  .trace{position:absolute;left:13vw;top:21vh;pointer-events:none;z-index:1;
+    font-family:"Nanum Pen Script",cursive;font-size:17px;letter-spacing:.03em;
+    color:rgba(58,62,70,.032);filter:blur(.3px);transform:rotate(-3deg)}
+
+  .sig{position:absolute;left:0;right:0;top:61vh;text-align:center;pointer-events:none;line-height:1;z-index:1}
+  /* 이름: n.n. — nomen nescio, 이름 모를 */
+  .sig b{font-weight:200;font-size:30px;letter-spacing:.2em;padding-left:.2em;color:var(--ink)}
+  /* 이름 아래 작은 풀이: 이름과 같은 폭으로 맞춰 놓는다 */
+  .gloss{position:absolute;top:0;white-space:nowrap;font-size:10px;font-weight:300;color:var(--faint);
+    pointer-events:none;z-index:1;opacity:0;transition:opacity 1.2s ease}
+  .gloss.on{opacity:.9}
+  .by{position:absolute;right:7vw;bottom:5vh;pointer-events:none;z-index:1;
+    font-size:9px;font-weight:300;letter-spacing:.3em;color:var(--faint)}
+</style>
+</head>
+<body>
+
+<main id="app"><header class="bar"><span>n.n.</span><nav><a data-v="make">만들기</a><a data-v="made">만들어진 것</a><a data-v="book">책처럼</a></nav><span>tu.:na.</span></header><div id="chain"></div></main>
+
+<div id="book"><button class="bx" aria-label="닫기">×</button><a class="pr" target="_blank" rel="noopener">인쇄</a><div class="pages"></div><div class="pn"></div></div>
+
+<div id="compose">
+  <button class="cclose" aria-label="닫기">×</button>
+  <div class="ctime"></div>
+  <div class="cstage"><img class="cstrip" alt="">
+  <div class="cpaper"><img class="cphoto" alt="" style="display:none"><canvas class="cink"></canvas></div></div>
+  <div class="cfields">
+    <div class="crow"><span class="cno"></span><input class="ctitle" maxlength="40" placeholder="제목 (없어도 돼요)" autocomplete="off"></div>
+    <div class="crow cform"><span>형식</span><b data-f="line" class="on">한 줄</b><b data-f="snake">두 줄</b></div>
+    <div class="crow cend"><b class="endtoggle">여기서 마치기</b></div>
+    <div class="crow croll"><span>폭</span><input class="crolltitle" maxlength="40" placeholder="이 폭의 이름 — 전체를 못 본 채로" autocomplete="off"></div>
+  </div>
+  <div class="ctools">
+    <label>사진<input type="file" accept="image/*"></label>
+    <button class="cclear">지우기</button>
+    <button class="cplace">놓기</button>
+  </div>
+  <div class="cnote"></div>
+  <div class="cconsent">놓은 장은 기록되고, 엮일 수 있어요</div>
+</div>
+
+<div id="lock">
+  <div class="trace">나의 오랜 친구에게</div>
+  <div class="sig"><b><span class="g">n</span><span class="g">.</span><span class="g">n</span><span class="g" id="knot">.</span></b></div>
+  <div class="gloss">비워 둔 이름</div>
+  <div class="by">tu.:na.</div>
+  <canvas id="pad"></canvas>
+</div>
+
+<script>
+(() => {
+  const cvs = document.getElementById('pad');
+  const ctx = cvs.getContext('2d');
+  const knotEl = document.getElementById('knot');
+  const RED = [40,62,104];   // 쪽물 들인 깊은 남색 실
+  const rgba = (a,c=RED) => `rgba(${c[0]},${c[1]},${c[2]},${a})`;
+
+  let W=0,H=0,dpr=1, knot={x:0,y:0};
+  let strokes=[], cur=null, timer=null, state='idle'; // idle | drawing | fail | open
+  let failT=0, openT=0, grow=1, tug=0;
+  let needlePos=null, drawn=0, poke=-9;           // 실 끝(바늘귀) 위치, 이어 그린 길이, 엉뚱한 곳을 건드린 때
+  let under=[];                                    // 이름 글자들 아래로 지나는 실의 자리
+  const NEED = () => Math.max(620, Math.min(W, 520) * 2.2);   // 끊기지 않고 이어야 하는 길이
+
+  function resize(){
+    dpr = Math.min(window.devicePixelRatio||1, 3);
+    W = innerWidth; H = innerHeight;
+    cvs.width = W*dpr; cvs.height = H*dpr;
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    const r = knotEl.getBoundingClientRect();
+    knot = {x:r.left + r.width*0.5, y:r.bottom - r.height*0.22};
+    // n . n . — 떨어져 보이지만, 천 아래로 실 한 가닥이 글자의 발과 점을 지나 이어져 있다
+    under = [];
+    const gs = [...document.querySelectorAll('.sig .g')];
+    gs.forEach((g,i)=>{
+      const b = g.getBoundingClientRect(), y = b.bottom - b.height*0.22;
+      if(g.textContent==='n'){ under.push({x:b.left+b.width*.2,y}); under.push({x:b.right-b.width*.2,y}); }
+      else under.push({x:b.left+b.width*.5,y});
+    });
+    if(under.length) under.unshift({x:under[0].x-14,y:under[0].y+3});
+    // 풀이 한 줄: 첫 n의 왼쪽 끝부터 마지막 점까지, 이름과 같은 폭으로 고르게 벌린다
+    const gl = document.querySelector('.gloss');
+    if(gl && gs.length){
+      const L = gs[0].getBoundingClientRect().left, R = gs[gs.length-1].getBoundingClientRect();
+      const right = R.left + R.width*.5 - 2, n = [...gl.textContent].length;
+      gl.style.letterSpacing = '0px';
+      const nat = gl.getBoundingClientRect().width;
+      const ls = Math.max(0, (right - L - nat) / (n - 1));
+      gl.style.letterSpacing = ls.toFixed(2)+'px';
+      gl.style.left = L.toFixed(1)+'px';
+      gl.style.top = (knot.y + 14).toFixed(1)+'px';
+      gl.classList.add('on');
+    }
+  }
+  function underThread(alpha){
+    if(under.length<2) return;
+    ctx.save(); ctx.filter='blur(.35px)';
+    ctx.beginPath(); ctx.moveTo(under[0].x,under[0].y);
+    for(let i=1;i<under.length;i++){
+      const a=under[i-1], b=under[i];
+      ctx.quadraticCurveTo((a.x+b.x)/2, Math.max(a.y,b.y)+5, b.x, b.y);   // 천 아래로 살짝 처지며
+    }
+    ctx.strokeStyle=rgba(.13*alpha); ctx.lineWidth=.8; ctx.lineCap='round'; ctx.stroke();
+    ctx.restore();
+  }
+  addEventListener('resize', resize);
+  document.fonts && document.fonts.ready.then(resize);
+
+  /* ---------- 입력 ---------- */
+  // 실 끝(바늘)을 잡아, 손을 떼지 않고 끊기지 않게 이어가면 열린다.
+  cvs.addEventListener('pointerdown', e=>{
+    if(state!=='idle') return;
+    const near = needlePos && Math.hypot(e.clientX-needlePos.x, e.clientY-needlePos.y) < 54;
+    if(!near){ poke = performance.now()/1000; return; }            // 다른 곳: 실이 바람결에 한 번 출렁일 뿐
+    cvs.setPointerCapture(e.pointerId);
+    cur=[{x:needlePos.x,y:needlePos.y},{x:e.clientX,y:e.clientY}]; strokes=[cur]; drawn=0; state='drawing';
+    navigator.vibrate && navigator.vibrate(4);
+  });
+  cvs.addEventListener('pointermove', e=>{
+    if(!cur || state!=='drawing') return;
+    const evs = e.getCoalescedEvents ? e.getCoalescedEvents() : [e];
+    for(const c of evs){
+      const l=cur[cur.length-1], d=Math.hypot(c.clientX-l.x,c.clientY-l.y);
+      if(d>1.5){ cur.push({x:c.clientX,y:c.clientY}); drawn+=d; }
+    }
+    if(drawn >= NEED()) open();
+  });
+  const end=()=>{ if(!cur || state!=='drawing') return; cur=null; state='fail'; failT=0;   // 손을 떼면 실이 끊긴다
+    navigator.vibrate && navigator.vibrate([20,40,20]); };
+  cvs.addEventListener('pointerup', end);
+  cvs.addEventListener('pointercancel', end);
+  function open(){
+    cur=null; state='open'; openT=0;
+    navigator.vibrate && navigator.vibrate(18);
+    setTimeout(()=>{
+      document.body.classList.add('opened');
+      try{ sessionStorage.setItem('tuna-open','1'); }catch(e){}
+    }, 900);
+  }
+
+  /* ---------- 그리기 ---------- */
+  function spaced(pts, gap){
+    const out=[pts[0]];
+    for(let i=1;i<pts.length;i++){
+      let a=out[out.length-1], b=pts[i], d=Math.hypot(b.x-a.x,b.y-a.y);
+      while(d>=gap){ const k=gap/d; a={x:a.x+(b.x-a.x)*k,y:a.y+(b.y-a.y)*k}; out.push(a); d=Math.hypot(b.x-a.x,b.y-a.y); }
+    }
+    return out;
+  }
+
+  // 꼬임이 보이는 실 한 가닥 (경로 = 점 배열)
+  function thread(pts, alpha=1, w=1.25){
+    if(pts.length<2) return;
+    ctx.lineCap='round'; ctx.lineJoin='round';
+    const path=()=>{ ctx.beginPath(); pts.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y)); };
+    // 종이에 드리운 아주 옅은 그림자
+    ctx.save(); ctx.translate(.7,1.1); path(); ctx.strokeStyle=`rgba(40,44,52,${.07*alpha})`; ctx.lineWidth=w+.8; ctx.stroke(); ctx.restore();
+    // 몸통
+    path(); ctx.strokeStyle=rgba(.88*alpha); ctx.lineWidth=w; ctx.stroke();
+    // 꼬임: 짧게 끊긴 밝은 결과 어두운 결
+    ctx.setLineDash([1.2,2.3]);
+    path(); ctx.strokeStyle=`rgba(226,236,255,${.22*alpha})`; ctx.lineWidth=w*.45; ctx.stroke();
+    ctx.lineDashOffset=1.7;
+    path(); ctx.strokeStyle=`rgba(8,16,40,${.25*alpha})`; ctx.lineWidth=w*.4; ctx.stroke();
+    ctx.setLineDash([]); ctx.lineDashOffset=0;
+  }
+
+  function quad(x1,y1,cx,cy,x2,y2,n=40){
+    const out=[]; for(let i=0;i<=n;i++){const t=i/n,u=1-t;
+      out.push({x:u*u*x1+2*u*t*cx+t*t*x2, y:u*u*y1+2*u*t*cy+t*t*y2});}
+    return out;
+  }
+
+  // 바늘: 귀 쪽은 둥글고 끝은 뾰족, 은빛, 귀에 구멍 (eye=바늘귀 위치, ang=끝이 향하는 방향)
+  function needle(ex,ey,ang,alpha=1){
+    const L=30, Wd=1.7;
+    ctx.save(); ctx.translate(ex,ey); ctx.rotate(ang); ctx.globalAlpha=alpha;
+    // 그림자
+    ctx.save(); ctx.translate(.8,1.4); ctx.beginPath();
+    ctx.moveTo(-3,-Wd/2); ctx.lineTo(L,0); ctx.lineTo(-3,Wd/2); ctx.arc(-3,0,Wd/2,Math.PI/2,-Math.PI/2);
+    ctx.fillStyle='rgba(40,44,52,.12)'; ctx.fill(); ctx.restore();
+    // 몸통
+    const g=ctx.createLinearGradient(0,-Wd/2,0,Wd/2);
+    g.addColorStop(0,'#c9ced3'); g.addColorStop(.45,'#f4f6f7'); g.addColorStop(1,'#7f868d');
+    ctx.beginPath(); ctx.moveTo(-3,-Wd/2); ctx.quadraticCurveTo(L*.6,-Wd*.45,L,0); ctx.quadraticCurveTo(L*.6,Wd*.45,-3,Wd/2);
+    ctx.arc(-3,0,Wd/2,Math.PI/2,-Math.PI/2); ctx.closePath();
+    ctx.fillStyle=g; ctx.fill();
+    ctx.strokeStyle='rgba(90,96,104,.55)'; ctx.lineWidth=.35; ctx.stroke();
+    // 바늘귀
+    ctx.beginPath(); ctx.ellipse(0,0,2.2,.42,0,0,Math.PI*2); ctx.fillStyle='#e9ebea'; ctx.fill();
+    ctx.restore();
+  }
+
+  // 바늘귀를 지나 반대편으로 살짝 나온 실 꼬리 (끝이 풀림)
+  function tail(ex,ey,ang,alpha=1){
+    const bx=Math.cos(ang+Math.PI), by=Math.sin(ang+Math.PI);
+    const px=-by, py=bx;
+    const a={x:ex,y:ey}, m={x:ex+bx*7+px*1.5,y:ey+by*7+py*1.5}, e={x:ex+bx*12+px*3.5,y:ey+by*12+py*3.5};
+    thread([a,m,e],alpha*.9,1.1);
+    ctx.lineWidth=.5; ctx.strokeStyle=rgba(.45*alpha);
+    ctx.beginPath(); ctx.moveTo(e.x,e.y); ctx.lineTo(e.x+bx*3+px*1.8,e.y+by*3+py*1.8); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(e.x,e.y); ctx.lineTo(e.x+bx*3.4-px*.6,e.y+by*3.4-py*.6); ctx.stroke();
+  }
+
+  // 홈질 바늘땀
+  function stitches(pts, opts={}){
+    const {fall=0, taut=0} = opts;
+    const s = spaced(pts, 5.5);
+    if(taut>0) thread(s, taut, 1.4);
+    for(let i=0;i+1<s.length;i+=2){
+      const a=s[i], b=s[i+1];
+      const seed=Math.sin(i*12.9898)*43758.5453, r=seed-Math.floor(seed);
+      const dy = fall*fall*(60+r*140), dx = fall*(r-.5)*40, rot=fall*(r-.5)*2;
+      const alpha = (1-fall)*(1-taut);
+      if(alpha<=0.01) continue;
+      const mx=(a.x+b.x)/2+dx, my=(a.y+b.y)/2+dy, hx=(b.x-a.x)/2, hy=(b.y-a.y)/2;
+      const c=Math.cos(rot), sn=Math.sin(rot), ex=hx*c-hy*sn, ey=hx*sn+hy*c;
+      thread([{x:mx-ex,y:my-ey},{x:mx+ex,y:my+ey}], alpha, 1.9);
+      if(fall<.05){ // 바늘 구멍
+        ctx.fillStyle=`rgba(60,64,72,${.22*alpha})`;
+        ctx.beginPath(); ctx.arc(a.x-hx*.15,a.y-hy*.15,.65,0,7); ctx.fill();
+        ctx.beginPath(); ctx.arc(b.x+hx*.15,b.y+hy*.15,.65,0,7); ctx.fill();
+      }
+    }
+  }
+
+  function frame(t){
+    ctx.clearRect(0,0,W,H);
+    const tt=t/1000;
+    underThread(state==='open' ? 1-openT : 1);
+
+    if(state==='fail'){
+      failT=Math.min(1,failT+0.022);
+      strokes.forEach(s=>s.length>1&&stitches(s,{fall:failT}));
+      if(failT>=1){ strokes=[]; state='idle'; grow=0; }
+    } else if(state==='open'){
+      openT=Math.min(1,openT+0.025);
+      strokes.forEach(s=>s.length>1&&stitches(s,{taut:openT}));
+    } else {
+      strokes.forEach(s=>s.length>1&&stitches(s));
+    }
+
+    const last = strokes.length ? strokes[strokes.length-1] : null;
+    const tip = last ? last[last.length-1] : null;
+    if(state==='drawing' && tip){
+      // 서명에서 첫 바늘땀까지 느슨한 실
+      const first = strokes[0][0];
+      const d = Math.hypot(first.x-knot.x, first.y-knot.y);
+      if(d>6){ const sag=Math.max(30,d*0.22);
+        thread(quad(knot.x,knot.y,(knot.x+first.x)/2,Math.max(knot.y,first.y)+sag,first.x,first.y), .8, 1.15); }
+      // 바늘은 손끝에
+      const prev = last[Math.max(0,last.length-6)];
+      const ang = Math.atan2(tip.y-prev.y,tip.x-prev.x);
+      needle(tip.x-Math.cos(ang)*26, tip.y-Math.sin(ang)*26, ang, 1);
+    } else if(state==='idle'){
+      // 서명 끝에서 바람에 흔들리는 실
+      grow=Math.min(1,grow+0.018);
+      const e=1-(1-grow)**3;
+      // 느긋한 흔들림 + 가끔 한 번씩 이는 바람
+      const gust = Math.max(0, Math.sin(tt*0.9 - 1.2)) ** 6 * Math.sin(tt*5.2) * 7;
+      const pk = Math.max(0, 1-(tt-poke)/1.6);                       // 건드리면 한 번 출렁
+      const sway=Math.sin(tt*0.9)*20 + Math.sin(tt*2.1+1)*5 + gust + pk*pk*Math.sin((tt-poke)*7)*16;
+      const len=150*e*(1+0.03*Math.sin(tt*0.6));
+      const ex=knot.x+30*e+sway, ey=knot.y-len+Math.abs(sway)*.15;
+      const cx=knot.x+38*e+sway*.45, cy=knot.y-len*.45;
+      thread(quad(knot.x,knot.y,cx,cy,ex,ey), 1, 1.25);
+      needlePos = {x:ex, y:ey};
+      if(e>.3){
+        const ang=Math.atan2(ey-cy,ex-cx);           // 실이 나아가는 방향
+        const a=(e-.3)/.7;
+        tail(ex,ey,ang,a);
+        needle(ex,ey,ang+Math.PI*0.5*0+Math.sin(tt*1.3)*.05, a);
+      }
+    }
+    requestAnimationFrame(frame);
+  }
+
+  window.__lock = { get state(){return state;}, get needle(){return needlePos;}, NEED };
+
+  try{ if(sessionStorage.getItem('tuna-open')==='1') document.body.classList.add('opened'); }catch(e){}
+  resize();
+  requestAnimationFrame(frame);
+})();
+</script>
+<script src="edge.js"></script>
+<script src="demo.js"></script>
+<script src="gift.js"></script>
+<script src="chain.js"></script>
+<script>if('serviceWorker' in navigator) addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
+</body>
+</html>
