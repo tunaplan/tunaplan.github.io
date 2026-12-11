@@ -28,3 +28,13 @@
   window.claude={use:name=>ready.then(()=>caps[name]||null)};
   window.TUNA_LOCAL=true;
 })();
+
+/* 방문 · 열람 기록: 모두의 것을 모아(supabase tuna_log) 주인 기기에서만 본다.
+   주인 기기 표시: 한 번 tunaplan.github.io/#me=나만아는말 로 열기 (말은 Supabase tuna_owner에만 있다) */
+(function(){var SB='https://esxwkzsvxlacymduuncw.supabase.co',PK='sb_publishable_nP5mWJBUMS1bJ_sSWAIlow_rBq3FKGy',H={apikey:PK,'Content-Type':'application/json'};
+ var m=location.hash.match(/[#&]me=([^&]+)/);if(m){try{localStorage.setItem('tuna-me',decodeURIComponent(m[1]))}catch(e){}history.replaceState(null,'',location.pathname)}
+ var me='';try{me=localStorage.getItem('tuna-me')||''}catch(e){}
+ window.tunaShared={me:!!me,
+  log:function(e){if(me)return;try{var o={};for(var k in e)if(k!=='at'&&typeof e[k]!=='object')o[k]=String(e[k]).slice(0,80);fetch(SB+'/rest/v1/rpc/tuna_log',{method:'POST',keepalive:true,headers:H,body:JSON.stringify({pe:o})}).catch(function(){})}catch(_){}},
+  read:function(){return fetch(SB+'/rest/v1/rpc/tuna_seen',{method:'POST',headers:H,body:JSON.stringify({p:me})}).then(function(r){return r.ok?r.json():null})}};
+})();

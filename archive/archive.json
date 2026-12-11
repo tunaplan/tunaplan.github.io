@@ -523,5 +523,103 @@
   "acct": "tu:na",
   "thumb": "pub-ph-x37",
   "raw": "pub-ph-x37"
+ },
+ "ph-38": {
+  "title": "인류세, 지층",
+  "kind": "POP · 그림",
+  "cat": "책",
+  "date": "2026-12-12",
+  "acct": "tu:na",
+  "thumb": "pub-ph-x38",
+  "raw": "pub-ph-x38"
+ },
+ "ph-40": {
+  "title": "숲 도장 유리병",
+  "kind": "사진",
+  "cat": "음식",
+  "when": "낮",
+  "date": "2026-12-12",
+  "acct": "tu:na",
+  "thumb": "pub-ph-x40",
+  "raw": "pub-ph-x40"
+ },
+ "ph-41": {
+  "title": "노란 탁자 위 한 잔",
+  "kind": "사진",
+  "cat": "음식",
+  "when": "낮",
+  "date": "2026-12-12",
+  "acct": "tu:na",
+  "thumb": "pub-ph-x41",
+  "raw": "pub-ph-x41"
+ },
+ "ph-44": {
+  "title": "책이 가장 잘 읽히는 하룻밤",
+  "kind": "POP · 그림",
+  "cat": "공간",
+  "date": "2026-12-12",
+  "acct": "tu:na",
+  "thumb": "pub-ph-x44",
+  "raw": "pub-ph-x44"
+ },
+ "ph-45": {
+  "title": "밤송이와 코스모스",
+  "kind": "사진",
+  "cat": "자연",
+  "season": "가을",
+  "date": "2026-12-12",
+  "acct": "tu:na",
+  "thumb": "pub-ph-x45",
+  "raw": "pub-ph-x45"
+ },
+ "ph-46": {
+  "title": "밤과 잎으로 쓴 글자",
+  "kind": "사진",
+  "cat": "자연",
+  "season": "가을",
+  "date": "2026-12-12",
+  "acct": "tu:na",
+  "thumb": "pub-ph-x46",
+  "raw": "pub-ph-x46"
+ },
+ "ph-47": {
+  "title": "밤과 가지로 쓴 글자",
+  "kind": "사진",
+  "cat": "자연",
+  "season": "가을",
+  "date": "2026-12-12",
+  "acct": "tu:na",
+  "thumb": "pub-ph-x47",
+  "raw": "pub-ph-x47"
+ },
+ "ph-48": {
+  "title": "찻잔 냄새 맡는 고양이",
+  "kind": "사진",
+  "cat": "움직이는 것",
+  "date": "2026-12-12",
+  "acct": "tu:na",
+  "thumb": "pub-ph-x48",
+  "raw": "pub-ph-x48"
+ },
+ "ph-51": {
+  "title": "초록 병을 문 아이",
+  "kind": "사진",
+  "cat": "사람",
+  "when": "어릴 적",
+  "season": "여름",
+  "date": "2026-12-12",
+  "acct": "tu:na",
+  "thumb": "pub-ph-x51",
+  "raw": "pub-ph-x51"
+ },
+ "ph-53": {
+  "title": "소파에 기댄 오후",
+  "kind": "사진",
+  "cat": "사람",
+  "when": "어릴 적",
+  "date": "2026-12-12",
+  "acct": "tu:na",
+  "thumb": "pub-ph-x53",
+  "raw": "pub-ph-x53"
  }
 }
