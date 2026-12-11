@@ -204,5 +204,216 @@
   "season": "가을",
   "when": "낮",
   "raw": "pub-ph-bird-2-r"
+ },
+ "ph-01": {
+  "title": "초콜릿 깡통",
+  "kind": "사진",
+  "cat": "물건",
+  "when": "낮",
+  "date": "2026-12-11",
+  "acct": "tu:na",
+  "thumb": "pub-ph-x01",
+  "raw": "pub-ph-x01"
+ },
+ "ph-03": {
+  "title": "네 번째 잔",
+  "kind": "사진",
+  "cat": "물건",
+  "when": "낮",
+  "season": "여름",
+  "date": "2026-12-11",
+  "acct": "tu:na",
+  "thumb": "pub-ph-x03",
+  "raw": "pub-ph-x03"
+ },
+ "ph-04": {
+  "title": "분홍 우산",
+  "kind": "사진",
+  "cat": "자연",
+  "when": "낮",
+  "season": "여름",
+  "date": "2026-12-11",
+  "acct": "tu:na",
+  "thumb": "pub-ph-x04",
+  "raw": "pub-ph-x04"
+ },
+ "ph-07": {
+  "title": "토마토 면",
+  "kind": "사진",
+  "cat": "음식",
+  "when": "저녁",
+  "date": "2026-12-11",
+  "acct": "tu:na",
+  "thumb": "pub-ph-x07",
+  "raw": "pub-ph-x07"
+ },
+ "ph-09": {
+  "title": "단풍 길",
+  "kind": "사진",
+  "cat": "공간",
+  "when": "낮",
+  "season": "가을",
+  "date": "2026-12-11",
+  "acct": "tu:na",
+  "thumb": "pub-ph-x09",
+  "raw": "pub-ph-x09"
+ },
+ "ph-10": {
+  "title": "색연필 숲",
+  "kind": "POP · 그림",
+  "cat": "자연",
+  "date": "2026-12-11",
+  "acct": "tu:na",
+  "thumb": "pub-ph-x10",
+  "raw": "pub-ph-x10"
+ },
+ "ph-11": {
+  "title": "고양이 길",
+  "kind": "사진",
+  "cat": "움직이는 것",
+  "when": "낮",
+  "season": "가을",
+  "date": "2026-12-11",
+  "acct": "tu:na",
+  "thumb": "pub-ph-x11",
+  "raw": "pub-ph-x11"
+ },
+ "ph-12": {
+  "title": "밤의 도시",
+  "kind": "사진",
+  "cat": "공간",
+  "when": "밤",
+  "season": "겨울",
+  "date": "2026-12-11",
+  "acct": "tu:na",
+  "thumb": "pub-ph-x12",
+  "raw": "pub-ph-x12"
+ },
+ "ph-15": {
+  "title": "해 뜨는 빵",
+  "kind": "사진",
+  "cat": "음식",
+  "when": "아침",
+  "date": "2026-12-11",
+  "acct": "tu:na",
+  "thumb": "pub-ph-x15",
+  "raw": "pub-ph-x15"
+ },
+ "ph-16": {
+  "title": "눈 오는 창",
+  "kind": "사진",
+  "cat": "자연",
+  "when": "낮",
+  "season": "겨울",
+  "date": "2026-12-11",
+  "acct": "tu:na",
+  "thumb": "pub-ph-x16",
+  "raw": "pub-ph-x16"
+ },
+ "ph-17": {
+  "title": "모이통",
+  "kind": "사진",
+  "cat": "자연",
+  "when": "아침",
+  "season": "겨울",
+  "date": "2026-12-11",
+  "acct": "tu:na",
+  "thumb": "pub-ph-x17",
+  "raw": "pub-ph-x17"
+ },
+ "ph-18": {
+  "title": "작은 눈사람",
+  "kind": "사진",
+  "cat": "물건",
+  "when": "밤",
+  "season": "겨울",
+  "date": "2026-12-11",
+  "acct": "tu:na",
+  "thumb": "pub-ph-x18",
+  "raw": "pub-ph-x18"
+ },
+ "ph-19": {
+  "title": "작고 사소한 것을 위하여",
+  "kind": "사진",
+  "cat": "책",
+  "date": "2026-12-11",
+  "acct": "tu:na",
+  "thumb": "pub-ph-x19",
+  "raw": "pub-ph-x19"
+ },
+ "ph-20": {
+  "title": "매듭",
+  "kind": "사진",
+  "cat": "물건",
+  "when": "낮",
+  "date": "2026-12-11",
+  "acct": "tu:na",
+  "thumb": "pub-ph-x20",
+  "raw": "pub-ph-x20"
+ },
+ "ph-22": {
+  "title": "딱새 한 마리",
+  "kind": "사진",
+  "cat": "자연",
+  "when": "낮",
+  "season": "여름",
+  "date": "2026-12-11",
+  "acct": "tu:na",
+  "thumb": "pub-ph-x22",
+  "raw": "pub-ph-x22"
+ },
+ "ph-23": {
+  "title": "오늘 내가 본 나뭇잎",
+  "kind": "사진",
+  "cat": "공간",
+  "when": "낮",
+  "season": "여름",
+  "date": "2026-12-11",
+  "acct": "tu:na",
+  "thumb": "pub-ph-x23",
+  "raw": "pub-ph-x23"
+ },
+ "ph-24": {
+  "title": "책탑 열세 권",
+  "kind": "사진",
+  "cat": "책",
+  "when": "낮",
+  "season": "여름",
+  "date": "2026-12-11",
+  "acct": "tu:na",
+  "thumb": "pub-ph-x24",
+  "raw": "pub-ph-x24"
+ },
+ "ph-27": {
+  "title": "밤의 문",
+  "kind": "사진",
+  "cat": "공간",
+  "when": "밤",
+  "date": "2026-12-11",
+  "acct": "tu:na",
+  "thumb": "pub-ph-x27",
+  "raw": "pub-ph-x27"
+ },
+ "ph-28": {
+  "title": "한 방울",
+  "kind": "사진",
+  "cat": "음식",
+  "when": "낮",
+  "season": "여름",
+  "date": "2026-12-11",
+  "acct": "tu:na",
+  "thumb": "pub-ph-x28",
+  "raw": "pub-ph-x28"
+ },
+ "ph-34": {
+  "title": "구름들",
+  "kind": "사진",
+  "cat": "책",
+  "when": "낮",
+  "season": "여름",
+  "date": "2026-12-11",
+  "acct": "tu:na",
+  "thumb": "pub-ph-x34",
+  "raw": "pub-ph-x34"
  }
 }
