@@ -435,7 +435,7 @@ header{padding-top:30px;padding-bottom:6px}
 <main class="wrap">
  <div id="deskv">
   <div class="in">
-    <div class="face"><label class="drop" id="drop"><input type="file" id="photo" accept="image/*,video/*"><b>올리기</b><span>JPG · PNG · MP4</span></label><svg viewBox="0 0 100 200" class="man" aria-hidden="true"><path d="M64.7 25.5 Q63.6 32.1 59.6 37.6 Q55.4 41.0 49.4 40.3 Q43.9 37.5 39.9 32.0 Q38.7 26.5 40.7 19.9 Q44.3 13.9 48.9 11.5 Q55.2 11.8 60.6 13.8 Q63.8 19.7 65.0 25.6"/><path d="M46.0 40.5 Q44.5 50.4 38.1 57.8 Q30.5 68.1 24.5 80.4 Q22.0 91.9 22.1 103.9"/><path d="M57.6 40.8 Q62.4 51.5 65.5 62.2 Q67.7 78.0 68.0 95.8 Q66.6 111.6 63.9 123.6"/><path d="M22.2 103.7 Q21.8 114.3 23.8 124.1 L64.5 123.5"/><path d="M27.5 69.7 Q20.3 80.1 15.7 91.8 Q21.6 100.0 29.5 104.2"/><path d="M30.5 124.5 Q34.3 146.6 39.4 165.7 L46.6 186.3"/><path d="M47.9 124.5 Q50.1 146.4 45.8 165.6 L35.9 185.6"/><path d="M45.9 186.6 Q55.8 186.4 61.5 188.6"/><path d="M36.3 185.8 Q27.7 186.5 24.6 188.9"/></svg></div>
+    <div class="face"><label class="drop" id="drop"><input type="file" id="photo" accept="image/*,video/*" multiple><b>올리기</b><span>JPG · PNG · MP4</span></label><svg viewBox="0 0 100 200" class="man" aria-hidden="true"><path d="M64.7 25.5 Q63.6 32.1 59.6 37.6 Q55.4 41.0 49.4 40.3 Q43.9 37.5 39.9 32.0 Q38.7 26.5 40.7 19.9 Q44.3 13.9 48.9 11.5 Q55.2 11.8 60.6 13.8 Q63.8 19.7 65.0 25.6"/><path d="M46.0 40.5 Q44.5 50.4 38.1 57.8 Q30.5 68.1 24.5 80.4 Q22.0 91.9 22.1 103.9"/><path d="M57.6 40.8 Q62.4 51.5 65.5 62.2 Q67.7 78.0 68.0 95.8 Q66.6 111.6 63.9 123.6"/><path d="M22.2 103.7 Q21.8 114.3 23.8 124.1 L64.5 123.5"/><path d="M27.5 69.7 Q20.3 80.1 15.7 91.8 Q21.6 100.0 29.5 104.2"/><path d="M30.5 124.5 Q34.3 146.6 39.4 165.7 L46.6 186.3"/><path d="M47.9 124.5 Q50.1 146.4 45.8 165.6 L35.9 185.6"/><path d="M45.9 186.6 Q55.8 186.4 61.5 188.6"/><path d="M36.3 185.8 Q27.7 186.5 24.6 188.9"/></svg></div>
     <div class="memo"><span class="lab">메모</span><input id="memo" placeholder="본 것 · 생각"><button id="mic" data-on="0" class="bt"><span class="t">말하기</span></button></div>
     <div class="tools"><button id="sayb" class="bt"><span class="t">말로 그리기</span></button><button id="drawb" class="bt"><span class="t">손으로 그리기</span></button></div>
   </div>
@@ -776,7 +776,10 @@ $('#appname').addEventListener('change',e=>{document.title=e.target.value;try{lo
 try{const n=localStorage.getItem('appname');if(n&&!['작업대','그린토마토'].includes(n)){$('#appname').value=n;document.title=n}}catch(e){}
 
 /* ---------- photo in → everything out ---------- */
-$('#photo').onchange=async e=>{const f=e.target.files[0];if(!f)return;
+$('#photo').onchange=async e=>{const fs=[...e.target.files];e.target.value='';if(!fs.length)return;
+ for(let i=0;i<fs.length;i++){if(fs.length>1)msg(`${i+1} / ${fs.length}`);try{await takeFile(fs[i],fs.length>1)}catch(_){}}
+ if(fs.length>1)msg(`${fs.length}장 올렸습니다. 보관에 쌓였습니다.`)};
+async function takeFile(f,batch){if(!f)return;
  try{ac=ac||new AudioContext();ac.resume()}catch(_){}
  const my=++job;postId=null;photoId=null;feedId=null;video=null;doneLabel(false);
  isVid=f.type.startsWith('video');vidSrc=null;shot=f.lastModified||Date.now();srcKind=isVid?'video':'photo';if(img&&img.pause)img.pause();
@@ -786,8 +789,9 @@ $('#photo').onchange=async e=>{const f=e.target.files[0];if(!f)return;
  $('#drop').querySelector('b').textContent='다른 사진 · 영상';
  D={style:K.plan[now.getDay()],mood:MOOD_OF[K.plan[now.getDay()]],label:'',title:'',line:'',info:'',caption:''};
  $('#result').classList.add('on');chips();paint();
- if(assets&&f.size<19e6)assets.upload(new File([f],fname('원본.'+(f.name.split('.').pop()||'jpg')),{type:f.type})).then(r=>{photoId=r.id;store()}).catch(()=>{});
- await think(my);if(my===job)record(my)};
+ const up=(assets&&f.size<19e6)?assets.upload(new File([f],fname('원본.'+(f.name.split('.').pop()||'jpg')),{type:f.type})).then(r=>{photoId=r.id;if(!batch)store()}).catch(()=>{}):Promise.resolve();
+ if(batch){await up;await think(my);try{await saving}catch(_){}return}
+ await think(my);if(my===job)record(my)}
 $('#memo').addEventListener('keydown',e=>{if(e.key==='Enter'&&img){const my=++job;think(my).then(()=>my===job&&record(my))}});
 function loadVid(u){return new Promise(r=>{const v=document.createElement('video');v.muted=true;v.playsInline=true;v.loop=true;v.preload='auto';v.crossOrigin='anonymous';v.onloadeddata=()=>r(v);v.onerror=()=>r(v);v.src=u})}
 async function small(im){const s=Math.min(1,1024/Math.max(SW(im),SH(im))),c=document.createElement('canvas');c.width=SW(im)*s;c.height=SH(im)*s;c.getContext('2d').drawImage(im,0,0,c.width,c.height);return new Promise(r=>c.toBlob(r,'image/jpeg',.85))}
