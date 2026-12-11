@@ -1,7 +1,7 @@
 /* tu:na — Claude 밖에서 쓰는 판. 기록은 이 기기(브라우저)에만 남는다. AI 기능은 없다. */
 (function(){
-  const LS='tuna:'; const subs=new Set();
-  const read=c=>{try{return JSON.parse(localStorage.getItem(LS+c)||'{}')}catch(e){return {}}};
+  const LS='tuna:'; const subs=new Set(); var PUB;
+  const read=c=>{let o={};try{o=JSON.parse(localStorage.getItem(LS+c)||'{}')}catch(e){}return c==='works'&&typeof PUB!=='undefined'?Object.assign({},PUB,o):o};
   const write=(c,o)=>{try{localStorage.setItem(LS+c,JSON.stringify(o))}catch(e){console.warn('저장 공간이 가득 찼습니다')}subs.forEach(f=>{try{f(c)}catch(e){}})};
   const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
   const snap=(id,d)=>({id,exists:!!d,data:()=>d?JSON.parse(JSON.stringify(d)):undefined});
@@ -20,6 +20,9 @@
   };
   const assets={async upload(file){const id='a'+uid();const c=await caches.open('tuna-blobs');await c.put('/_blob/'+id,new Response(file,{headers:{'Content-Type':file.type||'application/octet-stream'}}));return {id,url:'/_blob/'+id}}};
   const downloads={async save({filename,data}){const u=URL.createObjectURL(data);const a=document.createElement('a');a.href=u;a.download=filename||'tuna';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}};
+  // 참토의 보관(공개): /archive/archive.json — 누구나 보고, 고칠 수는 없다
+  PUB={};
+  const pub=fetch('/archive/archive.json').then(r=>r.ok?r.json():{}).then(j=>{Object.assign(PUB,j);subs.forEach(f=>{try{f('works')}catch(e){}})}).catch(()=>{});
   const caps={db,assets,downloads};
   const ready=('serviceWorker' in navigator)?navigator.serviceWorker.register('/sw.js').then(()=>navigator.serviceWorker.ready).catch(()=>null):Promise.resolve();
   window.claude={use:name=>ready.then(()=>caps[name]||null)};
