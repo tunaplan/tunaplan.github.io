@@ -4,7 +4,7 @@
    - 저장: 스토리 이미지(9:16) · 실물 엽서 1장 인쇄
    - 폭이 닫히면: 완성본 속 내 칸에만 남색 홈질 테두리 — 스토리 이미지로 */
 window.NN_GIFT = (function(){
-  const IND = 'rgb(40,62,104)', INK = '#44474c', FAINT = '#a2a7ac', PAPER = '#f2f3f1', SHEET = '#f7f8f6';
+  const IND = 'rgb(11,58,140)', INK = '#161716', FAINT = '#9DA19E', PAPER = '#FFFFFF', SHEET = '#F5F6F5';
   const pad2 = n => String(n).padStart(2,'0');
   const esc = t => String(t||'').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
@@ -26,11 +26,11 @@ window.NN_GIFT = (function(){
     return `<svg class="pm" viewBox="0 0 60 60" style="transform:rotate(${rot||-8}deg)" aria-hidden="true">
       <defs><filter id="pmr${label}"><feTurbulence type="fractalNoise" baseFrequency="1.6" numOctaves="1" seed="${label.length*7}"/>
         <feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.2 1.6"/><feComposite in="SourceGraphic" operator="in"/></filter></defs>
-      <g filter="url(#pmr${label})" fill="none" stroke="#6b7075" stroke-width=".8">
+      <g filter="url(#pmr${label})" fill="none" stroke="#5F6360" stroke-width=".8">
         <circle cx="30" cy="30" r="27"/><circle cx="30" cy="30" r="22"/>
-        <text x="30" y="17" text-anchor="middle" fill="#6b7075" stroke="none" font-size="5" letter-spacing="1" font-family="Noto Serif KR">${label}</text>
-        <text x="30" y="32" text-anchor="middle" fill="#6b7075" stroke="none" font-size="6.4" letter-spacing=".3" font-family="Noto Serif KR">${esc(d||'')}</text>
-        <text x="30" y="41" text-anchor="middle" fill="#6b7075" stroke="none" font-size="5.4" letter-spacing=".6" font-family="Noto Serif KR">${esc(t||'')}</text>
+        <text x="30" y="17" text-anchor="middle" fill="#5F6360" stroke="none" font-size="5" letter-spacing="1" font-family="IBM Plex Sans KR">${label}</text>
+        <text x="30" y="32" text-anchor="middle" fill="#5F6360" stroke="none" font-size="6.4" letter-spacing=".3" font-family="IBM Plex Sans KR">${esc(d||'')}</text>
+        <text x="30" y="41" text-anchor="middle" fill="#5F6360" stroke="none" font-size="5.4" letter-spacing=".6" font-family="IBM Plex Sans KR">${esc(t||'')}</text>
       </g></svg>`;
   }
 
@@ -54,7 +54,7 @@ window.NN_GIFT = (function(){
       <div class="g-rule"></div>
       <div class="g-rec"><b>${pad2(d.n)}${d.size ? `<small>/${pad2(d.size)}</small>` : ''}</b>${esc(d.title) ? esc(d.title) + '<br>' : ''}<span>폭 ${d.rollNo}</span></div>
       <div class="g-pms">${postmark('보냄', d.at, -8)}${d.got ? postmark('받음', d.got, 11) : '<i class="g-stamp"></i>'}</div>
-      <div class="g-to"><span>받는 이</span> n.n.</div>`;
+      <div class="g-to"><span>받는 이</span> tu:na</div>`;
     pc.classList.remove('flip');
     el.querySelector('.g-hint').textContent = d.got ? '' : '다음 사람이 이으면, 뒷면에 받음 소인이 찍혀요';
     document.body.classList.add('gifting');
@@ -62,7 +62,7 @@ window.NN_GIFT = (function(){
 
   // ── 캔버스 도우미 ──
   const load = src => new Promise(r => { const i = new Image(); i.onload = () => r(i); i.onerror = () => r(null); i.src = src; });
-  async function fontReady(){ try{ await document.fonts.load('300 20px "Noto Serif KR"'); await document.fonts.load('200 20px "Noto Serif KR"'); }catch(e){} }
+  async function fontReady(){ try{ await document.fonts.load('300 20px "IBM Plex Sans KR"'); await document.fonts.load('200 20px "IBM Plex Sans KR"'); }catch(e){} }
   function cover(x, im, dx, dy, dw, dh){
     if(!im) return;
     const s = Math.max(dw/im.naturalWidth, dh/im.naturalHeight), w = im.naturalWidth*s, h = im.naturalHeight*s;
@@ -74,12 +74,12 @@ window.NN_GIFT = (function(){
     x.putImageData(g, 0, 0);
   }
   function stitch(x, x0, y0, x1, y1){
-    x.save(); x.strokeStyle = 'rgba(40,62,104,.7)'; x.lineWidth = 3; x.setLineDash([11, 6]);
+    x.save(); x.strokeStyle = 'rgba(11,58,140,.7)'; x.lineWidth = 3; x.setLineDash([11, 6]);
     x.beginPath(); x.moveTo(x0, y0); x.lineTo(x1, y1); x.stroke(); x.restore();
   }
   function text(x, s, X, Y, size, color, weight, align, spacing){
     x.save(); x.fillStyle = color; x.textAlign = align || 'left';
-    x.font = `${weight||300} ${size}px "Noto Serif KR", serif`;
+    x.font = `${weight||300} ${size}px "IBM Plex Sans KR", sans-serif`;
     if('letterSpacing' in x) x.letterSpacing = (spacing||0) + 'px';
     x.fillText(s, X, Y); x.restore();
   }
@@ -114,7 +114,7 @@ window.NN_GIFT = (function(){
     x.save(); x.strokeStyle = 'rgba(162,167,172,.6)'; x.setLineDash([8, 8]); x.lineWidth = 2;
     x.strokeRect(cx + cw*.07, cy + ch + 46, cw*.86, cw*.86*120/750); x.restore();
     // 서명
-    text(x, 'n.n.', 120, H - 150, 34, INK, 200, 'left', 10);
+    text(x, 'tu:na', 120, H - 150, 34, INK, 200, 'left', 10);
     text(x, 'tunaplan.github.io/relay', W - 120, H - 150, 22, FAINT, 300, 'right', 3);
     grain(x, W, H);
     return blobOf(c);
@@ -141,14 +141,14 @@ window.NN_GIFT = (function(){
     text(x, `${r.size}장`, W - 120, 150, 24, FAINT, 300, 'right', 4);
     text(x, r.title || '', 120, H - 230, 40, INK, 200, 'left', 2);
     text(x, `${r.from} — ${r.to}`, 120, H - 180, 22, FAINT, 300, 'left', 3);
-    text(x, 'n.n.', 120, H - 110, 30, INK, 200, 'left', 10);
+    text(x, 'tu:na', 120, H - 110, 30, INK, 200, 'left', 10);
     text(x, 'tunaplan.github.io/relay', W - 120, H - 110, 22, FAINT, 300, 'right', 3);
     grain(x, W, H);
     return blobOf(c);
   }
 
   el.querySelector('.g-save').addEventListener('click', async () => {
-    if(!cur) return; const b = await storyCard(cur); share(b, `n.n.-${cur.rollNo}-${pad2(cur.n)}.png`);
+    if(!cur) return; const b = await storyCard(cur); share(b, `tuna-${cur.rollNo}-${pad2(cur.n)}.png`);
   });
   el.querySelector('.g-print').addEventListener('click', () => {
     if(!cur) return;

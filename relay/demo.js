@@ -12,10 +12,10 @@ window.NN_DEMO = (function(){
       d += ` Q${(ax+j(3)).toFixed(1)} ${(ay+j(3)).toFixed(1)} ${((ax+bx)/2).toFixed(1)} ${((ay+by)/2).toFixed(1)}`;
     }
     const l = p[p.length-1]; d += ` L${l[0].toFixed(1)} ${l[1].toFixed(1)}`;
-    return `<path d="${d}" fill="none" stroke="#44474c" stroke-width="${w||1.9}" stroke-linecap="round" stroke-linejoin="round" opacity=".86"/>`;
+    return `<path d="${d}" fill="none" stroke="#161716" stroke-width="${w||1.9}" stroke-linecap="round" stroke-linejoin="round" opacity=".86"/>`;
   }
   const svg = body => 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(
-    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 400" width="750" height="1000"><rect width="300" height="400" fill="#f7f8f6"/>${body}</svg>`);
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 400" width="750" height="1000"><rect width="300" height="400" fill="#F5F6F5"/>${body}</svg>`);
 
   // 1. 싹 — 줄기와 뿌리 세 가닥이 아래로 빠져나간다
   const s1 = svg(

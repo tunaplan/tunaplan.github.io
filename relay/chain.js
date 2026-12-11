@@ -5,7 +5,7 @@
   const SB = 'https://esxwkzsvxlacymduuncw.supabase.co';
   const PK = 'sb_publishable_nP5mWJBUMS1bJ_sSWAIlow_rBq3FKGy';
   const NS = 'http://www.w3.org/2000/svg';
-  const IND = 'rgb(40,62,104)';
+  const IND = 'rgb(11,58,140)';
   const app = document.getElementById('app');
   const chain = document.getElementById('chain');
 
@@ -51,7 +51,7 @@
   const rno = id => pad2(Math.max(0, id - 1));   // 폭 번호는 00부터: 첫 폭(두 사람이 만드는 폭 00)
   const esc = t => String(t||'').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   const cnt = {set textContent(v){}};
-  // 메뉴 셋: 만들기(진행 중인 폭) · 만들어진 것(닫힌 폭들) · 책처럼(책장)
+  // 메뉴 셋: 잇기(진행 중인 폭) · 완성(닫힌 폭들) · 책(책장)
   let view = 'make', revealRoll = null;
   const qp = new URLSearchParams(location.search), linkRoll = +qp.get('roll') || null;   // ?roll=번호(내부 id)로 바로 그 폭에
   if(linkRoll) view = 'made';
@@ -169,7 +169,7 @@
       const mineHere = (r.sheets||[]).some(x => GIFT.mine.has(x.id));
       h.innerHTML = `<span>폭 ${rno(r.id)}</span><em>${esc(r.title)}</em><time>${esc(r.from)} — ${esc((r.to||'').slice(5))} · ${r.size}장</time><span class="mk${mineHere ? ' mine' : ''}">완성본</span><span class="bk">엮음</span>`;
       h.addEventListener('click', async e => {
-        if(e.target.classList.contains('mk')){ const b = await GIFT.storyRoll(r, GIFT.mine.ids(), rno(r.id)); return GIFT.share(b, `n.n.-${rno(r.id)}.png`); }
+        if(e.target.classList.contains('mk')){ const b = await GIFT.storyRoll(r, GIFT.mine.ids(), rno(r.id)); return GIFT.share(b, `tuna-${rno(r.id)}.png`); }
         openBook(r);
       });
       chain.appendChild(h);
@@ -189,7 +189,7 @@
     if(!board.closed.length){ chain.innerHTML = '<div class="empty">아직 엮인 책이 없어요</div>'; return; }
     const sh = document.createElement('div'); sh.className = 'shelf';
     sh.innerHTML = board.closed.map((r,i) => `<div class="bk-item" data-i="${i}"><div class="pc cover">
-        <div class="face front board"><div class="t deboss" style="left:calc(var(--mm)*12);top:calc(var(--mm)*14)">n.n.</div>
+        <div class="face front board"><div class="t deboss" style="left:calc(var(--mm)*12);top:calc(var(--mm)*14)">tu:na</div>
           <div class="t deboss cv-name">${esc(r.title) || '&nbsp;'}</div>
           <div class="t deboss" style="right:calc(var(--mm)*12);bottom:calc(var(--mm)*12)">폭 ${rno(r.id)}</div><i class="hole"></i></div>${RING}</div>
         <div class="meta">폭 ${rno(r.id)}  ${esc(r.title)}<br><span>${esc(r.from)} — ${esc((r.to||'').slice(5))} · ${r.size}장</span></div></div>`).join('');
@@ -253,7 +253,7 @@
       <div class="face back">${back}<i class="hole"></i></div>${RING}</div></div>`;
   // 엽서 뒷면: 왼쪽 절반 = 전체 그림(또는 빈 자리), 오른쪽 = 우표·소인 · 기록 · 받는 이
   const postBack = (rec, pms) => `<div class="pcrule"></div>${rec}<i class="stamp"></i>${pms ? `<div class="pms">${pms}</div>` : ''}
-      <div class="t to"><span class="f">받는 이</span> n.n.</div>${[0,1,2].map(i=>`<i class="addr" style="top:calc(var(--mm)*${100+i*10})"></i>`).join('')}`;
+      <div class="t to"><span class="f">받는 이</span> tu:na</div>${[0,1,2].map(i=>`<i class="addr" style="top:calc(var(--mm)*${100+i*10})"></i>`).join('')}`;
   // 첫 장에서 마지막 장까지 걸린 시간 — 판권의 한 줄
   const spanOf = ss => {
     const t = s => { const m = String(s||'').match(/(\d+)\.(\d+)\.(\d+) (\d+):(\d+)/); return m ? new Date(+m[1], m[2]-1, +m[3], +m[4], +m[5]).getTime() : null; };
@@ -267,12 +267,12 @@
     const period = `${esc(r.from)} — ${esc(r.to)}`;
     // 표지 엽서: 앞 = 눌러 찍은 이름 / 뒤 = 각자가 본 한 줄들
     let html = card(
-      `<div class="t deboss" style="left:calc(var(--mm)*12);top:calc(var(--mm)*14)">n.n.</div>
+      `<div class="t deboss" style="left:calc(var(--mm)*12);top:calc(var(--mm)*14)">tu:na</div>
        <div class="t deboss cv-name">${esc(r.title) || '&nbsp;'}</div>
        <div class="t deboss" style="right:calc(var(--mm)*12);bottom:calc(var(--mm)*12)">폭 ${no}</div>`,
       `<div class="stack">${ss.map((x,i)=>`<div><img data-src="${i}" alt=""></div>`).join('')}</div>
        <div class="t f" style="left:calc(var(--mm)*7);bottom:calc(var(--mm)*8)">${period} · ${r.size}장</div>
-       <div class="t f" style="right:calc(var(--mm)*7);bottom:calc(var(--mm)*8)">tu.:na.</div>`, 'cover');
+       <div class="t f" style="right:calc(var(--mm)*7);bottom:calc(var(--mm)*8)">서울</div>`, 'cover');
     // 한 장 = 엽서 한 장: 앞 = 그린 것 / 뒤 = 본 것 + 기록
     ss.forEach((x,i)=>{
       const prev = ss[i-1];
@@ -287,9 +287,9 @@
     html += card(
       `<div class="t" style="left:calc(var(--mm)*12);right:calc(var(--mm)*12);bottom:calc(var(--mm)*22);line-height:2">
          폭 ${no}<br>${esc(r.title) || '<span class="f">이름 없음</span>'}<br><span class="f">${period}</span><br>
-         ${r.size}장 · <span class="f">이름 모를 ${KOR[r.size]||r.size}</span><br><span class="f">${spanOf(ss)}</span><br><br><span class="f">n.n. — 비워 둔 이름</span></div>
-       <div class="t f" style="left:calc(var(--mm)*12);top:calc(var(--mm)*14)">n.n.</div>
-       <div class="t f" style="right:calc(var(--mm)*7);bottom:calc(var(--mm)*8)">tu.:na.</div>`,
+         ${r.size}장 · <span class="f">${KOR[r.size]||r.size}</span><br><span class="f">${spanOf(ss)}</span><br><br><span class="f">tu:na — 비워 둔 이름</span></div>
+       <div class="t f" style="left:calc(var(--mm)*12);top:calc(var(--mm)*14)">tu:na</div>
+       <div class="t f" style="right:calc(var(--mm)*7);bottom:calc(var(--mm)*8)">서울</div>`,
       postBack('', ''));
     pages.innerHTML = html; pages.scrollLeft = 0;
     // 각자가 본 가장자리 한 줄(옆 가장자리는 눕혀서 가로 띠로)
@@ -398,7 +398,7 @@
     const rc = paper.getBoundingClientRect(), d = Math.min(3, devicePixelRatio||1);
     ink.width = Math.round(rc.width*d); ink.height = Math.round(rc.height*d);
     ictx.setTransform(d,0,0,d,0,0);
-    ictx.lineCap = ictx.lineJoin = 'round'; ictx.strokeStyle = '#44474c'; ictx.lineWidth = 1.8; ictx.setLineDash([]);   // 그린 그대로 — 보정하지 않는다
+    ictx.lineCap = ictx.lineJoin = 'round'; ictx.strokeStyle = '#161716'; ictx.lineWidth = 1.8; ictx.setLineDash([]);   // 그린 그대로 — 보정하지 않는다
   }
   function clearAll(){
     ictx.save(); ictx.setTransform(1,0,0,1,0,0); ictx.clearRect(0,0,ink.width,ink.height); ictx.restore();
@@ -474,7 +474,7 @@
     stroke && stroke.p.push([+(p[0]/rc.width).toFixed(4), +(p[1]/rc.height).toFixed(4), Math.round(performance.now()-t0), +(w||1.8).toFixed(2)]); };
   ink.addEventListener('pointerdown', e=>{ ink.setPointerCapture(e.pointerId); last = pos(e); lastW = widthOf(e);
     stroke = {p:[]}; strokes.push(stroke); rec(last, lastW);
-    ictx.beginPath(); ictx.arc(last[0], last[1], lastW/2, 0, 7); ictx.fillStyle = '#44474c'; ictx.fill(); inked = true; });
+    ictx.beginPath(); ictx.arc(last[0], last[1], lastW/2, 0, 7); ictx.fillStyle = '#161716'; ictx.fill(); inked = true; });
   ink.addEventListener('pointermove', e=>{
     if(!last) return;
     const evs = e.getCoalescedEvents ? e.getCoalescedEvents() : [e];
@@ -510,7 +510,7 @@
   function compose(q){
     const W = 750, H = 1000, c = document.createElement('canvas'); c.width = W; c.height = H;
     const x = c.getContext('2d');
-    x.fillStyle = '#f7f8f6'; x.fillRect(0,0,W,H);
+    x.fillStyle = '#F5F6F5'; x.fillRect(0,0,W,H);
     if(photo && photoMode === 'keep'){
       const s = Math.max(W/photo.naturalWidth, H/photo.naturalHeight);
       const w = photo.naturalWidth*s, h = photo.naturalHeight*s;

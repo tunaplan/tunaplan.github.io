@@ -1,13 +1,13 @@
 {
-  "name": "n.n.",
-  "short_name": "n.n.",
+  "name": "tu:na 잇기",
+  "short_name": "tu:na 잇기",
   "id": "/relay/",
   "start_url": "/relay/",
   "scope": "/relay/",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#f2f3f1",
-  "theme_color": "#f2f3f1",
+  "background_color": "#FFFFFF",
+  "theme_color": "#FFFFFF",
   "icons": [
     {
       "src": "icon-192.png",

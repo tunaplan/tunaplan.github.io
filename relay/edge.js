@@ -17,7 +17,7 @@ window.NN_EDGE = (function(){
         const W = im.naturalWidth || 750, H = im.naturalHeight || 1000;
         const c = document.createElement('canvas'); c.width = 750; c.height = 120;
         const x = c.getContext('2d');
-        x.fillStyle = '#f7f8f6'; x.fillRect(0, 0, 750, 120);
+        x.fillStyle = '#F5F6F5'; x.fillRect(0, 0, 750, 120);
         if(e === 'bottom'){
           if(isStrip) x.drawImage(im, 0, 0, 750, 120);
           else x.drawImage(im, 0, H*.88, W, H*.12, 0, 0, 750, 120);
