@@ -400,7 +400,7 @@ body.inrelay main{padding-bottom:0!important}
 .inst{margin:var(--s6) 0 0;display:flex;align-items:center;gap:var(--s3);font:12px "IBM Plex Sans KR",sans-serif;color:var(--sub)}
 </style><script>(function(){try{const d=new Date(),k=d.getFullYear()*400+d.getMonth()*31+d.getDate();const B=['#0B3A8C','#0A2F72','#103F96','#0C3580','#0E3A82'],Y=['#F5C518','#F2B90F','#F7CF3A','#F0C21E'];const r=document.documentElement.style;r.setProperty('--deep',B[k%B.length]);r.setProperty('--sig',Y[(k*7)%Y.length])}catch(e){}})();</script>
 <style id="standalone">
-#sayb,#vfix,.vfix,#viral,.viral,#mic,[data-v="write"]{display:none!important}
+#sayb,#vfix,.vfix,#viral,.viral,#mic{display:none!important}
 </style>
 </head>
 <body>
@@ -1106,7 +1106,15 @@ function showWrite(w){$('#wnow').hidden=false;$('#wnow').innerHTML=`<div class="
 $('#wkind').onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;wk=b.dataset.k;$('#wnow').hidden=true;renderWrites()};
 $('#wlist').onclick=e=>{const li=e.target.closest('[data-i]');if(li)showWrite(WRITES[+li.dataset.i])};
 $('#wnow').addEventListener('click',async e=>{if(!e.target.closest('#wcopy'))return;try{await navigator.clipboard.writeText($('#wnow .wbody').textContent);msg('글 복사했습니다.')}catch(_){}});
-$('#wmake').onclick=async()=>{if(!sample){$('#wnote').textContent='claude.ai에서 열어 주세요.';return}
+function weave(kind){const src=[...posts.map(p=>({d:p.date||'',w:p.when||'',v:[p.title,p.memo,String(p.caption||'').split('\n')[0]].filter(Boolean).join('. ')})),...(VOICE||[]).map(v=>({d:v.date||'',w:'',v:v.said||''})),...(notes||[]).map(n=>({d:'',w:'',v:typeof n==='string'?n:(n&&n.text)||''}))].filter(b=>b.v&&b.v.trim());
+ if(!src.length)return null;const cut=t=>String(t).split(/(?<=[.!?。…])\s+|\n+|\s*\/\s*/).map(x=>x.trim()).filter(x=>x.length>1);const rn=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+ const t0=shuffle([...new Set(src.flatMap(b=>cut(b.v)))]);const title=(t0.find(x=>x.length<=16)||WK[kind]).replace(/[.。]$/,'');const all=kind==='poem'?t0.filter(x=>x.replace(/[.。]$/,'')!==title):t0;
+ if(kind==='poem'){const n=Math.min(all.length,rn(3,26)),L=all.slice(0,n).map(x=>x.replace(/[.。]$/,''));let out=[],k=0;while(L.length){const m=rn(2,5);out.push(L.splice(0,m).join('\n'));k++}return{title,body:out.join('\n\n')}}
+ const seen=new Set(),by=src.filter(b=>!seen.has(b.v)&&seen.add(b.v)).sort((a,b)=>String(a.d).localeCompare(String(b.d)));
+ if(kind==='essay'){const ps=[];let cur=[];shuffle(by).slice(0,rn(2,Math.max(2,by.length))).sort((a,b)=>String(a.d).localeCompare(String(b.d))).forEach(b=>{cur.push(...cut(b.v));if(cur.length>=rn(3,5)){ps.push(cur.join(' '));cur=[]}});if(cur.length)ps.push(cur.join(' '));return{title,body:ps.join('\n\n')}}
+ const sc=shuffle(by).slice(0,rn(2,Math.max(2,Math.min(by.length,7)))).sort((a,b)=>String(a.d).localeCompare(String(b.d))).map(b=>{const m=String(b.d).match(/\d{4}-?(\d{2})-?(\d{2})/);const h=[m?`${+m[1]}월 ${+m[2]}일`:'',b.w].filter(Boolean).join(', ');return (h?h+'.\n':'')+cut(b.v).join(' ')});return{title,body:sc.join('\n\n*\n\n')}}
+$('#wmake').onclick=async()=>{if(!sample){const j=weave(wk);if(!j){$('#wnote').textContent='작업에 남긴 기록이 있어야 엮을 수 있습니다.';return}
+  const w={kind:wk,title:clean(j.title),body:j.body,from:['기록'],at:Date.now(),date:key(now),kit:K.id};WRITES.unshift(w);if(db)db.collection('writings').add(w).catch(()=>{});renderWrites();showWrite(w);$('#wnote').textContent=`남긴 말로만 엮음 · ${w.body.length}자`;return}
  const bits=shuffle([...posts.map(p=>({t:'사진',v:[p.when,p.cat,p.title,(p.memo||''),String(p.caption||'').split('\n')[0]].filter(Boolean).join(' / ')})),...(VOICE||[]).map(v=>({t:'말',v:v.said})),...notes.map(n=>({t:'메모',v:n})),...FEED.filter(f=>f.word).map(f=>({t:'판정',v:f.verdict+' — '+f.word}))]).filter(b=>b.v);
  const n=Math.max(2,Math.min(bits.length,2+Math.floor(Math.random()*6))),use=bits.slice(0,n);
  const len={essay:[1500,4000],novel:[3000,7000],poem:[3,26]}[wk],L=len[0]+Math.floor(Math.random()*(len[1]-len[0]));
