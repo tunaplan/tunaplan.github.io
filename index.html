@@ -1056,7 +1056,7 @@ $('#wtable').onclick=e=>{const n=e.target.closest('[data-next]');if(n){const [t,
 $('#wrand').onclick=()=>{const L=[...document.querySelectorAll('#wtable [data-w]')].map(b=>({id:b.dataset.w}));if(L.length)showCard(L[Math.floor(Math.random()*L.length)].id)};
 $('#card').addEventListener('change',async e=>{const i=e.target.closest('input[data-r]');if(!i||!db)return;const x=allWorks().find(w=>w.id===cardId);if(!x)return;
  const r={...((x.p||x.w).reach||{})};r[i.dataset.r]=i.value.replace(/[^\d]/g,'');try{await db.doc((x.p?'posts/':'works/')+(x.p||x.w).id).update({reach:r});msg('적었습니다.')}catch(e){msg('앗! 못 적었어요.')}});
-$('#card').onclick=e=>{if(e.target.closest('#cclose')){$('#card').hidden=true;return}if(e.target.closest('#copen')){const x=allWorks().find(w=>w.id===cardId);if(!x||!x.p)return;
+$('#card').onclick=e=>{if(e.target.closest('#cclose')){if(history.state&&history.state.card){try{history.back();return}catch(_){}}closeCard();return}if(e.target.closest('#copen')){const x=allWorks().find(w=>w.id===cardId);if(!x||!x.p)return;
  const k=kits.find(k=>k.id===(x.p.kit||'me'));if(k&&k!==K){K=k;applyKit()}go('desk');board();setTimeout(()=>{const el=document.querySelector(`#shelf [data-id="${CSS.escape(x.p.id)}"]`);if(el)el.click()},60)}};
 const VIEWS=['desk','relay','play','write','works','about'];
 function relayOpen(){const f=$('#relayf'),loc=/github\.io$|^localhost$|^127\./.test(location.hostname);if(!loc){window.open('https://tunaplan.github.io/relay/','_blank','noopener');return false}
@@ -1070,7 +1070,15 @@ function go(v,how){if(!VIEWS.includes(v))v='desk';if(v==='relay'&&!relayOpen())r
  try{if(how!=='pop'){const st={v,n:(history.state&&history.state.n||0)+(how==='init'?0:1)};how==='init'?history.replaceState(st,'','#'+v):history.pushState(st,'','#'+v)}}catch(_){}
  if(v==='relay')setTimeout(fitRelay,0);pagerState()}
 let maxN=0;function pagerState(){const n=(history.state&&history.state.n)||0;maxN=Math.max(maxN,n);$('#pgb').disabled=n<=0;$('#pgf').disabled=n>=maxN}
-addEventListener('popstate',e=>{const v=(e.state&&e.state.v)||location.hash.slice(1)||'desk';go(v,'pop')});
+let gridY=0;const showCard0=showCard;
+showCard=function(id,how){if(how!=='pop'&&!(history.state&&history.state.card))gridY=scrollY;showCard0(id);if($('#card').hidden)return;
+ if(how!=='pop'){try{const n=(history.state&&history.state.n||0)+1,st={v:'works',card:id,n};(history.state&&history.state.card)?history.replaceState(st,'','#works'):history.pushState(st,'','#works')}catch(_){}pagerState()}};
+try{history.scrollRestoration='manual'}catch(_){}
+function closeCard(){$('#card').hidden=true;cardId=null;const y=gridY;requestAnimationFrame(()=>scrollTo(0,y));setTimeout(()=>scrollTo(0,y),60)}
+addEventListener('popstate',e=>{const st=e.state||{},v=st.v||location.hash.slice(1)||'desk';
+ if(st.card){if(document.body.dataset.view!=='works')go('works','pop');showCard(st.card,'pop');pagerState();return}
+ if(!$('#card').hidden&&v==='works'&&document.body.dataset.view==='works'){closeCard();pagerState();return}
+ $('#card').hidden=true;go(v,'pop')});
 $('#pgb').onclick=()=>{try{history.back()}catch(_){}};$('#pgf').onclick=()=>{try{history.forward()}catch(_){}};$('#pgh').onclick=()=>go('desk');
 $('#nav').onclick=e=>{const b=e.target.closest('[data-v]');if(b)go(b.dataset.v)};
 setTimeout(()=>{const h=location.hash.slice(1);go(VIEWS.includes(h)?h:'desk','init')},0);
