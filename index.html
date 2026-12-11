@@ -476,6 +476,7 @@ body.picking .pager{display:none!important}
 .pform input{border:0;border-bottom:1px solid var(--gray);background:none;font:15px "IBM Plex Sans KR",sans-serif;padding:8px 0;min-height:40px;width:100%;box-sizing:border-box}
 .pform .prow{display:flex;gap:12px;flex-wrap:wrap}.pform label{flex:1;min-width:110px;font:500 11px "IBM Plex Sans KR",sans-serif;color:var(--gray);letter-spacing:.1em}
 .wtools #wprog{color:var(--deep)!important}
+#usnd[aria-pressed=true]{background:var(--ink)!important;color:#fff!important}
 .cdel{color:var(--sub)!important}.cdel.arm{color:#B5473A!important}
 </style>
 
@@ -672,7 +673,7 @@ header{padding-top:30px;padding-bottom:6px}
  <section id="playv" class="play" hidden>
   <div class="dice" id="dice"><b data-a="tone">결</b><b data-a="form">형식</b><b data-a="mat">재료</b></div>
   <div class="uwrap" id="uwrap" hidden><canvas id="ucv" width="1080" height="1350" aria-label="우연"></canvas><p class="ucap" id="ucap"></p></div>
-  <p class="acts"><button id="throw" class="bt"><span class="t">던지기</span></button><button id="usave" class="bt" hidden><span class="t">저장</span></button><button id="ushare" class="bt" hidden><span class="t">공유</span></button><button id="ukeep" class="bt" hidden><span class="t">보관에</span></button><span id="ubusy" class="lab" hidden></span></p>
+  <p class="acts"><button id="throw" class="bt"><span class="t">던지기</span></button><button id="usave" class="bt" hidden><span class="t">저장</span></button><button id="ushare" class="bt" hidden><span class="t">공유</span></button><button id="usnd" class="bt" hidden aria-pressed="false"><span class="t">소리</span></button><button id="ukeep" class="bt" hidden><span class="t">보관에</span></button><span id="ubusy" class="lab" hidden></span></p>
   <p class="pnote" id="pnote"></p>
  </section>
  <section id="aboutv" class="about" hidden>
@@ -1518,10 +1519,11 @@ function uFrame(p){const cv=$('#ucv'),x=cv.getContext('2d'),W=1080,H=1350,S=1080
 const SNDID=/github\.io$|^localhost$|^127\./.test(location.hostname)?{tree:'pub-snd-tree-v',breath:'pub-snd-breath-v',strange:'pub-snd-strange-v',mass:'pub-snd-mass-v',type:'pub-snd-type-v',paper:'pub-snd-paper-v',shutter:'pub-snd-shutter-v'}:{tree:'c169d5ba6a55f30d8b80367d319efb1d',breath:'0df3693ddd94c598286345abfa863ce2',strange:'20ab6fc988af1ad8e59d934fbf40e2b9',mass:'9c0152c8722753d121729bd43b671bb6',type:'369760f5e92542478b89c416d4891d8a',paper:'80551bec72813b70857c9aca2d70fd7c',shutter:'3816d5ea19919dea960807185f0d10cc'};
 const MUS={tree:'Tree Cover – Ben McElroy',breath:'A Deep Breath Always Helps – Anthem Falls',strange:'Strange Things – Luminbird',mass:'Massachusetts – Northwestern'};
 const uMusicKey=t=>/슬픔|아픔|허무/.test(t)?'strange':/웃음|기발|비틀기|블랙유머/.test(t)?'mass':/낯섦|영화|시의성|비판/.test(t)?'breath':'tree';
+let uSound=false;try{uSound=localStorage.getItem('tuna-snd')==='1'}catch(_){}
 const SBUF={};async function uBuf(ac,k){if(SBUF[k])return SBUF[k];const r=await fetch('/_blob/'+SNDID[k]);if(!r.ok)throw 0;return SBUF[k]=await ac.decodeAudioData(await r.arrayBuffer())}
 async function uRec(dur){const cv=$('#ucv');if(!window.MediaRecorder||!cv.captureStream){await new Promise(r=>{const t0=performance.now();const f=n=>{const t=(n-t0)/1000/dur;uFrame(Math.min(t,1));t<1?requestAnimationFrame(f):r()};requestAnimationFrame(f)});return null}
- let ac=null,dest=null,plan=[];U.music=uMusicKey(U.tone);
- try{ac=new (window.AudioContext||window.webkitAudioContext)();await ac.resume();dest=ac.createMediaStreamDestination();
+ let ac=null,dest=null,plan=[];U.music=uSound?uMusicKey(U.tone):'';
+ if(uSound)try{ac=new (window.AudioContext||window.webkitAudioContext)();await ac.resume();dest=ac.createMediaStreamDestination();
   const sfx=U.form==='원고지'?'type':['펜 선','설계도','반반'].includes(U.form)?'paper':U.form==='스톱모션'?'shutter':'';
   const [mb,sb]=await Promise.all([uBuf(ac,U.music),sfx?uBuf(ac,sfx).catch(()=>null):null]);
   plan=[[mb,0,sfx?.75:.95]];if(sb){if(sfx==='shutter'){for(let i=0;i<18;i++)plan.push([sb,i*dur/18,.7])}else if(sfx==='type'){plan.push([sb,dur*.08,.55])}else plan.push([sb,0,.5])}}catch(_){ac=null}
@@ -1529,7 +1531,8 @@ async function uRec(dur){const cv=$('#ucv');if(!window.MediaRecorder||!cv.captur
  const vs=cv.captureStream(30),st=ac?new MediaStream([...vs.getVideoTracks(),...dest.stream.getAudioTracks()]):vs,rec=new MediaRecorder(st,type?{mimeType:type,videoBitsPerSecond:7e6}:{}),ch=[];rec.ondataavailable=e=>e.data.size&&ch.push(e.data);rec.start(250);
  if(ac){const t0=ac.currentTime+.02;for(const [b,at,g] of plan){const s=ac.createBufferSource(),gn=ac.createGain();gn.gain.value=g;s.buffer=b;s.connect(gn);gn.connect(dest);gn.connect(ac.destination);s.start(t0+at,0,Math.max(.05,dur-at+.2))}}
  await new Promise(r=>{const t0=performance.now();const f=n=>{const t=(n-t0)/1000/dur;uFrame(Math.min(t,1));t<1?requestAnimationFrame(f):setTimeout(r,300)};requestAnimationFrame(f)});rec.stop();await new Promise(r=>rec.onstop=r);if(ac)ac.close().catch(()=>{});return new Blob(ch,{type:(type||'video/webm').split(';')[0]})}
-function uButtons(on){['usave','ushare','ukeep'].forEach(id=>{$('#'+id).hidden=!on});$('#ubusy').hidden=on}
+function uButtons(on){['usave','ushare','ukeep'].forEach(id=>{$('#'+id).hidden=!on});$('#usnd').hidden=!(on&&U&&U.vid);$('#usnd').setAttribute('aria-pressed',uSound);$('#ubusy').hidden=on}
+$('#usnd').onclick=async()=>{if(!U||!U.vid)return;uSound=!uSound;try{localStorage.setItem('tuna-snd',uSound?'1':'0')}catch(_){}uButtons(false);$('#ubusy').textContent=uSound?'소리 넣는 중':'소리 빼는 중';U.blob=await uRec(6);uFrame(1);uButtons(true)};
 $('#throw').onclick=async()=>{const pool=uPool();if(!pool.length){$('#pnote').textContent='보관에 사진이 하나는 있어야 우연이 생깁니다.';return}
  let LK;const my=++uJob,b=[...document.querySelectorAll('#dice b')];LK=uLiked();const _x=0,tone=wpick(TONES,LK.tone),form=wpick(FORMS,LK.form);const a=pick(pool),bb=pool.length>1?pick(pool.filter(y=>y.id!==a.id)):null;const items=['공식','엽서'].includes(form)&&bb?[a,bb]:[a];
  const fin=[tone,form,items.map(i=>i.title||'무제').join(' + ').slice(0,14)],pools=[TONES,FORMS,pool.map(i=>i.title||'무제')];uButtons(false);$('#ubusy').textContent='굴리는 중';$('#uwrap').hidden=true;
