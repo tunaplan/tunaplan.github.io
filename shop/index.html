@@ -102,6 +102,9 @@ b.vo{color:var(--deep)}b.vx{color:var(--red)}b.vm{color:var(--sub)}
 /* 꽉 찬 장면(view.js) */
 body.full .stage{display:block;overflow:hidden;justify-content:flex-start}
 body.full #cv{width:auto;height:100%;max-width:none;transform-origin:0 0;will-change:transform}
+/* 연습게임(practice.js) */
+body.prac main.in,body.prac #sType,body.prac #sMic,body.prac #skip,body.prac #chips button.g{display:none!important}
+.prpick{display:grid;gap:6px}.prpick .opt{display:flex;align-items:center;gap:8px;font-size:17px}.pdot{display:inline-block;width:10px;height:10px;border-radius:50%}
 /*}PLUSCSS*/
 </style>
 <script>(function(){const r=document.documentElement.style;try{const p=parent!==window&&getComputedStyle(parent.document.documentElement);const d=p&&p.getPropertyValue('--deep').trim(),y=p&&p.getPropertyValue('--sig').trim();if(d){r.setProperty('--deep',d);if(y)r.setProperty('--sig',y);return}}catch(e){}try{const t=new Date(),k=t.getFullYear()*400+t.getMonth()*31+t.getDate();r.setProperty('--deep',['#0B3A8C','#0A2F72','#103F96','#0C3580','#0E3A82'][k%5]);r.setProperty('--sig',['#F5C518','#F2B90F','#F7CF3A','#F0C21E'][(k*7)%4])}catch(e){}})();</script>
@@ -2334,7 +2337,210 @@ function viewDown(e){const r0=cv.getBoundingClientRect(),k=r0.width/W,x0=e.clien
 /* 아래로 내려가면 작게, 장면을 누르면 다시 크게 */
 addEventListener('scroll',()=>{if(vFull()&&scrollY>12)VPREF=0},{passive:true});
 $('.in').addEventListener('focusin',()=>{VPREF=0});
-cv.addEventListener('pointerdown',()=>{if(!vFull()&&!ov&&scrollY<200){VPREF=1;scrollTo(0,0)}},true);
+cv.addEventListener('pointerdown',()=>{if(typeof PR!=='undefined'&&PR&&PR.mode==='both')return;if(!vFull()&&!ov&&scrollY<200){VPREF=1;scrollTo(0,0)}},true);
+
+/* ================= 연습게임 (묶음 9, 12/12) =================
+   원본 game/practice.js. 본게임 첫 장면을 짧게 자른 한 판 — 개점 전날, 3~5분.
+   같은 가게 · 같은 캐릭터 · 같은 조작. 기록은 본게임에 넘기지 않는다(「끝냈다」만 이 기기에).
+   서버 · 로그인 · AI 없이 돈다. 법 조항 · 금액 · 전 직장 · 가게 이름 없음. 주소 #practice.
+   배우는 것 셋: 걷기 · 들기 · 놓기 / 진열하고 판정 받기 / 손님 한 명 응대. 탭 · 돈 · 장부 없음. */
+var PR=null;const PRK='tuna-practice';
+const prDone=()=>{try{return localStorage.getItem(PRK)==='1'}catch(e){return false}};
+const prHasSave=()=>{try{return !!localStorage.getItem('tuna-seorim6')}catch(e){return false}};
+const PRB=ITEMS.filter(i=>i.sp==='trend').slice(0,3).map(i=>i.id),PRS=ITEMS.filter(i=>i.sp==='lit').slice(0,3).map(i=>i.id);
+/* 현장음 — 토마토는 높게, 초록은 낮게 */
+function pSnd(k,who){if(!soundOn)return;try{if(!AC)AC=new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();const t=AC.currentTime,pf=who==='tree'?.72:1.18;
+ const noise=(dur,f,q,vol)=>{const n=Math.floor(AC.sampleRate*dur),b=AC.createBuffer(1,n,AC.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=Math.random()*2-1;const s=AC.createBufferSource(),fl=AC.createBiquadFilter(),g=AC.createGain();fl.type='bandpass';fl.frequency.value=f;fl.Q.value=q;s.buffer=b;g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.0001,t+dur);s.connect(fl);fl.connect(g);g.connect(AC.destination);s.start(t)};
+ const tone=(f,dur,vol,type)=>{const o=AC.createOscillator(),g=AC.createGain();o.type=type||'sine';o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f*.6,t+dur);g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+dur)};
+ if(k==='step')noise(.07,900*pf,1.2,.05);else if(k==='book'){tone(140*pf,.18,.12);noise(.08,1800*pf,.8,.04)}else if(k==='pick')noise(.12,2600*pf,2,.03);
+ else if(k==='steam'){noise(1.4,3200,.6,.05);tone(520*pf,.25,.02,'triangle')}else if(k==='door')snd('door');else if(k==='off'){tone(90,.6,.08,'square');noise(.05,4000,1,.05)}else if(k==='paper')noise(.25,5200,1.5,.03)}catch(e){}}
+/* 시작 · 고르기 */
+function prChoose(){PR=null;document.body.classList.add('prac');paper(`<p class="halt" style="margin:0 0 10px">연습게임</p>
+ <div class="prpick"><button class="opt" data-x="prm" data-m="tomato"><i class="pdot" style="background:#e0483a"></i>토마토</button><button class="opt" data-x="prm" data-m="tree"><i class="pdot" style="background:#3f8a3a"></i>초록</button><button class="opt" data-x="prm" data-m="both"><i class="pdot" style="background:#e0483a"></i><i class="pdot" style="background:#3f8a3a"></i>둘이 · 한 기기</button></div>
+ <button class="b txt" data-x="prskip" style="margin-top:8px">건너뛰기</button>`,'talk')}
+function prStart(mode){ov=null;OV.classList.remove('show');OV.innerHTML='';chipsOff();
+ const saved=PR?PR.saved:S;PR={mode,step:'walk',saved,flat:[],shelf:[],fails:0,idle:0,hold:0,t0:performance.now(),dark:0,steam:0,judge:0,ans:null,press:0,auto:0,line:performance.now()+4200};
+ S=fresh();S.area='mw';S.phase='practice';S.eq={case:3,flat:1,machine:1,grinder:1,mug:6,sink:1,table:2,pos:1,light:1,toaster:1};S.disp={trend:'flat',lit:'spine',study:'spine'};S.eqDone=1;S.boxes=[{sup:'',lines:[]}];S.papers=[];S.cups=50;S.bean=1;
+ PRS.forEach(id=>st(id).n=2);cust=[];fx=[];run=null;TR.queue=[];TO.x=TO.tx=340;TO.carry=null;TO.goal=null;TR.x=TR.tx=830;
+ document.body.classList.add('prac');if(mode==='both')VPREF=0;else VPREF=1;act();render()}
+function prEnd(go){const saved=PR?PR.saved:S;PR=null;document.body.classList.remove('prac');ov=null;OV.classList.remove('show');OV.innerHTML='';chipsOff();
+ try{localStorage.setItem(PRK,'1')}catch(e){}S=saved||fresh();cust=[];run=null;TO.carry=null;TO.goal=null;VPREF=1;if(location.hash==='#practice')history.replaceState(null,'',location.pathname+location.search);start()}
+/* 누가 움직이나 */
+const prWho=X=>PR.mode==='both'?(X<W/2?'tomato':'tree'):PR.mode;
+function prSay(who,t){say(who,t,3.2);PR.idle=0}
+/* 누르기 */
+{const tp=tap;tap=function(X,Y){if(!PR)return tp(X,Y);if(ov||PR.step==='end')return;PR.idle=0;const who=prWho(X);
+ if(who==='tree'){TR.tx=clamp(X,700,940);pSnd('step','tree');return}
+ if(PR.mode==='tree')return; /* 초록 혼자면 토마토는 저절로 */
+ const g=targetAt(X,Y);pSnd('step','tomato');
+ if(g&&g.t==='box'){TO.goal=g;TO.tx=g.x;if(!PR.hold&&!TO.carry&&PR.step!=='walk'&&PR.flat.length+PR.shelf.length<3)setTimeout(()=>{if(PR&&!PR.hold&&!TO.carry)prSay('tomato','상자는 꾹 눌러야 열려.')},700);return}
+ if(g&&g.t==='spot'&&g.sp!=='desk'){TO.goal=g;TO.tx=g.x;return}
+ TO.goal=null;TO.tx=clamp(X,30,710)}}
+/* 꾹 누르기 = 들기 */
+cv.addEventListener('pointerdown',e=>{if(!PR||ov)return;const r=cv.getBoundingClientRect(),X=(e.clientX-r.left)/r.width*W,Y=(e.clientY-r.top)/r.height*H;if(PR.mode==='tree'||(PR.mode==='both'&&X>=W/2))return;
+ if(!(S.boxes.length&&X<110&&Y>FLOOR-90&&Y<FLOOR+14))return;PR.hs=performance.now();PR.hx=X;
+ const tid=setTimeout(()=>{if(PR&&PR.hs){PR.hold=1;PR.hs=0;if(Math.abs(TO.x-80)<46)prPick();else{TO.goal={t:'box',x:80};TO.tx=80}}},380);
+ const up=()=>{clearTimeout(tid);if(PR)PR.hs=0;removeEventListener('pointerup',up)};addEventListener('pointerup',up)},true);
+function prPick(){if(TO.carry||PR.flat.length+PR.shelf.length>=3&&PR.step!=='fix')return;PR.hold=0;const id=PRB[(PR.flat.length+PR.shelf.length)%3];TO.carry=id;pSnd('pick','tomato');if(PR.step==='walk')prNext('carry');
+ if(PR.flat.length+PR.shelf.length===0)prSay('tomato','하나 들었다. 어디 놓지?')}
+{const ar=arrive;arrive=function(g){if(!PR)return ar(g);PR.idle=0;
+ if(g.t==='box'){if(PR.step==='walk')prNext('carry');if(PR.hold)prPick();return}
+ if(g.t==='spot'){const flat=g.sp==='trend';
+  if(TO.carry){const id=TO.carry;TO.carry=null;pSnd('book','tomato');if(flat){PR.flat.push(id);st(id).n++}else{const sid=PRS[PR.shelf.length%3];PR.shelf.push(sid);st(sid).n++}
+   fx.push({x:TO.x,y:FLOOR-150,t:1,txt:flat?'평대':'서가'});if(PR.step==='fix'&&flat){prJudge();return}if(PR.flat.length+PR.shelf.length>=3)setTimeout(prJudge,700);return}
+  if(PR.step==='fix'&&!flat&&PR.shelf.length){const sid=PR.shelf.pop();st(sid).n--;TO.carry=PRB[0];pSnd('pick','tomato');prSay('tomato','이걸 평대로.');return}
+  prSay('tomato',PR.flat.length+PR.shelf.length<3?'먼저 상자에서 책을.':'다 놓았다.');return}}}
+/* 판정: 문 쪽에서 본 화면 */
+function prJudge(){PR.step='judge';PR.judge=performance.now();VPAN=60;VHOLD=performance.now()+2600;pSnd('paper');
+ setTimeout(()=>{if(!PR)return;const ok=PR.flat.length>=1;PR.jv=ok?'O':'X';PR.jt=performance.now();
+  if(ok){setTimeout(()=>prNext('cafe'),1700)}else{PR.fails++;PR.step='fix';setTimeout(()=>{if(PR)prSay('tomato','책등만 보이네. 서가 책 하나 평대로.')},1400)}},1500)}
+/* 카페 한 잔 */
+function prBar(){const v=visitor({tx:TR.x-20});v.x=TR.x-20;v.hide=1;v.v=0;return v}
+function prCafe(){const C=prBar();PR.bar=C;if(PR.mode==='tomato'){setTimeout(()=>{if(!PR)return;say('tree','잔은 머그로.',2.4);setTimeout(()=>{if(!PR)return;PR.steam=performance.now();pSnd('steam','tree');setTimeout(()=>{if(PR){say('tree','한 잔 나왔다.',2);prNext('guest')}},1700)},1200)},500);return}
+ chips(C,[{t:'자기 잔',fn:()=>prCup('cup')},{t:'머그',fn:()=>prCup('mug')}]);say('tree','잔은?',4)}
+function prCup(k){PR.cupK=k;chipsOff();setTimeout(()=>{if(!PR)return;chips(PR.bar,[{t:'내리기',fn:()=>{chipsOff();PR.steam=performance.now();pSnd('steam','tree');setTimeout(()=>{if(PR){say('tree',k==='cup'?'작은 잔에 한 잔.':'머그에 한 잔.',2);cust=cust.filter(c=>c!==PR.bar);prNext('guest')}},1700)}}])},250)}
+/* 첫 손님 */
+function prGuest(){pSnd('door');const v=visitor({tx:clamp(TO.x+60,140,620)});v.col='#BFD9F2';PR.v=v;
+ setTimeout(()=>{if(!PR||!cust.includes(v))return;custSay(v,'선물할 책 찾는데요. 뭐가 좋아요?',99);
+  const pickA=i=>{PR.press++;if(PR.mode==='both'&&PR.press<2){PR.ans=PR.ans==null?i:PR.ans;chips(v,opts);fx.push({x:v.x,y:FLOOR-170,t:1.2,txt:'한 명 더'});return}const a=PR.ans==null?i:PR.ans;PR.ans=a;chipsOff();
+   if(a===0){custSay(v,PR.flat.length>=1?'오, 표지 예쁘다. 이걸로 할게요.':'어느 거요…? 아, 이거요.',3)}else custSay(v,'저쪽 어디요…? (두리번)',3);
+   leaveV(v,2600);setTimeout(prFin,3200)};
+  const opts=[{t:'평대 앞 책이요. 같이 보실래요?',fn:()=>pickA(0)},{t:'저쪽 서가에 있어요.',fn:()=>pickA(1)}];chips(v,opts)},1800)}
+/* 끝: 불 끄기 → 한 줄 평 */
+function prFin(){if(!PR)return;PR.step='end';PR.dark=performance.now();pSnd('off');
+ setTimeout(()=>{if(!PR)return;const line=PR.fails?'처음엔 책등만 보였어요. 평대로 옮기니 문에서 표지가 보여요.':PR.ans===1?'평대는 문에서 보이는데, 손님은 서가에서 헤맸어요.':'평대 표지가 문에서 바로 보여요. 첫 손님이 멈췄어요.';
+  paper(`<p class="halt">내일 엽니다.</p><p class="fact">${line}</p><details class="src"><summary>근거</summary><p>표지가 보이게 놓은 책(면진열 · 평대)은 지나가다 멈춰 보는 책, 꽂아 둔 책(책등)은 찾으러 온 사람이 보는 책.</p><p class="note">자료 「진열」 — 참부장 현장 원칙</p></details>
+  <button class="big" data-x="prgo1">본게임 시작</button><button class="b txt" data-x="prmore" style="margin-top:6px">한 판 더</button>`,'talk')},1500)}
+function prNext(s){if(!PR||PR.step===s)return;PR.step=s;PR.idle=0;if(s==='cafe')prCafe();if(s==='guest')setTimeout(prGuest,600)}
+/* 5초 멈추면 한 줄 · 초록 혼자일 때 토마토가 제 몫을 */
+setInterval(()=>{if(!PR||ov||PR.step==='end')return;PR.idle++;
+ if(PR.mode==='tree'&&['walk','carry','judge','fix'].includes(PR.step)&&PR.step!=='judge'){PR.auto++;if(PR.auto%2===0){const n=PR.flat.length+PR.shelf.length;if(PR.step==='fix'){arrive({t:'spot',sp:'lit'});setTimeout(()=>PR&&arrive({t:'spot',sp:'trend'}),900)}
+   else if(n<3){if(!TO.carry){TO.tx=80;setTimeout(()=>{if(PR&&!TO.carry){PR.hold=1;prPick();if(PR.step==='walk')PR.step='carry'}},900)}else{const sp=n===1?'lit':'trend';TO.tx=SPOT[sp].x;setTimeout(()=>PR&&arrive({t:'spot',sp}),900)}}}}
+ if(PR.idle<5)return;PR.idle=-8;const s=PR.step,m=PR.mode;
+ if(m!=='tree'&&s==='walk')prSay('tomato','상자 앞까지 가 보자.');else if(m!=='tree'&&s==='carry')prSay('tomato',TO.carry?'평대를 눌러서 놓자.':'상자를 꾹 누르면 책이 나와.');
+ else if(s==='fix')prSay('tomato','서가를 눌러 하나 빼고, 평대에.');else if(m==='tree'&&s==='walk')prSay('tree','카페 쪽을 눌러 봐.');else if(s==='cafe'&&m!=='tomato')prSay('tree','잔부터 고르자.')},1000);
+{const sv=save;save=function(){if(PR)return;sv()}}
+{const hd=hud;hud=function(t,X,a,Y){if(PR)return;hd(t,X,a,Y)}}
+{const ac=act;act=function(){ac();const b=$('#act');if(!b)return;if(PR||document.body.classList.contains('prac')){b.textContent='건너뛰기';b.className='';b.disabled=false;b.onclick=()=>prEnd();const k=$('#skip');if(k)k.hidden=true}else if(b.className!=='y')b.className='y'}}
+{const st0=start;start=function(){if(!PR&&!GM&&!CO&&location.hash!=='#fast'&&(location.hash==='#practice'||(!prHasSave()&&!prDone())))return prChoose();st0();
+ if(!S.area&&!PR)setTimeout(()=>{const p=OV.querySelector('.paper');if(p&&!p.querySelector('[data-x="prgo"]'))p.insertAdjacentHTML('beforeend','<button class="b txt" data-x="prgo" style="margin-top:10px">연습게임</button>')},0)}}
+OV.addEventListener('click',e=>{const b=e.target.closest('[data-x]');if(!b)return;const k=b.dataset.x;
+ if(k==='prm'){prStart(b.dataset.m)}else if(k==='prskip'||k==='prgo1'){prEnd()}else if(k==='prmore'){const m=PR.mode;PR.saved=PR.saved;prStart(m)}else if(k==='prgo'){ov=null;OV.classList.remove('show');OV.innerHTML='';prChoose()}});
+/* 그리기: 첫 한 줄 · 나 표시 · 문에서 본 화면 · 스팀 · 불 끄기 */
+{const sc=scene;scene=function(){sc();if(!PR)return;const now=performance.now();x.save();
+ if(now<PR.line){x.globalAlpha=Math.min(1,(PR.line-now)/600);x.fillStyle=PAL.ink;x.font='24px "Gowun Batang", serif';x.textAlign='center';x.fillText('내일 엽니다.',(VIEW.x0+VIEW.x1)/2,62);x.globalAlpha=1}
+ const me=[];if(PR.mode!=='tree')me.push([TO,'#e0483a']);if(PR.mode!=='tomato')me.push([TR,'#3f8a3a']);
+ me.forEach(([c,col])=>{x.fillStyle=col;x.beginPath();x.arc(c.x-12,FLOOR+18,4,0,7);x.fill();x.fillStyle=PAL.ink;x.font='600 12px "IBM Plex Sans KR", sans-serif';x.textAlign='left';x.fillText('나',c.x-5,FLOOR+22)});
+ if(PR.mode==='both'){x.strokeStyle='rgba(22,23,22,.12)';x.setLineDash([4,6]);x.beginPath();x.moveTo(W/2,80);x.lineTo(W/2,H);x.stroke();x.setLineDash([])}
+ if(PR.hs){const p=Math.min(1,(now-PR.hs)/380);x.strokeStyle=PAL.deep;x.lineWidth=3;x.beginPath();x.arc(60,FLOOR-24,20,-Math.PI/2,-Math.PI/2+p*Math.PI*2);x.stroke()}
+ if(PR.step==='judge'||(PR.jt&&now-PR.jt<1600)){const k=Math.min(1,(now-PR.judge)/400);x.fillStyle=`rgba(10,14,30,${.55*k})`;x.beginPath();x.rect(0,0,W,H);x.moveTo(140,330);x.lineTo(140,FLOOR+10);x.lineTo(300,FLOOR+10);x.lineTo(300,330);x.closePath();x.fill('evenodd');
+  x.strokeStyle=PAL.bg;x.lineWidth=2;x.globalAlpha=k;x.beginPath();x.moveTo(14,FLOOR-60);x.lineTo(140,330);x.moveTo(14,FLOOR-60);x.lineTo(140,FLOOR+10);x.stroke();x.fillStyle=PAL.bg;x.beginPath();x.ellipse(14,FLOOR-60,9,6,0,0,7);x.fill();x.fillStyle=PAL.ink;x.beginPath();x.arc(16,FLOOR-60,3,0,7);x.fill();
+  if(PR.jt){x.font='32px "Gowun Batang", serif';x.textAlign='center';x.fillStyle=PR.jv==='O'?PAL.bg:PAL.red;x.fillText(PR.jv==='O'?'보여요.':'책등만 보여요.',clamp((VIEW.x0+VIEW.x1)/2,120,W-120),250)}x.globalAlpha=1}
+ if(PR.steam&&now-PR.steam<1700){const t=(now-PR.steam)/1700;x.strokeStyle='rgba(150,160,170,.6)';x.lineWidth=3;for(let i=0;i<4;i++){const y0=300-t*60-i*14;x.beginPath();x.moveTo(862+i*6,y0+20);x.quadraticCurveTo(856+i*6+Math.sin(now/120+i)*6,y0+8,864+i*6,y0-6);x.stroke()}}
+ if(PR.dark){const k=Math.min(1,(now-PR.dark)/1200);x.fillStyle=`rgba(10,14,30,${.72*k})`;x.fillRect(0,0,W,H)}
+ x.restore()}}
+if(location.hash==='#fast')setTimeout(()=>{if(window.__T)Object.assign(window.__T,{prChoose,prStart,prEnd,get PR(){return PR}})},70);
+window.__PRS=()=>PR&&{step:PR.step,flat:PR.flat.length,shelf:PR.shelf.length,carry:TO.carry,x:Math.round(TO.x),jv:PR.jv||null,mode:PR.mode};
+window.__PRT=(X,Y)=>tap(X,Y);
+
+/* ================= 손님 머리 · 표정 · 장면 속 상황 (12/12) =================
+   원본 game/scenes.js (people.js 뒤). 토마토 · 초록은 그대로.
+   - 머리 8가지, 표정(웃음 · 그냥 · 찡그림 · 잠), 어르신은 흰머리 · 지팡이.
+   - 상황은 손님이 장면 안에서 「한다」: 신문 스크랩 내밀기 · 책 접어 보기 · 읽다가 졸기 · 문화누리카드 · 거래처 · 구청 · 파본.
+     누를 사람 위에 파란 고리(감각 있게, 글 없이) → 누르면 고르기 칩 → O/△/X + 쉽게 · 법 · 사례 · 실전.
+   근거 없는 상황은 넣지 않는다. 참부장 현장 지식은 「현장」으로 적는다. */
+const HAIRS=['short','long','pony','bun','curly','bob','buzz','side'];
+function hairStyle(c){const f=c.fit;if(f.hs)return f.hs;f.hs=c.old?(sr(c.id*5)<.5?'buzz':'side'):HAIRS[Math.floor(sr(c.id*17+3)*HAIRS.length)];return f.hs}
+function moodOf(c){if(c.sleep)return 'zz';if(c.state==='out'&&c.happy)return 'up';if(c.state==='done')return 'up';if(c.patMax>1&&c.pat<c.patMax*.35&&c.pat>0)return 'down';if(c.sayT>0&&c.mood)return c.mood;return 'mid'}
+{const pd=person;person=function(c){if(c.hide)return;if(c.old){c.hair='#cfcfcf'}pd(c);faceDraw(c)}}
+function faceDraw(c){if(!c.fit)return;const now=performance.now()/1000,mv=Math.abs(c.tx-c.x)>2,s=Math.sin(c.ph),sit=c.state==='sit2',b=mv?Math.abs(s)*3:Math.sin(now*1.3+c.id)*.8,by=sit?c.y-24:c.y,dir=c.dir||1,
+ back=c.state==='look'&&!mv&&((now*.45+c.id*.7)%4)<2.3,hx=c.x,hy=by-84-b,hs=hairStyle(c);x.save();x.fillStyle=c.hair;x.strokeStyle=c.hair;x.lineCap='round';
+ if(hs==='long'){x.fillRect(hx-14,hy-6,5,22);x.fillRect(hx+9,hy-6,5,22)}else if(hs==='bob'){x.fillRect(hx-14,hy-6,5,13);x.fillRect(hx+9,hy-6,5,13)}
+ else if(hs==='pony'){x.beginPath();x.arc(hx-dir*14,hy-6,5,0,7);x.fill();x.lineWidth=4;x.beginPath();x.moveTo(hx-dir*16,hy-4);x.quadraticCurveTo(hx-dir*22,hy+6,hx-dir*18,hy+14);x.stroke()}
+ else if(hs==='bun'){x.beginPath();x.arc(hx-dir*2,hy-17,6,0,7);x.fill()}else if(hs==='curly'){for(let i=0;i<6;i++){x.beginPath();x.arc(hx-12+i*4.8,hy-12-Math.sin(i*1.3)*3,5,0,7);x.fill()}}
+ else if(hs==='side'&&!back){x.beginPath();x.moveTo(hx-12,hy-8);x.quadraticCurveTo(hx+dir*2,hy-14,hx+dir*13,hy-3);x.lineTo(hx+dir*12,hy-8);x.fill()}
+ if(!back){const m=moodOf(c),mx=hx+dir*3,my=hy+7;x.strokeStyle='#161716';x.lineWidth=1.4;x.beginPath();
+  if(m==='up')x.arc(mx,my-2,3.4,.2*Math.PI,.8*Math.PI);else if(m==='down')x.arc(mx,my+3,3.2,1.2*Math.PI,1.8*Math.PI);else if(m==='o'){x.arc(mx,my,1.8,0,7)}else if(m!=='zz'){x.moveTo(mx-2.5,my);x.lineTo(mx+2.5,my)}x.stroke();
+  if(m==='down'){x.beginPath();x.moveTo(mx-7,hy-5);x.lineTo(mx-2,hy-3.5);x.moveTo(mx+7,hy-5);x.lineTo(mx+2,hy-3.5);x.stroke()}
+  if(m==='zz'){x.fillStyle=c.skin;x.fillRect(mx-8,hy-1,16,5);x.strokeStyle='#161716';x.beginPath();x.moveTo(mx-6,hy+2);x.lineTo(mx-2,hy+2);x.moveTo(mx+2,hy+2);x.lineTo(mx+6,hy+2);x.stroke();
+   x.fillStyle=PAL.sub;x.font='italic 12px "IBM Plex Sans KR", sans-serif';x.textAlign='left';const k=(now*.8)%1;x.globalAlpha=1-k;x.fillText('z',hx+10,hy-14-k*14);x.font='italic 9px "IBM Plex Sans KR", sans-serif';x.fillText('z',hx+18,hy-22-k*10);x.globalAlpha=1}}
+ if(c.old){x.strokeStyle='#6b4a2f';x.lineWidth=2.5;x.beginPath();x.moveTo(hx+dir*18,by-40-b);x.lineTo(hx+dir*20,c.y);x.stroke();if(!back){x.strokeStyle='#161716';x.lineWidth=1;x.beginPath();x.arc(mx0(hx,dir)-3,hy+1,3,0,7);x.moveTo(mx0(hx,dir)+7,hy+1);x.arc(mx0(hx,dir)+4,hy+1,3,0,7);x.stroke()}}
+ if(c.prop==='clip'){const px=hx+dir*(c.sit&&!c.sitDone&&!mv?26:15),py=by-60-b;x.strokeStyle=c.col;x.lineWidth=5;x.beginPath();x.moveTo(hx+dir*9,by-66-b);x.lineTo(px-dir*8,py+2);x.stroke();x.save();x.translate(px,py);x.rotate(dir*.12);x.fillStyle='#f4f1e8';x.fillRect(-11,-8,22,16);x.fillStyle='#9a978c';for(let i=0;i<4;i++)x.fillRect(-8,-5+i*3.6,i===0?12:16,1.4);x.fillStyle='#161716';x.fillRect(-8,-6,8,2);x.restore()}
+ if(c.prop==='fold'){const px=hx+dir*12,py=by-60-b;x.fillStyle=COV[c.id%6];x.save();x.translate(px,py);x.rotate(dir*.5);x.fillRect(-9,-6,10,13);x.rotate(-dir*1.0);x.fillRect(-1,-6,10,13);x.restore()}
+ if(c.sit&&!c.sitDone&&!mv){const k=(now*1.2)%1;x.strokeStyle=PAL.deep;x.lineWidth=2;
+  if(c.prop==='clip'){const px=hx+dir*26,py=by-60-b;x.globalAlpha=1-k;x.beginPath();x.arc(px,py,13+k*12,0,7);x.stroke()}
+  else{x.globalAlpha=(1-k)*.9;x.beginPath();x.ellipse(c.x,c.y+2,16+k*16,4+k*4,0,0,7);x.stroke()}
+  x.globalAlpha=1;x.fillStyle=PAL.deep;x.beginPath();x.ellipse(c.x,c.y+2,10,2.6,0,0,7);x.fill()}
+ x.restore()}
+const mx0=(hx,dir)=>hx+dir*3;
+/* ---------- 상황 ---------- */
+const SITX={
+ clip:{easy:'신문 광고를 보고 온 손님은 제목을 정확히 모르는 일이 많다. 스크랩이 곧 주문서. 받아서 보고 찾는다.',law:[],cases:[],real:[{t:'주말 신문 광고 미리 보기',how:'광고가 많은 금 · 토요일 신문 책 광고를 먼저 본다(현장). 그 주에 「신문에 난 책」을 찾는 손님이 온다.'}]},
+ fold:{easy:'새 책을 접어 보면 책이 상한다. 상한 책은 새 책으로 팔기 어렵다. 막기보다 「펴서 보는 견본」을 주면 둘 다 편하다.',law:[],cases:[],real:[{t:'견본 한 권',how:'잘 나가는 책은 한 권을 견본으로 펴 둔다. 상한 책은 서가에서 빼고, 반품 · 견본으로 쓸지 정한다(현장).'}]},
+ nuri:{easy:'문화누리카드는 6세 이상 기초생활수급자 · 차상위계층이 받는 문화비 카드. 2026년 1인 15만원(생애주기 1만원 추가). 가맹점에서 일반 카드처럼 긁는다. 12월 31일까지 쓰고 남으면 반납 — 그래서 12월에 몰린다.',
+  law:[],cases:[{t:'2026년 지원 1인 연 15만원 + 생애주기별 1만원 추가, 대상 약 270만 명',src:'머니투데이 2026.2.2',url:'https://www.mt.co.kr/entertainment/2026/02/02/2026020214362093086'}],
+  real:[{t:'가맹점인지 확인 · 신청',how:'문화누리카드 누리집 → 가맹점 찾기 · 가맹 신청',url:'https://www.mnuri.kr'}]},
+ vendor:{easy:'위탁(반품 되는) 신간도 많이 깔면 자리 · 반품 손이 든다. 평대 자리만큼 받고, 1~2개월 추이를 보고 늘리거나 뺀다.',law:[],cases:[],real:[{t:'평대 신간',how:'1~2개월 판매 추이를 보고 전량 반품하거나 1부만 서가로(현장).'}]},
+ officer:{easy:'커피를 팔려면 영업 시작 전에 위생교육을 받아야 한다. 점검 때 이수증을 보여 줄 수 있게 둔다.',
+  law:[{t:'식품위생법 제41조',plain:'식품접객영업을 하려는 사람은 미리 식품위생교육을 받아야 한다.',url:LAWURL('식품위생법/제41조')}],cases:[],real:[{t:'위생교육 받기',how:'한국휴게음식업중앙회 위생교육(신규 6시간)',url:'https://www.kcraedu.or.kr'}]},
+ damaged:{easy:'중간이 백지 · 거꾸로 제본된 책(파본)은 바로 새 책으로 바꿔 준다. 반품할 때 「파본」 사유를 꼭 적는다 — 안 적으면 같은 책이 다시 온다.',law:[],cases:[],real:[{t:'파본 반품',how:'반품 목록에 사유 「파본」 + 쪽수. 바꿔 준 책은 따로 둔다(현장).'}]}};
+const SITS=[
+ {id:'clip',w:1,old:1,prop:'clip',fit:'knit',open:'어제 신문에 난 이 책 있소?',stat:'serve',
+  opts:[{t:'보여 주세요. 찾아볼게요.',v:'O',why:'스크랩이 곧 주문서. 받아서 제목을 확인한다.'},{t:'제목을 말씀해 주세요.',v:'△',why:'제목을 모르셔서 들고 오신 것. 받아서 보면 된다.'},{t:'인터넷에서 찾아보세요.',v:'X',why:'걸어서 온 손님을 돌려보낸다.'}]},
+ {id:'fold',w:1,prop:'fold',open:null,stat:'cur',watch:'책을 접어 보고 있다',
+  opts:[{t:'펴서 보시게 견본 드릴게요.',v:'O',why:'막지 않고 바꿔 준다. 새 책은 지킨다.'},{t:'접지 말아 주세요.',v:'△',why:'맞는 말. 대신 볼 책을 주면 덜 민망하다.'},{t:'그냥 둔다',v:'X',why:'접힌 책은 새 책으로 팔기 어렵다.',cost:1}]},
+ {id:'nuri',w:1,month:12,open:'문화누리카드 돼요? 올해 안에 써야 해서요.',stat:'sale',
+  opts:[{t:'(가맹점이면) 일반 카드처럼 긁으면 돼요.',v:'O',why:'가맹점이면 그대로 결제. 아니면 오늘 신청해 둔다.',nuri:1},{t:'그런 카드는 안 받아요.',v:'X',why:'12월은 남은 돈을 쓰러 오는 달. 가맹이면 손님이 는다.'}]},
+ {id:'vendor',w:.7,fit:'office',prop:'clip',open:'신간 나왔는데 20부 깔아 드릴까요? 반품 돼요.',stat:'mgmt',
+  opts:[{t:'평대 자리만큼 5부만요.',v:'O',why:'자리만큼 받고 추이를 본다.'},{t:'20부 다 주세요.',v:'△',why:'반품은 되지만 자리 · 손이 든다.'}]},
+ {id:'officer',w:.5,fit:'office',open:'구청 위생과입니다. 위생교육 이수증 볼 수 있을까요?',stat:'mgmt',need:()=>eqN('machine')>0,
+  opts:[{t:'여기 있습니다.',v:'O',why:'영업 전에 받아 두고 바로 꺼낼 수 있게.',ok:()=>!!S.lic},{t:'다음에 보여 드릴게요.',v:'X',why:'커피를 팔려면 미리 받아야 한다.'}]},
+ {id:'damaged',w:.8,open:'이 책 중간이 백지예요.',stat:'serve',
+  opts:[{t:'바로 새 책으로 바꿔 드릴게요.',v:'O',why:'파본은 바로 교환. 반품 때 사유를 적는다.'},{t:'출판사에 문의하세요.',v:'X',why:'산 곳에서 바꿔 준다.'}]}];
+let SITON=null;
+function sitFire(id){if(ov||!run||S.phase!=='open'||SITON||chipC||(typeof caseOn!=='undefined'&&caseOn))return;S.sitSeen=S.sitSeen||{};const mo=dateOf(S.day).getMonth()+1;
+ const pool=SITS.filter(s=>(id?s.id===id:(!S.sitSeen[s.id]||S.day-S.sitSeen[s.id]>25))&&(!s.month||s.month===mo||id)&&(!s.need||s.need()));if(!pool.length)return;const s=id?pool[0]:wpick(pool,q=>q.w);S.sitSeen[s.id]=S.day;
+ const v=visitor({tx:s.id==='fold'?SPOT.lit.x+rnd(-20,20):clamp(TO.x+80,80,640)});v.sit=s;v.old=s.old?1:0;v.prop=s.prop||null;if(s.fit){v.fit={k:s.fit,shoe:s.old?'#6b4a2f':'#161716',mark:0,acc:.6}}if(s.old){v.v=60;v.skin='#e7b98f'}
+ SITON=v;
+ setTimeout(()=>{if(!cust.includes(v)||v.sitDone)return;if(s.open)custSay(v,s.open,6);else{v.mood='mid'}},Math.min(3000,Math.abs(v.tx-v.x)/v.v*1000+300));
+ setTimeout(()=>{if(!cust.includes(v)||v.sitDone)return;sitTimeout(v)},26000)}
+function sitTimeout(v){const s=v.sit;v.sitDone=1;SITON=null;if(s.id==='fold'){S.rep=clamp(S.rep-.5,0,100);fx.push({x:v.x,y:FLOOR-150,t:1.4,txt:'접힌 책 한 권'});caseLogPush({id:'sit-fold',t:'책 접는 손님 놓침',v:'X',ch:'tomato',stat:'cur'})}else custSay(v,pick(['바쁘신가 보네…','다음에 올게요.']),2.4);leaveV(v,1600)}
+function sitOpen(v){const s=v.sit;if(v.sitDone)return;if(!s.open)custSay(v,'(움찔) 아, 네?',2);v.mood='o';
+ chips(v,s.opts.map((o,i)=>({t:o.t,fn:()=>sitAnswer(v,i)})))}
+function sitAnswer(v,i){const s=v.sit,o=s.opts[i];let vv=o.v;if(o.ok&&!o.ok())vv='X';v.sitDone=1;SITON=null;const ch=MYCH();
+ if(o.nuri){if(S.nuri)vv='O';else{S.nuri=1;vv='△';custSay(v,'아, 아직이구나. 다음엔 되죠?',3)}}
+ if(vv==='O'){abUp(ch,s.stat,1);S.rep=clamp(S.rep+.8,0,100);v.mood='up';if(s.id!=='nuri'||S.nuri)v.happy=1}else if(vv==='X'){S.rep=clamp(S.rep-1,0,100);v.mood='down';if(o.cost)fx.push({x:v.x,y:FLOOR-150,t:1.4,txt:'접힌 책 한 권'})}else v.mood='mid';
+ caseLogPush({id:'sit-'+s.id,t:(s.open||s.watch||'').slice(0,18),v:vv,ch,stat:s.stat});say(ch,o.t,3.2);
+ VERD={v:vv,t:3.2,x:v.x,y:FLOOR-170,from:'reg',nm:''};if(s.id==='fold')v.prop=null;
+ setTimeout(()=>{chips(v,[{t:'쉽게 · 법 · 사례 · 실전',fn:()=>exPaper(SITX[s.id],{topic:s.id==='nuri'||s.id==='officer'?'law':'disp'})},{t:(vv==='O'?'맞아요. ':vv==='X'?'아니지~ ':'반만요. ')+o.why,fn:()=>{}}]);leaveV(v,s.id==='fold'?9000:5200)},900)}
+{const ar=arrive;arrive=function(g){if(g&&g.t==='cust'&&g.c&&g.c.sit&&!g.c.sitDone&&!(typeof PR!=='undefined'&&PR)){sitOpen(g.c);return}return ar(g)}}
+/* 영업 중 가끔: 상황 하나, 그리고 책 읽다 조는 손님(보기만, 판정 없음) */
+{const od=openDay;openDay=function(...a){const r=od.apply(this,a);const fast=location.hash==='#fast';setTimeout(()=>{if(Math.random()<.55)sitFire()},(fast?.3:.35+Math.random()*.3)*OPEN_SEC*1000);return r}}
+setInterval(()=>{if(!run||S.phase!=='open')return;const sitters=cust.filter(c=>c.state==='sit2'&&!c.sleep);if(sitters.length&&Math.random()<.04){const c=pick(sitters);c.sleep=1;setTimeout(()=>{c.sleep=0},9000)}},1000);
+if(location.hash==='#fast')setTimeout(()=>{if(window.__T)Object.assign(window.__T,{why:()=>({ov:!!ov,run:!!run,ph:S.phase,SITON:!!SITON,chipC:!!chipC,caseOn:typeof caseOn!=='undefined'&&!!caseOn}),clrSit:()=>{SITON=null;chipC=null;if(typeof caseOn!=='undefined')caseOn=null},sitFire,sitOpen,siton:()=>SITON})},80);
+
+/* ================= 벽 사진: 선 → 사진, 한 번 (묶음 10-나, 12/12) =================
+   원본 game/wall.js. 앱 보관의 사진 · POP가 벽에 걸릴 때, 화면에 처음 보이는 순간 펜 선에서 사진으로 약 1초, 왼쪽에서 오른쪽으로 닦듯 바뀐다. 다시 하지 않는다.
+   선 그림은 그 자리에서 사진으로 만든다(윤곽만, 잉크 한 색). 그림을 읽을 수 없으면(다른 곳 그림) 선 없이 사진만 — 전환 없음.
+   캐릭터 · 배경 · 판정에는 쓰지 않는다. 「제안」 사진은 걸지 않는다. 소리는 종이 한 번. */
+const WALL_RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function wallLine(im){try{const s=96,r=im.width/im.height,w=r>1?s:Math.round(s*r),h=r>1?Math.round(s/r):s,c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d');g.drawImage(im,0,0,w,h);
+ const d=g.getImageData(0,0,w,h).data,L=new Float32Array(w*h);for(let i=0;i<w*h;i++)L[i]=d[i*4]*.3+d[i*4+1]*.59+d[i*4+2]*.11;
+ const E=new Float32Array(w*h);for(let y=1;y<h-1;y++)for(let x0=1;x0<w-1;x0++){const i=y*w+x0,gx=L[i-w+1]+2*L[i+1]+L[i+w+1]-L[i-w-1]-2*L[i-1]-L[i+w-1],gy=L[i+w-1]+2*L[i+w]+L[i+w+1]-L[i-w-1]-2*L[i-w]-L[i-w+1];E[i]=Math.hypot(gx,gy)}
+ const so=[...E].sort((a,b)=>a-b),th=so[Math.floor(so.length*.86)]||1,o=document.createElement('canvas');o.width=w*2;o.height=h*2;const q=o.getContext('2d');q.fillStyle='#fff';q.fillRect(0,0,w*2,h*2);q.fillStyle='rgba(28,28,26,.85)';
+ for(let y=1;y<h-1;y++)for(let x0=1;x0<w-1;x0++)if(E[y*w+x0]>th)q.fillRect(x0*2,y*2,1.6,1.6);return o}catch(_){return null}}
+wallLoad=function(){if(!BR||!BR.pics)return;BR.pics(8).then(a=>{if(!Array.isArray(a))return;WALL=[];a.filter(p=>!/제안/.test((p.kind||'')+(p.title||''))).slice(0,4).forEach(p=>{const im=new Image();im.crossOrigin='anonymous';im.onload=()=>{WALL.push({im,t:p.title||'',line:wallLine(im),k:0,t0:null})};im.src=p.url})}).catch(()=>{})};
+wallDraw=function(x){if(!WALL.length)return;const spots=[[300,96],[350,104],[402,92],[452,102]],now=performance.now()/1000;
+ WALL.slice(0,4).forEach((w,i)=>{const [X,Y]=spots[i],s=36,r=w.im.width/w.im.height,ww=r>1?s:s*r,hh=r>1?s/r:s;x.save();x.fillStyle='#fff';x.fillRect(X-2,Y-2,ww+4,hh+4);
+  if(w.line&&w.k<1){const seen=typeof VIEW==='undefined'||(X>VIEW.x0&&X+ww<VIEW.x1);if(w.t0==null&&seen){w.t0=now+.35+i*.25}
+   w.k=WALL_RM&&w.t0!=null?1:w.t0==null?0:clamp((now-w.t0)/1,0,1);if(w.t0!=null&&!w.snd&&now>=w.t0){w.snd=1;if(typeof pSnd==='function')pSnd('paper')}}
+  else w.k=1;
+  const k=w.k<1?(1-Math.cos(w.k*Math.PI))/2:1;
+  if(k<1){try{x.drawImage(w.line,X,Y,ww,hh)}catch(_){}}
+  if(k>0){x.save();x.beginPath();x.rect(X,Y,ww*k,hh);x.clip();try{x.drawImage(w.im,X,Y,ww,hh)}catch(_){}x.restore();if(k<1){x.fillStyle=PAL.deep;x.fillRect(X+ww*k-.75,Y,1.5,hh)}}
+  x.fillStyle='rgba(0,0,0,.25)';x.fillRect(X+ww/2-1,Y-6,2,4);x.restore()})};
+setTimeout(wallLoad,900);
+if(location.hash==='#fast')setTimeout(()=>{if(window.__T)Object.assign(window.__T,{wallLoad,wallLine,wall:()=>WALL})},90);
 
 /*}PLUS*/
 if(BR&&BR.market)BR.market().then(m=>{if(m&&m.date){const isNew=!S.mk||S.mk.date!==m.date;S.mk=m;if(isNew)say('tree',`${m.date} 시세 왔어. 원가 다시 계산했어.`);save();if(tab==='mk')render()}});
