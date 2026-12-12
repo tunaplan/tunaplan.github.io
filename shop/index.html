@@ -8,43 +8,43 @@
 <meta name="claude:search" content="서울 동네 책방 · 문구 · 카페를 직접 걸어 다니며 운영하는 장사 게임. 참토(토마토 머리, 서점 · 문구)를 움직여 손님이 찾는 책과 펜을 꺼내 주고, 초록(나무 머리)은 카페에서 밀도 식빵 토스트와 커피를 판다. 거래명세서 검수, 발주서 팩스, 월말 정산서 확인 같은 서류 일이 미니게임으로 나온다.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121418);--ink:light-dark(#161716,#eef0f2);--sub:light-dark(#5f6360,#a9b0b6);--pl:light-dark(#eef0ee,#1e2227);--deep:#0B3A8C;--sig:#F5C518;--red:#c8312b;--card:light-dark(#f5f6f5,#1a1d22)}
+:root{color-scheme:light;/* 튜나색 — 색값은 여기 한 곳(앱과 같은 이름). 토마토 · 초록 색은 그림 쪽 TO · TR에 따로 두고 건드리지 않는다 */--bg:#FFFFFF;--ink:#161716;--sub:#5F6360;--gray:#9DA19E;--pl:#EEF0EE;--card:#F5F6F5;--deep:#0B3A8C;--sig:#F5C518;--red:#E3120B;--on:#FFFFFF;--deep2:color-mix(in srgb,var(--deep) 78%,#000);--hi:color-mix(in srgb,var(--deep) 10%,#fff);--dim:rgba(8,20,48,.2)}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 "IBM Plex Sans KR",system-ui,sans-serif;overflow-x:clip;word-break:keep-all}
-.top{background:var(--deep);color:#fff}
+.top{background:var(--deep);color:var(--on)}
 .wrap{max-width:none;margin:0 auto}
-.stage{position:relative;line-height:0;display:flex;justify-content:center;background:#082E70}
+.stage{position:relative;line-height:0;display:flex;justify-content:center;background:var(--deep2)}
 canvas{width:min(100%,calc((100dvh - 60px)*16/9));height:auto;display:block;touch-action:manipulation;cursor:pointer}
 .bar{display:flex;gap:6px;padding:6px 10px 8px;flex-wrap:nowrap;max-width:1500px;margin:0 auto;align-items:center}.bar .sp{flex:1}.bar input,.bar #sGo{display:none}.bar.typing input{display:block}.bar.typing #sGo{display:block}.bar.typing .sp,.bar.typing #sType{display:none}
-.bar input{flex:1 1 200px;border:0;border-radius:999px;padding:0 16px;min-height:44px;font:16px "IBM Plex Sans KR";background:#fff;color:#161716}
-.bar button{border:0;border-radius:999px;min-height:44px;padding:0 14px;font:500 14px "IBM Plex Sans KR";background:rgba(255,255,255,.16);color:#fff;cursor:pointer}
-.bar .y{background:var(--sig);color:#161716}.bar .on{background:var(--sig);color:#161716}.bar button:disabled{opacity:.55;cursor:default}
-#ov{position:fixed;inset:0;display:none;align-items:flex-end;justify-content:center;padding:10px;background:rgba(8,20,48,.2);line-height:1.6;z-index:5}#ov .paper{max-height:64vh}@media(min-width:900px){#ov{align-items:stretch;justify-content:flex-end;padding:12px}#ov .paper{width:min(460px,40vw);max-height:none}}#chips{position:absolute;left:0;right:0;bottom:10px;display:flex;flex-wrap:wrap;gap:6px;justify-content:center;padding:0 12px;line-height:1.35;pointer-events:none}#chips button{pointer-events:auto;border:0;border-radius:16px;background:rgba(255,255,255,.95);color:#161716;padding:9px 14px;font:15px "IBM Plex Sans KR";text-align:left;cursor:pointer;box-shadow:0 3px 10px rgba(0,0,0,.28);max-width:min(46%,420px);animation:drop .2s ease-out}#chips button:hover{background:#F5C518}#chips button.g{background:rgba(255,255,255,.55);max-width:none}.logd{margin:0 0 4px}.logd summary{cursor:pointer;color:var(--sub);font-size:13px;padding:4px 0}
+.bar input{flex:1 1 200px;border:0;border-radius:999px;padding:0 16px;min-height:44px;font:16px "IBM Plex Sans KR";background:var(--bg);color:var(--ink)}
+.bar button{border:0;border-radius:999px;min-height:44px;padding:0 14px;font:500 14px "IBM Plex Sans KR";background:rgba(255,255,255,.16);color:var(--on);cursor:pointer}
+.bar .y{background:var(--sig);color:var(--ink)}.bar .on{background:var(--bg);color:var(--deep)}.bar button:disabled{background:rgba(255,255,255,.16);color:rgba(255,255,255,.75);cursor:default}
+#ov{position:fixed;inset:0;display:none;align-items:flex-end;justify-content:center;padding:10px;background:var(--dim);line-height:1.6;z-index:5}#ov .paper{max-height:64vh}@media(min-width:900px){#ov{align-items:stretch;justify-content:flex-end;padding:12px}#ov .paper{width:min(460px,40vw);max-height:none}}#chips{position:absolute;left:0;right:0;bottom:10px;display:flex;flex-wrap:wrap;gap:6px;justify-content:center;padding:0 12px;line-height:1.35;pointer-events:none}#chips button{pointer-events:auto;border:0;border-radius:16px;background:var(--bg);color:var(--ink);padding:9px 14px;font:15px "IBM Plex Sans KR";text-align:left;cursor:pointer;max-width:min(46%,420px);animation:drop .2s ease-out}#chips button:hover{background:var(--hi)}#chips button.g{background:rgba(255,255,255,.55);max-width:none}.logd{margin:0 0 4px}.logd summary{cursor:pointer;color:var(--sub);font-size:13px;padding:4px 0}
 #ov.show{display:flex}
-.paper{position:relative;background:#fbf8f0;color:#1d1d1b;width:min(560px,100%);max-height:100%;overflow:auto;border-radius:3px;box-shadow:0 14px 40px rgba(0,0,0,.35);padding:18px 18px 16px;font:14px/1.6 "IBM Plex Sans KR";animation:drop .25s ease-out}
-.paper.talk{background:#fff;border-radius:14px}
+.paper{position:relative;background:var(--bg);color:var(--ink);width:min(560px,100%);max-height:100%;overflow:auto;border-radius:10px;padding:18px 18px 16px;font:14px/1.6 "IBM Plex Sans KR";animation:drop .25s ease-out}
+.paper.talk{background:var(--bg);border-radius:14px}
 @keyframes drop{from{transform:translateY(-14px) rotate(-1deg);opacity:0}to{transform:none;opacity:1}}
 .paper h2{font:400 21px/1.3 "Gowun Batang",serif;margin:0 0 2px}
-.paper .meta{font-size:12px;color:#6b6a64;margin-bottom:10px;border-bottom:1px dashed #b9b4a6;padding-bottom:8px}
+.paper .meta{font-size:12px;color:var(--sub);margin-bottom:10px;padding-bottom:4px}
 .paper table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
-.paper th{font-size:11px;font-weight:500;color:#6b6a64;text-align:left;padding:2px 4px}
-.paper td{border-top:1px solid #e4dfd2;padding:6px 4px;vertical-align:middle}
+.paper th{font-size:11px;font-weight:500;color:var(--sub);text-align:left;padding:2px 4px}
+.paper td{padding:6px 4px;vertical-align:middle}.paper tr:nth-child(even) td{background:var(--card)}
 .paper .r{text-align:right}
-.ico{display:inline-flex;flex-wrap:wrap;gap:2px;max-width:110px}.ico i{width:9px;height:12px;background:#0B3A8C;border-radius:1px;display:block}.ico i.bad{background:repeating-linear-gradient(45deg,#c8312b 0 2px,#f2d2cf 2px 4px)}
-.pb{border:0;border-radius:999px;min-height:34px;padding:0 12px;font:500 13px "IBM Plex Sans KR";background:#ebe6d8;color:#1d1d1b;cursor:pointer}
-.pb.sel{background:#0B3A8C;color:#fff}.pb.no.sel{background:#c8312b}
-.big{display:block;width:100%;min-height:48px;margin-top:12px;border:0;border-radius:8px;background:#0B3A8C;color:#fff;font:400 19px "Gowun Batang",serif;cursor:pointer}
+.ico{display:inline-flex;flex-wrap:wrap;gap:2px;max-width:110px}.ico i{width:9px;height:12px;background:var(--deep);border-radius:1px;display:block}.ico i.bad{background:var(--red)}
+.pb{border:0;border-radius:999px;min-height:34px;padding:0 12px;font:500 13px "IBM Plex Sans KR";background:var(--pl);color:var(--ink);cursor:pointer}
+.pb.sel{background:var(--deep);color:var(--on)}.pb.no.sel{background:var(--ink)}
+.big{display:block;width:100%;min-height:48px;margin-top:12px;border:0;border-radius:8px;background:var(--deep);color:var(--on);font:500 17px "IBM Plex Sans KR";cursor:pointer}
 .big:disabled{opacity:.4}
-.stamp{position:absolute;right:22px;top:40px;border:4px solid #c8312b;color:#c8312b;font:700 26px "Gowun Batang",serif;padding:2px 14px;border-radius:8px;transform:rotate(-14deg) scale(2.2);opacity:0;pointer-events:none}
+.stamp{position:absolute;right:22px;top:40px;border:4px solid var(--deep);color:var(--deep);font:400 26px "Gowun Batang",serif;padding:2px 14px;border-radius:8px;transform:rotate(-14deg) scale(2.2);opacity:0;pointer-events:none}
 .stamp.go{animation:stamp .35s ease-in forwards}
 @keyframes stamp{to{transform:rotate(-14deg) scale(1);opacity:.85}}
 .fax{animation:fax 1s ease-in forwards}
 @keyframes fax{to{transform:translateY(-120%) scaleY(.2);opacity:0}}
-.opt{display:block;width:100%;text-align:left;border:0;border-radius:10px;background:#eef0ee;color:#161716;padding:10px 14px;margin:6px 0;min-height:44px;font:15px "IBM Plex Sans KR";cursor:pointer}
-.opt:hover{background:#dfe6f3}
-.opt small{display:block;color:#5f6360;font-size:12px}
+.opt{display:block;width:100%;text-align:left;border:0;border-radius:10px;background:var(--pl);color:var(--ink);padding:10px 14px;margin:6px 0;min-height:44px;font:15px "IBM Plex Sans KR";cursor:pointer}
+.opt:hover{background:var(--hi)}
+.opt small{display:block;color:var(--sub);font-size:12px}
 .who b{font:400 18px "Gowun Batang",serif}
-.step{display:inline-flex;align-items:center;gap:3px}.step button{width:32px;height:32px;border:0;border-radius:6px;background:#ebe6d8;font-weight:600;cursor:pointer}.step span{min-width:2em;text-align:center;font-weight:600}
+.step{display:inline-flex;align-items:center;gap:3px}.step button{width:32px;height:32px;border:0;border-radius:6px;background:var(--pl);color:var(--ink);font-weight:600;cursor:pointer}.step span{min-width:2em;text-align:center;font-weight:600}
 .in{max-width:960px;margin:0 auto;padding:10px 16px 40px}
 .tabs{display:flex;gap:4px;overflow-x:auto;padding:12px 0 6px}
 .tabs button{flex:none;border:0;background:var(--pl);color:var(--sub);border-radius:999px;padding:0 13px;min-height:38px;font:500 14px "IBM Plex Sans KR";cursor:pointer}
@@ -54,53 +54,54 @@ h3{font:400 20px/1.3 "Gowun Batang",serif;margin:14px 0 6px}
 .card{background:var(--card);border-radius:8px;padding:14px;margin:0 0 10px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:10px}
 .in table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:14px}
-.in td{padding:6px 6px 6px 0;border-top:1px solid var(--pl)}.in td.r{text-align:right}
+.in td{padding:6px 6px 6px 4px}.in tr:nth-child(even) td{background:color-mix(in srgb,var(--pl) 75%,transparent)}.in td.r{text-align:right}
 label.f{display:grid;gap:2px;font-size:12px;color:var(--sub)}
-input,select,textarea{font:16px "IBM Plex Sans KR";color:var(--ink);background:var(--bg);border:1px solid var(--pl);border-radius:6px;padding:8px;min-height:40px;width:100%}
-.paper select{background:#fff;color:#1d1d1b;border-color:#d8d2c2;min-height:34px;padding:4px 8px;width:auto}
+input,select,textarea{font:16px "IBM Plex Sans KR";color:var(--ink);background:var(--pl);border:0;border-radius:6px;padding:8px;min-height:40px;width:100%}
+.paper select{background:var(--pl);color:var(--ink);border:0;min-height:34px;padding:4px 8px;width:auto}
 textarea{min-height:200px;line-height:1.7}
 .b{border:0;border-radius:999px;background:var(--pl);color:var(--ink);min-height:38px;padding:0 14px;font:500 14px "IBM Plex Sans KR";cursor:pointer}
 .b.pri{background:var(--deep);color:#fff}
 .sw{display:inline-flex;background:var(--pl);border-radius:999px;padding:3px;flex-wrap:wrap}.sw button{border:0;background:none;color:var(--ink);border-radius:999px;min-height:34px;padding:0 12px;font-size:13px;cursor:pointer}.sw button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .tag{font-size:11px;border-radius:4px;padding:1px 6px;background:var(--pl);color:var(--sub);margin-left:4px}
 .area{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:8px}
-.area button{text-align:left;border:0;background:#eef0ee;color:#161716;border-radius:8px;padding:10px;cursor:pointer}
-.area b{font:400 17px "Gowun Batang",serif;display:block}.area small{display:block;color:#5f6360;font-size:12px;line-height:1.45}
+.area button{text-align:left;border:0;background:var(--pl);color:var(--ink);border-radius:8px;padding:10px;cursor:pointer}
+.area b{font:400 17px "Gowun Batang",serif;display:block}.area small{display:block;color:var(--sub);font-size:12px;line-height:1.45}
 .log{font-size:13px;max-height:150px;overflow:auto;background:var(--card);border-radius:8px;padding:8px 12px}
 .log p{margin:2px 0}
 /*PLUSCSS{*/
 /* v19 — 원본 game/plus.css, tools/build_shop.py가 넣는다 */
 #tabs{display:block;padding:12px 0 6px}#tabs .grp,#tabs .sub{display:flex;gap:4px;overflow-x:auto}#tabs .grp{margin-bottom:6px}
 #tabs .grp button{flex:1;border:0;border-radius:8px;min-height:44px;font:500 15px "IBM Plex Sans KR";background:var(--pl);color:var(--sub);cursor:pointer;position:relative}
-#tabs .grp button[aria-pressed=true]{background:var(--deep);color:#fff}
+#tabs .grp button[aria-pressed=true]{background:var(--deep);color:var(--on)}
 #tabs .sub button{flex:none;border:0;background:none;color:var(--sub);border-radius:999px;padding:0 12px;min-height:36px;font:500 14px "IBM Plex Sans KR";cursor:pointer;position:relative}
 #tabs .sub button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-.dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--sig);margin-left:4px;vertical-align:top}
+.dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--deep);margin-left:4px;vertical-align:top}
 .goal{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;align-items:center;font-size:13px;margin:4px 0 6px}.goal b{font:400 16px "Gowun Batang",serif}.goal span{text-align:right;color:var(--sub)}
 .goal i{grid-column:1/-1;height:4px;border-radius:2px;background:linear-gradient(90deg,var(--deep) var(--p),var(--pl) var(--p))}.goal small{grid-column:1/-1;color:var(--sub)}.goal em{color:var(--red);font-style:normal}
 i.bar{display:block;height:6px;border-radius:3px;background:linear-gradient(90deg,var(--deep) var(--p),var(--pl) var(--p))}
-.gd{display:flex;gap:10px;align-items:flex-start;margin:6px 0 10px}.gm{flex:none;width:40px;height:40px;border-radius:50%;color:#fff;display:grid;place-items:center;font:700 18px "Gowun Batang",serif}
-.gd small{color:#6b6a64}.gd p{margin:2px 0 0;font-size:14px}
-.steps{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:11px;color:#9a978c;margin-bottom:6px}.steps .ok{color:#0B3A8C}.steps .now{color:#1d1d1b;font-weight:600}
-.fq{margin:8px 0}.fq small{display:block;color:#6b6a64}.fq div{display:flex;flex-wrap:wrap;gap:6px;margin-top:3px}.fq .bad{color:#c8312b;margin-top:2px}
-.paper a{color:#0B3A8C}
+.gd{display:flex;gap:10px;align-items:flex-start;margin:6px 0 10px}.gm{flex:none;width:40px;height:40px;border-radius:50%;color:var(--on);display:grid;place-items:center;font:400 18px "Gowun Batang",serif}
+.gd small{color:var(--sub)}.gd p{margin:2px 0 0;font-size:14px}
+.steps{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:11px;color:var(--gray);margin-bottom:6px}.steps .ok{color:var(--deep)}.steps .now{color:var(--ink);font-weight:600}
+.fq{margin:8px 0}.fq small{display:block;color:var(--sub)}.fq div{display:flex;flex-wrap:wrap;gap:6px;margin-top:3px}.fq .bad{color:var(--red);margin-top:2px}
+.paper a{color:var(--deep)}
 .halt{font:400 30px/1.1 "Gowun Batang",serif;margin:0 0 8px}.fact{font-size:16px;margin:0 0 12px}
-.opt.danger{background:none;color:#c8312b;border:1px solid #c8312b}
-.src{margin:10px 0 0;font-size:13px}.src summary{cursor:pointer;color:#6b6a64}.src p{margin:6px 0}
-.sky{font-size:12px;color:#6b6a64;letter-spacing:1px}
-.verdict{font:700 72px/1 "Gowun Batang",serif;text-align:center;animation:fall .5s cubic-bezier(.3,1.4,.6,1)}.verdict.vo{color:#0B3A8C}.verdict.vx{color:#c8312b}.verdict.vm{color:#8a7a3a}
+.opt.danger{background:none;color:var(--red);box-shadow:inset 0 0 0 2px var(--red)}
+.src{margin:10px 0 0;font-size:13px}.src summary{cursor:pointer;color:var(--sub)}.src p{margin:6px 0}
+.sky{font-size:12px;color:var(--sub);letter-spacing:1px}
+.verdict{font:400 72px/1 "Gowun Batang",serif;text-align:center;animation:fall .5s cubic-bezier(.3,1.4,.6,1)}.verdict.vo{color:var(--deep)}.verdict.vx{color:var(--red)}.verdict.vm{color:var(--sub)}
 @keyframes fall{from{transform:translateY(-160px);opacity:0}to{transform:none;opacity:1}}
-b.vo{color:#0B3A8C}b.vx{color:#c8312b}b.vm{color:#8a7a3a}
+b.vo{color:var(--deep)}b.vx{color:var(--red)}b.vm{color:var(--sub)}
 .opt.card2 b{display:block;font-weight:500}
 .pimg{aspect-ratio:4/3;background:var(--pl);border-radius:6px;display:grid;place-items:center;overflow:hidden;max-width:320px}.pimg img{width:100%;height:100%;object-fit:cover}.pimg span{color:var(--sub);font-size:13px}
 .in ol{margin:4px 0 10px;padding-left:20px}
-.extab{display:flex;gap:4px;margin:6px 0}.extab button{flex:1;border:1px solid #cfd6e0;background:#fff;border-radius:6px;padding:6px 4px;font-size:13px}.extab button.on{background:#0B3A8C;color:#fff;border-color:#0B3A8C}
-.exi{font-size:14px;line-height:1.6;padding:6px 2px}.exi a{color:#0B3A8C}
-.opt.sel2{border-color:#0B3A8C;background:#eef3fb}
-.mk .fq>div{display:flex;flex-wrap:wrap;gap:4px}.mk .pb{border:1px solid #cfd6e0;background:#fff;border-radius:14px;padding:5px 9px;font-size:13px}.mk .pb.sel{background:#0B3A8C;color:#fff;border-color:#0B3A8C}.mk .pb small{opacity:.7}
+.extab{display:flex;gap:4px;margin:6px 0}.extab button{flex:1;border:0;background:var(--pl);color:var(--ink);border-radius:6px;padding:6px 4px;font-size:13px}.extab button.on{background:var(--deep);color:var(--on)}
+.exi{font-size:14px;line-height:1.6;padding:6px 2px}.exi a{color:var(--deep)}
+.opt.sel2{background:var(--hi)}
+.mk .fq>div{display:flex;flex-wrap:wrap;gap:4px}.mk .pb{border:0;background:var(--pl);color:var(--ink);border-radius:14px;padding:5px 9px;font-size:13px}.mk .pb.sel{background:var(--deep);color:var(--on)}.mk .pb small{opacity:.7}
 #mkcv{width:100%;max-width:520px;border-radius:8px;display:block;margin:8px auto}.mkres td{padding:3px 2px}
 /*}PLUSCSS*/
 </style>
+<script>(function(){const r=document.documentElement.style;try{const p=parent!==window&&getComputedStyle(parent.document.documentElement);const d=p&&p.getPropertyValue('--deep').trim(),y=p&&p.getPropertyValue('--sig').trim();if(d){r.setProperty('--deep',d);if(y)r.setProperty('--sig',y);return}}catch(e){}try{const t=new Date(),k=t.getFullYear()*400+t.getMonth()*31+t.getDate();r.setProperty('--deep',['#0B3A8C','#0A2F72','#103F96','#0C3580','#0E3A82'][k%5]);r.setProperty('--sig',['#F5C518','#F2B90F','#F7CF3A','#F0C21E'][(k*7)%4])}catch(e){}})();</script>
 </head>
 <body>
 <div class="top"><div class="wrap">
@@ -177,6 +178,7 @@ const MANUAL0=`[도서]
 const won=v=>(v<0?'−':'')+Math.round(Math.abs(v)).toLocaleString('ko-KR')+'원';
 const man=v=>(v<0?'−':'')+(Math.round(Math.abs(v)/1000)/10).toLocaleString('ko-KR')+'만';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+/* 캔버스용 튜나색 — :root에서 읽는다 */const PAL={};{const c=getComputedStyle(document.documentElement);for(const n of ['bg','ink','sub','gray','pl','card','deep','sig','red'])PAL[n]=c.getPropertyValue('--'+n).trim()}
 const $=s=>document.querySelector(s),rnd=(a,b)=>a+Math.random()*(b-a),pick=a=>a[Math.random()*a.length|0],clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const jo=(w,a,b)=>{const c=w.charCodeAt(w.length-1);return w+((c>=0xac00&&c<=0xd7a3)?((c-0xac00)%28?a:b):a)};
 const WD='일월화수목금토',START=new Date(2026,11,14),DAYS=383;
@@ -511,7 +513,7 @@ function paper(html,cls){ov=true;OV.innerHTML=`<div class="paper ${cls||''}">${h
 function shut(){ov=null;OV.classList.remove('show');OV.innerHTML='';act();render();if(S.papers.length&&S.phase==='morning')setTimeout(openPaper,300)}
 function picker(sp){const s=SPOT[sp],list=ITEMS.filter(i=>i.sp===sp);
  paper(`<h2>${s.nm}</h2><div class="meta">${TO.carry?`손에 든 것: ${esc(IT(TO.carry).nm)}`:'하나 꺼내서 손님에게 가져간다'}</div>
- <table>${list.map(it=>{const n=st(it.id).n;return `<tr><td>${esc(it.nm)}${it.kind==='ref'?' <small>참고서</small>':''}</td><td class="r">${won(it.p)}</td><td class="r" style="color:${n?'#1d1d1b':'#c8312b'}">${n}</td><td class="r"><button class="pb ${n?'sel':''}" data-a="take" data-id="${it.id}">${n?'꺼내기':'없음'}</button></td></tr>`}).join('')}</table>
+ <table>${list.map(it=>{const n=st(it.id).n;return `<tr><td>${esc(it.nm)}${it.kind==='ref'?' <small>참고서</small>':''}</td><td class="r">${won(it.p)}</td><td class="r" style="color:${n?'var(--ink)':'var(--sub)'}">${n}</td><td class="r"><button class="pb ${n?'sel':''}" data-a="take" data-id="${it.id}">${n?'꺼내기':'없음'}</button></td></tr>`}).join('')}</table>
  <p style="display:flex;gap:6px;margin:10px 0 0">${TO.carry?`<button class="pb" data-a="back">든 것 돌려놓기</button>`:''}<button class="pb" data-a="close">닫기</button></p>`)}
 function talk(c){const it=IT(c.want),n=st(it.id).n,alts=(ALT[it.id]||[]).map(IT).filter(a=>st(a.id).n>0),o=[];
  if(n)o.push({t:'잠깐만요, 바로 찾아 드릴게요.',fn:c=>{say('tomato','잠깐만요!');findWait(c)}});
@@ -543,7 +545,7 @@ function orderPaper(){const missed=S.lastMissed||{},d=S.draft;
  const show=S.showAll?ITEMS:ITEMS.filter(it=>d[it.id]>0||st(it.id).n<3||missed[it.id]);
  const bsp=bookSup(),ssp=statSup();
  const sum=stat=>ITEMS.filter(it=>(it.kind==='stat')===stat).reduce((a,it)=>a+(d[it.id]||0)*costOf(it,stat?ssp:bsp),0);
- const row=it=>`<tr><td>${esc(it.nm)}${missed[it.id]?` <small style="color:#c8312b">못 판 ${missed[it.id]}</small>`:''}${S.keeps.some(k=>k.id===it.id&&!k.ready)?' <small style="color:#0B3A8C">주문 손님</small>':''}</td><td class="r">${st(it.id).n}</td><td class="r"><span class="step"><button data-a="q" data-id="${it.id}" data-d="${it.kind==='stat'?-5:-1}">−</button><span>${d[it.id]}</span><button data-a="q" data-id="${it.id}" data-d="${it.kind==='stat'?5:1}">+</button></span></td></tr>`;
+ const row=it=>`<tr><td>${esc(it.nm)}${missed[it.id]?` <small style="color:var(--sub)">못 판 ${missed[it.id]}</small>`:''}${S.keeps.some(k=>k.id===it.id&&!k.ready)?' <small style="color:#0B3A8C">주문 손님</small>':''}</td><td class="r">${st(it.id).n}</td><td class="r"><span class="step"><button data-a="q" data-id="${it.id}" data-d="${it.kind==='stat'?-5:-1}">−</button><span>${d[it.id]}</span><button data-a="q" data-id="${it.id}" data-d="${it.kind==='stat'?5:1}">+</button></span></td></tr>`;
  const bs=sum(false),ss=sum(true);
  paper(`<h2>발주서</h2><div class="meta">${dstr(S.day)} 밤 · 오늘 없어서 못 판 것 · 재고 적은 것 · 주문 손님 몫이 먼저 올라와 있다. 수량을 고르고 도장을 찍으면 팩스로 나간다.</div>
  <b>도서 → ${esc(bsp.nm)}</b> <small>공급률 ${bsp.rate}%(참고서 ${bsp.ref}%) · 판매분 익월 ${bsp.settle}일 · 반품 가능</small>
@@ -551,7 +553,7 @@ function orderPaper(){const missed=S.lastMissed||{},d=S.draft;
  <p style="margin:4px 0 12px;font-size:13px">공급가 ${won(bs)}${bs&&bs<bsp.free?` · 배송비 ${won(bsp.ship)}`:''}</p>
  <b>문구 → <select data-a="ssup">${S.sups.filter(x=>x.kind==='stat').map(x=>`<option value="${x.id}" ${x.id===ssp.id?'selected':''}>${esc(x.nm)} ${x.rate}%</option>`).join('')}</select></b> <small>반품 불가 · ${ssp.pay?ssp.pay+'일 외상':'현금'}</small>
  <table><tr><th>품명</th><th class="r">재고</th><th class="r">수량</th></tr>${show.filter(i=>i.kind==='stat').map(row).join('')||'<tr><td colspan="3">없음</td></tr>'}</table>
- <p style="margin:4px 0 12px;font-size:13px">매입가 ${won(ss)}${ss&&ssp.min&&ss<ssp.min?` · <b style="color:#c8312b">최소 주문 ${won(ssp.min)} 미달 — 안 보내 준다</b>`:''}${ss&&ss<ssp.free?` · 배송비 ${won(ssp.ship)}`:''}</p>
+ <p style="margin:4px 0 12px;font-size:13px">매입가 ${won(ss)}${ss&&ssp.min&&ss<ssp.min?` · <b>최소 주문 ${won(ssp.min)} 미달 — 안 보내 준다</b>`:''}${ss&&ss<ssp.free?` · 배송비 ${won(ssp.ship)}`:''}</p>
  <b>카페 → 밀도 · 원두</b> <small>현금</small>
  <table><tr><td>${BREAD.nm} <small>${won(BREAD.p)}/봉 · ${BREAD.src}</small></td><td class="r">${S.bread}장</td><td class="r"><span class="step"><button data-a="q" data-id="bread" data-d="-1">−</button><span>${d.bread}</span><button data-a="q" data-id="bread" data-d="1">+</button></span></td></tr>
  <tr><td>${BEAN.nm} <small>${won(BEAN.p)}</small></td><td class="r">${S.bean.toFixed(1)}kg</td><td class="r"><span class="step"><button data-a="q" data-id="bean" data-d="-1">−</button><span>${d.bean}</span><button data-a="q" data-id="bean" data-d="1">+</button></span></td></tr></table>
@@ -622,7 +624,7 @@ function equipPaper(){const c=S.eqCart||(S.eqCart={...S.eq});const cats=[...new 
  const miss=EQ.filter(e=>e.need&&(c[e.id]||0)<e.need);
  paper(`<h2>집기 사기</h2><div class="meta">${S.eqDone?'더 사거나 소모품을 채운다.':'1장 · 문 열기 전. 굵은 줄은 없으면 문을 못 연다.'} 값은 예시(2026.12 온라인 판매가대 추정) — 「집기」 탭에서 실제 견적으로 고친다.<br>컵 · 봉투는 소모품: 산 만큼 재고에 더해진다(컵 ${S.cups||0}개 · 봉투 ${S.bags||0}장).</div>
  ${cats.map(k=>`<b style="display:block;margin-top:8px">${k}</b><table>${EQ.filter(e=>e.cat===k).map(e=>{const n=c[e.id]||0,st0=e.step||1;return `<tr><td>${e.need?'<b>':''}${esc(e.nm)}${e.need?'</b>':''}<br><small style="color:#6b6a64">${won(e.p)}${e.unit?' / '+e.unit:''}${e.d?' · '+esc(e.d):''}</small></td><td class="r">${(e.id==='cup'||e.id==='bag')?'':`보유 ${eqN(e.id)}`}</td><td class="r"><span class="step"><button data-x="eq" data-id="${e.id}" data-d="${-st0}">−</button><span>${n}</span><button data-x="eq" data-id="${e.id}" data-d="${st0}">+</button></span></td></tr>`}).join('')}</table>`).join('')}
- <p style="margin:10px 0 0">이번에 낼 돈 <b>${won(add)}</b> · 현금 ${won(S.cash)}${miss.length?`<br><span style="color:#c8312b">아직 없음: ${miss.map(e=>esc(e.nm)).join(', ')}</span>`:''}</p>
+ <p style="margin:10px 0 0">이번에 낼 돈 <b>${won(add)}</b> · 현금 ${won(S.cash)}${miss.length?`<br><span style="font-weight:600">아직 없음: ${miss.map(e=>esc(e.nm)).join(', ')}</span>`:''}</p>
  <div class="stamp" id="stp">설치</div><button class="big" data-x="eqbuy">${add?'사고 설치하기':'닫기'}</button>`)}
 function eqBuy(){const c=S.eqCart||{};let paid=0;const had={aboard:eqN('aboard'),signb:eqN('signb')};EQ.forEach(e=>{const n=c[e.id]||0;if(e.id==='cup'){S.cups=(S.cups||0)+n*1000;paid+=n*e.p;c[e.id]=0;return}if(e.id==='bag'){S.bags=(S.bags||0)+n*500;paid+=n*e.p;c[e.id]=0;return}const d=n-eqN(e.id);if(d>0)paid+=d*e.p;S.eq[e.id]=n});
  S.cash-=paid;S.eqCart=null;const first=!S.eqDone&&canOpen();if(canOpen())S.eqDone=true;save();
@@ -710,7 +712,7 @@ function appPaper(practice){const G=S.grant,a=G.draft||(G.draft={title:G.theme?G
  <div class="stamp" id="stp">${practice?'확인':'접수'}</div><button class="big" data-x="${practice?'gprac':'gsend'}">${practice?'규칙 확인':'신청서 내기'}</button> <button class="pb" data-a="close" style="margin-top:8px">나중에</button>`);
  gerr()}
 function gerr(){const a=S.grant.draft,e=grantErr(a.b,a),el=$('#gerr');if(!el)return;const lect=a.b.lect/3;
- el.innerHTML=(e.length?e.map(t=>`<p style="margin:2px 0;color:#c8312b">✕ ${esc(t)}</p>`).join(''):'<p style="margin:2px 0;color:#1f7a4d">규칙에 맞다.</p>')+(lect>125000?`<p style="margin:2px 0;color:#6b6a64">회당 강사비 ${won(lect)} — 125,000원 넘으면 8.8% 원천징수 후 이체.</p>`:'')}
+ el.innerHTML=(e.length?e.map(t=>`<p style="margin:2px 0;color:var(--red)">✕ ${esc(t)}</p>`).join(''):'<p style="margin:2px 0;color:var(--deep)">규칙에 맞다.</p>')+(lect>125000?`<p style="margin:2px 0;color:#6b6a64">회당 강사비 ${won(lect)} — 125,000원 넘으면 8.8% 원천징수 후 이체.</p>`:'')}
 function advPaper(){const docs=[['app','선금지급 신청서',1],['pledge','선금사용 서약서',1],['sec','보안각서',1],['id','대표자 신분증 사본',1],['bank','대표자 명의 통장사본',1],['staffbank','은재 명의 통장사본(은재가 받기로)',0],['receipt','간이영수증 묶음',0],['plan2','선금 사용 계획서(별도)',0]];const m=S.grant.advMark||(S.grant.advMark={});
  paper(`<h2>선금 신청</h2><div class="meta">선금 50% · 신청 후 7일 이내 지급. 낼 서류만 고른다.</div>${docs.map(([k,n])=>`<button class="opt" data-x="adv" data-k="${k}" style="${m[k]?'background:#dfe6f3':''}">${m[k]?'☑':'☐'} ${n}</button>`).join('')}
  <div class="stamp" id="stp">제출</div><button class="big" data-x="advsend">보내기</button>`);advPaper.docs=docs}
@@ -809,11 +811,11 @@ const LAW={
 let lawOn=0;
 function lawCall(id,after){S.law=S.law||{};const L=LAW[id];if(!L||lawOn)return after&&after();lawOn=1;
  const c={id:++cid,x:-20,y:FLOOR+4,v:520,skin:'#e7b98f',col:'#5a6270',hair:'#2a2420',state:'in',say:'멈춰~~ 잠깐$~%',sayT:3,pat:0,patMax:1,ph:0,type:'law',dir:1,tx:clamp(TO.x-60,40,700)};cust.push(c);
- setTimeout(()=>{paper(`<p style="font:700 26px/1.2 'Gowun Batang',serif;margin:0;color:#c8312b;letter-spacing:1px">멈춰~~ 잠깐$~%</p><div class="who" style="margin:6px 0"><b>정 행정사</b> <small style="color:#6b6a64">지나가던 동네 행정사. 물 한 잔 마시러 왔다고 한다</small></div>
+ setTimeout(()=>{paper(`<p style="font:400 26px/1.2 'Gowun Batang',serif;margin:0;color:var(--ink);letter-spacing:1px">멈춰~~ 잠깐$~%</p><div class="who" style="margin:6px 0"><b>정 행정사</b> <small style="color:#6b6a64">지나가던 동네 행정사. 물 한 잔 마시러 왔다고 한다</small></div>
  <p style="font-size:16px;margin:0 0 10px">「${esc(L.open)}」</p>
  <div style="background:#fff;border-left:4px solid #0B3A8C;padding:8px 12px;margin:0 0 10px"><b>${esc(L.t)}</b><br><small style="color:#6b6a64">${esc(L.law)}</small><p style="margin:6px 0">${esc(L.rule)}</p><small>어기면: ${esc(L.pen)}</small></div>
  ${L.fix.map((f,i)=>`<button class="opt" data-x="lawfix" data-id="${id}" data-i="${i}">${esc(f)}</button>`).join('')}
- <button class="opt" data-x="lawskip" data-id="${id}" style="background:#f2d2cf">그래도 그냥 할래요 <small>걸리면 ${L.fine?won(L.fine)+' 이하':'제재'}</small></button>
+ <button class="opt" data-x="lawskip" data-id="${id}" style="background:none;color:var(--red);outline:2px solid var(--red);outline-offset:-2px">그래도 그냥 할래요 <small>걸리면 ${L.fine?won(L.fine)+' 이하':'제재'}</small></button>
  <p class="note" style="color:#6b6a64;margin:6px 0 0">금액 · 기준은 2026.12 검색으로 확인. 구 조례 · 개정은 관할 기관에 다시 확인.</p>`,'talk');OV._law=after},750)}
 function lawDone(id,fixed,i){lawOn=0;const L=LAW[id];S.law[id]=fixed?'fixed':'skip';const law=cust.find(c=>c.type==='law');
  if(fixed){if(id==='cafe'){S.cash-=28000;S.lic=1}if(id==='aboard')S.aboardOut=0;if(id==='sms'){S.smsConsent=1;S.reg=Math.round(S.reg*.6)}if(id==='plastic'&&i===0){S.eqCart={...S.eq};setTimeout(equipPaper,400)}if(id==='roster'&&S.grant.cur)S.grant.cur.r.sign='ok'}
@@ -909,7 +911,7 @@ function moveChar(c,dt,others){const d=c.tx-c.x,sp=c.me?190:170;
  if(c.sayT>0)c.sayT-=dt;if(c.emoT>0)c.emoT-=dt}
 /* ---------- 들어온 사람 ---------- */
 function joinPaper(pre){paper(`<h2>튜나문고에 들어가기</h2><div class="meta">역할은 주인이 정한다. 초대 코드가 있으면 그 역할로, 없으면 손님으로 들어가 요청을 남긴다.</div>
- <div class="area">${Object.entries(ROLES).map(([k,r])=>`<button data-x="joinas" data-r="${k}" style="${pre===k?'outline:3px solid #F5C518':''}"><b>${r.nm}</b><small>${r.acts.map(a=>ACTS[a].nm).join(' · ')}</small></button>`).join('')}</div>
+ <div class="area">${Object.entries(ROLES).map(([k,r])=>`<button data-x="joinas" data-r="${k}" style="${pre===k?'outline:3px solid var(--deep)':''}"><b>${r.nm}</b><small>${r.acts.map(a=>ACTS[a].nm).join(' · ')}</small></button>`).join('')}</div>
  <p><input id="joinnm" maxlength="8" placeholder="이름(8자)" style="width:100%;min-height:44px;padding:0 12px;border:1px solid #ccc;border-radius:6px"></p>`)}
 function joinAs(want,nm){GM='on';ME.want=roleOf(want);ME.role='guest';ME.nm=(nm||'').trim().slice(0,8)||'손님';ME.skin=pick(SKIN);ME.hair=pick(['#2a2420','#4a3426','#161716','#7a5a3a']);ME.col=ROLES.guest.col;
  cust.length=0;TO.goal=null;shut();$('#tabs').style.display='none';rSent=0;rPub();gBar();if(!HOSTP)gNote('주인 화면에서 튜나문고가 열려 있어야 같은 가게가 보여요.')}
@@ -1140,8 +1142,8 @@ function opsMorning(){const o=opsInit(),t=dateOf(S.day),m=t.getMonth()+1,d=t.get
  else if(late.length&&Math.random()<.5){const f=pick(late);S.rep=Math.max(0,S.rep-1);setTimeout(()=>say('tree',`${f.nm} ${S.day-o.fac[f.id]}일째 못 했어. ${f.bad}.`),3200)}}
 function opsDone(id){const o=opsInit(),f=FAC.find(x=>x.id===id);o.fac[id]=S.day;opsLog('시설',f.nm);if(id==='stock'||id==='floor')S.rep=Math.min(100,S.rep+.3)}
 function opsView(){const o=opsInit(),t=dateOf(S.day),ym=YM(S.day),M=(S.ms||{})[ym]||{},h=S.hist.slice(-30),days=h.length,sum=k=>h.reduce((a,x)=>a+(x[k]||0),0),G=S.grant,pr=G.sess||[],last=(S.posts||[]).slice(-6).reverse(),off=o.off;
- const facRows=FAC.map(f=>{const g=S.day-o.fac[f.id],late=g>f.ev;return `<tr><td>${esc(f.nm)}<br><small style="color:#6b6a64">${f.ev===1?'매일':f.ev+'일마다'} · 마지막 ${g?g+'일 전':'오늘'}</small></td><td class="r">${late?'<b style="color:#c8312b">밀림</b>':'좋음'}</td><td class="r"><button class="b" data-ops="${f.id}"${g===0?' disabled':''}>했음</button></td></tr>`}).join('');
- const adm=ADM.map(a=>{const k=a.id+t.getFullYear()+'-'+a.m,st2=o.adm[k];return `<tr><td>${a.m}/${a.d}</td><td>${esc(a.nm)}</td><td class="r">${st2==='done'?'☑ 끝':st2==='tax'?'☑ 세무사':st2==='open'?'<b style="color:#c8312b">처리할 것</b>':'—'}</td></tr>`}).join('');
+ const facRows=FAC.map(f=>{const g=S.day-o.fac[f.id],late=g>f.ev;return `<tr><td>${esc(f.nm)}<br><small style="color:#6b6a64">${f.ev===1?'매일':f.ev+'일마다'} · 마지막 ${g?g+'일 전':'오늘'}</small></td><td class="r">${late?'<b>밀림</b>':'좋음'}</td><td class="r"><button class="b" data-ops="${f.id}"${g===0?' disabled':''}>했음</button></td></tr>`}).join('');
+ const adm=ADM.map(a=>{const k=a.id+t.getFullYear()+'-'+a.m,st2=o.adm[k];return `<tr><td>${a.m}/${a.d}</td><td>${esc(a.nm)}</td><td class="r">${st2==='done'?'☑ 끝':st2==='tax'?'☑ 세무사':st2==='open'?'<b>처리할 것</b>':'—'}</td></tr>`}).join('');
  const wk=[...'일월화수목금토'].map((w,i)=>`<td style="text-align:center">${i===off?'<b>휴무</b>':i%2?'참토 열기<br>초록 닫기':'초록 열기<br>참토 닫기'}</td>`).join('');
  const log=o.log.slice(-12).reverse().map(l=>`<tr><td>${dstr(l.d)}</td><td>${esc(l.k)}</td><td>${esc(l.t)}</td></tr>`).join('');
  return `<h3>운영일지</h3><p class="note">두 주인이 가게를 굴리는 기록. 하루를 마감하면 재정이 쌓이고, 점검 · 신고 · 게시 · 행사는 한 일만 남는다.</p>
@@ -1159,7 +1161,7 @@ function opsView(){const o=opsInit(),t=dateOf(S.day),ym=YM(S.day),M=(S.ms||{})[y
 const POPSUB={trend:'지금 사람들이 묻는 책.',lit:'오래 곁에 둘 문장.',study:'이번 시험까지 이것만.',desk:'손에 쥐면 쓰고 싶어진다.',cafe:'책 옆에 두는 한 잔.'};
 function popDraw(c,o){const g=c.getContext('2d'),W=c.width,H=c.height;g.fillStyle='#f6f4ee';g.fillRect(0,0,W,H);g.strokeStyle='#d8d4c8';g.lineWidth=2;g.strokeRect(14,14,W-28,H-28);
  g.fillStyle='#8a877e';g.font='22px "IBM Plex Sans KR", sans-serif';g.textAlign='left';g.fillText('튜나문고 두 주인이 고른',56,96);
- g.fillStyle='#161716';g.font='bold 64px "Gowun Batang", serif';const tl=(o.title+',');g.fillText(tl.length>9?tl.slice(0,9):tl,52,182);if(tl.length>9)g.fillText(tl.slice(9,18),52,256);
+ g.fillStyle='#161716';g.font='64px "Gowun Batang", serif';const tl=(o.title+',');g.fillText(tl.length>9?tl.slice(0,9):tl,52,182);if(tl.length>9)g.fillText(tl.slice(9,18),52,256);
  const y0=tl.length>9?290:216;g.fillStyle='#2b2a27';g.fillRect(56,y0,W-112,2);g.font='30px "Gowun Batang", serif';g.fillText(o.sub,56,y0+52);g.fillRect(56,y0+74,W-112,1.5);
  g.strokeStyle='#161716';g.lineWidth=3.5;g.lineCap='round';const cx=W/2,cy=y0+250;g.beginPath();
  if(o.ic==='cup'){g.moveTo(cx-60,cy-40);g.lineTo(cx-48,cy+50);g.lineTo(cx+48,cy+50);g.lineTo(cx+60,cy-40);g.closePath();g.moveTo(cx+60,cy-14);g.arc(cx+66,cy,20,-1.4,1.4);g.moveTo(cx-20,cy-70);g.quadraticCurveTo(cx-6,cy-90,cx-20,cy-110);g.moveTo(cx+14,cy-70);g.quadraticCurveTo(cx+28,cy-90,cx+14,cy-110)}
@@ -1191,7 +1193,7 @@ function shotCrop(img){const s=shotFit(img,240),g=s.getContext('2d'),W=s.width,H
 const avgCol=c=>{const s=shotFit(c,24),d=s.getContext('2d').getImageData(0,0,s.width,s.height).data;let r=0,g=0,b=0,n=0;for(let i=0;i<d.length;i+=4){r+=d[i];g+=d[i+1];b+=d[i+2];n++}return[r/n|0,g/n|0,b/n|0]};
 /* 표지 없을 때(제목 · ISBN만): 타이포 표지 */
 function typeCover(o){const c=document.createElement('canvas');c.width=600;c.height=880;const g=c.getContext('2d'),P=['#1B2A44','#7a3b2e','#2f4a3a','#e9e2d0','#3a3550'],bg=P[(o.title||'').length%P.length],lt=bg==='#e9e2d0';
- g.fillStyle=bg;g.fillRect(0,0,600,880);g.fillStyle=lt?'#1c1c1a':'#f4efe4';g.font='bold 58px "Gowun Batang", serif';g.textAlign='left';wrapT(g,o.title||'제목 없음',490).slice(0,5).forEach((l,i)=>g.fillText(l,54,170+i*76));
+ g.fillStyle=bg;g.fillRect(0,0,600,880);g.fillStyle=lt?'#1c1c1a':'#f4efe4';g.font='58px "Gowun Batang", serif';g.textAlign='left';wrapT(g,o.title||'제목 없음',490).slice(0,5).forEach((l,i)=>g.fillText(l,54,170+i*76));
  g.font='26px "IBM Plex Sans KR", sans-serif';g.fillText(o.author||'',54,760);g.fillRect(54,700,80,3);return c}
 async function shotRead(blob,txt){const has=BR&&BR.has().ai,isbn=(txt||'').replace(/[-\s]/g,'').match(/^(97[89]\d{10}|\d{9}[\dX])$/);
  const want=`다음 JSON 하나만 답해라(설명 없이). {"title":"책 제목","author":"저자","word":"서가 코너 이름 2~6자"}. 표지에 보이는 것만, 모르면 빈 문자열.`;
@@ -1383,7 +1385,7 @@ OV.addEventListener('click',e=>{const b=e.target.closest('[data-x]');if(!b)retur
  if(a==='gprac'||a==='gsend'){const d=G.draft,errs=grantErr(d.b,d);
   if(a==='gprac'){if(!errs.length){G.prep.budget=1;say('tomato','예산표 규칙 통과. 실제 신청 때 그대로 쓰자.');shut()}else gerr();return}
   stampThen(()=>{G.app={...d,sess:[...d.sess],b:{...d.b},score:grantScore(d,errs),errs};G.dates=[D27(8,21),D27(9,18),D27(10,16)];save();
-   paper(`<h2>접수 완료</h2><div class="meta">${dstr(S.day)} · 결과는 6/30</div>${errs.length?`<p style="color:#c8312b">걸리는 것 ${errs.length}개를 안고 냈다.</p>`:'<p>규칙에 맞게 냈다.</p>'}<button class="big" data-a="close">닫기</button>`);say('tree','냈어? 떨어지면 내 커피 탓 하지 마.')});return}
+   paper(`<h2>접수 완료</h2><div class="meta">${dstr(S.day)} · 결과는 6/30</div>${errs.length?`<p style="color:var(--red)">걸리는 것 ${errs.length}개를 안고 냈다.</p>`:'<p>규칙에 맞게 냈다.</p>'}<button class="big" data-a="close">닫기</button>`);say('tree','냈어? 떨어지면 내 커피 탓 하지 마.')});return}
  if(a==='adv'){G.advMark[b.dataset.k]=!G.advMark[b.dataset.k];advPaper();return}
  if(a==='advsend'){const m=G.advMark,docs=advPaper.docs,wrong=docs.filter(([k,,ok])=>!!m[k]!==!!ok);
   if(wrong.length){paper(`<h2>보완 요청</h2><div class="meta">운영사무국</div>${wrong.map(([k,n,ok])=>`<p style="margin:3px 0">${ok?'빠짐':'필요 없음'}: ${esc(n)}${k==='staffbank'?' — 지급계좌는 대표자 명의만':''}${k==='plan2'?' — 운영계획서 예산이 선금 사용 계획':''}</p>`).join('')}<button class="big" data-x="advre">다시 고르기</button>`);return}
@@ -1540,7 +1542,7 @@ function bubble(X,Y,t,a,pat){x.font='14px "IBM Plex Sans KR", sans-serif';x.text
  const ls=lines.slice(0,4),w=Math.min(maxW,Math.max(...ls.map(s=>x.measureText(s).width)))+22,h=ls.length*19+(pat!=null?20:12),bx=clamp(X-w/2,6,W-w-6),by=Math.max(46,Y-h);
  x.globalAlpha=clamp(a,0,1);x.fillStyle='#fff';x.strokeStyle='rgba(0,0,0,.15)';x.lineWidth=1;x.beginPath();x.roundRect(bx,by,w,h,11);x.fill();x.stroke();x.beginPath();x.moveTo(X-6,by+h-1);x.lineTo(X+6,by+h-1);x.lineTo(X,by+h+8);x.fill();
  x.fillStyle='#161716';ls.forEach((s,i)=>x.fillText(s,bx+11,by+20+i*19));
- if(pat!=null){x.fillStyle='#e6e6e6';x.fillRect(bx+11,by+h-10,w-22,4);x.fillStyle=pat>.35?'#1f7a4d':'#c8312b';x.fillRect(bx+11,by+h-10,(w-22)*clamp(pat,0,1),4)}x.globalAlpha=1}
+ if(pat!=null){x.fillStyle='#e6e6e6';x.fillRect(bx+11,by+h-10,w-22,4);x.fillStyle=pat>.35?PAL.deep:PAL.red;x.fillRect(bx+11,by+h-10,(w-22)*clamp(pat,0,1),4)}x.globalAlpha=1}
 const COV=['#F5C518','#ffffff','#BFD9F2','#E9A48C','#9FD3B0','#c9b6e4'];
 /* 매장: 사진 속 그 결 — 나무 격자 서가가 L자로 꺾이고, 노출 천장 덕트 · 흰 레일 스포트, 검은 다리 긴 평대, 오크 마루. 오른쪽이 카페 */
 const VPX=560,VPY=150,WB=392;
@@ -1605,7 +1607,7 @@ function shelfUnit(k){const s=SPOT[k],x0=s.x-55,x1=s.x+55,list=ITEMS.filter(i=>i
  const ix=bx0+4,iw=bw-8,hm=rh-5;
  for(let r=0;r<7;r++){const y1=top+(r+1)*rh-1,seed=k.length*100+r*17;
   if(r===0){ // 표지 진열 + 자석식 POP
-   if(m==='curate'&&eqN('pophold')){const SI=S.shot&&S.shot.sp===k?shotImg():null;if(SI){x.fillStyle='rgba(0,0,0,.35)';x.fillRect(ix+1,y1-hm+1,19,hm);x.drawImage(SI,ix,y1-hm,19,hm);x.fillStyle='rgba(255,255,255,.2)';x.fillRect(ix,y1-hm,1,hm)}else cover(ix,y1-hm,19,hm,COV[(seed+2)%6],(list[0]||{nm:'이달의 책'}).nm,p.tail);const px=ix+22;x.fillStyle='#161716';x.fillRect(px,y1-hm+2,iw-22,hm-2);x.fillStyle='#fbfaf6';x.fillRect(px+1.5,y1-hm+3.5,iw-25,hm-5);x.fillStyle='#161716';x.font='bold 6px "Gowun Batang", serif';x.textAlign='left';x.fillText((p.name||'오늘 뭐 읽지?').slice(0,7),px+3,y1-hm+11);x.fillStyle='#5f6360';x.font='4.6px "IBM Plex Sans KR", sans-serif';const tl=(p.tail||'참토가 고른 세 권').replace(/\s+/g,' ');x.fillText(tl.slice(0,9),px+3,y1-hm+18);x.fillText(tl.slice(9,18),px+3,y1-hm+23);x.fillStyle='#c8312b';x.fillText('— 참토',px+iw-40,y1-3)}
+   if(m==='curate'&&eqN('pophold')){const SI=S.shot&&S.shot.sp===k?shotImg():null;if(SI){x.fillStyle='rgba(0,0,0,.35)';x.fillRect(ix+1,y1-hm+1,19,hm);x.drawImage(SI,ix,y1-hm,19,hm);x.fillStyle='rgba(255,255,255,.2)';x.fillRect(ix,y1-hm,1,hm)}else cover(ix,y1-hm,19,hm,COV[(seed+2)%6],(list[0]||{nm:'이달의 책'}).nm,p.tail);const px=ix+22;x.fillStyle='#161716';x.fillRect(px,y1-hm+2,iw-22,hm-2);x.fillStyle='#fbfaf6';x.fillRect(px+1.5,y1-hm+3.5,iw-25,hm-5);x.fillStyle='#161716';x.font='6px "Gowun Batang", serif';x.textAlign='left';x.fillText((p.name||'오늘 뭐 읽지?').slice(0,7),px+3,y1-hm+11);x.fillStyle='#5f6360';x.font='4.6px "IBM Plex Sans KR", sans-serif';const tl=(p.tail||'참토가 고른 세 권').replace(/\s+/g,' ');x.fillText(tl.slice(0,9),px+3,y1-hm+18);x.fillText(tl.slice(9,18),px+3,y1-hm+23);x.fillStyle='#c8312b';x.fillText('— 참토',px+iw-40,y1-3)}
    else for(let j=0;j<3;j++){const it=list[j];cover(ix+j*22,y1-hm,20,hm,COV[(seed+j)%6],it?it.nm:['이달의 책','동네 작가','작은 출판사'][j])}}
   else if(r<=4&&list[r-1]){const it=list[r-1],n=st(it.id).n;
    if(m==='face'||m==='curate'){const show=Math.min(n,2);for(let j=0;j<show;j++)cover(ix+j*22,y1-hm,20,hm,COV[(r*2+j+k.length)%6],it.nm,m==='curate'&&p.tail&&j===0?p.tail:null);backlist(ix+show*22+2,y1,iw-show*22-2,seed+9,8,hm)}
@@ -1639,7 +1641,7 @@ function stationWall(){const x0=516,x1=642,tm=tagMode(),GR='#3b3d42',OAK='#cfa06
 /* 행사 포스터: 다음 행사를 벽에 건다 */
 function eventPoster(){const G=S.grant||{},nx=(G.dates||[]).find(d=>d>=S.day),X=648,Y=140;x.fillStyle='#fbfaf6';x.fillRect(X,Y,56,76);x.strokeStyle='rgba(0,0,0,.12)';x.lineWidth=1;x.strokeRect(X,Y,56,76);x.fillStyle='#d8d0c0';x.fillRect(X+20,Y-3,16,6);
  x.textAlign='center';if(nx){x.fillStyle='#1f4a3a';x.fillRect(X+4,Y+6,48,30);x.fillStyle='#fff';x.font='bold 9px "IBM Plex Sans KR", sans-serif';x.fillText('북토크',X+28,Y+19);x.font='7px "IBM Plex Sans KR", sans-serif';x.fillText(G.theme||'서울형책방',X+28,Y+31);x.fillStyle='#161716';x.font='8px "IBM Plex Sans KR", sans-serif';x.fillText(dstr(nx)+' 19:00',X+28,Y+50);x.fillText('무료 · 선착순',X+28,Y+62)}
- else{x.strokeStyle='#1d3a8a';x.lineWidth=1;for(let i=0;i<7;i++){x.beginPath();x.moveTo(X+4,Y+10+i*9);x.lineTo(X+52,Y+10+i*9);x.stroke()}x.fillStyle='#c8312b';x.fillRect(X+10,Y+4,1,70);x.fillStyle='#161716';x.font='bold 10px "Gowun Batang", serif';x.fillText('필사',X+30,Y+22);x.fillStyle='#1d3a8a';x.font='7px "Gowun Batang", serif';x.fillText('한 문장을',X+30,Y+36);x.fillText('내 손으로',X+30,Y+45);x.fillStyle='#161716';x.font='7px "IBM Plex Sans KR", sans-serif';x.fillText('매주 토 · 2시',X+30,Y+64)}}
+ else{x.strokeStyle='#1d3a8a';x.lineWidth=1;for(let i=0;i<7;i++){x.beginPath();x.moveTo(X+4,Y+10+i*9);x.lineTo(X+52,Y+10+i*9);x.stroke()}x.fillStyle='#c8312b';x.fillRect(X+10,Y+4,1,70);x.fillStyle='#161716';x.font='10px "Gowun Batang", serif';x.fillText('필사',X+30,Y+22);x.fillStyle='#1d3a8a';x.font='7px "Gowun Batang", serif';x.fillText('한 문장을',X+30,Y+36);x.fillText('내 손으로',X+30,Y+45);x.fillStyle='#161716';x.font='7px "IBM Plex Sans KR", sans-serif';x.fillText('매주 토 · 2시',X+30,Y+64)}}
 function flatTable(k){const s=SPOT[k],list=ITEMS.filter(i=>i.sp===k),a=s.x-58,b=s.x+58,ty=394,p=S.pop&&S.pop[k],BK='#1b1b1d';
  /* 하부: 측면 선반장 + 바퀴 달린 이동식 하부 선반장 */box3(a+2,ty+4,b-2,FLOOR-3,.05,BK,'#2a2a2c','#141416');const c0=a+20,c1=b-20,rows=2,rh=(FLOOR-12-(ty+10))/rows;
  x.fillStyle='#303236';x.fillRect(c0,ty+10,c1-c0,FLOOR-12-ty-10);for(let r=0;r<rows;r++){const yb=ty+10+(r+1)*rh;backlist(c0+2,yb-1,c1-c0-4,k.length*31+r*7,22,rh-5);x.fillStyle=BK;x.fillRect(c0,yb-1,c1-c0,2)}
@@ -1706,7 +1708,7 @@ function scene(){const r=run||(CO&&!DRIVER&&S.phase==='open'&&FOLT!=null?{t:FOLT
  if(TR.x>700)owner('tree',TR);cafeFront();barTop();
  ['trend','lit','study'].forEach(k=>{if(dmode(k)==='flat')flatTable(k)});deskDraw();counterDraw();aboardDraw();kioDraw();
 if(!boxHide) S.boxes.forEach((b,i)=>{const bx=24+i*14,by=FLOOR-40-i*6;x.fillStyle='#c79a5b';x.fillRect(bx,by,46,40);x.strokeStyle='#8a6532';x.lineWidth=2;x.strokeRect(bx,by,46,40);x.fillStyle='#fff';x.fillRect(bx+6,by+6,22,10)});
- if(S.boxes.length&&!boxHide&&S.phase!=='open'){x.fillStyle='#c8312b';x.font='600 14px "IBM Plex Sans KR", sans-serif';x.textAlign='center';x.fillText('검수!',50,FLOOR-56-S.boxes.length*6+Math.sin(performance.now()/200)*3)}
+ if(S.boxes.length&&!boxHide&&S.phase!=='open'){x.fillStyle=PAL.deep;x.font='600 14px "IBM Plex Sans KR", sans-serif';x.textAlign='center';x.fillText('검수!',50,FLOOR-56-S.boxes.length*6+Math.sin(performance.now()/200)*3)}
  if(chipC){x.fillStyle='rgba(245,197,24,.6)';x.beginPath();x.ellipse(chipC.x,chipC.y+4,24,6,0,0,7);x.fill()}
  cust.filter(c=>c.state!=='sit2').forEach(person);albaDraw();if(TR.x<=700)owner('tree',TR);owner('tomato',TO);vis.forEach(visDraw);peersDraw();
  tablesDraw();cust.filter(c=>c.state==='sit2').forEach(person);peersDrawSit();
@@ -1716,7 +1718,7 @@ if(!boxHide) S.boxes.forEach((b,i)=>{const bx=24+i*14,by=FLOOR-40-i*6;x.fillStyl
  cust.forEach(c=>{if(c.sayT>0&&c.say)bubble(c.x,c.y-104,c.say,c.sayT*2,(c.state==='wait'||c.state==='counter'||c.state==='queue')?c.pat/c.patMax:null)});
  cust.forEach(c=>{if(c.thinkT>0&&c.think&&!(c.sayT>0))cloud(c.x,c.y-(c.state==='sit2'?128:104),c.think,c.thinkT*1.4)});
  if(AL.sayT>0&&S.alba)bubble(AL.x,FLOOR-118,AL.say,AL.sayT*2);if(TR.sayT>0)bubble(TR.x,(TR.y||FLOOR)-168,TR.say,TR.sayT*2);if(TO.sayT>0)bubble(TO.x-(TO.lie?90:0),FLOOR-(TO.lie?110:164),TO.say,TO.sayT*2);vis.forEach(v=>{if(v.sayT>0&&v.delay<=0)bubble(v.x,FLOOR-112,v.say,v.sayT*2)});peersBubbles();
- fx.forEach(f=>{x.globalAlpha=clamp(f.t,0,1);x.fillStyle='#c8312b';x.font='600 16px "IBM Plex Sans KR", sans-serif';x.textAlign='center';x.fillText(f.txt,f.x,f.y-(1.4-f.t)*40);x.globalAlpha=1});
+ fx.forEach(f=>{x.globalAlpha=clamp(f.t,0,1);x.fillStyle=PAL.deep;x.font='600 16px "IBM Plex Sans KR", sans-serif';x.textAlign='center';x.fillText(f.txt,f.x,f.y-(1.4-f.t)*40);x.globalAlpha=1});
  if(S.area){hud(`${dateOf(S.day).getFullYear()}. ${dstr(S.day)} · ${S.phase==='open'?`${String(Math.floor(h)).padStart(2,'0')}:${String(Math.floor(h%1*60)).padStart(2,'0')}`:S.phase==='morning'?'아침 준비 · 키오스크':'마감 · 키오스크'}`,12,'left');hud(GM?`${ROLES[ME.role].nm} ${ME.nm}(으)로 들어옴${HOSTP?'':' · 주인 기다리는 중'}`:`현금 ${man(S.cash)}원 · 평판 ${Math.round(S.rep)}${PEERC.length?' · 함께 '+PEERC.length+'명':''}`,W-12,'right')}}
 
 const keys={};let pt=performance.now();
@@ -1825,7 +1827,7 @@ function procPaper(){const p=procInit();if(p.done)return false;const x=PROC[p.i]
  if(p.st==='wait'){paper(`<h2>${esc(x.nm)} — 접수</h2><div class="meta">접수 ${dstr(p.sent)} · 결과 ${dstr(p.at)}</div><p>기다리는 동안에도 월세는 나간다(하루 ${won(A().rent*10000/30)}).</p><button class="big" data-x="prwait">${p.at-S.day}일 기다리기</button>`);return true}
  const steps=PROC.map((y,i)=>`<span class="${i<p.i?'ok':i===p.i?'now':'lock'}">${i<p.i?'✓':i===p.i?'▶':'🔒'} ${esc(y.nm)}</span>`).join('');
  paper(`<div class="steps">${steps}</div>${guideHead(x.g,x.l[0],x.l[1])}
- <details class="src" style="margin:0 0 8px"><summary>쉽게 · 법 · 실전</summary>${exBox(procEx(x))}</details><h2>${esc(x.nm)} 신청서</h2><div class="meta">가상 구청 양식 · 개인정보 칸 없음 · ${x.link[1]?`<a href="${x.link[1]}" target="_blank" rel="noopener">${esc(x.link[0])}</a>`:`<button class="pb" data-x="prref">${esc(x.link[0])}</button>`}${p.st==='fix'?' · <b style="color:#c8312b">보완 요청</b>':''}</div>
+ <details class="src" style="margin:0 0 8px"><summary>쉽게 · 법 · 실전</summary>${exBox(procEx(x))}</details><h2>${esc(x.nm)} 신청서</h2><div class="meta">가상 구청 양식 · 개인정보 칸 없음 · ${x.link[1]?`<a href="${x.link[1]}" target="_blank" rel="noopener">${esc(x.link[0])}</a>`:`<button class="pb" data-x="prref">${esc(x.link[0])}</button>`}${p.st==='fix'?' · <b style="color:var(--red)">보완 요청</b>':''}</div>
  ${x.f.map((f,i)=>`<div class="fq"><small>${esc(f.q)}</small><div>${f.o.map((o,j)=>[o,j]).map((_,k,A0)=>A0[(k+i+p.i+1)%A0.length]).map(([o,j])=>`<button class="pb ${a[i]===j?'sel':''}" data-x="pra" data-i="${i}" data-j="${j}">${esc(o)}</button>`).join('')}</div>${p.st==='fix'&&p.bad&&p.bad.includes(i)?`<small class="bad">${esc(f.why)}</small>`:''}</div>`).join('')}
  <p class="note" style="margin:8px 0 0">${x.fee?won(x.fee)+' · ':''}${esc(x.feeNote||'')}${x.days?` · 처리 ${x.days}일`:''}</p>
  <button class="big" data-x="prsub" ${x.f.every((f,i)=>a[i]!=null)?'':'disabled'}>제출</button>`);return true}
@@ -1918,7 +1920,7 @@ function caseAnswer(i,v){const c=caseOn;if(!c)return;const o=c.opts[i],ch=c.ch||
    chips(g&&cust.includes(g)?g:(v&&cust.includes(v)?v:visitor({tx:-200})),[{t:`쉽게 · 법 · 사례 · 실전`,fn:()=>exPaper(c.ex,c)},{t:vv==='O'?`${CHN[ch]} ${ABN[c.stat]} +1 · 알겠어`:'알겠어',fn:()=>{}}]);leaveV(g,6500)},g?Math.min(1800,Math.abs(g.tx-g.x)/g.v*1000+150):100)},900);save()}
 const guideOf=c=>c.guide||(/law|people/.test(c.topic||'')?'jung':/money|acct/.test(c.topic||'')?'na':'bak');
 /* 판정 도장: 손 위에 큰 O · △ · X */
-{const sc=scene;scene=function(){sc();if(VERD&&VERD.t>0){VERD.t-=1/60;const a=clamp(VERD.t,0,1),k=Math.min(1,(3.2-VERD.t)*4);x.save();x.globalAlpha=a;x.translate(VERD.x,VERD.y-(1-k)*60);x.lineWidth=7;const col=VERD.v==='O'?'#0B3A8C':VERD.v==='X'?'#c8312b':'#8a7a3a';x.strokeStyle=col;x.fillStyle=col;
+{const sc=scene;scene=function(){sc();if(VERD&&VERD.t>0){VERD.t-=1/60;const a=clamp(VERD.t,0,1),k=Math.min(1,(3.2-VERD.t)*4);x.save();x.globalAlpha=a;x.translate(VERD.x,VERD.y-(1-k)*60);x.lineWidth=7;const col=VERD.v==='O'?PAL.deep:VERD.v==='X'?PAL.red:PAL.sub;x.strokeStyle=col;x.fillStyle=col;
  if(VERD.v==='O'){x.beginPath();x.arc(0,0,30,0,7);x.stroke()}else if(VERD.v==='X'){x.beginPath();x.moveTo(-24,-24);x.lineTo(24,24);x.moveTo(24,-24);x.lineTo(-24,24);x.stroke()}else{x.beginPath();x.moveTo(0,-28);x.lineTo(28,22);x.lineTo(-28,22);x.closePath();x.stroke()}
  x.font='600 12px "IBM Plex Sans KR", sans-serif';x.textAlign='center';x.fillText(VERD.nm,0,48);x.restore()}}}
 
@@ -2072,7 +2074,7 @@ async function keepToApp(blob,title,kind){if(!BR||!BR.keep)return false;try{retu
 {const op=openPaper;openPaper=function(){const p=S.papers[0];if(!p||ov)return;if(p.t==='meet'){meetPaper(p);return}if(p.t==='mres'){paper(`<h2>${p.ok?'잘됐다':'별로였다'} — ${esc(p.h)}</h2><div class="meta">사흘 뒤 · 장부 ${won(p.g)} · 손님 반응 ${p.ok?'좋음':'시큰둥'}</div>${p.ok?`<p class="note">${CHN[p.ch]} ${ABN[p.stat]} +1</p>`:''}<button class="big" data-x="mres">장부에 적기</button>`);return}return op()}}
 {const cd=closeDay;closeDay=function(){cd();redCheck()}}
 {const oD=openDay;openDay=function(){const was=S.phase;oD();if(was==='morning'&&S.phase==='open'){const T=OPEN_SEC*1000;const fire=()=>{if(S.phase==='open'&&!ov)caseFire();else if(S.phase==='open')setTimeout(fire,3000)};if(Math.random()<(location.hash==='#fast'?.5:.6))setTimeout(fire,rnd(.25,.7)*T)}}}
-{const en=end;end=function(){en();const ok=S.reg>=GOAL.reg;const p=OV.querySelector('.paper');if(p)p.insertAdjacentHTML('afterbegin',`<p class="halt" style="color:${ok?'#0B3A8C':'#1d1d1b'}">${ok?'목표 달성.':'목표 못 미침.'}</p><p>${GOAL.t} — ${S.reg}명</p>`)}}
+{const en=end;end=function(){en();const ok=S.reg>=GOAL.reg;const p=OV.querySelector('.paper');if(p)p.insertAdjacentHTML('afterbegin',`<p class="halt" style="color:${ok?'var(--deep)':'var(--ink)'}">${ok?'목표 달성.':'목표 못 미침.'}</p><p>${GOAL.t} — ${S.reg}명</p>`)}}
 
 /* ---------- 손잡이: 단추 ---------- */
 OV.addEventListener('click',e=>{const b=e.target.closest('[data-x]');if(!b)return;const a=b.dataset.x;
@@ -2189,12 +2191,12 @@ function mkView(a){const D=MK,keys=D.kind==='food'?FOOD:DRINK,m=mkBuild(),c=mkCo
  <tr><td>만드는 시간</td><td class="r">${cafeTime(m).toFixed(1)}초(게임)${m.base==='drip'?' — 줄이 길면 손님이 간다':''}</td></tr>
  <tr><td>${esc(a.nm)} 손님 반응</td><td class="r"><b>${stars(ap.st)}</b></td></tr>
  <tr><td colspan="2"><small>${ap.top.length?ap.top.map(esc).join(' · '):'이 동네가 특별히 좋아할 점이 없다'}${best[1]>ap.st?` · ${esc(best[0].nm)}였다면 ${stars(best[1])}`:''}</small></td></tr>
- ${miss.length?`<tr><td colspan="2" style="color:#c8312b">필요: ${miss.map(k=>esc(EQI(k).nm)).join(', ')} — 없으면 이 메뉴는 안 나간다</td></tr>`:''}</table>
+ ${miss.length?`<tr><td colspan="2" style="font-weight:600">필요: ${miss.map(k=>esc(EQI(k).nm)).join(', ')} — 없으면 이 메뉴는 안 나간다</td></tr>`:''}</table>
  <p style="display:flex;gap:6px"><button class="b pri" data-cf="save">메뉴판에 올리기</button><button class="b" data-cf="cancel">그만</button></p></div>`}
 /* 디피: 접시 → 빵 → 소스 → 치즈 → 야채 → 계란 → 곁들임 (음료: 잔 → 커피 → 우유 → 시럽) */
 const COL={bread:'#e9c48c',camp:'#b9844a',bagel:'#c98d4a',butter:'#f3e08a',must:'#c9a23a',pesto:'#5f8f3a',honey:'#e2a62b',mayo:'#f5efd8',ched:'#f2a93b',moz:'#f7f3e6',emm:'#f2dc8e',brie:'#f4efe2',ricot:'#fbfaf5',lettuce:'#8cc152',tomato:'#e0483a',rucola:'#4e8a3a',onion:'#b0763a',pickle:'#7da34a',salad:'#6aa84f'};
 function mkSteps(){const D=MK,S0=[];if(D.kind==='food'){S0.push(['plate',D.plate],['bread',D.bread],['sauce',D.sauce]);if(D.cheese)S0.push(['cheese',D.cheese]);D.veg.forEach(v=>S0.push(['veg',v]));if(D.egg)S0.push(['egg',D.egg]);if(D.side)S0.push(['side',D.side])}else{S0.push(['cup',D.cup],['base',D.base]);if(D.milk)S0.push(['milk',D.milk]);if(D.syrup)S0.push(['syrup',D.syrup])}return S0}
-function mkDraw(n){const cv=$('#mkcv');if(!cv||!MK)return;const g=cv.getContext('2d'),W0=cv.width,H0=cv.height,st=mkSteps(),N=n==null?st.length:n;g.clearRect(0,0,W0,H0);g.fillStyle='#f4f1ea';g.fillRect(0,0,W0,H0);const cx=W0/2,cy=H0/2+20;
+function mkDraw(n){const cv=$('#mkcv');if(!cv||!MK)return;const g=cv.getContext('2d'),W0=cv.width,H0=cv.height,st=mkSteps(),N=n==null?st.length:n;g.clearRect(0,0,W0,H0);g.fillStyle=PAL.card;g.fillRect(0,0,W0,H0);const cx=W0/2,cy=H0/2+20;
  for(let i=0;i<N;i++){const [k,id]=st[i];g.save();
   if(k==='plate'){if(id==='board'){g.fillStyle='#a8743f';g.beginPath();g.roundRect(cx-190,cy-70,380,150,18);g.fill();g.fillStyle='#8b5e30';g.fillRect(cx+170,cy-14,60,28)}else if(id==='wrap'){g.fillStyle='#e8dcc4';g.beginPath();g.moveTo(cx-150,cy+70);g.lineTo(cx+150,cy+70);g.lineTo(cx+120,cy-60);g.lineTo(cx-120,cy-60);g.closePath();g.fill()}else{g.fillStyle='#fff';g.beginPath();g.ellipse(cx,cy+6,180,80,0,0,7);g.fill();g.strokeStyle='#ddd';g.stroke()}}
   if(k==='bread'){g.fillStyle=COL[id];g.beginPath();if(id==='bagel'){g.ellipse(cx-10,cy,95,50,0,0,7);g.fill();g.fillStyle='#f4f1ea';g.beginPath();g.ellipse(cx-10,cy,22,12,0,0,7);g.fill()}else{g.roundRect(cx-110,cy-50,200,92,id==='camp'?40:16);g.fill()}}
