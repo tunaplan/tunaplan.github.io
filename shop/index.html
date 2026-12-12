@@ -2908,6 +2908,7 @@ function prArrowAt(){if(!PR||ov||chipC||['judge','end'].includes(PR.step))return
 {const cf=cafeFront;cafeFront=function(){cf();const T=typeof PR!=='undefined'&&PR?PR.tt:null;if(!T||T.cs>=4)return;const L=716,T0=380,B=462;x.fillStyle='#f4f7f8';
  const slot=[[L+4,T0+26,40,13],[L+46,T0+22,38,17],[L+4,B-19,44,14],[L+50,B-30,32,25]];for(let i=T.cs;i<4;i++){const s2=slot[i];x.fillRect(s2[0],s2[1],s2[2],s2[3])}}}
 /* 노래: 만든 배경음은 뺐다. 가게 노래는 「노래 틀기」 일로 고른다. 효과음 · 노래는 소리 단추에서 따로 끈다. */
+const MUREF='6aef64beae12fb0220ec962673434054cf29ff0f';
 const MUSIC=[{t:'Wait You Out',cr:'만든 사람 책실장',f:'music/wait-you-out.mp3'},{t:"Tokyo Lounge '96",cr:'작곡 책실장',f:'music/tokyo-lounge-96.mp3'}];
 const MUCDN='https://cdn.jsdelivr.net/gh/tunaplan/tunaplan.github.io@'+(typeof MUREF!=='undefined'?MUREF:'main')+'/shop/';
 let musOn=true;try{musOn=localStorage.getItem('tuna-mus')!=='0'}catch(_){}
