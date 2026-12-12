@@ -527,6 +527,11 @@ main.wrap{padding-bottom:92px}
 .dice b{background:none!important}
 @media(min-width:768px){.planb canvas{height:150px}.gcols{columns:3}.gt.big{margin:0 0 20px;width:100%}.gt.big em{padding-left:1px}.planb{width:100%;margin:0 0 14px}}
 body.vis .gridsec,body.vis .learn,body.vis #kit,body.vis .acct,body.vis #ukeep,body.vis #wprog,body.vis #wpick{display:none!important}
+/* Claude 밖: AI가 쓰는 단추는 숨긴다(누르면 막다른 말만 나오던 것) */
+body.local #sayb,body.local #viralb,body.local #viral,body.local .vfix,body.local .learn{display:none!important}
+.bk{margin-top:28px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}.bk .lab{width:100%}
+/* 계정 설정의 요일 틀(#k-plan)이 도면 덮개(.plan) 규칙을 받아 화면을 덮던 것 */
+#k-plan{position:static!important;inset:auto!important;z-index:auto!important;background:none!important;overflow:visible!important;display:grid!important;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
 </style>
 <style id="standalone">
 #sayb,#vfix,.vfix,#viral,.viral,#mic{display:none!important}
@@ -563,7 +568,6 @@ header{padding-top:30px;padding-bottom:6px}
 </header>
 <main class="wrap">
  <section id="gatev" class="gate" hidden>
-  <p class="g1">여기서 이렇게 놀아요.</p>
   <div id="gtiles"></div>
   <p class="gfree">무료.</p>
  </section>
@@ -741,6 +745,7 @@ header{padding-top:30px;padding-bottom:6px}
    <dt>색</dt><dd>깊은 바다 파랑 · 노랑 조금, 날마다 다름</dd>
    <dt>시작</dt><dd>2026 겨울 · 서울</dd>
   </dl>
+  <div class="bk" id="bk" hidden><p class="lab">이 기기에 남은 기록</p><button class="bt" id="bkout"><span class="t">기록 내려받기</span></button><label class="bt"><input type="file" id="bkin" accept="application/json" hidden><span class="t">기록 불러오기</span></label></div>
   <p class="inst" id="inst" hidden><button class="bt" id="instb"><span class="t">홈 화면에 두기</span></button><span id="insth"></span></p>
  </section>
 </main>
@@ -756,6 +761,55 @@ header{padding-top:30px;padding-bottom:6px}
   <div class="acts"><button id="paduse" class="bt"><span class="t">적용</span></button><button id="padclear" class="bt"><span class="t">지우기</span></button><button id="padclose" class="bt"><span class="t">닫기</span></button></div>
 </div></div>
 
+<script id="local-runtime">
+/* Claude 밖에서 열었을 때: 저장 · 기록은 이 기기(브라우저)에, 내려받기는 파일로, 말하기는 브라우저 음성 인식으로.
+   Claude 안에서는 아무것도 하지 않는다. AI 글쓰기(문장 · 말로 그리기 · 메모하기)는 Claude 안에서만. */
+const BLOBURL={};window.BL=id=>BLOBURL[id]||'/_blob/'+id;
+(function(){if(window.claude)return;
+const P='tuna-db:',rd=c=>{try{return JSON.parse(localStorage.getItem(P+c)||'{}')}catch(e){return{}}},
+CAP={events:800,voicelog:300,tastelog:400,feedback:400,strange:200},
+wr=(c,o)=>{const n=CAP[c],k=Object.keys(o);if(n&&k.length>n)k.slice(0,k.length-n).forEach(x=>delete o[x]);
+ try{localStorage.setItem(P+c,JSON.stringify(o))}catch(e){const m=document.querySelector('#msg');if(m)m.textContent='이 기기 저장 공간이 찼습니다. 정보 → 기록 내려받기 후 오래된 것을 지워 주세요.'}fire(c)},L={};
+const fire=c=>(L[c]||[]).forEach(f=>f());
+const snap=(id,v)=>({id,exists:v!==undefined,data:()=>v===undefined?undefined:JSON.parse(JSON.stringify(v))});
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+function query(c,ord,lim){const q={orderBy:(f,dir)=>query(c,[f,dir||'asc'],lim),limit:n=>query(c,ord,n),
+ get:async()=>{let a=Object.entries(rd(c));if(ord){const[f,dir]=ord;a.sort((x,y)=>((x[1][f]??0)>(y[1][f]??0)?1:-1)*(dir==='desc'?-1:1))}if(lim)a=a.slice(0,lim);return{docs:a.map(([id,v])=>snap(id,v)),empty:!a.length,size:a.length}},
+ onSnapshot:(cb,err)=>{const run=()=>q.get().then(cb).catch(e=>err&&err(e));(L[c]=L[c]||[]).push(run);run();return()=>{L[c]=(L[c]||[]).filter(f=>f!==run)}}};return q}
+function doc(path){const i=path.lastIndexOf('/'),c=path.slice(0,i),id=path.slice(i+1);return{id,
+ get:async()=>snap(id,rd(c)[id]),
+ set:async(v,o)=>{const a=rd(c);a[id]=o&&o.merge?{...(a[id]||{}),...v}:v;wr(c,a)},
+ update:async v=>{const a=rd(c);if(!a[id])throw new Error('not-found');a[id]={...a[id],...v};wr(c,a)},
+ delete:async()=>{const a=rd(c);delete a[id];wr(c,a)}}}
+const db={collection:c=>({...query(c),add:async v=>{const id=uid(),a=rd(c);a[id]=v;wr(c,a);return{id}},doc:id=>doc(c+'/'+(id||uid()))}),doc};
+
+/* 올린 사진 · 그림 · 영상: 이 기기의 IndexedDB에 */
+const idb=new Promise(ok=>{try{const r=indexedDB.open('tuna-blobs',1);r.onupgradeneeded=()=>r.result.createObjectStore('b');r.onsuccess=()=>ok(r.result);r.onerror=()=>ok(null)}catch(e){ok(null)}});
+const tx=async(m,f)=>{const d=await idb;if(!d)throw new Error('no-idb');return new Promise((ok,no)=>{const t=d.transaction('b',m),r=f(t.objectStore('b'));t.oncomplete=()=>ok(r&&r.result);t.onerror=()=>no(t.error)})};
+const blobsReady=(async()=>{try{const d=await idb;if(!d)return;await new Promise(ok=>{const t=d.transaction('b','readonly'),c=t.objectStore('b').openCursor();c.onsuccess=()=>{const k=c.result;if(!k)return ok();BLOBURL[k.key]=URL.createObjectURL(k.value);k.continue()};c.onerror=()=>ok()})}catch(e){}})();
+const assets={upload:async f=>{const id='loc-'+uid();await tx('readwrite',o=>o.put(f,id));BLOBURL[id]=URL.createObjectURL(f);return{id}},delete:async id=>{await tx('readwrite',o=>o.delete(id));delete BLOBURL[id]}};
+const downloads={save:async({filename,data})=>{const u=URL.createObjectURL(data instanceof Blob?data:new Blob([data]));const a=document.createElement('a');a.href=u;a.download=filename||'tuna';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}};
+function dictation(){const R=window.SpeechRecognition||window.webkitSpeechRecognition;if(!R)return null;let r=null,F=[],S=[];const st=s=>S.forEach(f=>f({state:s}));
+ return{onFinal:f=>F.push(f),onState:f=>S.push(f),
+  start:()=>new Promise((ok,no)=>{try{r=new R();r.lang='ko-KR';r.continuous=true;r.interimResults=false;
+   r.onresult=e=>{for(let i=e.resultIndex;i<e.results.length;i++)if(e.results[i].isFinal){const t=e.results[i][0].transcript.trim();t&&F.forEach(f=>f({text:t}))}};
+   r.onstart=()=>{st('listening');ok()};r.onend=()=>{st('idle');r=null};
+   r.onerror=e=>{st('idle');no({code:e.error==='not-allowed'||e.error==='service-not-allowed'?'not_granted':e.error})};r.start()}catch(e){no(e)}}),
+  stop:async()=>{r&&r.stop()}}}
+const b64=b=>new Promise(ok=>{const r=new FileReader();r.onload=()=>ok(r.result);r.readAsDataURL(b)});
+async function backup(){const out={app:'tu:na',at:Date.now(),db:{},blobs:{}};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k.startsWith(P)||k==='kit')out.db[k]=localStorage.getItem(k)}
+ const d=await idb;if(d)await new Promise(ok=>{const c=d.transaction('b','readonly').objectStore('b').openCursor(),all=[];c.onsuccess=()=>{const k=c.result;if(!k)return Promise.all(all).then(ok);all.push(b64(k.value).then(u=>out.blobs[k.key]=u));k.continue()};c.onerror=()=>ok()});
+ const t=new Date(),f=`tuna-기록-${t.getFullYear()}${String(t.getMonth()+1).padStart(2,'0')}${String(t.getDate()).padStart(2,'0')}.json`;await downloads.save({filename:f,data:new Blob([JSON.stringify(out)],{type:'application/json'})})}
+async function restore(file){const j=JSON.parse(await file.text());if(j.app!=='tu:na')throw new Error('not-tuna');
+ for(const[k,v]of Object.entries(j.db||{})){if(k.startsWith(P)){const cur=JSON.parse(localStorage.getItem(k)||'{}');localStorage.setItem(k,JSON.stringify({...JSON.parse(v),...cur}))}}
+ for(const[id,u]of Object.entries(j.blobs||{})){if(BLOBURL[id])continue;const b=await (await fetch(u)).blob();await tx('readwrite',o=>o.put(b,id))}}
+addEventListener('DOMContentLoaded',()=>{document.body.classList.add('local');const bk=document.getElementById('bk');if(!bk)return;bk.hidden=false;
+ const say=t=>{const n=document.getElementById('insth')||document.getElementById('msg');if(n)n.textContent=t};
+ document.getElementById('bkout').onclick=()=>backup().then(()=>say('기록을 내려받았습니다.')).catch(()=>say('내려받지 못했습니다.'));
+ document.getElementById('bkin').onchange=e=>{const f=e.target.files[0];if(!f)return;restore(f).then(()=>{say('불러왔습니다. 다시 엽니다.');setTimeout(()=>location.reload(),600)}).catch(()=>say('tu:na 기록 파일이 아닙니다.'))}});
+window.claude={local:true,use:async n=>n==='db'?(await blobsReady,db):n==='assets'?((await idb)?assets:null):n==='downloads'?downloads:n==='dictation'?dictation():null};
+})();
+</script>
 <script>
 {
 const DEOSUP_LOGO="";
@@ -903,7 +957,7 @@ function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&l
 /* ---------- brand kit ---------- */
 function mix(a,b,t){const p=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));const x=p(a),y=p(b);return '#'+x.map((v,i)=>Math.round(v+(y[i]-v)*t).toString(16).padStart(2,'0')).join('')}
 function applyKit(){setTimeout(()=>{try{foot()}catch(e){}},0);Object.assign(C,{cream:K.paper,ink:K.ink,grn:K.deep,gold:K.point,sub:mix(K.ink,K.paper,.38),gray:mix(K.ink,K.paper,.6)});
- SERIF=`"${K.serif}", serif`;SANS=`"${K.sans}", sans-serif`;logoCream=null;
+ SERIF=`"${K.serif}", serif`;SANS=`"${K.sans}", sans-serif`;if(K.sans==='Pretendard'&&!document.getElementById('pretendard')){const l=document.createElement('link');l.id='pretendard';l.rel='stylesheet';l.href='https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.css';document.head.appendChild(l)}logoCream=null;
  if(K.logo){if(logoImg.src!==K.logo)logoImg.src=K.logo;else makeCream()}else{logoImg.removeAttribute('src')}
  try{localStorage.setItem('kit',K.id)}catch(e){}
  $('#acct').innerHTML=kits.map(k=>`<option value="${esc(k.id)}"${k===K?' selected':''}>${esc(k.name)}</option>`).join('');
@@ -937,7 +991,7 @@ async function takeFile(f,batch){if(!f)return;
  else img=await new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.src=URL.createObjectURL(f)});
  photoBlob=await small(img);if(isVid){img.currentTime=0;img.play().catch(()=>{})}
  $('#drop').querySelector('b').textContent='다른 사진 · 영상';
- D={style:K.plan[now.getDay()],mood:MOOD_OF[K.plan[now.getDay()]],label:'',title:'',line:'',info:'',caption:''};
+ D={style:K.plan[now.getDay()],mood:autoMood(K.plan[now.getDay()],img),label:'',title:'',line:'',info:'',caption:''};
  $('#result').classList.add('on');chips();paint();
  const up=(assets&&f.size<19e6)?assets.upload(new File([f],fname('원본.'+(f.name.split('.').pop()||'jpg')),{type:f.type})).then(r=>{photoId=r.id;if(!batch)store()}).catch(()=>{}):Promise.resolve();
  if(batch){await up;await think(my);try{await saving}catch(_){}return}
@@ -977,6 +1031,10 @@ const whenOf=t=>{const h=new Date(t).getHours();return h>=5&&h<11?'아침':h<17?
 const seasonOf=t=>{const m=new Date(t).getMonth()+1;return m>=3&&m<=5?'봄':m<=8&&m>=6?'여름':m>=9&&m<=11?'가을':'겨울'};
 const subjOf=p=>CATS.includes(p.cat)?p.cat:(OLDCAT[p.cat]||'');
 function after(){orig={...D};chips();fill();paint();store();feedUp()}
+/* 자동 무드: 요일 틀에서 시작해 시간 · 사진 밝기로 고른다. 밤이나 어두운 사진은 쉿, 주말 밝은 사진은 어떤 날 */
+function autoMood(style,im){let m=MOOD_OF[style]||'day';try{const h=new Date().getHours(),wk=[0,6].includes(new Date().getDay());let L=.5;
+ if(im&&SW(im)){const c=document.createElement('canvas');c.width=c.height=16;const x=c.getContext('2d');x.drawImage(im,0,0,16,16);const a=x.getImageData(0,0,16,16).data;let t=0;for(let i=0;i<a.length;i+=4)t+=(a[i]*.3+a[i+1]*.59+a[i+2]*.11)/255;L=t/256}
+ if(style==='notice')return 'usual';if(h>=20||h<6||L<.33)return 'quiet';if(wk&&L>.55)return 'day'}catch(e){}return m}
 function fallback(){const m=$('#memo').value.trim();if(/예약|할인|까지|신청|오픈|행사|북토크|모집/.test(m)){D.style='notice';D.mood='usual'}if(/축제|파티|오픈 기념|페스티벌/.test(m))D.mood='yaho';
  D.title=D.title||m||'오늘 본 것 하나';D.info=D.info||(D.style==='notice'?K.contact:K.info)||'';D.caption=[m||D.title,'',K.tags].join('\n').trim()}
 function fill(){$('#cap').textContent=D.caption;for(const k of ['label','title','line','info'])$('#e-'+k).value=D[k]||''}
@@ -1055,13 +1113,32 @@ function board(){const mine=posts.filter(p=>(p.kit||'me')===K.id),mon=new Date(n
  $('#week').innerHTML=[...Array(7)].map((_,i)=>{const d=new Date(mon);d.setDate(mon.getDate()+i);const k=key(d),done=mine.some(p=>p.date===k&&p.status==='올림');
   return `<span class="${k===key(now)?'now':''}${done?' done':''}">${WD[d.getDay()]} <b>${STY[K.plan[d.getDay()]]}</b></span>`}).join('');
  $('#shelf').innerHTML=mine.slice(0,30).map(p=>{const id=p.feedId||p.photoId,ok=id&&/^[\w-]+$/.test(id);
-  return `<div data-id="${esc(p.id)}" class="${p.status==='올림'?'':'wait'}${p.id===postId?' new':''}">${ok?`<img src="/_blob/${esc(id)}" alt="${esc(p.title)}">`:''}</div>`}).join('')}
+  return `<div data-id="${esc(p.id)}" class="${p.status==='올림'?'':'wait'}${p.id===postId?' new':''}">${ok?`<img src="${esc(BL(id))}" alt="${esc(p.title)}">`:''}</div>`}).join('')}
 $('#shelf').onclick=e=>{const el=e.target.closest('[data-id]');if(!el)return;const p=posts.find(x=>x.id===el.dataset.id);if(!p)return;
  postId=p.id;photoId=p.photoId||null;feedId=p.feedId||null;isVid=p.kind==='video';shot=p.shot||p.updated||Date.now();srcKind=p.kind==='draw'?'draw':'photo';vidSrc=null;D={seed:p.seed||0,clean:!!p.clean,style:p.style,mood:p.mood||MOOD_OF[p.style],label:p.label,title:p.title,line:p.line,info:p.info,caption:p.caption,cat:subjOf(p),tags:p.tags||[]};$('#memo').value=p.memo||'';
  $('#result').classList.add('on');doneLabel(p.status==='올림');chips();fill();
- $('#clean').firstChild.textContent=D.clean?'글 넣기':'글 빼기';if(photoId&&/^[\w-]+$/.test(photoId)&&isVid){loadVid('/_blob/'+photoId).then(v=>{img=v;v.play().catch(()=>{});paint();rerecord()})}else if(photoId&&/^[\w-]+$/.test(photoId)){const i=new Image();i.onload=()=>{img=i;paint();rerecord()};i.src='/_blob/'+photoId}else{img=null;paint();rerecord()}
+ $('#clean').firstChild.textContent=D.clean?'글 넣기':'글 빼기';if(photoId&&/^[\w-]+$/.test(photoId)&&isVid){loadVid(BL(photoId)).then(v=>{img=v;v.play().catch(()=>{});paint();rerecord()})}else if(photoId&&/^[\w-]+$/.test(photoId)){const i=new Image();i.onload=()=>{img=i;paint();rerecord()};i.src=BL(photoId)}else{img=null;paint();rerecord()}
  window.scrollTo({top:0,behavior:'smooth'})};
 
+
+/* ---------- 오늘 한 장: 열면 오늘 것이 이미 만들어져 있다 ----------
+   보관 사진 가운데 최근 30일에 안 쓴 것(같은 계절 먼저)을 하루 하나 고르고, 오늘 요일 틀 · 시간과 사진 밝기에 맞는 음악 결로 피드 · 릴스를 만들어 둔다.
+   저장 · 올림을 누르기 전에는 아무것도 남기지 않는다. 같은 날 다시 열면 같은 사진. */
+let todayTried=false;
+function todayOne(k){if(todayTried)return;if(document.body.dataset.view!=='desk'||$('#result').classList.contains('on')){todayTried=true;return}
+ const pool=allWorks().filter(x=>/^[\w-]+$/.test(x.raw||'')&&!(x.p&&x.p.kind==='video')&&!(x.w&&x.w.video)&&(!x.p||(x.p.kit||'me')===K.id));
+ if(!pool.length){if((k||0)<15)setTimeout(()=>todayOne((k||0)+1),400);else todayTried=true;return}todayTried=true;
+ const dk=key(now);let log=[];try{log=JSON.parse(localStorage.getItem('tuna-today')||'[]')}catch(_){}
+ let x=(log.find(l=>l.d===dk)&&pool.find(p=>p.raw===log.find(l=>l.d===dk).id));
+ if(!x){const ago=new Date(now);ago.setDate(ago.getDate()-30);const used=new Set(log.filter(l=>l.d>=key(ago)).map(l=>l.id));
+  let c=pool.filter(p=>!used.has(p.raw));if(!c.length)c=pool;const ss=c.filter(p=>p.season===seasonOf(Date.now()));if(ss.length)c=ss;
+  x=c[[...dk].reduce((a,ch)=>a*31+ch.charCodeAt(0)>>>0,7)%c.length];log=[{d:dk,id:x.raw},...log.filter(l=>l.d!==dk)].slice(0,60);try{localStorage.setItem('tuna-today',JSON.stringify(log))}catch(_){}}
+ const d=now.getDay(),st=K.plan[d];postId=null;photoId=x.raw;feedId=null;isVid=false;srcKind='photo';vidSrc=null;shot=(x.p&&x.p.shot)||Date.now();
+ const t=(x.title&&x.title!==STY[x.p&&x.p.style])?x.title:'오늘 본 것 하나';
+ D={style:st,mood:MOOD_OF[st],label:'',title:t,line:'',info:st==='notice'?K.contact:K.info||'',caption:[t,'',K.tags].join('\n').trim(),cat:x.subj||'',tags:[]};$('#memo').value='';
+ const im=new Image();im.onload=()=>{img=im;photoBlob=null;D.mood=autoMood(st,im);orig={...D};$('#result').classList.add('on');doneLabel(false);chips();fill();paint();rerecord();
+  msg(`오늘 한 장 · ${WD[d]} ${STY[st]} · ♪ ${MOOD[D.mood]} — 그대로 저장하거나, 다른 사진을 올리세요.`)};im.src=BL(photoId)}
+setTimeout(()=>todayOne(0),800);
 
 /* ================= 3.0 (12/11): 펜 선 변환 · 손그림 · 말하기 · 바이럴 세트 · 작업물 · 배움 왕복 ================= */
 let RULES='',FEED=[],works=[],dict=null,cardId=null;
@@ -1179,7 +1256,7 @@ const MINE_K=/POP|로고|릴스|영상|프로그램|인쇄물|우연|카드|포�
 const isMine=x=>{const o=x.p||x.w||{};if(o.mine===1||o.mine===true)return true;if(o.mine===0||o.mine===false)return false;return !!x.w&&MINE_K.test(String(o.kind||''))};
 let wscope='all';try{const v=localStorage.getItem('tuna-scope');if(v==='photo'||v==='mine')wscope=v}catch(_){}
 const inScope=x=>wscope==='all'||(wscope==='mine'?isMine(x):!isMine(x));
-const th=t=>t&&/^[\w-]+$/.test(t)?`/_blob/${esc(t)}`:(t&&/^https:\/\//.test(t)?esc(t):'');
+const th=t=>t&&/^[\w-]+$/.test(t)?esc(BL(t)):(t&&/^https:\/\//.test(t)?esc(t):'');
 /* 격자 · 도면에는 작은 그림(공개 판 archive/t/)을 쓴다. 없으면 원래 그림 */
 const tn=t=>window.TUNA_LOCAL&&/^pub-[\w-]+$/.test(t||'')&&!/-v$/.test(t)?`/archive/t/${t}.jpg`:th(t);
 let wside='made',wf={medium:'',subj:'',theme:''};
@@ -1204,7 +1281,7 @@ let sorting=false;async function autoSort(){if(sorting||!sample||!db)return;cons
   for(const p of need){const c=CATS.includes(j[p.id])?j[p.id]:'';const t=p.updated||Date.now();db.doc('posts/'+p.id).update({cat:c||p.cat||'',sorted:1,medium:p.medium||(p.kind==='video'?'영상':p.kind==='draw'?'그림':'사진'),when:p.when||whenOf(t),season:p.season||seasonOf(t)}).catch(()=>{})}}
  catch(e){}sorting=false}
 function showCard(id){const x=allWorks().find(w=>w.id===id);if(!x)return;logE('open',{id});const pic=th(wside==='raw'?x.raw:x.made)||th(x.made||x.raw);cardId=id;const r=(x.p||x.w).reach||{};const n=x.p?logs.filter(l=>l.kit===x.p.kit&&l.date===x.p.date).length:0;
- $('#card').hidden=false;$('#card').innerHTML=`<div class="cardin">${x.w&&x.w.video&&/^[\w-]+$/.test(x.w.video)?`<video class="cimg" src="/_blob/${esc(x.w.video)}" poster="${pic}" controls playsinline></video>`:(pic?`<img class="cimg" src="${pic}" alt="">`:'')}<h3>${esc(x.title)}</h3>
+ $('#card').hidden=false;$('#card').innerHTML=`<div class="cardin">${x.w&&x.w.video&&/^[\w-]+$/.test(x.w.video)?`<video class="cimg" src="${esc(BL(x.w.video))}" poster="${pic}" controls playsinline></video>`:(pic?`<img class="cimg" src="${pic}" alt="">`:'')}<h3>${esc(x.title)}</h3>
  <dl><dt>계정</dt><dd>${esc(x.acct)||'—'}</dd><dt>분류</dt><dd>${[x.medium,x.subj,x.when,x.season].filter(Boolean).map(esc).join(' · ')}</dd><dt>종류</dt><dd>${esc(x.kind)}${x.p?` · ${esc(STY[x.p.style]||'')} · ♪ ${esc(MOOD[x.p.mood]||'')}`:''}</dd><dt>만든 날</dt><dd>${esc(yy(x.date))}</dd><dt>상태</dt><dd>${esc(x.p?x.p.status||'초안':x.w.kind==='프로그램'?progState(x.w):(x.w.status||'완성'))}</dd>${x.w&&x.w.kind==='프로그램'?`<dt>기간</dt><dd>${esc(yy(x.w.start||x.date))}${x.w.end?(x.w.end!==x.w.start?' — '+esc(yy(x.w.end)):''):' — 상시'}${x.w.time?' · '+esc(x.w.time):''}</dd>${x.w.place?`<dt>곳</dt><dd>${esc(x.w.place)}</dd>`:''}${x.w.role?`<dt>맡은 일</dt><dd>${esc(x.w.role)}</dd>`:''}`:''}${n?`<dt>고친 횟수</dt><dd>${n}</dd>`:''}${x.w&&x.w.note?`<dt>메모</dt><dd>${esc(x.w.note)}</dd>`:''}${x.w&&x.w.link&&/^https:\/\//.test(x.w.link)?`<dt>열기</dt><dd><a href="${esc(x.w.link)}" target="_blank" rel="noopener">링크 ↬</a></dd>`:''}</dl>
  <div class="lab" style="margin-top:14px">닿은 것</div><div class="reach">${['조회','신청','참석','문의'].map(k=>`<label>${k}<input inputmode="numeric" data-r="${k}" value="${esc(r[k]??'')}"></label>`).join('')}</div>
  <span class="stamp">${esc(yy(x.date))}</span>
@@ -1264,7 +1341,7 @@ let curSig='';const hashOf={},createdOf={};
 /* 해시 없는 옛 사진은 열 때 조용히 지문을 만든다 */
 let backfilling=false;async function backfill(all){if(backfilling&&!all)return;while(backfilling)await new Promise(r=>setTimeout(r,200));if(!db)return;backfilling=true;
  const need=[...posts.filter(p=>!p.hash&&p.photoId&&p.kind!=='video').map(p=>['posts/'+p.id,p.photoId]),...works.filter(w=>!w.hash&&!w.video&&(w.raw||w.thumb)&&/^[\w-]+$/.test(w.raw||w.thumb)).map(w=>['works/'+w.id,w.raw||w.thumb])].slice(0,all?999:24);
- for(const [path,id] of need){try{const im=await new Promise((r,j)=>{const i=new Image();i.onload=()=>r(i);i.onerror=j;i.src='/_blob/'+id});const h=dhash(im);await db.doc(path).update({hash:h});const o=path[0]==='p'?posts.find(p=>'posts/'+p.id===path):works.find(w=>'works/'+w.id===path);if(o)o.hash=h}catch(_){}}
+ for(const [path,id] of need){try{const im=await new Promise((r,j)=>{const i=new Image();i.onload=()=>r(i);i.onerror=j;i.src=BL(id)});const h=dhash(im);await db.doc(path).update({hash:h});const o=path[0]==='p'?posts.find(p=>'posts/'+p.id===path):works.find(w=>'works/'+w.id===path);if(o)o.hash=h}catch(_){}}
  backfilling=false}
 /* ---------- 도면: 보관 전체를 한 장의 평면도로. 소재가 방, 작업이 칸, 아직 안 찍은 것은 점선 ---------- */
 const cyCacheP=new Map();

@@ -20,4 +20,5 @@ for a,b in [('내 사진으로', '내 사진'), ('여기 사진으로', '여기 
 # 단어를 차갑게: 구어 · 설명형을 빼고 명사 · 「~기」로(12/12 참부장 「아마추어 같은 단어」)
 for a,b in [('<span class="t">퍼가기</span>', '<span class="t">공유</span>'), ('<span class="t">여기 사진</span>', '<span class="t">보관 사진</span>'), ('<span class="t">보관</span>', '<span class="t">보관하기</span>'), ('이 그림 쓰기', '적용'), ('>원고 만들기<', '>옮기기<'), ('아홉 장 한 장', '합치기'), ('>이 말로<', '>적용<')]:
     s=s.replace(a,b)
+R('  <p class="g1">여기서 이렇게 놀아요.</p>\n', '')  # 대문에 문장을 쓰지 않는다. 그림만(12/12 참부장)
 open(p, 'w', encoding='utf-8').write(s); print('ok')
