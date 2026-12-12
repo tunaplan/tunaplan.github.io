@@ -238,6 +238,7 @@ main.in .tabs{flex-wrap:wrap}
 @keyframes rdb{50%{opacity:.25}}
 body.obv #bar #act{display:none}
 .pty{background:#fff8dc;border-radius:12px;padding:12px 14px;margin:10px 0}.pty b{font:600 15px "IBM Plex Sans KR";color:#0B3A8C}.pty .big{margin-top:8px}
+#bar #act.hid2{visibility:hidden}
 /*}PLUSCSS*/
 </style>
 <script>(function(){const r=document.documentElement.style;try{const p=parent!==window&&getComputedStyle(parent.document.documentElement);const d=p&&p.getPropertyValue('--deep').trim(),y=p&&p.getPropertyValue('--sig').trim();if(d){r.setProperty('--deep',d);if(y)r.setProperty('--sig',y);return}}catch(e){}try{const t=new Date(),k=t.getFullYear()*400+t.getMonth()*31+t.getDate();r.setProperty('--deep',['#0B3A8C','#0A2F72','#103F96','#0C3580','#0E3A82'][k%5]);r.setProperty('--sig',['#F5C518','#F2B90F','#F7CF3A','#F0C21E'][(k*7)%4])}catch(e){}})();</script>
@@ -2538,7 +2539,7 @@ function viewDown(e){const r0=cv.getBoundingClientRect(),k=r0.width/W,x0=e.clien
  cv.addEventListener('pointermove',mvf);cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up)}
 /* 아래로 내려가면 작게, 장면을 누르면 다시 크게 */
 addEventListener('scroll',()=>{if(vFull()&&scrollY>12)VPREF=0},{passive:true});
-$('.in').addEventListener('focusin',()=>{VPREF=0});
+$('.in').addEventListener('focusin',()=>{const b=document.body.classList;if(b.contains('mopen')&&!b.contains('mflow'))return;VPREF=0});
 cv.addEventListener('pointerdown',()=>{if(typeof PR!=='undefined'&&PR&&PR.mode==='both')return;if(!vFull()&&!ov&&scrollY<200){VPREF=1;scrollTo(0,0)}},true);
 
 /* ================= 연습게임 자료 (12/12 21시 메모) =================
@@ -3492,7 +3493,7 @@ window.__NT=()=>({hug:NT.hug,hugDone:NT.hugDone,arw:NT.arw,dayK:dayK(),min:OV.cl
  const mb=document.createElement('button');mb.type='button';mb.id='mtog';pb.after(mb);
  const draw=()=>{const o=document.body.classList.contains('mopen');mb.textContent=o?'목록 닫기':'목록 열기';mb.setAttribute('aria-expanded',o)};
  if(location.hash==='#fast')document.body.classList.add('mopen','mflow');draw();
- mb.addEventListener('click',()=>{const o=document.body.classList.toggle('mopen');draw();const m=document.querySelector('main.in');if(o&&m)m.scrollTop=0});
+ mb.addEventListener('click',()=>{const o=document.body.classList.toggle('mopen');draw();const m=document.querySelector('main.in');if(o&&m)m.scrollTop=0;VPREF=1});
  setInterval(()=>{const sk=document.getElementById('skip');if(sk&&!sk.hidden&&sk.textContent!=='건너뛰기'){sk.title=sk.textContent;sk.textContent='건너뛰기'}pb.hidden=!!isPr()||!S||!S.area||S.phase==='open'||S.phase==='over'},500)}}
 {const fix=()=>{[['sType','✎','적기'],['sMic','🎙','말로']].forEach(([id,ic,l])=>{const b=document.getElementById(id);if(b&&!b.classList.contains('on')&&b.textContent.trim()!==ic){b.textContent=ic;b.setAttribute('aria-label',l);b.title=l}})};fix();setInterval(fix,1500)}
 /* ---------- 10) 영업 시작: 장면 위 단추 · 알림 ---------- */
@@ -3726,7 +3727,7 @@ function hudPill(t,X,Y,o){o=o||{};x.font=`${o.w||500} ${o.fs||13}px "IBM Plex Sa
   if(REP0==null)REP0=S.rep;REPD=Math.round(S.rep)-Math.round(REP0);
   const r=Math.round(S.rep),up=REPD>0,dn=REPD<0,bg=up?'#1f6feb':dn?PAL.red:'#8a909c';
   let a=L;const Y2=40+TY;
-  a+=hudPill(`평판 ${r}${up?`  ▲ +${REPD}`:dn?`  ▼ −${-REPD}`:'  ─'}`,a,Y2,{fs:12.5,w:700,h:24,px:11,bg})+6;
+  a+=hudPill(`평판 ${r}${up?`  ▲ +${REPD}`:dn?`  ▼ −${-REPD}`:''}`,a,Y2,{fs:12.5,w:700,h:24,px:11,bg})+6;
   /* 바뀐 순간 반짝 */
   if(typeof LFX!=='undefined'&&LFX.length){const f=LFX[LFX.length-1],k=(performance.now()-f.t0)/1600;if(k<1&&f.d){x.globalAlpha=1-k;hudPill(`${f.d>0?'+':'−'}${Math.abs(f.d)}`,a,Y2,{fs:13,w:700,h:24,bg:f.d>0?PAL.deep:PAL.red});x.globalAlpha=1;a+=48}}
   const cash=S.cash<0;a+=hudPill(`현금 ${man(S.cash)}원`,a,Y2+1,{fs:11.5,h:22,bg:cash?PAL.red:undefined})+6;
@@ -3890,6 +3891,8 @@ window.__DLV=()=>deliver(EQ.slice(0,3));
 setInterval(()=>{const o=document.getElementById('openb');const a=document.getElementById('act');document.body.classList.toggle('obv',!!(o&&!o.hidden&&a&&/^영업 시작/.test(a.textContent)))},400);
 window.__SALE=n=>{if(run)run.sales.book+=n};
 window.__CLOSE=()=>{if(S.phase==='open')closeDay()};
+/* 종이가 열려 있을 때 아래 띠의 엉뚱한 단추(첫 화면의 「문 열기」 · 1장 첫 종이의 「동네 고르기」)는 숨긴다 */
+setInterval(()=>{const a=document.getElementById('act');if(!a)return;const hide=OV.classList.contains('show')&&!OV.classList.contains('min')&&/^(문 열기|동네 고르기)$/.test(a.textContent.trim());a.classList.toggle('hid2',hide)},300);
 
 /*}PLUS*/
 if(BR&&BR.market)BR.market().then(m=>{if(m&&m.date){const isNew=!S.mk||S.mk.date!==m.date;S.mk=m;if(isNew)say('tree',`${m.date} 시세 왔어. 원가 다시 계산했어.`);save();if(tab==='mk')render()}});
