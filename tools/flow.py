@@ -7,7 +7,7 @@ async def main():
         pg=await c.new_page();pg.on('pageerror',lambda e:print('ERR',e));pg.on('console',lambda m:print('CON',m.text) if m.type=='error' and 'Failed to load' not in m.text else None)
         await pg.route('**/*',lambda r:r.continue_() if 'localhost' in r.request.url or r.request.url.startswith(('data:','blob:')) else r.abort())
         await pg.goto('http://localhost:8765/');await pg.wait_for_timeout(2500)
-        await pg.click('.gt.big');await pg.wait_for_function("window.__tuna.U&&!document.getElementById('ushare').hidden",timeout=40000)
+        await pg.click('.gcols .gt');await pg.wait_for_function("window.__tuna.U&&!document.getElementById('ushare').hidden",timeout=40000)
         print('타일→',await pg.evaluate("[__tuna.U.tone,__tuna.U.form,location.hash].join(' ')"))
         await pg.screenshot(path='n_play1.png',full_page=True)
         await pg.set_input_files('#umine',sys.argv[1]);await pg.wait_for_function("window.__tuna.U&&__tuna.U.mine&&!document.getElementById('ushare').hidden",timeout=40000)
