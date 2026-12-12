@@ -1142,7 +1142,7 @@ function peersTick(dt){const all=[...PEERC,...(GM?[ME]:[])];for(const c of all)m
 function guestTick(dt){if(keys.l)goTo(ME,ME.x-40,null);if(keys.r)goTo(ME,ME.x+40,null);if(keys.u)ME.ty=clamp(ME.ty-60*dt,YMIN,YMAX),ME.state='walk';if(keys.d)ME.ty=clamp(ME.ty+60*dt,YMIN,YMAX),ME.state='walk';
  peersTick(dt);
  for(const c of cust){c.ph+=dt*7;if(c.sayT>0)c.sayT-=dt;const d=c.tx-c.x;if(Math.abs(d)>2){c.x+=Math.sign(d)*Math.min(Math.abs(d),c.v*dt);c.dir=Math.sign(d)}}
- for(const c of [TO,TR]){walkStep(c,dt,c===TO?150:(typeof PR!=='undefined'&&PR?145:95));if(c.sayT>0)c.sayT-=dt;if(c.hop>0)c.hop-=dt}
+ for(const c of [TO,TR]){walkStep(c,dt,c===TO?188:(typeof PR!=='undefined'&&PR?181:119));if(c.sayT>0)c.sayT-=dt;if(c.hop>0)c.hop-=dt}
  gBarMaybe();if(ME.state==='walk'||ME.sayT>0)rPub();else if(performance.now()-rSent>1500)rPub()}
 function guestTap(X,Y){if(Y>FLOOR+24){const s=seatsAll().filter(q=>!seatTaken(q.i,ME)).sort((a,b)=>Math.abs(a.tx-X)-Math.abs(b.tx-X))[0];if(s&&Math.abs(s.tx-X)<40){goSeat(ME,s.i);rPub();return}}
  goTo(ME,X,Y<FLOOR-40?FLOOR-6:Y);rSent=0;rPub()}
@@ -1899,8 +1899,8 @@ function frame(n){const dt=Math.min(.05,(n-pt)/1000);pt=n;
    if(S.phase==='open'&&run&&!ov){run.t+=dt;tickCust(dt);if(run.t>=OPEN_SEC&&(!cust.some(c=>c.state==='wait'||c.state==='counter'||c.state==='queue')||run.t>=OPEN_SEC+20))closeDay()}
    else for(const c of cust){c.ph+=dt*7;if(c.sayT>0&&c.sayT<50)c.sayT-=dt;if(c.thinkT>0)c.thinkT-=dt;const d=c.tx-c.x;if(Math.abs(d)>2){c.x+=Math.sign(d)*Math.min(Math.abs(d),c.v*dt);c.dir=Math.sign(d)}}
    {const M=CHR(MYCH());if(keys.l)M.tx=M.x-40;if(keys.r)M.tx=M.x+40;M.tx=clamp(M.tx,M===TO?30:20,M===TO?710:940)}
-   const d=TO.tx-TO.x;if(Math.abs(d)>2){TO.x+=Math.sign(d)*Math.min(Math.abs(d),240*dt);TO.dir=Math.sign(d);TO.ph+=dt*11}else{TO.ph+=dt*1.5;if(TO.tidyT>0)TO.tidyT-=dt;if(TO.goal){if(!ov){const g=TO.goal;TO.goal=null;arrive(g)}}else if(TO.tidyNext){TO.tidyNext=0;TO.tidyT=2.6;if(Math.random()<.35&&TO.sayT<=0)say('tomato',L('tomato'))}else{TO.idle=(TO.idle||0)+dt;if(TO.idle>9&&!TO.lie&&S.area&&S.phase!=='closed'&&!ov&&!chipC){TO.idle=0;TO.tx=SPOT[pick(['trend','lit','study','desk'])].x+rnd(-20,20);TO.tidyNext=1}}}
-   const td=TR.tx-TR.x;if(Math.abs(td)>2){TR.x+=Math.sign(td)*Math.min(Math.abs(td),(coCtl('tree')?200:70)*dt);TR.dir=Math.sign(td);TR.ph+=dt*9}else TR.ph+=dt*1.5;
+   const d=TO.tx-TO.x;if(Math.abs(d)>2){TO.x+=Math.sign(d)*Math.min(Math.abs(d),300*dt);TO.dir=Math.sign(d);TO.ph+=dt*13.5}else{TO.ph+=dt*1.5;if(TO.tidyT>0)TO.tidyT-=dt;if(TO.goal){if(!ov){const g=TO.goal;TO.goal=null;arrive(g)}}else if(TO.tidyNext){TO.tidyNext=0;TO.tidyT=2.6;if(Math.random()<.35&&TO.sayT<=0)say('tomato',L('tomato'))}else{TO.idle=(TO.idle||0)+dt;if(TO.idle>9&&!TO.lie&&S.area&&S.phase!=='closed'&&!ov&&!chipC){TO.idle=0;TO.tx=SPOT[pick(['trend','lit','study','desk'])].x+rnd(-20,20);TO.tidyNext=1}}}
+   const td=TR.tx-TR.x;if(Math.abs(td)>2){TR.x+=Math.sign(td)*Math.min(Math.abs(td),(coCtl('tree')?250:88)*dt);TR.dir=Math.sign(td);TR.ph+=dt*11}else TR.ph+=dt*1.5;
    if(!coCtl('tree')&&!(typeof PR!=='undefined'&&PR)){if(Math.random()<dt*.12)TR.tx=S.phase==='open'?rnd(748,812):rnd(560,690);if(S.phase==='open'&&(TR.tx<740||TR.tx>820))TR.tx=rnd(748,812)}if(TR.wipeT>0)TR.wipeT-=dt;else if(!TR.queue.length&&Math.random()<dt*.15)TR.wipeT=3;if(S.area&&TR.sayT<=0&&TO.sayT<=0&&S.phase!=='closed'&&!TR.queue.length&&!coCtl('tree')&&!(typeof PR!=='undefined'&&PR)&&Math.random()<dt*.012)say('tree',L('tree'));
    for(const c of [TO,TR,AL]){if(c.sayT>0)c.sayT-=dt;if(c.hop>0)c.hop-=dt}
    if(S.alba){const ad=AL.tx-AL.x;if(Math.abs(ad)>2){AL.x+=Math.sign(ad)*Math.min(Math.abs(ad),60*dt);AL.ph+=dt*8}else AL.ph+=dt;if(Math.random()<dt*(S.phase==='open'?.08:.2))AL.tx=S.phase==='open'?rnd(612,640):rnd(130,600);if(S.phase==='open'&&AL.sayT<=0&&Math.random()<dt*.025)say('alba',L('alba'))}
@@ -3334,7 +3334,7 @@ const isPr=()=>typeof PR!=='undefined'&&PR;
 const idle=c=>!c.work&&Math.abs(c.tx-c.x)<2&&!(c===TO&&TO.carry);
 /* ---------- 1) 비켜서기 · 안아 주기 ---------- */
 const HUGL={O:['오늘도 잘 해 보자.','고생했어, 진짜.','우리 꽤 괜찮은 팀이야.','잠깐만 이렇게.','힘 나라고.','손 차가워. 커피 만지다 왔지?'],T:['응, 같이 하면 금방이지.','너도. 커피 한 잔 내려 줄게.','그럼, 우린 둘이니까.','충전 완료.','에스프레소보다 낫네.','앗, 앞치마에 우유 묻었어.']};
-const KISL={O:['쪽.','이건 비밀.','오늘 수고비.'],T:['…손님 보셔.','잎이 빨개졌어.','어, 어… 일하자.']};
+const KISL={O:['이건 비밀.','오늘 수고비.','기운 충전.'],T:['…손님 보셔.','잎이 빨개졌어.','어, 어… 일하자.']};
 NT.next=performance.now()+20000;
 function hugGo(kiss){const a=TO,b=TR;if(NT.hug)return;NT.hug=performance.now();NT.kiss=!!kiss;const mid=clamp((a.x+b.x)/2,120,660),g=kiss?13:17;a.tx=mid-g;b.tx=mid+g;if(a===TO)TO.goal=null;
  setTimeout(()=>{if(!NT.hug)return;TO.dir=1;TR.dir=-1;TO.hop=.35;if(!kiss)TR.hop=.35;fSnd('pop');const L=kiss?KISL:HUGL;say('tomato',pick(L.O),2.2);setTimeout(()=>say('tree',pick(L.T),2.2),900)},1400);
@@ -3932,6 +3932,9 @@ if(location.hash==='#practice')setTimeout(()=>{if(typeof PR!=='undefined'&&!PR&&
   if(blankN===4){const r=cv.getBoundingClientRect(),m=`그림 빔 · ${cv.width}×${cv.height} · 화면 ${Math.round(r.width)}×${Math.round(r.height)} @${Math.round(r.left)},${Math.round(r.top)} · 장면 ${FN}`;try{localStorage.setItem('tuna-lasterr',m)}catch(_){}
    let d=document.getElementById('ferr');if(!d){d=document.createElement('div');d.id='ferr';d.style.cssText='position:fixed;left:8px;bottom:60px;z-index:60;max-width:80vw;font:11px/1.3 system-ui;color:#fff;background:rgba(0,0,0,.55);padding:4px 7px;border-radius:8px;pointer-events:none';document.body.appendChild(d)}d.textContent=m}},1000);
  window.__FN=()=>[FN,cv.width,cv.height]}
+/* v40.1: 걸음 · 동작 25% 빠르게 — 손님 걸음, 일하는 시간(workAt) */
+{const sp3=spawn;spawn=function(){const c=sp3.apply(this,arguments);if(c&&c.v&&!c._vf){c.v*=1.25;c._vf=1}return c}}
+{const wa=workAt;workAt=function(c,ms,act){return wa(c,Math.round(ms*.8),act)}}
 
 /*}PLUS*/
 if(BR&&BR.market)BR.market().then(m=>{if(m&&m.date){const isNew=!S.mk||S.mk.date!==m.date;S.mk=m;if(isNew)say('tree',`${m.date} 시세 왔어. 원가 다시 계산했어.`);save();if(tab==='mk')render()}});
