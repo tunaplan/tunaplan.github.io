@@ -19,3 +19,5 @@ if mu.is_dir():
     (root/'shop'/'music').mkdir(exist_ok=True)
     for f in mu.glob('*.mp3'):shutil.copy(f,root/'shop'/'music'/f.name)
 print('shop/index.html',len(s))
+# 연습게임만: 책팀장(practice.html) · 나무사장(practice-tree.html) 바로 시작
+(root/'shop'/'practice-tree.html').write_text('<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0;url=index.html?tree#practice"><title>튜나문고 연습게임</title><a href="index.html?tree#practice">연습게임</a>\n',encoding='utf-8')
