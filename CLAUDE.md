@@ -36,6 +36,7 @@
 - 공개 보관: `archive/archive.json` + `archive/pub-*.jpg|mp4` + `archive/t/`.
 
 ## 도구 (`tools/`)
+- `build_shop.py` — 튜나문고 공개 판(`../tuna-src/game/shop.html` → `shop/index.html`, 다리 `shop/shop-sb.js`, 공개 전 점검). Supabase는 `supabase-shop.sql`.
 - `build_public.py [원본 index.html]` — 공개 판 만들기(인자 없으면 `../tuna-src/index.html`)(relay 넘김 · local.js · og · 더숲 계정 빼기 · 글꼴 줄이기).
 - `thumbs.py` — `archive/t/` 작은 그림.
 - `shot.py <주소> <png> [폭] [높이]` — 화면 찍기. `flow.py <사진>` — 방문자 흐름(대문 → 우연 → 내 사진 → 보관 → 작업) 눌러 보기. `forms.py <폴더> 형식[:작업id] …` — 우연 형식 그려 보기(대문 그림도 이걸로).

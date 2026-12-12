@@ -1,0 +1,17 @@
+#!/usr/bin/env python3
+"""튜나문고 공개 판: ../tuna-src/game/shop.html → shop/index.html (+ game/ref/*.json → shop/ref/)
+다리(shop/shop-sb.js)를 넣고, 공개 전 점검(전 직장 이름 · 더숲)을 통과해야 쓴다."""
+import pathlib,re,shutil,sys
+root=pathlib.Path(__file__).resolve().parent.parent
+src=pathlib.Path(sys.argv[1]) if len(sys.argv)>1 else root.parent/'tuna-src'/'game'/'shop.html'
+s=src.read_text(encoding='utf-8')
+bad=re.findall(r'노원|연신내|불광|대지서적|더숲|아카데미하우스',s)
+assert not bad,'공개 전 점검 실패: '+', '.join(sorted(set(bad)))
+k='<meta charset="utf-8">';assert k in s
+s=s.replace(k,k+'\n<meta name="robots" content="noindex"><script src="/shop/shop-sb.js"></script>',1)
+(root/'shop'/'index.html').write_text(s,encoding='utf-8')
+r=src.parent/'ref'
+if r.is_dir():
+    (root/'shop'/'ref').mkdir(exist_ok=True)
+    for f in r.glob('*.json'):shutil.copy(f,root/'shop'/'ref'/f.name)
+print('shop/index.html',len(s))
