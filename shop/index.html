@@ -983,12 +983,13 @@ function end(){S.phase='over';const tot=S.hist.reduce((a,x)=>a+x.net,0);save();a
    - 시뮬레이션(손님 · 시간)은 한 화면만 돌린다 = 운전석. 참토가 있으면 참토 화면, 없으면 초록 화면. 다른 화면은 따라 보기 + 같은 권한으로 고치기.
    - 내 캐릭터는 내가 움직이고 말한다. 상대 캐릭터는 presence로 받는다. */
 const TAB=Math.random().toString(36).slice(2,10);
-let DBN=null,DRIVER=true,COPEER=null,liveAt=0,liveStr='',liveBusy=false,liveAgain=false,liveTimer=0,coSeq=0;const coSeen={};
+let coAuto=0,DBN=null,DRIVER=true,COPEER=null,liveAt=0,liveStr='',liveBusy=false,liveAgain=false,liveTimer=0,coSeq=0;const coSeen={};
 const MYCH=()=>CO?CO.ch:'tomato',CHR=k=>k==='tree'?TR:TO,OTHER=k=>k==='tree'?'tomato':'tree';
 const coCtl=k=>CO&&(MYCH()===k||(COPEER&&COPEER.ch===k));
 async function coInit(){if(!BR||!BR.dbns)return;let d=null;try{d=await BR.dbns()}catch(_){}if(!d)return;DBN=d;
  let me=null,own=true;try{me=BR.uid?await BR.uid():null}catch(_){}try{own=BR.isOwner?await BR.isOwner():true}catch(_){}
  d.doc('shop/co').onSnapshot(sn=>{const ids=(sn.exists&&sn.data().ids)||{},n=Object.keys(ids).length,mine=me&&ids[me];const was=CO;
+  if(!own&&me&&!mine&&!coAuto){coAuto=1;coSet(me,'tree').catch(()=>{})}
   CO=own?(n?{me,own,ids,ch:mine==='tree'?'tree':'tomato'}:null):(mine?{me,own,ids,ch:mine==='tomato'?'tomato':'tree'}:null);
   if(CO&&!was)coStart();else if(!CO&&was&&!own)location.reload();if(tab==='coop'&&!ov&&!GM)render()},()=>{})}
 function coStart(){if(GM){GM=null;$('#tabs').style.display='';ME.state='in'}shut();
@@ -1055,7 +1056,7 @@ function joinPaper(pre){paper(`<h2>튜나문고에 들어가기</h2><div class="
  <p><input id="joinnm" maxlength="8" placeholder="이름(8자)" style="width:100%;min-height:44px;padding:0 12px;border:1px solid #ccc;border-radius:6px"></p>`)}
 function joinAs(want,nm){GM='on';ME.want=roleOf(want);ME.role='guest';ME.nm=(nm||'').trim().slice(0,8)||'손님';ME.skin=pick(SKIN);ME.hair=pick(['#2a2420','#4a3426','#161716','#7a5a3a']);ME.col=ROLES.guest.col;
  cust.length=0;TO.goal=null;shut();$('#tabs').style.display='none';rSent=0;rPub();gBar();if(!HOSTP)gNote('주인 화면에서 튜나문고가 열려 있어야 같은 가게가 보여요.');setTimeout(gWait,4000)}
-function gWait(){if(!GM||HOSTP)return;paper(`<h2>주인 화면이 닫혀 있음</h2><div class="meta">같은 가게는 주인 화면이 열려 있을 때만 보인다.</div><div class="row2"><button class="big" data-x="gleave">내 가게로</button><button class="big gr" data-x="gwait">더 기다리기</button></div>`);setTimeout(()=>OV.classList.remove('min'),60);setTimeout(()=>OV.classList.remove('min'),1200)}
+function gWait(){if(!GM||HOSTP)return;GM=null;HOSTP=null;try{history.replaceState(null,'',location.pathname+location.search)}catch(_){}location.reload()}
 function gNote(t){const n=$('#gnote');if(n)n.textContent=t;else LOG.unshift(esc(t)),logOut()}
 function canDo(a){const A=ACTS[a],pl=placeAt(ME.x);if(ME.state==='sit2')return a==='ask';return A.at==='any'||(A.at==='shelf'&&['trend','lit','study','desk'].includes(pl))||A.at===pl}
 /* 들어온 사람 화면 아래: 역할 · 행동 · 표정 · 앉기 (모양은 최소한) */
@@ -1154,7 +1155,7 @@ const VCOOP=()=>{const inv=S.inv||[],cos=CO?Object.entries(CO.ids||{}):[];return
  <div class="card"><b>역할별로 할 수 있는 것</b><table>${Object.values(ROLES).map(r=>`<tr><td>${r.nm}</td><td>${r.acts.map(a=>ACTS[a].nm).join(' · ')}</td></tr>`).join('')}</table></div>`};
 async function roomInit(){if(!BR||!BR.room)return;let r=null;try{r=await BR.room()}catch(_){r=null}if(!r)return;ROOM=r;try{r.onPeers(onRoom,()=>{ROOM=null})}catch(_){ROOM=null;return}
  let own=true;try{own=BR.isOwner?await BR.isOwner():true}catch(_){}
- if(JOIN_R&&!GM){if(ROLES[JOIN_R])joinPaper(JOIN_R);else{ME.inv=JOIN_R;joinPaper('guest')}}else if(!own&&!GM){let n=0;const w=setInterval(()=>{if(GM||++n>40){clearInterval(w);return}if(HOSTON&&!ov){clearInterval(w);joinPaper('guest')}},500)}/* 주인 화면이 열려 있을 때만 들어가기 종이 — 없으면 내 가게 */
+ /* 주인 둘만: 손님 들어가기 종이 없음 */
  setInterval(()=>{if(!GM&&ROOM&&PEERC.length)rPub()},700)}
 /* ================= 아래 버튼 · 말하기 ================= */
 function act(){if(GM){gBar();return}const b=$('#act');b.disabled=false;const sk=$('#skip');if(sk){const nx=S.area&&S.eqDone&&S.phase==='morning'?nextEvent():0;sk.hidden=!(nx&&nx-S.day>=1&&S.day<DAYS);if(!sk.hidden){sk.textContent=`${dstr(nx)}까지 건너뛰기`;sk.onclick=()=>skipTo(nx)}}
