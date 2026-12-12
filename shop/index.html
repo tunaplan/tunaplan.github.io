@@ -2533,7 +2533,7 @@ function prBrew(){chipsOff();PR.idle=0;PR.brews++;pSnd('grind','tree');PR.grT=pe
    if(PR.dial===2||PR.brews>=3||PR.mode==='tomato')setTimeout(()=>{if(PR){cust=cust.filter(c=>c!==PR.bar);PR.bar=null;prNext('order')}},2200);
    else setTimeout(()=>{if(!PR)return;chips(PR.bar,[{t:'다시 맞추기',fn:()=>{chipsOff();prGrind()}},{t:'이대로',fn:()=>{chipsOff();cust=cust.filter(c=>c!==PR.bar);PR.bar=null;prNext('order')}}])},900)},1700)},1100)}
 /* 첫 손님 — 흐릿한 주문 */
-function prOrder(){pSnd('bell');const o=pick(PRD.orders);PR.ord=o;const v=visitor({tx:clamp(TO.x+70,200,640)});v.col='#BFD9F2';PR.v=v;if(PR.wx)v.umb=1;
+function prOrder(){pSnd('bell');const o=pick(PRD.orders);PR.ord=o;const v=prIn(visitor({tx:prSpotX()}));v.col='#BFD9F2';PR.v=v;if(PR.wx)v.umb=1;
  setTimeout(()=>{if(!PR||!cust.includes(v))return;custSay(v,o.say,99);prOpts()},Math.min(2600,Math.abs(v.tx-v.x)/v.v*1000+200))}
 function prOpts(){const o=PR.ord,ans=PRD.items[o.ans],ks=Object.keys(PRD.items),same=ks.filter(k=>k!==o.ans&&PRD.items[k].kind===ans.kind),oth=ks.filter(k=>PRD.items[k].kind!==ans.kind);
  const c=[o.ans,...same.sort(()=>Math.random()-.5).slice(0,2),pick(oth)].sort(()=>Math.random()-.5);PR.cands=c;
@@ -2543,15 +2543,15 @@ function prGive(k){const v=PR.v,o=PR.ord,it=PRD.items[k],who=typeof whoFor==='fu
  if(k===o.ans){pSnd(it.kind==='빵'?'pick':'book',who);setTimeout(()=>{if(!PR)return;custSay(v,'아, 이거요! 맞아요.',2.6);v.happy=1;leaveV(v,2200);setTimeout(()=>prNext(typeof wFire==='function'?'weird':'bluff'),3000)},700)}
  else setTimeout(()=>{if(!PR)return;custSay(v,'그건 아니고요… '+(PR.hinted?o.say:o.hint),99);PR.hinted=1;prOpts()},700)}
 /* 둘째 손님 — 허세 독서광. 길게 말하는 동안에도 조작은 막히지 않는다 */
-function prBluff(){pSnd('bell');const B=PRD.bluff,v=visitor({tx:clamp(TO.x+70,200,640)});v.col='#2e3350';v.fit={k:'office',shoe:'#6b4a2f',mark:0,acc:.9};PR.v=v;
+function prBluff(){pSnd('bell');const B=PRD.bluff,v=prIn(visitor({tx:prSpotX()}));v.col='#2e3350';v.fit={k:'office',shoe:'#6b4a2f',mark:0,acc:.9};PR.v=v;
  const arr=Math.min(2600,Math.abs(v.tx-v.x)/v.v*1000+200);B.talk.forEach((t,i)=>setTimeout(()=>{if(PR&&cust.includes(v))custSay(v,t,2.6)},arr+i*2700));
  setTimeout(()=>{if(PR&&cust.includes(v)){custSay(v,B.inner,2.4);v.mood='mid'}},arr+B.talk.length*2700);
  setTimeout(()=>{if(!PR||!cust.includes(v))return;custSay(v,B.talk[0],99);chips(v,B.opts.map((o,i)=>({t:o.t,fn:()=>prBluffA(i)})))},arr+B.talk.length*2700+2500)}
-function prBluffA(i){const B=PRD.bluff,o=B.opts[i],v=PR.v;chipsOff();PR.bv=o.v;say('tomato',o.t,3);
+function prBluffA(i){const B=PRD.bluff,o=B.opts[i],v=PR.v;chipsOff();PR.bv=o.v;say(prMe()||'tomato',o.t,3);
  setTimeout(()=>{if(!PR)return;custSay(v,o.re,2.6);v.mood=o.v==='O'?'up':'mid';VERD={v:o.v,t:3,x:v.x,y:FLOOR-170,from:'reg',nm:''}},1300);
  setTimeout(()=>{if(!PR)return;custSay(v,B.flip[0],2.6);v.mood='down'},4400);
  setTimeout(()=>{if(!PR)return;custSay(v,B.flip[1],2.8);v.mood='mid'},7100);
- setTimeout(()=>{if(!PR)return;say('tomato',B.flipOk,2.6);pSnd('book','tomato');v.happy=1;v.mood='up';leaveV(v,1800)},9900);
+ setTimeout(()=>{if(!PR)return;say(prMe()||'tomato',B.flipOk,2.6);pSnd('book',prMe()||'tomato');v.happy=1;v.mood='up';leaveV(v,1800)},9900);
  setTimeout(prFin,12400)}
 /* 끝: 불 끄기 → 한 줄 평 + 사람에 대해 알게 된 것 */
 function prFin(){if(!PR||PR.step==='end')return;PR.step='end';PR.dark=performance.now();pSnd('off');const R=PRD.review,B=PRD.bluff;
@@ -2567,9 +2567,9 @@ function prSpot(s){if(s==='walk'||(s==='carry'&&!TO.carry))return [60,FLOOR-24];
 setInterval(()=>{if(!PR)return;TO.idle=0;TO.tidyNext=0;if(TR.tx<740)TR.tx=790;vis=vis.filter(v=>v.kind!=='kio');if(ov||PR.step==='end')return;PR.idle++;
  if(PR.mode==='tree'&&['walk','carry','fix'].includes(PR.step)){PR.auto++;if(PR.auto%2===0){const n=prN();if(PR.step==='fix'){arrive({t:'spot',sp:'lit'});setTimeout(()=>PR&&arrive({t:'spot',sp:'trend'}),900)}
    else if(n<3){if(!TO.carry){TO.tx=80;setTimeout(()=>{if(PR&&!TO.carry){PR.hold=1;prPick();if(PR.step==='walk')PR.step='carry'}},900)}else{TO.tx=SPOT.trend.x;setTimeout(()=>PR&&arrive({t:'spot',sp:'trend'}),900)}}}}
- const s=PR.step,who=prOwner(s);if(s==='judge'||(PR.mode!=='both'&&PR.mode!==who&&!['order','bluff','weird'].includes(s)))return;const H=PRD.help[who];
+ const s=PR.step,cs=['order','bluff','weird'].includes(s),who=cs&&PR.mode!=='both'?PR.mode:prOwner(s);if(s==='judge'||(PR.mode!=='both'&&PR.mode!==who&&!['order','bluff','weird'].includes(s)))return;const H=PRD.help[who];
  if(PR.idle===H.hint){PR.hl=prSpot(s);if(H.words){const t=s==='carry'&&TO.carry?PRD.tasks.place:PRD.tasks[s];if(t)say(who,t,3)}}
- if(PR.idle===H.partner){const o=who==='tomato'?'tree':'tomato';say(o,PRD.partner[who],3);PR.idle=H.hint}},1000);
+ if(PR.idle===H.partner&&!cs){const o=who==='tomato'?'tree':'tomato';say(o,PRD.partner[who],3);PR.idle=H.hint}},1000);
 {const kt=kioTick;kioTick=function(dt){if(PR)return;kt(dt)}}
 {const sv=save;save=function(){if(PR)return;sv()}}
 {const hd=hud;hud=function(t,X,a,Y){if(PR)return;hd(t,X,a,Y)}}
@@ -2599,7 +2599,7 @@ OV.addEventListener('click',e=>{const b=e.target.closest('[data-x]');if(!b)retur
  if(PR.dark){const k=Math.min(1,(now-PR.dark)/1200);x.fillStyle=`rgba(10,14,30,${.72*k})`;x.fillRect(0,0,W,H)}
  x.restore()}}
 if(location.hash==='#fast')setTimeout(()=>{if(window.__T)Object.assign(window.__T,{prChoose,prStart,prEnd,get PR(){return PR}})},70);
-window.__PRM=()=>typeof MESS!=='undefined'?MESS.map(m=>({k:m.k,x:Math.round(m.x),y:Math.round(m.y),pen:m.pen})):[];window.__PRS=()=>PR&&{cleaned:PR.cleaned,wv:PR.wv,wx:PR.wx,step:PR.step,flat:PR.flat.length,shelf:PR.shelf.length,carry:TO.carry,x:Math.round(TO.x),jv:PR.jv||null,mode:PR.mode,dial:PR.dial,coffee:PR.coffee,ord:PR.ord&&PR.ord.ans,tries:PR.tries,bv:PR.bv,hl:!!PR.hl,vx:PR.v?Math.round(PR.v.x):null};
+window.__PRM=()=>typeof MESS!=='undefined'?MESS.map(m=>({k:m.k,x:Math.round(m.x),y:Math.round(m.y),pen:m.pen})):[];window.__PRS=()=>PR&&{cleaned:PR.cleaned,wv:PR.wv,wx:PR.wx,step:PR.step,flat:PR.flat.length,shelf:PR.shelf.length,carry:TO.carry,x:Math.round(TO.x),jv:PR.jv||null,mode:PR.mode,dial:PR.dial,coffee:PR.coffee,ord:PR.ord&&PR.ord.ans,tries:PR.tries,bv:PR.bv,hl:!!PR.hl,vx:PR.v?Math.round(PR.v.x):null,sTO:TO.sayT>0?TO.say:'',sTR:TR.sayT>0?TR.say:''};
 window.__PRT=(X,Y)=>tap(X,Y);window.__PRD=()=>({TR:[Math.round(TR.x),Math.round(TR.tx)],cust:cust.map(c=>({x:Math.round(c.x),hide:c.hide,st:c.state,type:c.type,fit:c.fit&&c.fit.k}))});
 
 /* ================= 손님 머리 · 표정 · 장면 속 상황 (12/12) =================
@@ -2761,15 +2761,18 @@ var MESSK={table:{nm:'컵 자국',ttl:28},trash:{nm:'쓰레기',ttl:24},puddle:{
    본게임 · 연습게임 같이 쓴다. */
 var MESS=[],LFX=[],WON=null;
 function repFx(d,X,Y,why){if(!d&&d!==0)return;S.rep=clamp((S.rep||50)+d,0,100);LFX.push({d,x:X,y:Y,t0:performance.now(),why:why||''})}
-function whoFor(w){if(w.to)return w.to;const W=WHO_W[w.topic]||WHO_W.etc;return Math.random()<W.tree?'tree':'tomato'}
+function prMe(){return typeof PR!=='undefined'&&PR&&PR.mode!=='both'?PR.mode:null}
+function prIn(v){if(prMe()==='tree')v.x=Math.max(v.x,480);return v}
+function prSpotX(){return prMe()==='tree'?738:clamp(TO.x+70,200,640)}
+function whoFor(w){if(prMe())return prMe();if(w.to)return w.to;const W=WHO_W[w.topic]||WHO_W.etc;return Math.random()<W.tree?'tree':'tomato'}
 function wxOf(d){const m=dateOf(d).getMonth()+1,r=sr(d*7.3+1);return (m===12||m<=2)?(r<.3?'snow':r<.4?'rain':null):(r<.2?'rain':null)}
 function wet(){if(typeof PR!=='undefined'&&PR)return PR.wx||null;return S.area&&(S.phase==='open'||S.phase==='morning')?wxOf(S.day):null}
 /* 우산 든 손님 */
 {const vf=visitor;visitor=function(o){const c=vf(o);if(wet()&&!o.dry&&Math.random()<(typeof PR!=='undefined'&&PR?0:.45))c.umb=1;return c}}
 /* 이상한 손님 */
 function wFire(id){if(ov||WON||chipC)return null;if(typeof SITON!=='undefined'&&SITON)return null;
- const pool=WEIRD.filter(w=>(id?w.id===id:true)&&(!w.wet||wet()||id));if(!pool.length)return null;const w=pick(pool);
- const pr=typeof PR!=='undefined'&&PR,v=visitor({tx:clamp(TO.x+(pr?70:90),200,640),dry:1});v.weird=w;v.umb=w.wet?1:0;WON=v;
+ const pool=WEIRD.filter(w=>(id?w.id===id:true)&&(!w.wet||wet()||id)&&(id||!w.to||!prMe()||w.to===prMe()));if(!pool.length)return null;const w=pick(pool);
+ const pr=typeof PR!=='undefined'&&PR,v=visitor({tx:pr?prSpotX():clamp(TO.x+90,200,640),dry:1});if(pr)prIn(v);v.weird=w;v.umb=w.wet?1:0;WON=v;
  const arr=Math.min(2800,Math.abs(v.tx-v.x)/v.v*1000+200);
  setTimeout(()=>{if(!cust.includes(v)||v.wDone)return;custSay(v,w.open,w.talk?2.6:99);v.mood=w.id==='bitter'||w.id==='sandwich'?'down':'mid';
   (w.talk||[]).forEach((t,i)=>setTimeout(()=>{if(cust.includes(v)&&!v.wStep)custSay(v,t,2.6)},(i+1)*2700));
