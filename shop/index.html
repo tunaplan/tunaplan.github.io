@@ -295,6 +295,13 @@ body.obv #bar #act{display:none}
  #chips .abox,#chips{max-width:70vw}
  #ov .paper{max-height:calc(100vh - var(--obt,0px) - 16px)}
 }
+
+/* v44 그날의 일 */
+#oddv{position:absolute;pointer-events:none;z-index:2;transition:background .8s,opacity .8s;opacity:0}
+#oddv.dark{opacity:1;background:radial-gradient(circle at 50% 62%,rgba(255,190,90,.16),rgba(8,12,30,.5) 60%)}
+#oddv.smell{opacity:1;background:linear-gradient(90deg,transparent 55%,rgba(150,170,60,.10))}
+#oddv.noise{opacity:1;animation:oddsh .18s 6}
+@keyframes oddsh{50%{transform:translate(1px,-1px)}}
 /*}PLUSCSS*/
 </style>
 <script>(function(){const r=document.documentElement.style;try{const p=parent!==window&&getComputedStyle(parent.document.documentElement);const d=p&&p.getPropertyValue('--deep').trim(),y=p&&p.getPropertyValue('--sig').trim();if(d){r.setProperty('--deep',d);if(y)r.setProperty('--sig',y);return}}catch(e){}try{const t=new Date(),k=t.getFullYear()*400+t.getMonth()*31+t.getDate();r.setProperty('--deep',['#0B3A8C','#0A2F72','#103F96','#0C3580','#0E3A82'][k%5]);r.setProperty('--sig',['#F5C518','#F2B90F','#F7CF3A','#F0C21E'][(k*7)%4])}catch(e){}})();</script>
@@ -4315,6 +4322,91 @@ setInterval(()=>{const b=document.getElementById('fkb');if(!b||b.hidden)return;c
 window.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#ov .pxc');if(!b)return;e.preventDefault();e.stopPropagation();try{shut()}catch(_){}},true);
 OV.addEventListener('click',e=>{if(e.target.closest('.grab'))OV._manual=1},true);
 setInterval(()=>{if(!OV.classList.contains('min')||OV._manual){OV._minT=0;return}OV._minT=(OV._minT||0)+1;if(OV._minT>=7){const P=OV.querySelector('.paper');if(P&&!P.classList.contains('rcpp')&&!/고객 목록/.test(P.textContent.slice(0,40))){OV._minT=0;try{shut()}catch(_){}}}},1000);
+
+/* v44 — 그날의 일: 흔한 일과 예측하기 어려운 일. 이유가 있고, 고른 답의 결과도 늘 같지 않다 */
+const ODD=[
+/* 흔한 일 */
+{id:'rain',w:6,open:[['tree','비 온다. 우산 물이 바닥에 줄줄.']],why:null,opts:[
+ {t:'우산 비닐 놓기',out:[{p:.8,who:'tomato',line:'바닥 깨끗. 손님이 고맙대.',rep:1,cash:-3000},{p:.2,who:'tree',line:'비닐이 금방 동났어. 그래도 미끄러진 사람은 없어.',rep:0,cash:-3000}]},
+ {t:'걸레로 자주 닦기',out:[{p:.6,who:'tree',line:'내가 닦을게. 허리 아프다.',rep:0},{p:.4,who:'tomato',line:'어떤 손님이 미끄러질 뻔했어. 조심.',rep:-1}]}]},
+{id:'group',w:5,open:[['tomato','학원 끝난 아이들이 우르르 들어온다!']],why:['tree','근처 학원 시험 끝났나 봐.'],opts:[
+ {t:'자리 내주기',out:[{p:.6,who:'tomato',line:'시끌벅적. 그래도 문제집 세 권 팔았다.',rep:1,cash:45000},{p:.4,who:'tree',line:'다른 손님 둘이 시끄럽다고 나갔어.',rep:-1,cash:20000}]},
+ {t:'포장만 받기',out:[{p:.7,who:'tree',line:'빠르게 정리. 음료 열 잔.',rep:0,cash:35000},{p:.3,who:'tomato',line:'한 아이가 나중에 엄마랑 다시 오겠대.',rep:1,cash:30000}]}]},
+{id:'card',w:4,open:[['tree','카드 단말기 먹통이다.']],why:['tree','통신사 쪽 장애래. 동네 전체.'],opts:[
+ {t:'계좌이체 안내',out:[{p:.7,who:'tomato',line:'다들 이해해 줬어.',rep:0,cash:0},{p:.3,who:'tomato',line:'한 분은 다음에 와서 준대. 외상 장부 첫 줄.',rep:1,cash:-6000}]},
+ {t:'오늘은 덤 주기',out:[{p:.5,who:'tomato',line:'불편 드려 죄송하다고 쿠키 하나씩. 다들 웃었어.',rep:2,cash:-8000},{p:.5,who:'tree',line:'쿠키만 나가고 결제는 못 했네.',rep:1,cash:-12000}]}]},
+{id:'late',w:4,open:[['tomato','오늘 오기로 한 신간이 안 왔어.']],why:['tree','물류센터에 눈이 와서 하루 밀렸대.'],opts:[
+ {t:'예약 받기',out:[{p:.7,who:'tomato',line:'예약 네 명. 내일 연락 드리면 돼.',rep:1},{p:.3,who:'tree',line:'예약한 분이 다른 데서 샀대. 아깝다.',rep:0}]},
+ {t:'비슷한 책 권하기',out:[{p:.5,who:'tomato',line:'오히려 이 책이 더 좋대!',rep:1,cash:18000},{p:.5,who:'tree',line:'그냥 가셨어.',rep:0}]}]},
+{id:'wifi',w:3,open:[['tree','와이파이 끊겼어. 노트북 손님들 표정 봐.']],why:['tree','공유기 전원선을 누가 발로 찼네.'],opts:[
+ {t:'공유기 다시 켜기',out:[{p:.8,who:'tree',line:'3분 만에 살아났어.',rep:0},{p:.2,who:'tree',line:'안 살아나. 오늘은 책 읽는 날이라고 하자.',rep:-1}]},
+ {t:'핫스팟 열어주기',out:[{p:.6,who:'tomato',line:'내 데이터가… 그래도 다들 고마워했어.',rep:1},{p:.4,who:'tomato',line:'누가 영상 틀었나 봐. 데이터 다 썼어.',rep:0,cash:-5500}]}]},
+/* 예측하기 어려운 일 */
+{id:'smell',w:2,vis:'smell',open:[['tomato','어? 가게에 튀김 냄새가 가득해.'],['tree','책에서 치킨 냄새 나면 큰일인데.']],why:['tree','옆 가게가 환풍기 방향을 우리 쪽으로 바꿨어. 공사하면서.'],opts:[
+ {t:'옆 가게에 말하기',out:[{p:.5,who:'tomato',line:'사장님이 미안하다고 바로 돌려줬어. 닭다리도 두 개.',rep:1},{p:.3,who:'tree',line:'다음 주에나 고친대. 향초 켜자.',rep:-1,cash:-7000},{p:.2,who:'tomato',line:'얘기하다 친해졌어. 그 집 손님들한테 우리 가게 알려준대!',rep:2}]},
+ {t:'문 열고 향초 켜기',out:[{p:.6,who:'tree',line:'좀 낫네.',rep:0,cash:-7000},{p:.4,who:'tomato',line:'냄새 맡은 손님들이 배고프다며 샌드위치를 시켰어. 의외로 대박.',rep:0,cash:26000}]},
+ {t:'우리도 치킨 시키기',out:[{p:.5,who:'tree',line:'…이길 수 없으면 합류한다.',rep:0,cash:-21000},{p:.5,who:'tomato',line:'치킨 먹다가 손님이랑 수다. 단골 될 것 같아.',rep:1,cash:-21000}]}]},
+{id:'noise',w:2,vis:'noise',open:[['tree','위에서 드릴 소리. 쿵쿵쿵.'],['tomato','책 읽던 손님이 귀 막았어…']],why:['tree','위층에 필라테스 들어온대. 인테리어 중.'],opts:[
+ {t:'공사 시간 물어보기',out:[{p:.5,who:'tomato',line:'오후 세 시까지래. 그때까지 음악 크게.',rep:0},{p:.3,who:'tomato',line:'반장님이 미안하다며 커피 스무 잔 주문!',rep:1,cash:60000},{p:.2,who:'tree',line:'일주일 내내래. …어쩌지.',rep:-2}]},
+ {t:'오늘 음료 할인',out:[{p:.7,who:'tomato',line:'시끄러워도 싸면 괜찮대.',rep:1,cash:-9000},{p:.3,who:'tree',line:'할인 듣고 온 손님이 더 많아. 소음 덕분.',rep:1,cash:15000}]}]},
+{id:'dark',w:1,vis:'dark',open:[['tomato','앗, 불 나갔다!'],['tree','포스도, 커피 머신도 꺼졌어.']],why:['tree','동네 변압기래. 한 시간쯤 걸린대.'],opts:[
+ {t:'촛불 켜고 낭독',out:[{p:.5,who:'tomato',line:'손님들이 사진 찍어 올렸어. 촛불 서점이래.',rep:3},{p:.3,who:'tree',line:'분위기는 좋았는데 냉장고 재료가 좀 상했어.',rep:1,cash:-15000},{p:.2,who:'tomato',line:'낭독 듣던 분이 그 책 다섯 권 사 갔어. 선물한대.',rep:2,cash:75000}]},
+ {t:'현금만 받고 계속',out:[{p:.6,who:'tree',line:'어두워서 계산 틀릴 뻔. 그래도 버텼다.',rep:0,cash:12000},{p:.4,who:'tree',line:'거스름돈이 모자라. 옆 가게에서 빌렸어.',rep:0,cash:5000}]},
+ {t:'잠시 문 닫기',out:[{p:.7,who:'tomato',line:'쉬는 김에 서가 정리.',rep:0,cash:-10000},{p:.3,who:'tomato',line:'닫은 사이 단골이 문 앞에서 기다렸어. 미안해서 커피 드렸어.',rep:1,cash:-14500}]}]},
+{id:'cat',w:2,open:[['tomato','고양이 들어왔어! 서가 위로 올라갔어.']],why:['tree','추워서 문 열릴 때 따라 들어왔나 봐.'],opts:[
+ {t:'상자 놓아주기',out:[{p:.5,who:'tomato',line:'상자에 쏙. 손님들이 고양이 보러 더 오래 있어.',rep:2,cash:10000},{p:.3,who:'tree',line:'알레르기 있는 손님이 나갔어.',rep:-1},{p:.2,who:'tomato',line:'목걸이에 전화번호! 주인이 찾으러 와서 책 세 권 샀어.',rep:1,cash:48000}]},
+ {t:'살살 내보내기',out:[{p:.7,who:'tree',line:'나갔다. 근데 내일 또 올 것 같은 얼굴이야.',rep:0},{p:.3,who:'tree',line:'나가다가 POP를 쓰러뜨렸어.',rep:0,cash:-3000}]}]},
+{id:'water',w:1,open:[['tree','물이 안 나와.']],why:['tree','건물 배관 공사 안내문이 엘리베이터에만 붙어 있었대.'],opts:[
+ {t:'생수 사서 커피',out:[{p:.7,who:'tree',line:'생수로 내렸어. 원가는 올랐지만 맛은 좋대.',rep:1,cash:-9000},{p:.3,who:'tomato',line:'생수 커피가 더 맛있다는 손님이…',rep:1,cash:-9000}]},
+ {t:'오늘은 책만',out:[{p:.6,who:'tomato',line:'커피 없는 서점의 날. 책은 더 팔렸어.',rep:0,cash:22000},{p:.4,who:'tree',line:'커피 손님들이 그냥 돌아갔어.',rep:-1}]}]},
+{id:'film',w:1,open:[['tomato','드라마 촬영팀이래! 가게를 한 시간 빌려 달래.']],why:['tree','원래 장소가 갑자기 취소됐대.'],opts:[
+ {t:'빌려주기',out:[{p:.5,who:'tomato',line:'장소 사용료 받았고, 배우가 책 한 권 사 갔어!',rep:2,cash:150000},{p:.3,who:'tree',line:'촬영 길어졌어. 손님은 못 받았지만 돈은 받았다.',rep:0,cash:80000},{p:.2,who:'tree',line:'서가 배치 다 바꿔 놓고 갔어. 정리 두 시간.',rep:0,cash:60000}]},
+ {t:'정중히 거절',out:[{p:.8,who:'tomato',line:'우리 손님이 먼저지.',rep:1},{p:.2,who:'tomato',line:'감독님이 나중에 개인적으로 놀러 오겠대.',rep:1}]}]},
+{id:'alarm',w:1,vis:'noise',open:[['tree','화재 경보기가 울린다!'],['tomato','불은… 없는데?']],why:['tree','토스터 연기 때문이야. 오늘 빵이 두꺼웠나.'],opts:[
+ {t:'창문 열고 끄기',out:[{p:.7,who:'tree',line:'꺼졌다. 손님들 박수.',rep:0},{p:.3,who:'tomato',line:'소방서에서 전화 왔어. 괜찮다고 했어.',rep:0}]},
+ {t:'손님께 사과 쿠키',out:[{p:.6,who:'tomato',line:'놀란 손님들께 쿠키. 웃으며 넘어갔어.',rep:1,cash:-6000},{p:.4,who:'tree',line:'한 분이 이 소동을 글로 썼대. 은근 홍보.',rep:2,cash:-6000}]}]},
+{id:'busk',w:1,open:[['tomato','가게 앞에서 누가 기타를 쳐.']],why:['tree','근처 대학 동아리. 공연 연습이래.'],opts:[
+ {t:'가게 안으로 모시기',out:[{p:.5,who:'tomato',line:'작은 공연이 됐어. 손님들이 오래 머물렀어.',rep:2,cash:20000},{p:.3,who:'tree',line:'음정이… 좀. 그래도 열정은 인정.',rep:0},{p:.2,who:'tomato',line:'노래 듣고 지나가던 사람들이 들어왔어!',rep:1,cash:35000}]},
+ {t:'커피 한 잔 건네기',out:[{p:.7,who:'tomato',line:'고맙다고 가게 노래를 즉석으로 만들어 줬어.',rep:1,cash:-4500},{p:.3,who:'tree',line:'커피 받고 다른 데로 갔어.',rep:0,cash:-4500}]}]},
+{id:'sign',w:2,open:[['tree','구청에서 왔대. 입간판이 인도를 막는다고.']],why:['tree','누가 민원 넣었나 봐. 유모차가 못 지나갔대.'],opts:[
+ {t:'바로 안쪽으로',out:[{p:.8,who:'tomato',line:'금방 옮겼어. 담당자분이 친절했어.',rep:0},{p:.2,who:'tomato',line:'담당자분이 책 좋아하신대. 다음에 오신대.',rep:1}]},
+ {t:'규정 물어보기',out:[{p:.6,who:'tree',line:'벽에 붙이면 괜찮대. 오히려 잘 보여.',rep:1},{p:.4,who:'tree',line:'과태료 안내만 받았어. 옮기자.',rep:-1}]}]},
+{id:'burnt',w:1,vis:'smell',open:[['tomato','이상한 냄새… 또 옆 가게?']],why:['tree','…아니, 우리 오븐. 빵 탔어.'],opts:[
+ {t:'솔직히 말하기',out:[{p:.7,who:'tomato',line:'손님들이 웃으면서 괜찮대.',rep:1,cash:-3000},{p:.3,who:'tomato',line:'탄 빵 러스크로 만들어 서비스. 인기 폭발.',rep:2,cash:-1000}]},
+ {t:'환기하고 새로 굽기',out:[{p:.8,who:'tree',line:'새로 구웠다. 이번엔 타이머 맞췄어.',rep:0,cash:-3000},{p:.2,who:'tree',line:'또 탔어. 오븐을 의심해 보자.',rep:-1,cash:-6000}]}]}
+];
+const ODDC={talking:0};let ODDON=null,ODDLAST='';
+function oddPick(){const pool=ODD.filter(e=>e.id!==ODDLAST);let t=pool.reduce((a,e)=>a+e.w,0),r=Math.random()*t;for(const e of pool){r-=e.w;if(r<0)return e}return pool[0]}
+function oddVis(on){let d=document.getElementById('oddv');const cv=document.getElementById('cv');if(!cv)return;
+ if(!d){d=document.createElement('div');d.id='oddv';(cv.parentElement||document.body).appendChild(d)}d.className=on||'';
+ if(on){const r=cv.getBoundingClientRect(),q=(cv.offsetParent||document.body).getBoundingClientRect();Object.assign(d.style,{left:(cv.offsetLeft)+'px',top:(cv.offsetTop)+'px',width:r.width+'px',height:r.height+'px'})}}
+function oddFx(){if(!ODDON||!ODDON.vis||typeof fx==='undefined')return;const k=ODDON.vis;
+ if(k==='smell')fx.push({x:820+Math.random()*100,y:FLOOR-120-Math.random()*120,t:1.8,txt:pick(['~','∿','~ ~']),small:1});
+ if(k==='noise')fx.push({x:200+Math.random()*560,y:70+Math.random()*30,t:1,txt:pick(['쿵','드르륵','쿵쿵','삐-']),small:1})}
+setInterval(oddFx,700);
+function oddFire(e,tries){tries=tries||0;if(!S||S.phase!=='open'||(typeof PR!=='undefined'&&PR))return;
+ if(ODDON||ov||chipC||(typeof WON!=='undefined'&&WON)){if(tries<10)setTimeout(()=>oddFire(e,tries+1),5000);return}
+ ODDON=e;ODDLAST=e.id;if(e.vis)oddVis(e.vis);let t=0;
+ e.open.forEach(([w,l])=>{setTimeout(()=>say(w,l,2.6),t);t+=2400});
+ if(e.why){setTimeout(()=>say(e.why[0],e.why[1],3),t);t+=2800}
+ setTimeout(()=>oddAsk(e),t)}
+function oddAsk(e,w){w=w||0;if(ODDON!==e)return;if(chipC&&chipC!==ODDC){if(w>=8){oddGo(e,0,1);return}setTimeout(()=>oddAsk(e,w+1),2000);return}chipsOff();chipC=ODDC;const el=$('#chips');el._o=[];el._ask=null;
+ el.innerHTML=e.opts.map((o,i)=>`<button type="button" data-odd="${i}">${esc(o.t)}</button>`).join('');
+ clearTimeout(oddAsk.t);oddAsk.t=setTimeout(()=>{if(ODDON===e)oddGo(e,0,1)},22000)}
+function oddGo(e,i,auto){if(ODDON!==e)return;clearTimeout(oddAsk.t);if(chipC===ODDC)chipsOff();const o=e.opts[i];
+ let r=Math.random(),out=o.out[o.out.length-1];for(const x of o.out){r-=x.p;if(r<0){out=x;break}}
+ if(auto)say('tree',`내가 알아서 할게. ${o.t}.`,2.2);
+ setTimeout(()=>{say(out.who,out.line,3.4);if(out.rep)S.rep=clamp(S.rep+out.rep,0,100);if(out.cash)S.cash+=out.cash;
+  if(typeof fx!=='undefined'&&(out.rep||out.cash)){const s=[out.rep?`평판 ${out.rep>0?'+':'−'}${Math.abs(out.rep)}`:'',out.cash?`${out.cash>0?'+':'−'}${won(Math.abs(out.cash))}`:''].filter(Boolean).join(' · ');fx.push({x:(out.who==='tree'?TR:TO).x,y:FLOOR-215,t:2.4,txt:s,small:1})}
+  (S.oddLog=S.oddLog||[]).push(`${dstr(S.day)} ${e.open[0][1]} → ${o.t}: ${out.line}`);if(S.oddLog.length>40)S.oddLog.shift();try{save()}catch(_){}},auto?2400:600);
+ setTimeout(()=>{if(ODDON===e){ODDON=null;oddVis('')}},auto?9000:7000)}
+$('#chips').addEventListener('click',ev=>{const b=ev.target.closest('[data-odd]');if(!b)return;ev.stopImmediatePropagation();ev.preventDefault();if(ODDON)oddGo(ODDON,+b.dataset.odd)},true);
+/* 하루 계획: 0~2건, 의외의 일은 드물게 */
+function oddPlan(){if(!S||!S.area||(typeof PR!=='undefined'&&PR))return;const T=OPEN_SEC*1000,r=Math.random(),n=r<.3?0:r<.85?1:2;
+ const got=[];for(let i=0;i<n;i++){const e=oddPick();if(!got.includes(e))got.push(e)}
+ got.forEach((e,i)=>setTimeout(()=>oddFire(e),T*(.15+Math.random()*.55+i*.1)))}
+{const od=openDay;openDay=function(){const was=S.phase;const r=od.apply(this,arguments);try{if(was==='morning'&&S.phase==='open')oddPlan()}catch(_){}return r}}
+window.__ODD=id=>{ODDON=null;oddFire(ODD.find(e=>e.id===id)||oddPick())};window.__ODDS=()=>({on:ODDON&&ODDON.id,chip:!!chipC,odc:chipC===ODDC,ov:!!ov,won:typeof WON!=='undefined'&&!!WON,html:document.getElementById('chips').innerHTML.slice(0,120),log:(S.oddLog||[]).slice(-3)});
 
 /*}PLUS*/
 if(BR&&BR.market)BR.market().then(m=>{if(m&&m.date){const isNew=!S.mk||S.mk.date!==m.date;S.mk=m;if(isNew)say('tree',`${m.date} 시세 왔어. 원가 다시 계산했어.`);save();if(tab==='mk')render()}});
