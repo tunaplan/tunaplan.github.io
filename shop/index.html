@@ -3349,7 +3349,7 @@ function arwTarget(){if(window.__NOHUD)return null;if(ov&&!isPr())return null;{c
   if(PR.mode!=='tomato'&&PR.step==='grind')return {X:858,Y:200,id:null,nm:'원두 갈기'};return null}
  if(!S||!S.area||S.hist&&S.hist.length>=3)return null;const t=(DK.L||[])[0];if(!t||DK.busy[t.who])return null;const X=typeof t.x==='function'?t.x():t.x;return {X,Y:FLOOR-170,id:t.id,nm:DREQ[t.id]?DREQ[t.id].nm:''}}
 {const sc=scene;scene=function(){sc();const a=arwTarget();NT.arw=null;if(!a)return;const now=performance.now()/1000,lo=VIEW.x0+30,hi=VIEW.x1-30,edge=a.X<lo?-1:a.X>hi?1:0;
- let cx=edge?(edge<0?lo:hi):a.X,cy0=edge?FLOOR-170:a.Y-30;{const lw=Math.max(60,(a.nm||'').length*14+24);for(const [dx,dy] of [[0,0],[0,90],[0,150],[-110,40],[110,40],[0,-70]]){const r={x:cx+dx-lw/2,y:cy0+dy-50,w:lw,h:80};if(typeof bbFree!=='function'||!BBX.some(o=>r.x<o.x+o.w&&r.x+r.w>o.x&&r.y<o.y+o.h&&r.y+r.h>o.y)){cx+=dx;cy0+=dy;break}}}const cy=cy0-Math.abs(Math.sin(now*3.2))*7;NT.arw={x:cx,y:cy,id:a.id,X:a.X,Y:a.Y};x.save();
+ let cx=edge?(edge<0?lo:hi):a.X,cy0=edge?FLOOR-170:a.Y-30;{const lw=Math.max(60,(a.nm||'').length*14+24);for(const [dx,dy] of [[0,0],[0,90],[0,150],[-110,40],[110,40],[0,-70]]){const r={x:cx+dx-lw/2,y:cy0+dy-50,w:lw,h:80};const hudHit=r.y<(VIEW.y0||0)+100&&r.x<VIEW.x0+380;if(!hudHit&&(typeof bbFree!=='function'||!BBX.some(o=>r.x<o.x+o.w&&r.x+r.w>o.x&&r.y<o.y+o.h&&r.y+r.h>o.y))){cx+=dx;cy0+=dy;break}}}const cy=cy0-Math.abs(Math.sin(now*3.2))*7;NT.arw={x:cx,y:cy,id:a.id,X:a.X,Y:a.Y};x.save();
  const k=(now*.8)%1;x.strokeStyle=`rgba(11,58,140,${(1-k)*.55})`;x.lineWidth=3;x.beginPath();x.arc(cx,cy,19+k*18,0,7);x.stroke();
  x.fillStyle='#0B3A8C';x.strokeStyle='#fff';x.lineWidth=3;x.beginPath();x.arc(cx,cy,19,0,7);x.fill();x.stroke();
  x.strokeStyle='#fff';x.lineWidth=3.2;x.lineCap='round';x.lineJoin='round';x.beginPath();
@@ -3765,6 +3765,8 @@ window.__HUG=k=>{if(typeof hugGo==='function')hugGo(k)};window.__TGF=r=>tgFire(r
 window.__DAYK=v=>{dayK=()=>v};
 /* 손님 말풍선은 한 번에 둘까지 — 판단이 필요한 말(이상한 손님 · 찾아온 사람 · 계산대)은 늘 보인다 */
 {const cs=custSay;custSay=function(c,t,s){if(!c.weird&&!c.role&&!(s>=5)){const sp=cust.filter(q=>q!==c&&q.sayT>0&&q.say);if(sp.length>=2||sp.some(q=>Math.abs(q.x-c.x)<190))return}return cs(c,t,s)}}
+/* 말풍선 자리: 가로 화면에서 잘린 위쪽과 위 띠 자리는 피한다 */
+{const bf=bbFree;bbFree=function(r){const y0=(typeof VIEW!=='undefined'&&VIEW.y0)||0;if(r.y<y0+40)return false;if(S&&S.area&&!(typeof PR!=='undefined'&&PR)&&r.y<y0+98&&r.x<VIEW.x0+380)return false;return bf(r)}}
 
 /* ================= 더하기: 요즘 이야기 · 재료 고르기 · 회식 · 라디오 (12/12 v39) =================
    원본 game/more.js.
