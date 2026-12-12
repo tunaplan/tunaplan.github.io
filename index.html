@@ -497,6 +497,9 @@ body.picking .pager{display:none!important}
 label.bt{display:inline-flex;align-items:center;cursor:pointer}
 main.wrap{padding-bottom:92px}
 #ucv.rub{touch-action:none;cursor:crosshair}
+/* 3.33 줄이기: 우연 · 잇기는 대문에서 들어간다. 공개 판 메뉴는 대문 · 보관 · 정보 */
+#nav [data-v=play],#nav [data-v=relay],body.pub #nav [data-v=desk],body.pub #nav [data-v=write]{display:none!important}
+#uroll,#uline,#usnd{display:none!important}
 canvas.umir{touch-action:none;cursor:crosshair;background:#F4F5F3;height:auto}
 .cstory{font:15.5px/34px "Gowun Batang",serif;margin:0;white-space:pre-line}.cgo{margin:10px 0 22px}
 /* 대문 */
@@ -572,7 +575,7 @@ header{padding-top:30px;padding-bottom:6px}
     <label class="acct"><span class="lab">계정</span><select id="acct"></select></label>
   </div>
   <p id="today"></p>
-  <nav id="nav" class="nav"><button data-v="desk" aria-current="page">작업</button><button data-v="play" aria-current="false">우연</button><button data-v="relay" aria-current="false">잇기</button><button data-v="write" aria-current="false">원고</button><button data-v="works" aria-current="false">보관</button><button data-v="about" aria-current="false">정보</button></nav>
+  <nav id="nav" class="nav"><button data-v="gate" aria-current="false">대문</button><button data-v="desk" aria-current="false">작업</button><button data-v="play" aria-current="false">우연</button><button data-v="relay" aria-current="false">잇기</button><button data-v="write" aria-current="false">원고</button><button data-v="works" aria-current="false">보관</button><button data-v="about" aria-current="false">정보</button></nav>
 </header>
 <main class="wrap">
  <section id="gatev" class="gate" hidden>
@@ -1434,7 +1437,7 @@ addEventListener('popstate',e=>{const st=e.state||{},v=st.v||location.hash.slice
  $('#card').hidden=true;go(v,'pop')});
 $('#pgb').onclick=()=>{try{history.back()}catch(_){}};$('#pgf').onclick=()=>{try{history.forward()}catch(_){}};$('#pgh').onclick=()=>go('gate');
 $('#nav').onclick=e=>{const b=e.target.closest('[data-v]');if(b)go(b.dataset.v)};
-setTimeout(()=>{const h=location.hash.slice(1);document.body.classList.toggle('vis',isVis());go(VIEWS.includes(h)?h:'gate','init')},0);
+setTimeout(()=>{const h=location.hash.slice(1);document.body.classList.toggle('vis',isVis());document.body.classList.toggle('pub',!!window.TUNA_LOCAL);go(VIEWS.includes(h)?h:'gate','init')},0);
 
 /* ---------- 연결: 프로젝트 ↔ 앱 ---------- */
 if(window.claude&&claude.use){
@@ -1565,8 +1568,9 @@ $('#rgopen').onclick=()=>{const loc=/github\.io$|^localhost$|^127\./.test(locati
 const TONES=['신선','기발','감성','슬픔','아픔','웃음','블랙유머','비틀기','비판','시의성','영화','다정','허무','낯섦','고요','어긋남','오래됨','작은 것'];
 /* 형식은 계속 늘어난다: 여기에 이름을 더하고 uFrame에 그리는 법 한 줄 */
 /* 3.28: 사진을 종이 · 카드에 그대로 올린 것(엽서 · 표 · 표본 · 하루 시계 · 색 견본 · 글 · 대사)과 글만 있는 것(공식 · 원고지)은 뺐다. 그리는 법은 uFrame에 남아 있다 */
-const FORMS=['청사진','설계도','망점','펜 선','반반','스톱모션','격자','지층','돋보기','조각보','그림자','점','두 장','거울','다가가기','문지르기','맞히기'];
-const VIDF=['설계도','펜 선','반반','스톱모션','점','다가가기'];
+const FORMS=['문지르기','맞히기','펜 선','청사진','망점','지층'];
+/* 3.33: 사진 한 장으로 영상을 만들지 않는다 — 우연의 결과는 모두 그림 */
+const VIDF=[];
 function uFocus(E){if(U.focus)return U.focus;let best=[.5,.5],bv=-1;if(E){const g=6;for(let gy=1;gy<g-1;gy++)for(let gx=1;gx<g-1;gx++){let s=0;for(let j=Math.floor(gy*E.H/g);j<(gy+1)*E.H/g;j+=3)for(let i=Math.floor(gx*E.W/g);i<(gx+1)*E.W/g;i+=3)s+=E.m[j*E.W+i];s*=.8+Math.random()*.4;if(s>bv){bv=s;best=[(gx+.5)/g,(gy+.5)/g]}}}return U.focus=best}
 let U=null,uJob=0,uMine=null,uAuto=0,uWant='',uMineWant='';
 /* 글이 화면 안에 들어가는 형식 — 내 사진에 한 줄이 없으면 고르지 않는다 */
@@ -1577,7 +1581,7 @@ const uForms=()=>{let F=FORMS;if(uMine&&!$('#uline').value.trim())F=F.filter(f=>
 /* 처음 들어오면 한 번은 저절로: 보관이 아직 안 왔으면 조금 기다린다 */
 function uFirst(form,k){if(U)return;if(!uPool().length){if(k<12)setTimeout(()=>uFirst(form,k+1),400);return}uThrow(form)}
 /* 대문: 과정마다 결과 한 장. 누르면 그 과정이 바로 돈다. 과정이 늘면 여기에 한 줄 */
-const GATE=[['우연','uyeon',''],['펜 선','pen','펜 선'],['청사진','cyan','청사진'],['도면','plan','@plan'],['잇기','relay','@relay'],['설계도','draft','설계도'],['망점','dot','망점'],['지층','strata','지층'],['반반','half','반반'],['조각보','patch','조각보'],['돋보기','lens','돋보기'],['그림자','shadow','그림자'],['맞히기','hit','맞히기'],['문지르기','rub','문지르기']];
+const GATE=[['잇기','relay','@relay'],['맞히기','hit','맞히기'],['문지르기','rub','문지르기']];
 /* 대문 그림: 공개 판은 제자리, Claude 판은 공개 저장소 것을 받아 온다 */
 const GP=window.TUNA_LOCAL?'/gate/':'https://cdn.jsdelivr.net/gh/tunaplan/tunaplan.github.io@main/gate/';
 /* 소개 코너: 참부장이 고른 것만 적는다(지어내지 않는다). k 라벨 · t 제목 · s 한 줄 · u 밖으로 나가는 주소(https). t가 빈 줄은 안 보이고, 다 비면 코너가 없다 */
@@ -1592,8 +1596,8 @@ const GF=['문지르기','맞히기'];
 function uMirs(){return [...document.querySelectorAll('canvas.umir')].filter(c=>c.offsetParent)}
 function uSeen(){return !$('#playv').hidden||uMirs().length>0}
 function gPair(){const b=document.querySelector('.gpair [data-gf]');if(!b||!U||!GF.includes(U.form))return;const o=GF.find(f=>f!==U.form);if(b.dataset.gf===o)return;const g=GATE.find(g=>g[2]===o);b.dataset.gf=o;b.dataset.g=GATE.indexOf(g);b.setAttribute('aria-label',o);b.querySelector('img').src=GP+g[1]+'.jpg';b.querySelector('em').textContent=o}
-function gRub(){if(!U)return;for(const cv of uMirs())cv.getContext('2d').drawImage($('#ucv'),0,0,1080,1080,0,0,1080,1080);const em=document.getElementById('gform');if(em&&GF.includes(U.form))em.textContent=U.form;gPair()}
-async function gRubStart(k){if(!uPool().length){if(k<15)setTimeout(()=>gRubStart(k+1),400);return}if(!(U&&GF.includes(U.form)&&(U.rubM||U.hit))){uAuto=1;await uThrow('문지르기')}gRub();uHitLoop()}
+function gRub(){if(!U)return;for(const cv of uMirs())cv.getContext('2d').drawImage($('#ucv'),0,0,1080,1080,0,0,1080,1080);const em=document.getElementById('gform');if(em)em.textContent=U.form;gPair()}
+async function gRubStart(k){if(!uPool().length){if(k<15)setTimeout(()=>gRubStart(k+1),400);return}if(!U){uAuto=1;await uThrow('문지르기')}gRub();uHitLoop()}
 (()=>{let on=null,px=0,py=0,raf=0;const pos=(cv,e)=>{const r=cv.getBoundingClientRect();return [(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height]},X=a=>Math.max(40,Math.min(1040,a*1080));
  document.addEventListener('pointerdown',e=>{const cv=e.target.closest&&e.target.closest('canvas.umir');if(!cv||!U)return;const [a,b]=pos(cv,e);
   if(U.form==='문지르기'&&U.rubM){px=a*540;py=b*540}else if(U.form==='맞히기'&&U.hit&&!U.hit.done){U.hit.on=1;U.hit.sx=X(a);uHitLoop()}else return;
@@ -1601,7 +1605,7 @@ async function gRubStart(k){if(!uPool().length){if(k<15)setTimeout(()=>gRubStart
  document.addEventListener('pointermove',e=>{if(!on||!U)return;const [a,b]=pos(on,e);if(U.form==='맞히기'){if(U.hit)U.hit.sx=X(a);return}if(U.form!=='문지르기')return;const x=a*540,y=b*540;uRubStroke(px,py,x,y);px=x;py=y;if(!raf)raf=requestAnimationFrame(()=>{raf=0;uFrame(1);gRub()})});
  const end=async()=>{if(!on)return;on=null;if(!U)return;if(U.form==='맞히기'){if(U.hit)U.hit.on=0;return}if(U.form!=='문지르기')return;uFrame(1);gRub();const u=U,b=await new Promise(r=>$('#ucv').toBlob(r,'image/jpeg',.92));if(u===U)U.blob=b;if(!u.rubbed){u.rubbed=1;logE('rub',{where:'mir'})}};
  document.addEventListener('pointerup',end);document.addEventListener('pointercancel',end)})();
-$('#gtiles').onclick=e=>{if(e.target.closest('#gshare')){$('#ushare').click();return}if(e.target.closest('#gagain')){uThrow(U&&GF.includes(U.form)?U.form:'문지르기').then(gRub);return}const b=e.target.closest('[data-g]');if(!b)return;const g=GATE[+b.dataset.g];logE('gate',{g:g[0]});if(g[2]==='@plan'){go('works');setTimeout(openPlan,60);return}if(g[2]==='@relay'){go('relay');return}
+$('#gtiles').onclick=e=>{if(e.target.closest('#gshare')){$('#ushare').click();return}if(e.target.closest('#gagain')){uThrow().then(gRub);return}const b=e.target.closest('[data-g]');if(!b)return;const g=GATE[+b.dataset.g];logE('gate',{g:g[0]});if(g[2]==='@plan'){go('works');setTimeout(openPlan,60);return}if(g[2]==='@relay'){go('relay');return}
  if(GF.includes(g[2])){uAuto=1;const cv=document.getElementById('gcv');if(cv&&cv.getBoundingClientRect().top<0)cv.scrollIntoView({behavior:'smooth',block:'start'});uThrow(g[2]).then(gRub);return}
  if($('#playv').hidden){if(U||uAuto){go('play');uThrow(g[2])}else{uWant=g[2];go('play')}}};
 $('#umine').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const im=await loadIm(URL.createObjectURL(f));if(!im){$('#pnote').textContent='사진을 열지 못했습니다.';return}
