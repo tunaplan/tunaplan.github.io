@@ -146,7 +146,7 @@ body.prac #mtog{display:none}
  #ov{top:auto;bottom:var(--obt,0);padding:0 6px;background:transparent;pointer-events:none;max-height:calc(100vh - var(--obt,0px) - 40px)}
  #ov .paper{pointer-events:auto;max-height:min(66vh,calc(100vh - var(--obt,0px) - 50px));box-shadow:0 -4px 18px rgba(0,0,0,.22);border-radius:14px 14px 0 0;padding-top:6px;width:100%}
  #ov.min .paper{max-height:64px;overflow:hidden;cursor:pointer}
- #ov.min .paper>*:not(.grab):not(.peek){display:none!important}
+ #ov.min .paper>*:not(.grab):not(.peek):not(.pxc){display:none!important}
  #ov.min .peek{display:flex}
 }
 .paper .grab{display:block;width:100%;height:16px;border:0;background:none;cursor:pointer;position:sticky;top:-6px;z-index:2;padding:0;margin:0 0 4px}
@@ -279,10 +279,18 @@ body.obv #bar #act{display:none}
 .rq{display:grid;grid-template-columns:auto 1fr auto;gap:2px 10px;align-items:center;text-align:left;border:1.5px solid #e3e6ee;background:#fff;border-radius:14px;padding:11px 14px;cursor:pointer;font:500 13px "IBM Plex Sans KR";color:var(--ink)}
 .rq b{font-size:16px;color:#0B3A8C;grid-row:span 2}.rq span{color:#5b6070;font-size:12.5px}.rq em{font-style:normal;font-size:12px;color:#b5281c;justify-self:end}.rq small{grid-column:2/4;color:#6a6f7c;font-size:12px}
 .rq:hover,.rq:focus-visible{border-color:#0B3A8C}
-@media(max-height:520px) and (orientation:landscape){
+/* 닫기 단추: 펼친 안내지 오른쪽 위, 접힌 알약 오른쪽 끝 */
+.paper{position:relative}
+.paper .pxc{position:absolute;top:6px;right:8px;z-index:3;width:30px;height:30px;border:0;border-radius:50%;background:#eef0f4;color:#1f2430;font:500 18px/30px "IBM Plex Sans KR";padding:0;cursor:pointer}
+@media(max-width:899px){
  #ov.min{left:auto!important;right:8px;width:auto}
- #ov.min .paper{width:auto!important;max-width:240px;max-height:38px;border-radius:19px;padding:0 4px}
+ #ov.min .paper{width:auto!important;max-width:min(260px,70vw);max-height:40px;border-radius:20px;padding:0 40px 0 6px;box-shadow:0 2px 10px rgba(0,0,0,.22)}
  #ov.min .grab{display:none}
+ #ov.min .peek{padding:5px 0;font-size:13.5px}
+ #ov.min .peek i{padding:3px 10px;font-size:12px}
+ #ov.min .paper .pxc{display:block!important;top:5px;right:5px;width:30px;height:30px}
+}
+@media(max-height:520px) and (orientation:landscape){
  #onote{top:auto!important;bottom:8px;left:auto;right:8px;transform:rotate(-1deg);font-size:12.5px;line-height:1.45;padding:7px 11px 6px;max-width:260px}
  #chips .abox,#chips{max-width:70vw}
  #ov .paper{max-height:calc(100vh - var(--obt,0px) - 16px)}
@@ -4302,7 +4310,9 @@ window.__RQ=g=>rcpPaper(g||'sw',null);
 /* 4. 고객 버튼은 찾아온 사람이 생긴 뒤에만 */
 setInterval(()=>{const b=document.getElementById('fkb');if(!b||b.hidden)return;const met=S&&S.ppl&&Object.values(S.ppl).some(p=>p.vis>0);if(!met)b.hidden=true},800);
 /* 5. 저절로 접힌 안내지는 잠시 뒤 스스로 닫힌다(가로 화면에서 가리지 않게) */
-{const pp=paper;paper=function(h,c){OV._manual=0;OV._minT=0;return pp(h,c)}}
+{const pp=paper;paper=function(h,c){OV._manual=0;OV._minT=0;const r=pp(h,c);const P=OV.querySelector('.paper');
+ if(P&&!document.body.classList.contains('prac')&&!P.querySelector('.pxc')){const b=document.createElement('button');b.type='button';b.className='pxc';b.setAttribute('aria-label','닫기');b.textContent='×';P.append(b)}return r}}
+window.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#ov .pxc');if(!b)return;e.preventDefault();e.stopPropagation();try{shut()}catch(_){}},true);
 OV.addEventListener('click',e=>{if(e.target.closest('.grab'))OV._manual=1},true);
 setInterval(()=>{if(!OV.classList.contains('min')||OV._manual){OV._minT=0;return}OV._minT=(OV._minT||0)+1;if(OV._minT>=7){const P=OV.querySelector('.paper');if(P&&!P.classList.contains('rcpp')&&!/고객 목록/.test(P.textContent.slice(0,40))){OV._minT=0;try{shut()}catch(_){}}}},1000);
 
