@@ -3901,6 +3901,8 @@ window.__CLOSE=()=>{if(S.phase==='open')closeDay()};
 setInterval(()=>{const a=document.getElementById('act');if(!a)return;const hide=OV.classList.contains('show')&&!OV.classList.contains('min')&&/^(문 열기|동네 고르기)$/.test(a.textContent.trim());a.classList.toggle('hid2',hide)},300);
 /* 연습게임만(#practice): 역할 고르기 없이 책팀장으로 바로 시작. 한 판 끝나면 그때 다른 역할을 고른다 */
 if(location.hash==='#practice')setTimeout(()=>{if(typeof PR!=='undefined'&&!PR&&OV.querySelector('[data-x="prm"]')&&typeof prStart==='function')prStart((()=>{let w=/[?&]tree/.test(location.search)?'tree':null;try{w=w||localStorage.getItem('tuna-prwho');localStorage.removeItem('tuna-prwho')}catch(_){}return w==='tree'?'tree':'tomato'})())},600);
+/* 그림 고리 지키기: 한 장면에서 오류가 나도 다음 장면은 그린다(멈추면 화면이 파랗게 비어 보임). 오류는 화면 아래 작게. */
+{let FE=0,FEm='';const fo=frame;frame=function(n){try{fo(n)}catch(e){FE++;const m=String(e&&e.message||e).slice(0,80);if(m!==FEm){FEm=m;try{localStorage.setItem('tuna-lasterr',m+' @'+new Date().toISOString())}catch(_){}let d=document.getElementById('ferr');if(!d){d=document.createElement('div');d.id='ferr';d.style.cssText='position:fixed;left:8px;bottom:60px;z-index:60;max-width:70vw;font:11px/1.3 system-ui;color:#fff;background:rgba(0,0,0,.55);padding:4px 7px;border-radius:8px;pointer-events:none';document.body.appendChild(d)}d.textContent='오류 · '+m;clearTimeout(d._t);d._t=setTimeout(()=>d.remove(),12000)}requestAnimationFrame(frame)}};window.__FE=()=>FE}
 
 /*}PLUS*/
 if(BR&&BR.market)BR.market().then(m=>{if(m&&m.date){const isNew=!S.mk||S.mk.date!==m.date;S.mk=m;if(isNew)say('tree',`${m.date} 시세 왔어. 원가 다시 계산했어.`);save();if(tab==='mk')render()}});
