@@ -1,0 +1,47 @@
+<!-- 닫아 둠(12/12): 게임을 다 만들 때까지. 여는 법 = tools/build_public.py 의 CLOSED 를 False 로 하고 다시 만들기 -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&display=swap">
+<style>
+html,body{overflow:hidden!important}
+#closed{position:fixed;inset:0;z-index:2147483000;background:#EEF1F6;display:flex;align-items:center;justify-content:center;padding:24px;font-family:'Gaegu','Gowun Batang',serif;color:#0B3A8C;-webkit-user-select:none;user-select:none}
+#closed .note{position:relative;width:min(300px,82vw);background:#fff;padding:44px 22px 30px;text-align:center;transform:rotate(-2deg);box-shadow:0 1px 0 #D5DAE3,0 14px 28px -18px rgba(11,58,140,.45);transform-origin:50% 0;animation:clsway 6s ease-in-out infinite}
+#closed .tape{position:absolute;left:50%;top:-13px;width:84px;height:26px;margin-left:-42px;background:#D9DEE7;opacity:.85;transform:rotate(3deg)}
+#closed svg{display:block;width:150px;height:auto;margin:0 auto 14px}
+#closed .l1{font-size:27px;font-weight:700;line-height:1.25;margin:0;word-break:keep-all}
+#closed .l2{font-size:25px;line-height:1.3;margin:10px 0 0}
+#closed .l3{font-size:21px;margin:22px 0 0;text-align:right;padding-right:6px}
+#closed .blink{animation:clblink 4.6s infinite;transform-origin:50% 50%;transform-box:fill-box}
+@keyframes clsway{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(-1.1deg)}}
+@keyframes clblink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+@media (prefers-reduced-motion:reduce){#closed .note,#closed .blink{animation:none}}
+</style>
+<div id="closed" role="alert">
+ <div class="note">
+  <i class="tape"></i>
+  <svg viewBox="0 0 200 170" fill="none" stroke="#0B3A8C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+   <!-- 토마토 -->
+   <path d="M52 96c-3-30 20-50 49-50 30 0 52 19 50 50-2 33-23 54-51 54-27 0-45-22-48-54z" fill="#fff"/>
+   <!-- 안전모 -->
+   <path d="M56 70c2-27 22-43 45-43s43 15 46 42" fill="#F5C518"/>
+   <path d="M44 71c20-6 94-7 116 0 3 1 3 7 0 8-24 5-92 5-116 0-3-1-3-7 0-8z" fill="#F5C518"/>
+   <path d="M101 27v20M84 31l3 17M118 31l-3 17"/>
+   <!-- 꼭지 잎 한 장 -->
+   <path d="M146 44c6-9 15-11 22-8-2 8-10 13-19 13"/>
+   <!-- 얼굴 -->
+   <g fill="#0B3A8C" stroke="none"><ellipse class="blink" cx="84" cy="104" rx="4" ry="5"/><ellipse class="blink" cx="119" cy="104" rx="4" ry="5"/></g>
+   <path d="M93 118c5 6 13 6 18 0"/>
+   <path d="M68 116h9M126 116h9" stroke-width="2.4" opacity=".55"/>
+   <!-- 팔과 붓 -->
+   <path d="M150 112c9-2 15-8 19-16"/>
+   <path d="M171 94l8-26"/>
+   <path d="M174 68l12 4-3 9-12-4z" fill="#fff"/>
+   <path d="M53 114c-8 2-13 8-14 15"/>
+   <!-- 발 -->
+   <path d="M84 150v9h-9M117 150v9h9"/>
+   <!-- 바닥 -->
+   <path d="M22 162h156" stroke-width="2.4" stroke-dasharray="1 9"/>
+  </svg>
+  <p class="l1">긴급 리모델링<br>중입니다</p>
+  <p class="l2">기다려주세용</p>
+  <p class="l3">참토 올림</p>
+ </div>
+</div>

@@ -16,6 +16,7 @@ root = pathlib.Path(__file__).resolve().parent.parent
 src_path = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else root.parent / 'tuna-src' / 'index.html'
 src = src_path.read_text(encoding='utf-8')
 SITE = 'https://tunaplan.github.io'
+CLOSED = True   # 닫아 둠(12/12, 게임 만드는 동안). 열 때 False 로 하고 다시 만든다. 안내는 tools/closed.html
 
 HEAD = '''<script>(function(){var h=location.hash,q=location.search,m=h.match(/[#&]k=([\\w-]+)/);if(m){try{localStorage.setItem('nn-key',m[1])}catch(e){}history.replaceState(null,'','/#relay')}else if(/[?&](roll|demo|card)\\b/.test(q)){window.__relayQ=q.slice(1);history.replaceState(null,'','/#relay')}})();</script>
 <script src="/local.js"></script>
@@ -38,6 +39,8 @@ out = out.replace("||'deosup'", "||'me'")
 # 글꼴: 화면에 쓰는 것만(고운바탕 · IBM Plex Sans KR · 함렡). 나머지 주소는 뺀다
 out = re.sub(r'<link rel="stylesheet" href="https://cdn\.jsdelivr\.net/npm/pretendard[^>]*>\n?', '', out)
 out, n = re.subn(r'https://fonts\.googleapis\.com/css2\?[^"]*', 'https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Hahmlet:wght@300;400&family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap', out, count=1)
+if CLOSED:
+    once('<body>', '<body>\n' + (root / 'tools' / 'closed.html').read_text(encoding='utf-8'))
 assert '더숲 아카데미하우스' not in out, '더숲 이름이 남아 있음'
 (root / 'index.html').write_text(out, encoding='utf-8')
 print('공개 판 index.html', len(src), '→', len(out), '글자')
