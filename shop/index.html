@@ -1054,7 +1054,8 @@ function joinPaper(pre){paper(`<h2>튜나문고에 들어가기</h2><div class="
  <div class="area">${Object.entries(ROLES).map(([k,r])=>`<button data-x="joinas" data-r="${k}" style="${pre===k?'outline:3px solid var(--deep)':''}"><b>${r.nm}</b><small>${r.acts.map(a=>ACTS[a].nm).join(' · ')}</small></button>`).join('')}</div>
  <p><input id="joinnm" maxlength="8" placeholder="이름(8자)" style="width:100%;min-height:44px;padding:0 12px;border:1px solid #ccc;border-radius:6px"></p>`)}
 function joinAs(want,nm){GM='on';ME.want=roleOf(want);ME.role='guest';ME.nm=(nm||'').trim().slice(0,8)||'손님';ME.skin=pick(SKIN);ME.hair=pick(['#2a2420','#4a3426','#161716','#7a5a3a']);ME.col=ROLES.guest.col;
- cust.length=0;TO.goal=null;shut();$('#tabs').style.display='none';rSent=0;rPub();gBar();if(!HOSTP)gNote('주인 화면에서 튜나문고가 열려 있어야 같은 가게가 보여요.')}
+ cust.length=0;TO.goal=null;shut();$('#tabs').style.display='none';rSent=0;rPub();gBar();if(!HOSTP)gNote('주인 화면에서 튜나문고가 열려 있어야 같은 가게가 보여요.');setTimeout(gWait,4000)}
+function gWait(){if(!GM||HOSTP)return;paper(`<h2>주인 화면이 닫혀 있음</h2><div class="meta">같은 가게는 주인 화면이 열려 있을 때만 보인다.</div><div class="row2"><button class="big" data-x="gleave">내 가게로</button><button class="big gr" data-x="gwait">더 기다리기</button></div>`);setTimeout(()=>OV.classList.remove('min'),60);setTimeout(()=>OV.classList.remove('min'),1200)}
 function gNote(t){const n=$('#gnote');if(n)n.textContent=t;else LOG.unshift(esc(t)),logOut()}
 function canDo(a){const A=ACTS[a],pl=placeAt(ME.x);if(ME.state==='sit2')return a==='ask';return A.at==='any'||(A.at==='shelf'&&['trend','lit','study','desk'].includes(pl))||A.at===pl}
 /* 들어온 사람 화면 아래: 역할 · 행동 · 표정 · 앉기 (모양은 최소한) */
@@ -1080,7 +1081,7 @@ function hostSnap(){const o={a:S.area,d:S.day,p:S.phase,t:run?Math.round(run.t):
  for(const p in OUT)o.as[p]='out';let j=JSON.stringify(o);while(j.length>3700&&o.cu.length){o.cu.pop();j=JSON.stringify(o)}return o}
 /* ---------- 받기 ---------- */
 const HEX=v=>/^#[0-9a-fA-F]{6}$/.test(v);
-let SHOPAS={};function onRoom(ch){const ps=ch.peers;const mine=ps.find(p=>p.sameTab);if(mine)MYPEER=mine.peer;coDrive(ps);
+let SHOPAS={},HOSTON=false;function onRoom(ch){const ps=ch.peers;HOSTON=ps.some(p=>!p.sameTab&&p.presence&&p.presence.shop);const mine=ps.find(p=>p.sameTab);if(mine)MYPEER=mine.peer;coDrive(ps);
  if(CO&&!DRIVER){const hs=ps.find(p=>!p.sameTab&&p.presence&&p.presence.shop);if(hs){coFollowSnap(hs.presence.shop);SHOPAS=hs.presence.shop.as||{}}}
  if(GM){const hs0=ps.find(p=>!p.sameTab&&p.presence&&p.presence.shop);if(hs0)SHOPAS=hs0.presence.shop.as||{}}
  if(GM){const hs=ps.filter(p=>!p.sameTab&&p.presence&&p.presence.shop).sort((a,b)=>b.updatedAt-a.updatedAt)[0];if(hs){HOSTP=hs;applySnap(hs.presence.shop)}}
@@ -1153,7 +1154,7 @@ const VCOOP=()=>{const inv=S.inv||[],cos=CO?Object.entries(CO.ids||{}):[];return
  <div class="card"><b>역할별로 할 수 있는 것</b><table>${Object.values(ROLES).map(r=>`<tr><td>${r.nm}</td><td>${r.acts.map(a=>ACTS[a].nm).join(' · ')}</td></tr>`).join('')}</table></div>`};
 async function roomInit(){if(!BR||!BR.room)return;let r=null;try{r=await BR.room()}catch(_){r=null}if(!r)return;ROOM=r;try{r.onPeers(onRoom,()=>{ROOM=null})}catch(_){ROOM=null;return}
  let own=true;try{own=BR.isOwner?await BR.isOwner():true}catch(_){}
- if(JOIN_R&&!GM){if(ROLES[JOIN_R])joinPaper(JOIN_R);else{ME.inv=JOIN_R;joinPaper('guest')}}else if(!own&&!GM)joinPaper('guest');
+ if(JOIN_R&&!GM){if(ROLES[JOIN_R])joinPaper(JOIN_R);else{ME.inv=JOIN_R;joinPaper('guest')}}else if(!own&&!GM){let n=0;const w=setInterval(()=>{if(GM||++n>40){clearInterval(w);return}if(HOSTON&&!ov){clearInterval(w);joinPaper('guest')}},500)}/* 주인 화면이 열려 있을 때만 들어가기 종이 — 없으면 내 가게 */
  setInterval(()=>{if(!GM&&ROOM&&PEERC.length)rPub()},700)}
 /* ================= 아래 버튼 · 말하기 ================= */
 function act(){if(GM){gBar();return}const b=$('#act');b.disabled=false;const sk=$('#skip');if(sk){const nx=S.area&&S.eqDone&&S.phase==='morning'?nextEvent():0;sk.hidden=!(nx&&nx-S.day>=1&&S.day<DAYS);if(!sk.hidden){sk.textContent=`${dstr(nx)}까지 건너뛰기`;sk.onclick=()=>skipTo(nx)}}
@@ -1515,6 +1516,8 @@ OV.addEventListener('click',e=>{const b=e.target.closest('[data-x]');if(!b)retur
  if(a==='fix'){S.papers.shift();const now=b.dataset.v==='now';S.cash-=now?180000:18000;if(!now)S.rep=Math.max(0,S.rep-2);opsInit().fac.mach=S.day;opsLog('시설',now?'커피머신 수리 180,000원':'커피머신 분해 세척');shut();return}
  if(a==='popok'){shut();return}
  if(a==='joinas'){joinAs(b.dataset.r,($('#joinnm')||{}).value);return}
+ if(a==='gleave'){GM=null;HOSTP=null;location.hash='';location.reload();return}
+ if(a==='gwait'){shut();setTimeout(gWait,8000);return}
  if(a==='shotpick'){shut();shotPick();return}
  if(a==='shotq'){const q=($('#shotq')||{}).value||'';if(!q.trim())return;shut();shotMake(null,q.trim());return}
  if(a==='shothang'){const o=S.shotLast;if(o){const sp=/시험|공부|수능|문제/.test(o.title+o.word)?'study':S.disp&&S.disp.trend==='curate'&&!(S.disp.lit==='curate')?'lit':'lit';S.shot={...o,sp};S.pop=S.pop||{};S.pop[sp]={name:o.word+',',tail:o.sub.replace(/[.。]$/,'')};if(S.disp)S.disp[sp]='curate';opsLog('진열',`「${o.title}」를 ${SPOT[sp].nm} 큐레이션 칸에 면진열`);say('tree','놨어. 표지가 맨 윗칸에 보이게.');save()}shut();return}
@@ -3878,7 +3881,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-rd],[data-
 {const nb=document.getElementById('nbk');if(nb){const b=document.createElement('button');b.type='button';b.id='rcpb';b.textContent='재료';nb.insertAdjacentElement('afterend',b);b.addEventListener('pointerdown',e=>e.stopPropagation());b.addEventListener('click',e=>{e.stopPropagation();if(ov)return;rcpPaper('sw')})}}
 window.__MORE=()=>({rcp:S.recipe,sw:rcpScore('sw'),cf:rcpScore('cf'),party:PARTY,rd:{i:RD.i,st:RD.st}});
 window.__PARTY=()=>partyPaper();window.__RCP=g=>rcpPaper(g||'sw');window.__RD=i=>rdPlay(i);
-setInterval(()=>{const b=document.getElementById('rcpb');if(b)b.hidden=!(S&&S.area)||!!isPrac()||S.phase==='over'},800);
+setInterval(()=>{const b=document.getElementById('rcpb');if(b)b.hidden=(typeof GM!=='undefined'&&!!GM)||!(S&&S.area)||!!isPrac()||S.phase==='over'},800);
 window.__MEDIA=()=>{const L=CHAT.find(q=>q.q);chatRun(L)};
 /* ---------- 5. 구매 뒤: 배송 → 나르기 → 설치 ---------- */
 {const eb=eqBuy;eqBuy=function(){const before={};EQ.forEach(e=>before[e.id]=eqN(e.id));const r=eb.apply(this,arguments);const got=EQ.filter(e=>eqN(e.id)>before[e.id]);if(got.length&&!isPrac())setTimeout(()=>deliver(got),600);return r}}
