@@ -302,7 +302,7 @@ header .top{position:absolute;top:40px;right:20px;margin:0!important}
 /* 3.12b 시그니처는 아주 작게라도 늘 보이게: 고른 것 앞의 점 하나, tu:na의 쌍점 */
 .nav button[aria-current=page]::before,.wside button[aria-pressed=true]::before,.wfil button[aria-pressed=true]::before,.chips button[aria-pressed=true]::before{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--sig);margin-right:6px;vertical-align:middle;transform:translateY(-1px)}
 .sig{color:var(--sig)}
-.dice b.on{color:#fff}.dice b.on::after{content:"";position:absolute;width:5px;height:5px;border-radius:50%;background:var(--sig);margin-top:44px}
+.dice b.on{color:#fff}.dice b.on::after{content:"";position:absolute;left:calc(50% - 2.5px);bottom:11px;width:5px;height:5px;border-radius:50%;background:var(--sig)}
 .dice b{position:relative}
 
 /* 자료실 프레임: 밀착 인화지(컨택트 시트)처럼 — 칸마다 번호, 빈칸은 다음에 채울 자리 */
@@ -448,7 +448,7 @@ body.picking .pager{display:none!important}
 .uwrap canvas{display:block;width:100%;max-width:560px;height:auto;margin:0 auto;box-shadow:0 10px 30px rgba(0,0,0,.25)}
 .ucap{color:#E3EFFA;font:15px/1.7 "Gowun Batang",serif;max-width:560px;margin:12px auto 2px;white-space:pre-line}.ucap:empty{display:none}
 #ubusy{align-self:center;letter-spacing:.14em}
-.dice b{font-size:18px!important;text-align:center;padding:0 6px;line-height:1.3}
+.dice b{font-size:18px!important;text-align:center;padding:10px 6px 24px;line-height:1.3;word-break:keep-all;text-wrap:balance}
 @media (min-width:1100px){body[data-view=play] main.wrap,body[data-view=play] header.wrap{max-width:900px!important}.play{display:grid;grid-template-columns:300px 1fr;gap:28px;align-items:start}.play .dice{grid-column:1;grid-template-columns:1fr!important}.play .dice b{aspect-ratio:auto!important;min-height:64px}.play .uwrap{grid-column:2;grid-row:1/4;margin:0}.play .acts,.play .pnote{grid-column:1}}
 .rg{line-height:1.5;padding:28px 20px 40px;background:var(--deep);color:#EAF1FB}
 .rgk{font:500 11px "IBM Plex Sans KR",sans-serif;letter-spacing:.3em;color:var(--sig);margin:0 0 10px}
@@ -733,7 +733,6 @@ header{padding-top:30px;padding-bottom:6px}
  </section>
  <section id="playv" class="play" hidden>
   <div class="dice" id="dice"><b data-a="tone">결</b><b data-a="form">형식</b><b data-a="mat">재료</b></div>
-  <div class="uforms" id="uforms" hidden></div>
   <div class="uwrap" id="uwrap" hidden><canvas id="ucv" width="1080" height="1350" aria-label="우연"></canvas><p class="ucap" id="ucap"></p></div>
   <input id="uline" placeholder="한 줄 — 없어도 됩니다" maxlength="40" aria-label="사진에 붙일 한 줄" hidden><p class="acts"><button id="ushare" class="bt pri" hidden><span class="t">공유</span></button><button id="usave" class="bt" hidden><span class="t">저장</span></button><label class="bt pri" id="uminel"><input type="file" id="umine" accept="image/*" hidden><span class="t">내 사진</span></label><button id="throw" class="bt"><span class="t">입력.</span></button><button id="uback" class="bt txt" hidden><span class="t">보관 사진</span></button><button id="usnd" class="bt" hidden aria-pressed="false"><span class="t">소리</span></button><button id="ukeep" class="bt" hidden><span class="t">보관하기</span></button><span id="ubusy" class="lab" hidden></span></p>
   <p class="ufree" id="ufree" hidden>무료.</p><p class="pnote" id="pnote"></p>
@@ -1017,7 +1016,8 @@ $('#again').onclick=()=>{const my=++job;think(my).then(()=>my===job&&record(my))
 
 /* ---------- video records itself ---------- */
 function rerecord(){const my=++job;record(my)}
-async function record(my){video=null;const btn=$('#sv');btn.disabled=true;btn.firstChild.textContent='만드는 중';$('#vtag').textContent='릴스 9:16';
+async function record(my){video=null;const btn=$('#sv');if(!isVid){paint(1);btn.disabled=false;btn.firstChild.textContent='저장';$('#vtag').textContent='스토리 9:16';$('#bar').style.width='0';return}
+ btn.disabled=true;btn.firstChild.textContent='만드는 중';$('#vtag').textContent='릴스 9:16';
  if(!window.MediaRecorder||!cs.captureStream){btn.firstChild.textContent='이 브라우저는 영상 불가';animate(my);return}
  try{ac=ac||new AudioContext();await ac.resume()}catch(_){}
  const dest=ac.createMediaStreamDestination(),DUR=isVid&&img.duration?Math.max(5,Math.min(30,img.duration)):10;
@@ -1036,7 +1036,7 @@ function animate(my){const t0=performance.now();const loop=()=>{if(my!==job)retu
 const fname=k=>{const d=key(new Date(shot)).slice(2).replace(/-/g,'');const t=(D.title||'').replace(/[^\p{L}\p{N} ]/gu,'').trim().slice(0,16);return [d,whenOf(shot),D.cat||'',t,k].filter(Boolean).join('_').replace(/ +/g,'_')};
 async function save(blob,fn){if(!dl){msg('여기서는 저장이 막혀 있습니다. 그림을 길게 눌러 저장해 주세요.');return}try{await dl.save({filename:fn,data:blob});msg('저장했습니다.')}catch(e){msg('저장하지 못했습니다.')}}
 $('#sf').onclick=()=>{paint();cf.toBlob(b=>save(b,fname('피드.png')),'image/png')};
-$('#sv').onclick=()=>video&&save(video.blob,fname('릴스.'+video.ext));
+$('#sv').onclick=()=>{if(video)return save(video.blob,fname('릴스.'+video.ext));if(!isVid){paint(1);cs.toBlob(b=>save(b,fname('스토리.png')),'image/png')}};
 $('#pop').onclick=()=>{const W=2480,H=3508,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');const s=W/1080;x.scale(s,s);FR[D.style](x,1080,H/s,1);c.toBlob(b=>save(b,fname('A4_POP.png')),'image/png')};
 
 $('#copy').onclick=async()=>{try{await navigator.clipboard.writeText($('#cap').textContent);msg('글 복사했습니다.')}catch(e){msg('글을 길게 눌러 복사하세요.')}};
@@ -1413,12 +1413,12 @@ function relayOpen(){const f=$('#relayf'),loc=/github\.io$|^localhost$|^127\./.t
  if(!f.src){f.src='/relay/?in=1'+(window.__relayQ?'&'+window.__relayQ.replace(/^\?/,''):'')}fitRelay();return true}
 function fitRelay(){const f=$('#relayf');if(!f||$('#relayv').hidden)return;const top=f.getBoundingClientRect().top+scrollY,pg=$('#pager').offsetHeight||0;f.style.height=Math.max(420,innerHeight-top-pg)+'px'}
 addEventListener('resize',fitRelay);
-function go(v,how){if(!VIEWS.includes(v)||(v==='gate'&&!window.TUNA_LOCAL))v='desk';if(typeof logE==='function'&&v!==document.body.dataset.view)logE('view',{v});if(v==='relay'&&!relayOpen())return;
+function go(v,how){if(!VIEWS.includes(v))v='gate';if(typeof logE==='function'&&v!==document.body.dataset.view)logE('view',{v});if(v==='relay'&&!relayOpen())return;
  $('#gatev').hidden=v!=='gate';if(v==='gate')renderGate();$('#deskv').hidden=v!=='desk';$('#relayv').hidden=v!=='relay';$('#worksv').hidden=v!=='works';$('#playv').hidden=v!=='play';$('#writev').hidden=v!=='write';if(v==='write')renderWrites();$('#aboutv').hidden=v!=='about';if(v==='about'||v==='play')foot();if(v==='about')renderIns();
  document.body.classList.toggle('inrelay',v==='relay');document.body.dataset.view=v;
  document.querySelectorAll('#nav [data-v]').forEach(b=>b.setAttribute('aria-current',b.dataset.v===v?'page':'false'));if(v==='works')renderWorks();window.scrollTo({top:0});
  try{if(how!=='pop'){const st={v,n:(history.state&&history.state.n||0)+(how==='init'?0:1)};how==='init'?history.replaceState(st,'','#'+v):history.pushState(st,'','#'+v)}}catch(_){}
- if(v==='relay')setTimeout(fitRelay,0);if(v==='play'&&window.TUNA_LOCAL&&!U&&!uAuto){uAuto=1;const f=uWant;uWant='';uFirst(f,0)}pagerState()}
+ if(v==='relay')setTimeout(fitRelay,0);if(v==='play'&&(window.TUNA_LOCAL||uWant)&&!U&&!uAuto){uAuto=1;const f=uWant;uWant='';uFirst(f,0)}pagerState()}
 let maxN=0;function pagerState(){const n=(history.state&&history.state.n)||0;maxN=Math.max(maxN,n);$('#pgb').disabled=n<=0;$('#pgf').disabled=n>=maxN}
 let gridY=0;const showCard0=showCard;
 showCard=function(id,how){if(how!=='pop'&&!(history.state&&history.state.card))gridY=scrollY;showCard0(id);if($('#card').hidden)return;
@@ -1429,9 +1429,9 @@ addEventListener('popstate',e=>{const st=e.state||{},v=st.v||location.hash.slice
  if(st.card){if(document.body.dataset.view!=='works')go('works','pop');showCard(st.card,'pop');pagerState();return}
  if(!$('#card').hidden&&v==='works'&&document.body.dataset.view==='works'){closeCard();pagerState();return}
  $('#card').hidden=true;go(v,'pop')});
-$('#pgb').onclick=()=>{try{history.back()}catch(_){}};$('#pgf').onclick=()=>{try{history.forward()}catch(_){}};$('#pgh').onclick=()=>go(window.TUNA_LOCAL?'gate':'desk');
+$('#pgb').onclick=()=>{try{history.back()}catch(_){}};$('#pgf').onclick=()=>{try{history.forward()}catch(_){}};$('#pgh').onclick=()=>go('gate');
 $('#nav').onclick=e=>{const b=e.target.closest('[data-v]');if(b)go(b.dataset.v)};
-setTimeout(()=>{const h=location.hash.slice(1);document.body.classList.toggle('vis',isVis());go(VIEWS.includes(h)?h:(window.TUNA_LOCAL?'gate':'desk'),'init')},0);
+setTimeout(()=>{const h=location.hash.slice(1);document.body.classList.toggle('vis',isVis());go(VIEWS.includes(h)?h:'gate','init')},0);
 
 /* ---------- 연결: 프로젝트 ↔ 앱 ---------- */
 if(window.claude&&claude.use){
@@ -1561,8 +1561,9 @@ $('#rgopen').onclick=()=>{const loc=/github\.io$|^localhost$|^127\./.test(locati
 /* ---------- 우연: 결 × 형식 × 재료, 상상 못 한 조합을 바로 그리고 · 찍고 · 퍼뜨린다 ---------- */
 const TONES=['신선','기발','감성','슬픔','아픔','웃음','블랙유머','비틀기','비판','시의성','영화','다정','허무','낯섦','고요','어긋남','오래됨','작은 것'];
 /* 형식은 계속 늘어난다: 여기에 이름을 더하고 uFrame에 그리는 법 한 줄 */
-const FORMS=['청사진','설계도','망점','펜 선','반반','스톱모션','공식','원고지','글','대사','격자','엽서','지층','하루 시계','표','색 견본','표본','돋보기','조각보','그림자','점','두 장','거울','다가가기','문지르기'];
-const VIDF=['설계도','펜 선','반반','스톱모션','원고지','점','다가가기'];
+/* 3.28: 사진을 종이 · 카드에 그대로 올린 것(엽서 · 표 · 표본 · 하루 시계 · 색 견본 · 글 · 대사)과 글만 있는 것(공식 · 원고지)은 뺐다. 그리는 법은 uFrame에 남아 있다 */
+const FORMS=['청사진','설계도','망점','펜 선','반반','스톱모션','격자','지층','돋보기','조각보','그림자','점','두 장','거울','다가가기','문지르기'];
+const VIDF=['설계도','펜 선','반반','스톱모션','점','다가가기'];
 function uFocus(E){if(U.focus)return U.focus;let best=[.5,.5],bv=-1;if(E){const g=6;for(let gy=1;gy<g-1;gy++)for(let gx=1;gx<g-1;gx++){let s=0;for(let j=Math.floor(gy*E.H/g);j<(gy+1)*E.H/g;j+=3)for(let i=Math.floor(gx*E.W/g);i<(gx+1)*E.W/g;i+=3)s+=E.m[j*E.W+i];s*=.8+Math.random()*.4;if(s>bv){bv=s;best=[(gx+.5)/g,(gy+.5)/g]}}}return U.focus=best}
 let U=null,uJob=0,uMine=null,uAuto=0,uWant='';
 /* 글이 화면 안에 들어가는 형식 — 내 사진에 한 줄이 없으면 고르지 않는다 */
@@ -1573,9 +1574,11 @@ const uForms=()=>{let F=FORMS;if(uMine&&!$('#uline').value.trim())F=F.filter(f=>
 /* 처음 들어오면 한 번은 저절로: 보관이 아직 안 왔으면 조금 기다린다 */
 function uFirst(form,k){if(U)return;if(!uPool().length){if(k<12)setTimeout(()=>uFirst(form,k+1),400);return}uThrow(form)}
 /* 대문: 과정마다 결과 한 장. 누르면 그 과정이 바로 돈다. 과정이 늘면 여기에 한 줄 */
-const GATE=[['우연','uyeon',''],['펜 선','pen','펜 선'],['청사진','cyan','청사진'],['도면','plan','@plan'],['잇기','relay','@relay'],['설계도','draft','설계도'],['망점','dot','망점'],['지층','strata','지층'],['반반','half','반반'],['조각보','patch','조각보'],['돋보기','lens','돋보기'],['엽서','card','엽서'],['그림자','shadow','그림자'],['문지르기','rub','문지르기']];
+const GATE=[['우연','uyeon',''],['펜 선','pen','펜 선'],['청사진','cyan','청사진'],['도면','plan','@plan'],['잇기','relay','@relay'],['설계도','draft','설계도'],['망점','dot','망점'],['지층','strata','지층'],['반반','half','반반'],['조각보','patch','조각보'],['돋보기','lens','돋보기'],['그림자','shadow','그림자'],['문지르기','rub','문지르기']];
+/* 대문 그림: 공개 판은 제자리, Claude 판은 공개 저장소 것을 받아 온다 */
+const GP=window.TUNA_LOCAL?'/gate/':'https://cdn.jsdelivr.net/gh/tunaplan/tunaplan.github.io@main/gate/';
 function renderGate(){const box=$('#gtiles');if(box.dataset.d===key(new Date())){gRubStart(0);return}box.dataset.d=key(new Date());const d=new Date(),PAIR=GATE.filter(g=>g[2]==='@relay'),REST=GATE.filter(g=>g[2]!=='@relay'&&g[2]!=='문지르기'),k=Math.floor((d-new Date(d.getFullYear(),0,0))/864e5)%REST.length,a=[...REST.slice(k),...REST.slice(0,k)];
- const tile=(g,big)=>`<button class="gt${big?' big':''}" data-g="${GATE.indexOf(g)}" aria-label="${esc(g[0])}"><img src="/gate/${g[1]}.jpg" alt="" width="720" height="${g[2]==='@plan'?1018:g[2]==='@relay'?962:720}" ${big?'':'loading="lazy" '}decoding="async"><em>${esc(g[0])}</em></button>`;
+ const tile=(g,big)=>`<button class="gt${big?' big':''}" data-g="${GATE.indexOf(g)}" aria-label="${esc(g[0])}"><img src="${GP}${g[1]}.jpg" alt="" width="720" height="${g[2]==='@plan'?1018:g[2]==='@relay'?962:720}" ${big?'':'loading="lazy" '}decoding="async"><em>${esc(g[0])}</em></button>`;
  box.innerHTML=`<div class="grub"><canvas id="gcv" width="1080" height="1080" aria-label="문지르기"></canvas><em><i></i>문지르기</em><p class="acts" id="gacts" hidden><button class="bt pri" id="gshare"><span class="t">공유</span></button><button class="bt" id="gmine"><span class="t">내 사진</span></button><button class="bt" id="gagain"><span class="t">다시.</span></button></p></div><div class="gpair">${PAIR.map(g=>tile(g,false)).join('')}</div><div class="gcols">${a.map(g=>tile(g,false)).join('')}</div>`;gRubStart(0)}
 /* 대문의 종이는 우연의 문지르기 한 판을 그대로 비춘다(같은 U). 여기서 문지른 것이 우연 화면에도 그대로 있다 */
 function gRub(){const cv=document.getElementById('gcv');if(cv)cv.getContext('2d').drawImage($('#ucv'),0,0,1080,1080,0,0,1080,1080)}
@@ -1712,11 +1715,12 @@ async function uRec(dur){const cv=$('#ucv');if(!window.MediaRecorder||!cv.captur
  const vs=cv.captureStream(30),st=ac?new MediaStream([...vs.getVideoTracks(),...dest.stream.getAudioTracks()]):vs,rec=new MediaRecorder(st,type?{mimeType:type,videoBitsPerSecond:7e6}:{}),ch=[];rec.ondataavailable=e=>e.data.size&&ch.push(e.data);rec.start(250);
  if(ac){const t0=ac.currentTime+.02;for(const [b,at,g] of plan){const s=ac.createBufferSource(),gn=ac.createGain();gn.gain.value=g;s.buffer=b;s.connect(gn);gn.connect(dest);gn.connect(ac.destination);s.start(t0+at,0,Math.max(.05,dur-at+.2))}}
  await new Promise(r=>{const t0=performance.now();const f=n=>{const t=(n-t0)/1000/dur;uFrame(Math.min(t,1));t<1?requestAnimationFrame(f):setTimeout(r,300)};requestAnimationFrame(f)});rec.stop();await new Promise(r=>rec.onstop=r);if(ac)ac.close().catch(()=>{});return new Blob(ch,{type:(type||'video/webm').split(';')[0]})}
+const uMat=items=>{const t=String(items[0].title||'무제');if(t.length<=11)return t;const c=t.slice(0,11),k=c.lastIndexOf(' ');return k>3?c.slice(0,k):c.slice(0,10)};
 function uButtons(on){if(on){$('#playv').classList.add('has');$('#throw').querySelector('.t').textContent='다시.';$('#uminel').classList.remove('pri')}$('#ufree').hidden=!on;['usave','ushare','ukeep'].forEach(id=>{$('#'+id).hidden=!on});$('#usnd').hidden=!(on&&U&&U.vid);$('#usnd').setAttribute('aria-pressed',uSound);$('#ubusy').hidden=on}
 $('#usnd').onclick=async()=>{if(!U||!U.vid)return;uSound=!uSound;try{localStorage.setItem('tuna-snd',uSound?'1':'0')}catch(_){}uButtons(false);$('#ubusy').textContent=uSound?'소리 넣는 중':'소리 빼는 중';U.blob=await uRec(6);uFrame(1);uButtons(true)};
 async function uThrow(force,only){const pool=only?uPool().filter(x=>x.id===only):uPool();if(!pool.length){$('#pnote').textContent='보관에 사진이 아직 없습니다.';return}
  let LK;const my=++uJob,b=[...document.querySelectorAll('#dice b')];LK=uLiked();const _x=0,tone=wpick(TONES,LK.tone),FS=uForms(),form=force&&FS.includes(force)?force:wpick(FS,LK.form);const a=pick(pool),bb=pool.length>1?pick(pool.filter(y=>y.id!==a.id)):null;const items=['공식','엽서','두 장','지층','조각보'].includes(form)&&bb?[a,bb]:[a];
- const fin=[tone,form,items.map(i=>i.title||'무제').join(' + ').slice(0,14)],pools=[TONES,FORMS,pool.map(i=>i.title||'무제')];uButtons(false);$('#ubusy').textContent='고르는 중';$('#uwrap').hidden=true;
+ const fin=[tone,form,uMat(items)],pools=[TONES,FORMS,pool.map(i=>i.title||'무제')];uButtons(false);$('#ubusy').textContent='고르는 중';$('#uwrap').hidden=true;
  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;await Promise.all(b.map((el,i)=>new Promise(r=>{const stop=reduce?0:7+i*5+Math.floor(Math.random()*4);let k=0;const tick=()=>{if(k>=stop){el.textContent=fin[i];el.classList.add('on');return r()}el.classList.remove('on');el.textContent=String(pick(pools[i])).slice(0,8);k++;setTimeout(tick,38+k*8)};tick()})));
  $('#ubusy').textContent='그리는 중';const [ims,txt]=await Promise.all([Promise.all(items.map(i=>i._im?Promise.resolve(i._im):loadIm(th(i.raw||i.made)||th(i.made)))),uThink(tone,form,items)]);if(my!==uJob)return;
  U={tone,form,items,ims:ims.filter(Boolean),txt,n:Math.floor(Math.random()*90)+1,blob:null,vid:VIDF.includes(form),mine:!!items[0]._im,at:new Date()};if(!U.ims.length){$('#ubusy').textContent='사진을 열지 못했습니다. 다시 눌러 주세요.';return}
@@ -1724,8 +1728,6 @@ async function uThrow(force,only){const pool=only?uPool().filter(x=>x.id===only)
  if(U.vid){$('#ubusy').textContent='찍는 중';U.blob=await uRec(6);if(my!==uJob)return;uFrame(1)}else{uFrame(1);U.blob=await new Promise(r=>$('#ucv').toBlob(r,'image/jpeg',.92))}
  uButtons(true);$('#usave').querySelector('.t').textContent=U.vid&&U.blob?'영상 저장':'저장';uAdd()}
 $('#throw').onclick=()=>uThrow();
-$('#dice').onclick=e=>{if(!e.target.closest('[data-a=form]'))return;const f=$('#uforms');f.hidden=!f.hidden;if(!f.hidden)f.innerHTML=uForms().map(x=>`<button data-f="${esc(x)}">${esc(x)}</button>`).join('')};
-$('#uforms').onclick=e=>{const b=e.target.closest('[data-f]');if(!b)return;$('#uforms').hidden=true;uThrow(b.dataset.f)};
 /* 문지르기: 결과 그림 위를 손으로 문지른다. 손을 떼면 그 상태가 저장 · 공유할 그림이 된다 */
 (()=>{const cv=$('#ucv');let on=false,px=0,py=0,raf=0;const pos=e=>{const r=cv.getBoundingClientRect();return [(e.clientX-r.left)/r.width*540,(e.clientY-r.top)/r.height*675]};
  cv.addEventListener('pointerdown',e=>{if(!U||U.form!=='문지르기'||!U.rubM)return;on=true;[px,py]=pos(e);try{cv.setPointerCapture(e.pointerId)}catch(_){}e.preventDefault()});
@@ -1739,7 +1741,7 @@ function uRoll(){const box=$('#uroll');if(!UR.length&&!UMET.size){box.hidden=tru
  $('#urollh').innerHTML=`<span>${String(sheet.length).padStart(2,'0')} / 09</span><span>형식 ${UMET.size} / ${FORMS.length}</span>`;
  $('#ugrid').innerHTML=[...Array(9)].map((_,i)=>sheet[i]?`<button data-i="${UR.length-sheet.length+i}" class="${sheet[i].u===U?'cur':''}" aria-label="${esc(sheet[i].u.form)}"><img src="${sheet[i].th}" alt=""></button>`:`<span><i>${String(i+1).padStart(2,'0')}</i></span>`).join('');
  let b=document.getElementById('usheet');if(sheet.length===9){if(!b){b=document.createElement('button');b.id='usheet';b.className='bt';b.innerHTML='<span class="t">합치기</span>';b.onclick=uSheet;box.appendChild(b)}b.hidden=false}else if(b)b.hidden=true;
- $('#ugrid').querySelectorAll('button').forEach(el=>el.onclick=()=>{const r=UR[+el.dataset.i];if(!r)return;U=r.u;$('#ucap').textContent=U.txt.cap||'';uFrame(1);uButtons(true);$('#usave').querySelector('.t').textContent=U.vid&&U.blob?'영상 저장':'저장';[...document.querySelectorAll('#dice b')].forEach((d,k)=>d.textContent=[U.tone,U.form,U.items.map(i=>i.title||'무제').join(' + ').slice(0,14)][k]);uRoll()})}
+ $('#ugrid').querySelectorAll('button').forEach(el=>el.onclick=()=>{const r=UR[+el.dataset.i];if(!r)return;U=r.u;$('#ucap').textContent=U.txt.cap||'';uFrame(1);uButtons(true);$('#usave').querySelector('.t').textContent=U.vid&&U.blob?'영상 저장':'저장';[...document.querySelectorAll('#dice b')].forEach((d,k)=>d.textContent=[U.tone,U.form,uMat(U.items)][k]);uRoll()})}
 function uAdd(){const t=document.createElement('canvas');t.width=144;t.height=180;t.getContext('2d').drawImage($('#ucv'),0,0,144,180);UR.push({u:U,th:t.toDataURL('image/jpeg',.8)});if(UR.length>9&&UR.length%9===1)UR=UR.slice(-1);UMET.add(U.form);try{localStorage.setItem('tuna-met',JSON.stringify([...UMET]))}catch(_){}uRoll()}
 async function uSheet(){const sheet=UR.slice(-9),W=2160,H=2700,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');x.fillStyle='#F4F5F3';x.fillRect(0,0,W,H);const m=120,g=36,cw=(W-2*m-2*g)/3,ch=cw*1.25,top=230;
  x.fillStyle='#9DA19E';x.font=`500 30px ${SANS}`;try{x.letterSpacing='6px'}catch(_){}x.fillText('우연  ·  '+yy(key(new Date())),m,150);try{x.letterSpacing='0px'}catch(_){}
