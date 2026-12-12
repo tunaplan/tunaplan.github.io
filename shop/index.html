@@ -209,6 +209,19 @@ body.prac #mtog{display:none}
 .slt{width:100%;border-collapse:collapse;font-size:13.5px}.slt td{padding:4px 2px;border-bottom:1px solid #eef0f2}.slt .r{text-align:right}.slt tr.sum td{font-weight:600;border-bottom:0}.slt small{color:var(--sub);margin-right:4px}
 body.pronly [data-x="prgo1"],body.pronly [data-x="prskip"],body.pronly #prb,body.pronly #mtog,body.pronly #nbk{display:none!important}
 #away{color:var(--ink)}#away dd{color:var(--ink);font-weight:600}
+/* v38 목록 시트 — 장면 위로 올라온다 */
+.mhd{display:none}
+body.mopen:not(.prac):not(.mflow) main.in{position:fixed;left:0;right:0;bottom:0;top:max(96px,22vh);z-index:30;background:#fff;border-radius:18px 18px 0 0;box-shadow:0 -6px 24px rgba(10,20,50,.22);overflow-y:auto;overscroll-behavior:contain;padding:0 16px 28px;max-width:760px;margin:0 auto;box-sizing:border-box}
+body.mopen:not(.prac):not(.mflow) .mhd{display:flex;position:sticky;top:0;z-index:2;background:#fff;align-items:center;justify-content:space-between;padding:12px 0 10px;margin:0 0 4px;border-bottom:1px solid #e6e8ee}
+.mhd b{font:600 15px "IBM Plex Sans KR";color:var(--ink)}
+.mhd .mx{border:0;background:#eef0f4;color:var(--ink);border-radius:999px;padding:7px 14px;font:500 13.5px "IBM Plex Sans KR";cursor:pointer}
+body.mopen:not(.mflow) #onote,body.mopen:not(.mflow) #deck,body.mopen:not(.mflow) #openb{visibility:hidden}
+main.in .card b,main.in .goal b{word-break:keep-all}
+main.in .card,main.in p,main.in .note,main.in small{word-break:keep-all;overflow-wrap:anywhere}
+main.in .goal{display:grid;grid-template-columns:1fr auto;gap:4px 8px;align-items:baseline}
+main.in .goal i{grid-column:1/-1}main.in .goal small{grid-column:1/-1;line-height:1.5}
+main.in .tabs{flex-wrap:wrap}
+.row2{display:flex;gap:8px}.row2 .big{flex:1}.big.gr{background:#eef0f4;color:var(--ink)}
 /*}PLUSCSS*/
 </style>
 <script>(function(){const r=document.documentElement.style;try{const p=parent!==window&&getComputedStyle(parent.document.documentElement);const d=p&&p.getPropertyValue('--deep').trim(),y=p&&p.getPropertyValue('--sig').trim();if(d){r.setProperty('--deep',d);if(y)r.setProperty('--sig',y);return}}catch(e){}try{const t=new Date(),k=t.getFullYear()*400+t.getMonth()*31+t.getDate();r.setProperty('--deep',['#0B3A8C','#0A2F72','#103F96','#0C3580','#0E3A82'][k%5]);r.setProperty('--sig',['#F5C518','#F2B90F','#F7CF3A','#F0C21E'][(k*7)%4])}catch(e){}})();</script>
@@ -2990,7 +3003,7 @@ function prArrowAt(){if(!PR||ov||chipC||['judge','end'].includes(PR.step))return
  const slot=[[L+4,T0+26,40,13],[L+46,T0+22,38,17],[L+4,B-19,44,14],[L+50,B-30,32,25]];for(let i=T.cs;i<4;i++){const s2=slot[i];x.fillRect(s2[0],s2[1],s2[2],s2[3])}}}
 /* 노래: 만든 배경음은 뺐다. 가게 노래는 「노래 틀기」 일로 고른다. 효과음 · 노래는 소리 단추에서 따로 끈다. */
 const MUREF='6aef64beae12fb0220ec962673434054cf29ff0f';
-const MUSIC=[{t:'Wait You Out',cr:'만든 사람 책실장',f:'music/wait-you-out.mp3',b:'0ade28c0741859da1eba1c0355019131'},{t:"Tokyo Lounge '96",cr:'작곡 책실장',f:'music/tokyo-lounge-96.mp3',b:'ecb5d30ff96825527e0ae9af42a2e7ce'}];
+const MUSIC=[{t:'Wait You Out',cr:'만든 사람 책실장',f:'music/wait-you-out.mp3',b:'0ade28c0741859da1eba1c0355019131'},{t:"Tokyo Lounge '96",cr:'작곡 책실장',f:'music/tokyo-lounge-96.mp3',b:'ecb5d30ff96825527e0ae9af42a2e7ce'},{t:'눈빛 사이',cr:'만든 사람 책실장',f:'music/nunbit-sai.mp3',b:'b0a822aa1a75383f9d7dcc4be9d59499'}];
 const MUCDN='https://cdn.jsdelivr.net/gh/tunaplan/tunaplan.github.io@'+(typeof MUREF!=='undefined'?MUREF:'main')+'/shop/';
 let musOn=true;try{musOn=localStorage.getItem('tuna-mus')!=='0'}catch(_){}
 const MU={a:null,cur:null};
@@ -3025,7 +3038,7 @@ function songPick(onDone){const st=stEl();if(!st)return;let el=document.getEleme
 /* 소리 단추: 누르면 효과음 · 노래를 따로 켜고 끈다 */
 function sndDraw(){const b=document.getElementById('sndb');if(!b)return;const off=!soundOn&&!(musOn&&MU.cur!=null);b.setAttribute('aria-label','소리');
  b.innerHTML=`<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#fff"/>${off?'<path d="M16 9l5 6M21 9l-5 6"/>':'<path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/>'}</svg>`;
- const m=document.getElementById('smenu');if(m)m.innerHTML=`<button type="button" data-s="fx" class="${soundOn?'on':''}">효과음 ${soundOn?'켜짐':'꺼짐'}</button><button type="button" data-s="mu" class="${musOn?'on':''}">배경음 ${musOn?'켜짐':'꺼짐'}</button><button type="button" data-s="pick">노래 고르기</button>`}
+ const m=document.getElementById('smenu');if(m)m.innerHTML=`<button type="button" data-s="fx" class="${soundOn?'on':''}">효과음 ${soundOn?'켜짐':'꺼짐'}</button><button type="button" data-s="mu" class="${musOn?'on':''}">배경음 ${musOn?'켜짐':'꺼짐'}</button><button type="button" data-s="pick">노래 고르기</button><button type="button" data-x="ig">인스타 올리기</button>`}
 {const st=stEl();if(st){const b=document.createElement('button');b.id='sndb';b.type='button';st.appendChild(b);
  b.addEventListener('pointerdown',e=>e.stopPropagation());b.addEventListener('click',e=>{e.stopPropagation();let m=document.getElementById('smenu');if(m){m.remove();return}
   m=document.createElement('div');m.id='smenu';st.appendChild(m);m.addEventListener('pointerdown',e=>e.stopPropagation());
@@ -3110,51 +3123,52 @@ function prBluffA2(i,text,vv){const B=PRD.bluff,o=B.opts[i],v=PR.v,fv=vv||o.v,al
 /* ---------- 만든 대사: 역할 × 상황 × 기질 × 빈칸 ---------- */
 const TG={
  temper:{
-  급함:{pre:['저기요, ','빨리요, ','죄송한데 급해서요, '],suf:[' 시간이 없어서요.',' 빨리 부탁해요.',''],re:{O:'아, 다행이다. 고마워요!',':':'…네, 빨리만요.',X:'아 진짜, 바쁜데.',F:'됐어요. 다른 데 갈게요.'}},
-  수다:{pre:['아 그게요, ','제가 오늘 아침에요, ','들어 보세요, '],suf:[' 근데 그건 그렇고요.',' 아 이 얘기 길어요.',''],re:{O:'역시! 말이 통하네. 다음에 또 얘기해요.',':':'음, 그렇구나~ 아 그리고요,',X:'…제 얘기 안 들으셨죠?',F:'말을 왜 그렇게 해요?'}},
-  의심:{pre:['솔직히 말해 봐요, ','진짜예요? ','혹시 '],suf:[' 맞는 거죠?',' 확인한 거예요?',''],re:{O:'…그렇게 말하니 믿을게요.',':':'흠, 일단 알겠어요.',X:'그럴 줄 알았어.',F:'역시 그렇네. 여기 다신 안 와요.'}},
-  다정:{pre:['혹시 바쁘시면 나중에요, ','아유 고생 많으세요. ','실례지만요, '],suf:[' 천천히 하셔도 돼요.',' 괜찮으시면요.',''],re:{O:'어머, 친절하셔라. 고마워요.',':':'네네, 괜찮아요.',X:'아… 네, 알겠어요.',F:'…제가 뭘 잘못했나요?'}},
+  급함:{pre:['저기요, ',''],suf:[' 좀 급해요.',''],re:{O:'아, 다행이다. 고마워요!',':':'…네, 빨리만요.',X:'아 진짜, 바쁜데.',F:'됐어요. 다른 데 갈게요.'}},
+  수다:{pre:['아 참, ',''],suf:['',''],re:{O:'역시! 말이 통하네. 다음에 또 얘기해요.',':':'음, 그렇구나~ 아 그리고요,',X:'…제 얘기 안 들으셨죠?',F:'말을 왜 그렇게 해요?'}},
+  의심:{pre:['',''],suf:['',''],re:{O:'…그렇게 말하니 믿을게요.',':':'흠, 일단 알겠어요.',X:'그럴 줄 알았어.',F:'역시 그렇네. 여기 다신 안 와요.'}},
+  다정:{pre:['실례지만, ',''],suf:['',''],re:{O:'어머, 친절하셔라. 고마워요.',':':'네네, 괜찮아요.',X:'아… 네, 알겠어요.',F:'…제가 뭘 잘못했나요?'}},
   무뚝뚝:{pre:['',''],suf:['',' 됐죠?'],re:{O:'네.',':':'…',X:'흠.',F:'(문을 세게 닫고 나간다)'}}},
- fill:{goods:['우유','원두','책 상자','종이컵','식빵','휴지'],when:['오늘','이번 주','다음 달','주말에','내일 아침'],wx:['비 오는데','눈 오는데','더운데','추운데','바람 부는데'],item:['그 책','라떼','샌드위치','노트','소금빵','어린 왕자']},
+ fill:{goods:['우유','원두','책 상자','종이컵','식빵','시럽'],cost:['원두','우유','종이컵','시럽'],when:['오늘','이번 주','다음 달','주말에','내일 아침'],wx:['비 오는데','눈 오는데','더운데','추운데','바람 부는데'],item:['그 책','라떼','샌드위치','노트','소금빵','어린 왕자']},
  role:{
   vendor:{nm:'거래처',tmp:['급함','다정','무뚝뚝','수다'],sits:[
-   {k:'배송',open:['{goods} 왔습니다~ 어디에 둘까요?','{wx} {goods} 가져왔어요. 서명 좀요.','{goods} 들어왔어요. 수량 확인하실래요?'],re:'네, 여기다 둘게요. 명세서도 같이 드려요.',
+   {k:'배송',open:['{goods} 왔습니다. 어디에 둘까요?','{wx}, {goods} 가져왔어요. 서명 부탁드려요.','{goods} 들어왔어요. 수량 확인하실래요?'],re:'네, 여기다 둘게요. 명세서도 같이 드려요.',
     O:['고생 많으셨어요. 냉장고 앞에 놔 주세요. 수량 확인할게요.','감사해요! 여기 서명할게요.'],D:['아, 거기 아무 데나 두세요.'],X:['나중에 오세요. 지금 바빠요.'],F:['왜 이제 와요? 알아서 하세요.']},
-   {k:'단가',open:['{when}부터 {goods} 단가가 조금 오릅니다.','죄송한데 {goods} 값이 {when} 올라요.'],re:'원자재가 올라서요. 저희도 어쩔 수 없어요.',
+   {k:'단가',open:['{when}부터 {cost} 단가가 조금 오릅니다.','죄송한데 {cost} 값이 다음 달부터 올라요.'],re:'원자재가 올라서요. 저희도 어쩔 수 없어요.',
     O:['알려 주셔서 감사해요. 인상 폭은 문서로 받아 볼 수 있을까요?','그러셨군요. 다른 품목이랑 묶으면 조정되는지 확인해 주실래요?'],D:['음… 알겠어요.'],X:['그럼 거래 끊어요.'],F:['장난해요? 알아서 하세요.']},
-   {k:'품절',open:['{goods}가 {when} 품절이라 늦게 들어가요.','이번엔 {goods}가 반만 들어가요.'],re:'대신 다른 걸로 보내 드릴 수는 있어요.',
+   {k:'품절',open:['{goods:가} 품절이라 이번 주는 늦게 들어가요.','이번엔 {goods:가} 반만 들어가요.'],re:'대신 다른 걸로 보내 드릴 수는 있어요.',
     O:['미리 말씀해 주셔서 다행이에요. 비슷한 걸로 반만 보내 주세요.','확인해 주셔서 감사해요. 들어오는 날 알려 주세요.'],D:['그럼 기다릴게요.'],X:['그럼 장사를 어떻게 해요.'],F:['몰라요. 그쪽이 알아서 해요.']}]},
   officer:{nm:'구청 직원',tmp:['다정','무뚝뚝'],sits:[
-   {k:'점검',open:['{when} 위생 점검 나왔습니다. 잠깐 보겠습니다.','구청에서 나왔어요. 신고증 좀 보여 주세요.'],re:'냉장고 온도랑 유통기한 표시 볼게요.',
+   {k:'점검',open:['위생 점검 나왔습니다. 잠깐 보겠습니다.','구청에서 나왔어요. 신고증 좀 보여 주세요.'],re:'냉장고 온도랑 유통기한 표시 볼게요.',
     O:['네, 여기 있습니다. 냉장고는 이쪽이에요.','안내 감사합니다. 보여 드릴게요.'],D:['아… 네, 보세요.'],X:['지금 손님 있는데요.'],F:['왜 우리만 와요? 알아서 보세요.']},
    {k:'안내',open:['분리수거 요일이 {when}부터 바뀝니다.','간판 안전 점검 안내 드리러 왔어요.'],re:'안내문 붙여 주시면 돼요.',
     O:['알려 주셔서 감사합니다. 잘 보이는 데 붙일게요.','그러셨군요. 바뀌는 날짜 한 번 더 확인할게요.'],D:['네, 알겠어요.'],X:['그런 건 문자로 주세요.'],F:['귀찮게 왜 자꾸 와요.']}]},
   sales:{nm:'영업 사원',tmp:['수다','다정','급함'],sits:[
-   {k:'영업',open:['안녕하세요! 포스 바꾸시면 {when} 수수료 없어요.','커피 머신 렌탈 한번 보시겠어요? 요즘 다들 해요.','가게 광고 한번 해 보세요, {when}만 특가요.'],re:'자료만 두고 갈게요. 생각 있으시면 연락 주세요.',
+   {k:'영업',open:['안녕하세요! 포스 바꾸시면 석 달은 수수료 없어요.','커피 머신 렌탈 한번 보시겠어요? 요즘 다들 해요.','가게 광고 한번 해 보세요. 이번 주만 특가예요.'],re:'자료만 두고 갈게요. 생각 있으시면 연락 주세요.',
     O:['감사해요. 자료는 두고 가시면 비교해 보고 연락드릴게요.','관심 주셔서 감사해요. 지금은 괜찮아요.'],D:['아… 네.'],X:['됐어요, 바빠요.'],F:['꺼져요.']}]},
   landlord:{nm:'건물주',tmp:['수다','의심','무뚝뚝','다정'],sits:[
-   {k:'소음',open:['위층에서 커피 냄새 좋다고… 아니 소음 민원이 들어왔어요.','저녁에 의자 끄는 소리가 울린대요.'],re:'서로 좋게 가자는 거예요.',
+   {k:'소음',open:['위층에서 소음 민원이 들어왔어요.','저녁에 의자 끄는 소리가 울린대요.'],re:'서로 좋게 가자는 거예요.',
     O:['불편하셨겠어요. 의자 다리에 덧대고 시간도 맞춰 볼게요.','말씀 감사해요. 어느 시간대인지 여쭤봐 주실 수 있을까요?'],D:['네, 알겠어요.'],X:['그건 저희 탓 아닌데요.'],F:['알아서 하세요. 짜증 나네.']},
-   {k:'상자',open:['계단에 상자 좀 치워 주세요.','{wx} 입구에 택배 상자가 쌓여 있던데요.'],re:'지나가다 넘어질 뻔했어요.',
+   {k:'상자',open:['계단에 상자 좀 치워 주세요.','입구에 택배 상자가 쌓여 있던데요.'],re:'지나가다 넘어질 뻔했어요.',
     O:['죄송해요, 놀라셨죠. 지금 바로 치울게요.','말씀 감사해요. 오늘부터 안으로 들여놓을게요.'],D:['이따 치울게요.'],X:['저희 거 아닌데요.'],F:['그쪽이 치우세요.']},
    {k:'재계약',open:['{when} 재계약 얘기 좀 해요.','계약 만료가 다가와서요. 한번 앉아요.'],re:'요즘 시세가 좀 올라서요.',
     O:['네, 말씀해 주셔서 감사해요. 날짜 잡아서 자료 보고 얘기 나눠요.','그러셨군요. 저희 사정도 정리해서 말씀드릴게요.'],D:['네… 생각해 볼게요.'],X:['올리면 나가요.'],F:['장난해요? 알아서 하세요.']}]},
   karen:{nm:'진상 손님',tmp:['급함','의심','무뚝뚝','수다'],sits:[
    {k:'흥정',open:['{item} 비싸요. 깎아 주세요.','{item} 하나 더 주면 안 돼요? 단골인데.','쿠폰 없는데 찍어 준 셈 쳐요.'],re:'그럼 다른 데 가고요.',
     O:['아쉬우시죠. 값은 그대로인데, 대신 물은 더 드릴게요.','마음은 알겠어요. 다음 방문 때 쓰시게 쿠폰 드릴게요.'],D:['…이번만이에요.'],X:['안 돼요.'],F:['그럼 가세요.']},
-   {k:'반품',open:['{item} 다 읽었는데 재미없어서 환불해 주세요.','이거 어제 산 건데 맘에 안 들어요.'],re:'영수증은 없어요.',
+   {k:'반품',open:['그 책 다 읽었는데 재미없어서 환불해 주세요.','이거 어제 산 건데 맘에 안 들어요.'],re:'영수증은 없어요.',
     O:['많이 아쉬우셨나 봐요. 상태 확인해 보고 교환으로 도와드릴게요.','말씀 감사해요. 기준을 보여 드리고 가능한 걸 찾아볼게요.'],D:['음… 이번만 볼게요.'],X:['그건 안 돼요.'],F:['다 읽고 환불이요? 장난해요?']},
-   {k:'자리',open:['{item} 하나 시키고 네 시간 있어도 되죠?','충전기 좀 빌려 주세요. 제 건 없어요.'],re:'다른 데도 다 해 줘요.',
+   {k:'자리',open:['라떼 하나 시키고 네 시간 있어도 되죠?','충전기 좀 빌려 주세요. 제 건 없어요.'],re:'다른 데도 다 해 줘요.',
     O:['편하게 계세요. 다만 붐비면 자리 한 번만 양보 부탁드려요.','충전기는 계산대 옆에 있어요. 쓰시고 돌려주세요.'],D:['…네.'],X:['안 돼요.'],F:['그럼 나가세요.']}]},
   guest:{nm:'손님',sits:[
-   {k:'추천',open:['{wx} 읽기 좋은 책 하나 골라 주세요.','{item}랑 어울리는 거 추천해 주세요.','선물할 건데 뭐가 좋아요?'],re:'너무 어려운 건 말고요.',
+   {k:'추천',open:['{wx}, 읽기 좋은 책 하나 골라 주세요.','{item:랑} 어울리는 책 추천해 주세요.','선물할 건데 뭐가 좋아요?'],re:'너무 어려운 건 말고요.',
     O:['어떤 분께 드릴 거예요? 요즘은 이 책을 많이 찾으세요. 보여 드릴게요.','그러셨군요. 짧고 따뜻한 걸로 두 권 가져다 드릴게요.'],D:['음… 이거요.'],X:['알아서 고르세요.'],F:['그런 거 몰라요.']},
    {k:'질문',open:['와이파이 비밀번호가 뭐예요?','화장실은 어디예요?','{item} 아직 있어요?'],re:'아까도 물어봤는데 까먹었어요.',
     O:['괜찮아요. 영수증 밑에 적혀 있고, 다시 알려 드릴게요.','그럼요, 제가 보여 드릴게요.'],D:['저기요.'],X:['써 있잖아요.'],F:['몰라요.']}]}}};
-function tgFill(s){return s.replace(/\{(\w+)\}/g,(_,k)=>pick(TG.fill[k]||['']))}
+function jos(w,j){const c=w.charCodeAt(w.length-1),b=c>=0xAC00&&c<=0xD7A3&&(c-0xAC00)%28>0;return w+({가:b?'이':'가',이:b?'이':'가',를:b?'을':'를',을:b?'을':'를',는:b?'은':'는',은:b?'은':'는',랑:b?'이랑':'랑',와:b?'과':'와',과:b?'과':'와'}[j]||j)}
+function tgFill(s){return s.replace(/\{(\w+)(?::(\S+?))?\}/g,(_,k,j)=>{const w=pick(TG.fill[k]||['']);return j?jos(w,j):w})}
 /* 한 장면 만들기 → 이상한 손님과 같은 꼴 */
 function tgMake(role,sitK,tmpK){const R=TG.role[role]||TG.role.guest,sit=sitK?R.sits.find(s=>s.k===sitK)||pick(R.sits):pick(R.sits),tk=tmpK||pick(R.tmp||Object.keys(TG.temper)),T=TG.temper[tk];
- const open=(pick(T.pre)+tgFill(pick(sit.open))+pick(T.suf)).trim(),re=tgFill(sit.re),rl=T.re;
+ const bare=!(role==='guest'||role==='karen'),open=((bare?'':pick(T.pre))+tgFill(pick(sit.open))+(bare?'':pick(T.suf))).trim(),re=tgFill(sit.re),rl=T.re;
  const fin=[...sit.O.map(t=>({t:tgFill(t),v:'O',end:rl.O})),...sit.D.map(t=>({t:tgFill(t),v:'△',end:rl[':']})),...sit.X.map(t=>({t,v:'X',end:rl.X})),...sit.F.map(t=>({t,v:'F',end:rl.F}))];
  const first=[{t:pick(['네, 말씀하세요.','아, 그러세요?','네? 다시 한 번만요.']),re,fin}];
  return {id:'g-'+role+'-'+sit.k,topic:role==='guest'?'book':'etc',who:R.nm+' · '+tk,open,talk:tk==='수다'?[pick(['그래서 제가 뭐라고 했냐면요,','아무튼요,'])]:null,opts:first,gen:1,role,temper:tk}}
@@ -3163,7 +3177,29 @@ function tgCount(){let n=0;const F=TG.fill,cnt=s=>{let m=1;(s.match(/\{(\w+)\}/g
 /* 만든 장면을 손님으로 보내기 — 이상한 손님 흐름을 그대로 탄다 */
 function tgFire(role,sitK,tmp){if(typeof WEIRD==='undefined')return null;const w=tgMake(role,sitK,tmp);WEIRD.push(w);const v=wFire(w.id);WEIRD.splice(WEIRD.indexOf(w),1);if(v){v.col=role==='officer'?'#3d4a5c':role==='vendor'?'#5e7d4f':role==='landlord'?'#7a6a58':role==='sales'?'#2f3e6b':v.col;v.role=role}return v}
 /* 본게임: 문 연 동안 가끔 거래처 · 구청 · 영업 · 건물주 · 진상이 온다 */
-setInterval(()=>{if(typeof PR!=='undefined'&&PR)return;if(!S||S.phase!=='open'||ov||chipC||WON||!run)return;if((S.hist||[]).length>=1&&Math.random()<.035*(typeof dayK==='function'?dayK():1))tgFire(pick(['vendor','vendor','officer','sales','landlord','karen','karen','guest','guest']))},1000);
+/* v38: 찾아오는 사람을 늘린다 — 안내자 셋 · 이웃 · 작가 · 택배 · 소방 */
+Object.assign(TG.role,{
+ jung:{nm:'정 행정사',tmp:['다정','수다'],sits:[
+  {k:'신고',open:['물 한 잔만요. 아, 이번 달 말이 부가세 신고 기간이에요.','지나가다 들렀어요. 보건증 갱신 날짜 확인해 봤어요?','알바 쓰면 근로계약서는 첫날 써야 해요. 알죠?'],re:'놓치면 나중에 일이 커져요.',
+   O:['알려 주셔서 고마워요. 달력에 적어 둘게요.','그러네요. 오늘 안에 확인해 볼게요.'],D:['아, 네. 나중에 볼게요.'],X:['그런 건 잘 몰라요.'],F:['바빠요, 다음에요.']}]},
+ na:{nm:'나 세무사',tmp:['다정','의심'],sits:[
+  {k:'장부',open:['영수증 모아 두고 있죠? 카드 영수증도요.','현금 매출도 장부에 적고 있어요?','이번 달 원두값이 매출보다 빨리 늘던데요.'],re:'숫자는 매일 보는 사람이 이겨요.',
+   O:['네, 오늘 것부터 정리해서 보여 드릴게요.','짚어 주셔서 고마워요. 원두 주문을 줄여 볼게요.'],D:['음, 대충은 하고 있어요.'],X:['그건 나중에 한꺼번에 해요.'],F:['알아서 할게요.']}]},
+ bak:{nm:'빵집 사장',tmp:['수다','다정','급함'],sits:[
+  {k:'이웃',open:['잔돈 좀 바꿔 줄 수 있어요? 천 원짜리가 떨어졌어요.','오늘 빵이 남아서 좀 가져왔어요. 손님들 드려요.','토요일에 골목 장 서는데 같이 할래요?','우산 하나만 빌려요. 갑자기 쏟아지네.'],re:'이웃끼리 돕고 사는 거죠.',
+   O:['그럼요. 여기 있어요. 다음엔 저도 부탁할게요.','고마워요! 같이 해요. 자리는 어디쯤이에요?'],D:['아… 지금은 좀 어려워요.'],X:['그건 안 돼요.'],F:['우리 가게도 바빠요.']}]},
+ writer:{nm:'작가',tmp:['다정','수다','의심'],sits:[
+  {k:'입고',open:['혼자 만든 책인데, 여기 놓아 주실 수 있을까요?','지난번 입고한 책, 좀 팔렸어요?','낭독회 한번 열어도 될까요? 손님은 제가 모을게요.'],re:'작은 서점에서 시작하고 싶어서요.',
+   O:['반가워요. 한 권 읽어 보고 조건 정해서 연락드릴게요.','좋아요. 평일 저녁으로 날짜 맞춰 봐요.'],D:['음, 두고 가 보세요.'],X:['그런 건 안 받아요.'],F:['바쁘니까 나중에요.']}]},
+ courier:{nm:'택배 기사',tmp:['급함','무뚝뚝'],sits:[
+  {k:'택배',open:['택배요! 상자 세 개, 어디 둘까요?','반품 상자 가져갈 거 있어요?','여기 2층 택배인데 대신 받아 줄 수 있어요?'],re:'다음 집이 밀려서요.',
+   O:['고생 많으세요. 계산대 옆에 두세요. 반품은 이거예요.','네, 받아 둘게요. 문자 남겨 주세요.'],D:['아무 데나 두세요.'],X:['지금 손님 있어요.'],F:['그건 우리 일 아니에요.']}]},
+ fire:{nm:'소방서',tmp:['다정','무뚝뚝'],sits:[
+  {k:'소방',open:['소화기 점검 나왔어요. 어디 있죠?','비상구 앞에 상자 있으면 안 돼요.'],re:'불 나면 그 몇 초가 커요.',
+   O:['여기 있어요. 바늘 초록색인지 같이 봐 주세요.','바로 치울게요. 알려 주셔서 고마워요.'],D:['네, 이따 치울게요.'],X:['장사 중인데요.'],F:['우리 가게는 괜찮아요.']}]}});
+{const g=role=>({jung:'#5a6270',na:'#2f5e8c',bak:'#b8742a',writer:'#6a4f7a',courier:'#8a5a2b',fire:'#b8322a'})[role];const tf=tgFire;tgFire=function(role,sitK,tmp){const v=tf(role,sitK,tmp);if(v&&g(role))v.col=g(role);return v}}
+const TGPOOL=['guest','guest','guest','karen','karen','vendor','vendor','courier','officer','fire','sales','landlord','jung','na','bak','bak','writer'];
+setInterval(()=>{if(typeof PR!=='undefined'&&PR)return;if(!S||S.phase!=='open'||ov||chipC||WON||!run)return;const first=!(S.hist||[]).length;if(Math.random()<(first?.03:.065)*(typeof dayK==='function'?dayK():1))tgFire(pick(first?['guest','guest','jung','bak','courier']:TGPOOL))},1000);
 if(location.hash==='#fast')setTimeout(()=>{if(window.__T)Object.assign(window.__T,{judgeText,tgMake,tgCount,tgFire,askBox})},97);
 window.__TG={judge:t=>judgeText(t),count:()=>tgCount(),make:(r,s,t)=>tgMake(r,s,t)};
 
@@ -3291,7 +3327,7 @@ setInterval(()=>{if(ov&&!isPr())return;if(NT.hug)return;const d=TR.x-TO.x,now=pe
  x.strokeStyle='#3a2a20';x.lineWidth=6;x.beginPath();x.moveTo(TO.x+6,FLOOR-104);x.quadraticCurveTo(mx+6,FLOOR-122,TR.x+8,FLOOR-100);x.stroke();
  x.strokeStyle='#40618f';x.lineWidth=7;x.beginPath();x.moveTo(TR.x-6,FLOOR-112);x.quadraticCurveTo(mx-6,FLOOR-96,TO.x-8,FLOOR-92);x.stroke();x.restore()}}
 /* ---------- 2) 할 일 표시 ---------- */
-function arwTarget(){if(ov&&!isPr())return null;{const ob=document.getElementById('openb');if(ob&&!ob.hidden)return null}if(chipC||NT.hug)return null;
+function arwTarget(){if(window.__NOHUD)return null;if(ov&&!isPr())return null;{const ob=document.getElementById('openb');if(ob&&!ob.hidden)return null}if(chipC||NT.hug)return null;
  if(isPr()){if(['judge','end'].includes(PR.step))return null;const t=(DK.L||[])[0];if(t&&!DK.busy[t.who]&&!(t.need&&!t.need())&&(PR.mode==='both'||PR.mode===t.who)){const X=typeof t.x==='function'?t.x():t.x;return {X,Y:FLOOR-(t.who==='tree'&&X>700?200:170),id:t.id,nm:DREQ[t.id]?DREQ[t.id].nm:''}}
   if(PR.mode!=='tomato'&&PR.step==='grind')return {X:858,Y:200,id:null,nm:'원두 갈기'};return null}
  if(!S||!S.area||S.hist&&S.hist.length>=3)return null;const t=(DK.L||[])[0];if(!t||DK.busy[t.who])return null;const X=typeof t.x==='function'?t.x():t.x;return {X,Y:FLOOR-170,id:t.id,nm:DREQ[t.id]?DREQ[t.id].nm:''}}
@@ -3439,8 +3475,8 @@ window.__NT=()=>({hug:NT.hug,hugDone:NT.hugDone,arw:NT.arw,dayK:dayK(),min:OV.cl
  pb.addEventListener('click',()=>{if(isPr()||!S||!S.area||S.phase==='open'){say('tomato','장사 중엔 못 해. 문 닫고 하자.',2.4);return}ov=null;OV.classList.remove('show');OV.innerHTML='';prChoose()});
  const mb=document.createElement('button');mb.type='button';mb.id='mtog';pb.after(mb);
  const draw=()=>{const o=document.body.classList.contains('mopen');mb.textContent=o?'목록 닫기':'목록 열기';mb.setAttribute('aria-expanded',o)};
- if(location.hash==='#fast')document.body.classList.add('mopen');draw();
- mb.addEventListener('click',()=>{const o=document.body.classList.toggle('mopen');draw();if(o){VPREF=0;setTimeout(()=>{const m=document.querySelector('main.in');if(m)m.scrollIntoView({behavior:'smooth'})},60)}else{VPREF=1;scrollTo({top:0,behavior:'smooth'})}});
+ if(location.hash==='#fast')document.body.classList.add('mopen','mflow');draw();
+ mb.addEventListener('click',()=>{const o=document.body.classList.toggle('mopen');draw();const m=document.querySelector('main.in');if(o&&m)m.scrollTop=0});
  setInterval(()=>{const sk=document.getElementById('skip');if(sk&&!sk.hidden&&sk.textContent!=='건너뛰기'){sk.title=sk.textContent;sk.textContent='건너뛰기'}pb.hidden=!!isPr()||!S||!S.area||S.phase==='open'||S.phase==='over'},500)}}
 {const fix=()=>{[['sType','✎','적기'],['sMic','🎙','말로']].forEach(([id,ic,l])=>{const b=document.getElementById(id);if(b&&!b.classList.contains('on')&&b.textContent.trim()!==ic){b.textContent=ic;b.setAttribute('aria-label',l);b.title=l}})};fix();setInterval(fix,1500)}
 /* ---------- 10) 영업 시작: 장면 위 단추 · 알림 ---------- */
@@ -3637,7 +3673,7 @@ function salesPaper(){if(SL.day!==S.day)slReset();const r=run||{sales:{book:0,st
  <p class="note">손님 ${r.served||0}명 · 놓친 손님 ${r.lost||0}명</p>
  <h3 class="eqh">팔린 것</h3>${SL.items.length?`<table class="slt">${SL.items.slice().reverse().map(i=>`<tr><td><small>${hh(i.h)}</small> ${esc(i.nm)}</td><td class="r">${won(i.p)}</td></tr>`).join('')}</table>`:'<p class="note">아직 없음</p>'}
  ${Object.keys(cafe).length?`<h3 class="eqh">카페</h3><table class="slt">${Object.keys(cafe).map(k=>`<tr><td>${esc(nmC(k))}</td><td class="r">${cafe[k]}잔</td></tr>`).join('')}</table>`:''}
- <button class="big" data-a="close">닫기</button>`,'talk')}
+ <div class="row2"><button class="big" data-x="ig">인스타 올리기</button><button class="big gr" data-a="close">닫기</button></div>`,'talk')}
 {const tp=tap;tap=function(X,Y){if(!ov&&S&&S.area&&!(typeof PR!=='undefined'&&PR)&&Y<70&&X<VIEW.x0+340&&(S.phase==='open'||S.phase==='closed')){salesPaper();return}return tp(X,Y)}}
 /* ---------- 자리 비운 동안 ---------- */
 const AW={t:performance.now(),on:null};
@@ -3653,6 +3689,65 @@ const PRONLY=/[#?&]practice/.test(location.href)||document.documentElement.datas
 if(PRONLY){document.body.classList.add('pronly');{const pe=prEnd;prEnd=function(g){pe(g);setTimeout(()=>{if(!(typeof PR!=='undefined'&&PR))prChoose()},300)}}}
 window.__SL=()=>({items:SL.items.length,sale:todaySales(),away:!!AW.on});
 {const od=openDay;openDay=function(...a){const r=od.apply(this,a);try{if(S.phase==='open')slReset()}catch(e){}return r}}
+
+/* ================= 보기: 위 띠 · 목록 시트 (12/12 v38) =================
+   원본 game/look.js.
+   1) 위 띠 — 첫 줄은 시각과 오늘 매출(크게). 둘째 줄은 평판(오늘 오르면 파랑 ▲, 내리면 빨강 ▼)과 현금.
+   2) 목록은 장면 위에 올라오는 시트. 장면은 그대로 꽉 찬다. */
+let REP0=null,REPD=0;
+function hudPill(t,X,Y,o){o=o||{};x.font=`${o.w||500} ${o.fs||13}px "IBM Plex Sans KR", sans-serif`;const w=x.measureText(t).width+(o.px||10)*2,h=o.h||24;
+ x.fillStyle=o.bg||'rgba(22,24,32,.62)';x.beginPath();x.roundRect(X,Y,w,h,h/2);x.fill();if(o.ring){x.strokeStyle=o.ring;x.lineWidth=2;x.stroke()}
+ x.fillStyle=o.fg||'#fff';x.textAlign='left';x.fillText(t,X+(o.px||10),Y+h/2+(o.fs||13)*.36);return w}
+{const hd=hud;hud=function(t,X,al,Y){
+ if(typeof t!=='string'||(typeof PR!=='undefined'&&PR)||!S||!S.area)return hd(t,X,al,Y);
+ const L=(typeof VIEW!=='undefined'?VIEW.x0:0)+12,R=(typeof VIEW!=='undefined'?VIEW.x1:W)-12;
+ if(/^\d{4}\. /.test(t)){
+  const tm=(t.match(/(\d\d:\d\d)/)||[])[1],d=dstr(S.day).replace(/\(.\)/,'');
+  let a=L;a+=hudPill(tm?`${d}  ${tm}`:`${d}  ${S.phase==='morning'?'문 열기 전':'문 닫음'}`,a,10,{fs:12.5,w:600,h:24})+6;
+  if(S.phase==='open'||S.phase==='closed'){const v=typeof todaySales==='function'?todaySales():0;hudPill(`매출 ${man(v)}원`,a,8,{fs:15,w:700,h:28,px:12,bg:'#fff',fg:PAL.deep,ring:PAL.deep})}
+  return}
+ if(/^현금 /.test(t)){
+  if(REP0==null)REP0=S.rep;REPD=Math.round(S.rep)-Math.round(REP0);
+  const r=Math.round(S.rep),up=REPD>0,dn=REPD<0,bg=up?PAL.deep:dn?PAL.red:'#6b7280';
+  let a=L;const Y2=40;
+  a+=hudPill(`평판 ${r}${up?`  ▲ +${REPD}`:dn?`  ▼ −${-REPD}`:'  ─'}`,a,Y2,{fs:12.5,w:700,h:24,px:11,bg})+6;
+  /* 바뀐 순간 반짝 */
+  if(typeof LFX!=='undefined'&&LFX.length){const f=LFX[LFX.length-1],k=(performance.now()-f.t0)/1600;if(k<1&&f.d){x.globalAlpha=1-k;hudPill(`${f.d>0?'+':'−'}${Math.abs(f.d)}`,a,Y2,{fs:13,w:700,h:24,bg:f.d>0?PAL.deep:PAL.red});x.globalAlpha=1;a+=48}}
+  const cash=S.cash<0;a+=hudPill(`현금 ${man(S.cash)}원`,a,Y2+1,{fs:11.5,h:22,bg:cash?PAL.red:'rgba(22,24,32,.55)'})+6;
+  const ex=[];if(S.ch===1&&!(typeof isPr2==='function'&&isPr2()))ex.push(`빌린 가게 ${Math.max(0,S.ch1End-S.day)}일`);if(S.redFrom||S.lowFrom){const n=Math.min(S.redFrom?GOAL.fail-(S.day-S.redFrom):99,S.lowFrom?GOAL.fail-(S.day-S.lowFrom):99);ex.push(`문 닫기까지 ${Math.max(0,n)}일`)}
+  let y3=Y2+1;ex.forEach(s=>{x.font='500 11.5px "IBM Plex Sans KR"';const w=x.measureText(s).width+20;if(a+w>R){a=L;y3+=27}a+=hudPill(s,a,y3,{fs:11.5,h:22,bg:/문 닫기/.test(s)?PAL.red:'rgba(22,24,32,.45)'})+6});
+  return}
+ return hd(t,X,al,Y)}}
+/* 하루가 바뀌면 평판 기준을 새로 */
+{const od=openDay;openDay=function(){const was=S.phase;od.apply(this,arguments);if(was==='morning'&&S.phase==='open')REP0=S.rep}}
+{let dd=-1;setInterval(()=>{if(S&&S.day!==dd&&S.phase==='morning'){dd=S.day;REP0=S.rep}},800)}
+/* 목록 시트 */
+{const m=document.querySelector('main.in');if(m&&!m.querySelector('.mhd')){m.insertAdjacentHTML('afterbegin','<div class="mhd"><b>목록</b><button type="button" class="mx" aria-label="목록 닫기">닫기</button></div>');
+ m.querySelector('.mx').addEventListener('click',()=>{const b=document.getElementById('mtog');if(b&&document.body.classList.contains('mopen'))b.click()})}}
+/* 목록 머리 말 */
+goalLine=function(){const red=S.redFrom?S.day-S.redFrom:0,low=S.lowFrom?S.day-S.lowFrom:0;return `<div class="goal"><b>${GOAL.t}</b> <span>단골 ${S.reg}명</span><i style="--p:${Math.min(100,S.reg/GOAL.reg*100)}%"></i><small>문 닫는 기준 — 통장 마이너스 14일 · 평판 15 아래 14일${red?` · <em>마이너스 ${red}일째</em>`:''}${low?` · <em>평판 낮음 ${low}일째</em>`:''}</small></div>`};
+if(typeof V!=='undefined'&&V.news){const vn=V.news;V.news=function(){return vn().replace('<p class="note">날짜가 되면 뜬다. 지원사업은 2025 안내서 기준 예상.</p>','<p class="note">날짜가 오면 열린다. 흐린 것은 다가오는 소식.</p>').replace(/ <span class="note">곧<\/span>/g,'')}}
+window.__LK=()=>({REP0,REPD});
+/* 인스타 올리기 — 지금 장면을 1080×1350 그림으로. 휴대폰은 공유 창(인스타 고르기), 아니면 내려받기 + 글 복사 */
+let NOHUD=0;window.__NOHUD=0;{const hd=hud;hud=function(){if(NOHUD)return;return hd.apply(this,arguments)}}
+async function igShot(){const raf=()=>new Promise(r=>requestAnimationFrame(()=>r()));NOHUD=1;window.__NOHUD=1;if(typeof LFX!=='undefined')LFX.splice(0);await raf();await raf();const o=document.createElement('canvas');o.width=1080;o.height=1350;const g=o.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,1080,1350);
+ const sh=cv.height,sw=sh*1080/1210,cx=Math.max(sw/2,Math.min(cv.width-sw/2,((TO.x+TR.x)/2/W)*cv.width));g.imageSmoothingQuality='high';g.drawImage(cv,cx-sw/2,0,sw,sh,0,0,1080,1210);
+ NOHUD=0;window.__NOHUD=0;
+ const r=run||{served:0};g.fillStyle='#0B3A8C';g.font='600 40px "Gowun Batang", serif';g.textBaseline='middle';g.fillText(`${dstr(S.day||0)} 튜나문고`,44,1280);
+ g.fillStyle='#6b7280';g.font='500 30px "IBM Plex Sans KR", sans-serif';g.textAlign='right';g.fillText(S.phase==='open'||S.phase==='closed'?`손님 ${r.served||0}명`:'문 열기 전',1036,1282);
+ return new Promise(res=>o.toBlob(res,'image/jpeg',.9))}
+async function igShare(){const b=await igShot(),cap=`${dstr(S.day||0)} 튜나문고. 한 달만 빌린 서점.\n#튜나문고 #서점 #북카페`;const f=new File([b],`tuna-${S.day||0}.jpg`,{type:'image/jpeg'});
+ try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],text:cap});return}}catch(e){if(e&&e.name==='AbortError')return}
+ const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=f.name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+ try{await navigator.clipboard.writeText(cap)}catch(_){}
+ const t=document.getElementById('opent');if(t){t.innerHTML='<b>저장</b><span>글 복사됨</span>';t.classList.remove('go');void t.offsetWidth;t.classList.add('go')}}
+document.addEventListener('click',e=>{const q=e.target.closest('[data-x="ig"]');if(!q)return;e.preventDefault();e.stopPropagation();igShare()},true);
+window.__IG=()=>igShot();
+/* 시험 · 영상용 손잡이 */
+window.__HUG=k=>{if(typeof hugGo==='function')hugGo(k)};window.__TGF=r=>tgFire(r);window.__RUNT=d=>{if(run)run.t+=d};
+window.__DAYK=v=>{dayK=()=>v};
+/* 손님 말풍선은 한 번에 둘까지 — 판단이 필요한 말(이상한 손님 · 찾아온 사람 · 계산대)은 늘 보인다 */
+{const cs=custSay;custSay=function(c,t,s){if(!c.weird&&!c.role&&c.state!=='counter'&&!(s>=5)){const n=cust.filter(q=>q!==c&&q.sayT>0&&q.say).length;if(n>=2)return}return cs(c,t,s)}}
 
 /*}PLUS*/
 if(BR&&BR.market)BR.market().then(m=>{if(m&&m.date){const isNew=!S.mk||S.mk.date!==m.date;S.mk=m;if(isNew)say('tree',`${m.date} 시세 왔어. 원가 다시 계산했어.`);save();if(tab==='mk')render()}});
