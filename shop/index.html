@@ -192,6 +192,16 @@ body.prac #mtog{display:none}
 #openb[hidden]{display:none}
 #openb{bottom:14px}
 #bar #skip{white-space:nowrap}
+/* story.js */
+#onote{position:absolute;left:50%;top:120px;transform:translateX(-50%) rotate(-1.5deg);z-index:3;background:#fffdf4;color:var(--ink);border-radius:4px;padding:10px 16px 8px;box-shadow:0 3px 12px rgba(0,0,0,.2);font:400 15px/1.55 "Gowun Batang",serif;max-width:min(320px,80%);opacity:0;pointer-events:none;transition:opacity .3s}
+#onote.on{opacity:1;pointer-events:auto}#onote small{display:block;font:500 11px "IBM Plex Sans KR";color:#0B3A8C;margin-bottom:2px}#onote p{margin:0}
+.onote2{background:#fffdf4;border-left:3px solid #0B3A8C;padding:6px 10px;margin:6px 0 10px;font:400 14px/1.55 "Gowun Batang",serif}.onote2 small{display:block;font:500 11px "IBM Plex Sans KR";color:#0B3A8C}
+#nbk{position:absolute;left:8px;bottom:50px;z-index:3;border:0;border-radius:17px;background:#fffdf4;color:#0B3A8C;padding:7px 12px;font:600 13px "IBM Plex Sans KR";box-shadow:0 1px 5px rgba(0,0,0,.22);cursor:pointer}
+#nbk[hidden]{display:none}#nbk.fl{animation:nbf .9s ease-out}@keyframes nbf{30%{transform:scale(1.25);background:#0B3A8C;color:#fff}}
+.nbl{margin:2px 0 6px;padding-left:18px;font-size:13.5px;line-height:1.6}.nbl b{font-weight:600}
+.eqd>b i.nbk2{background:#fffdf4;color:#0B3A8C;box-shadow:inset 0 0 0 1px #0B3A8C}.eqd>b i.unk{background:#e9eaee;color:#6b6a64}
+.mk .pb.sel{background:var(--deep);color:var(--on)}
+.nbl2{list-style:none;padding-left:2px}
 /*}PLUSCSS*/
 </style>
 <script>(function(){const r=document.documentElement.style;try{const p=parent!==window&&getComputedStyle(parent.document.documentElement);const d=p&&p.getPropertyValue('--deep').trim(),y=p&&p.getPropertyValue('--sig').trim();if(d){r.setProperty('--deep',d);if(y)r.setProperty('--sig',y);return}}catch(e){}try{const t=new Date(),k=t.getFullYear()*400+t.getMonth()*31+t.getDate();r.setProperty('--deep',['#0B3A8C','#0A2F72','#103F96','#0C3580','#0E3A82'][k%5]);r.setProperty('--sig',['#F5C518','#F2B90F','#F7CF3A','#F0C21E'][(k*7)%4])}catch(e){}})();</script>
@@ -475,7 +485,7 @@ function closeDay(){S.phase='closed';const r=run,a=A();
 /* ================= 손님 ================= */
 const SKIN=['#f2d3b3','#e7b98f','#d39a6a','#f6dcc6'],SHIRT=['#F5C518','#ffffff','#BFD9F2','#E9A48C','#9FD3B0','#c9b6e4','#7fa6d9'];
 const ASK=[n=>`${n} 있어요?`,n=>`혹시 ${n} 남았나요?`,n=>`${n} 찾는데요.`,n=>`${n} 어디 있어요?`];
-function spawn(kind){const a=A(),c={id:++cid,x:-30,y:FLOOR+rnd(-3,6),v:rnd(70,95),skin:pick(SKIN),col:pick(SHIRT),hair:pick(['#2a2420','#4a3426','#161716','#7a5a3a']),state:'in',say:'',sayT:0,pat:0,patMax:rnd(20,28),ph:0,type:kind,dir:1,cog:pick(COGK),thinkT:0,stopAt:Math.random()<.3?rnd(50,170):0};c.x-=rnd(0,24);c.v=rnd(55,100);sfx('door');
+function spawn(kind){const a=A(),c={id:++cid,x:-30,y:FLOOR+rnd(-12,22),v:rnd(70,95),skin:pick(SKIN),col:pick(SHIRT),hair:pick(['#2a2420','#4a3426','#161716','#7a5a3a']),state:'in',say:'',sayT:0,pat:0,patMax:rnd(20,28),ph:0,type:kind,dir:1,cog:pick(COGK),thinkT:0,stopAt:Math.random()<.3?rnd(50,170):0};c.x-=rnd(0,24);c.v=rnd(55,100);sfx('door');
  if(kind!=='cafe'&&S.regs&&S.regs.length&&Math.random()<.22){const r=pick(S.regs);if(!cust.some(q=>q.reg===r)){c.reg=r;c.col=r.col;c.hair=r.hair;c.skin=r.skin;c.cog=r.cog}}
  const w=itemW;
  if(kind==='cafe'){c.order=wpick(CAFE,cafeW);c.tx=690-TR.queue.length*26}
@@ -1815,6 +1825,10 @@ function albaDraw(){if(!S.alba)return;const c=AL,X=c.x,Y=FLOOR,b=Math.abs(Math.s
  x.fillStyle='rgba(0,0,0,.55)';x.font='10px "IBM Plex Sans KR", sans-serif';x.textAlign='center';x.fillText('은재',X,Y-110-b);
  if(S.phase!=='open'){const sw=Math.sin(performance.now()/180)*10;x.strokeStyle='#8a6a48';x.lineWidth=3;x.beginPath();x.moveTo(X+10,Y-60);x.lineTo(X+18+sw,Y-6);x.stroke();x.fillStyle='#c9a77c';x.fillRect(X+9+sw,Y-9,18,9)}}
 function hud(t,X,align,Y){Y=Y||12;x.font='13px "IBM Plex Sans KR", sans-serif';const w=x.measureText(t).width+20,bx=align==='right'?X-w:X;x.fillStyle='rgba(22,24,32,.6)';x.beginPath();x.roundRect(bx,Y,w,24,12);x.fill();x.fillStyle='#fff';x.textAlign='left';x.fillText(t,bx+10,Y+17);if(/평판 \d/.test(t)&&typeof LFX!=='undefined'&&LFX.length){const f=LFX[LFX.length-1],k=(performance.now()-f.t0)/2200;if(k<1){const col=f.d>0?PAL.deep:f.d<0?PAL.red:'#5b6170',s2=`${f.d>0?'▲ +':f.d<0?'▼ −':'± '}${Math.abs(f.d)||''}`;x.globalAlpha=1-Math.max(0,k-.7)/.3;x.strokeStyle=col;x.lineWidth=3;x.beginPath();x.roundRect(bx-1,Y-1,w+2,26,13);x.stroke();x.font='700 13px "IBM Plex Sans KR", sans-serif';const w3=x.measureText(s2).width+16,ax=align==='right'?bx-w3-6:bx+w+6;x.fillStyle=col;x.beginPath();x.roundRect(ax,Y,w3,24,12);x.fill();x.fillStyle='#fff';x.fillText(s2,ax+8,Y+17);x.globalAlpha=1}}}
+/* 원근(12/12): 앞에 선 사람이 조금 크고 나중에 그려진다. 발밑 그림자 */
+function depthDraw(){const L=[];cust.forEach(c=>{if(c.state!=='sit2')L.push([c.y,c.y,()=>person(c),c.x])});if(S.alba)L.push([FLOOR,FLOOR,albaDraw,AL.x]);
+ if(TR.x<=700){const f=TR.y||FLOOR;L.push([f+(TR.dz||0),f,()=>owner('tree',TR),TR.x])}L.push([FLOOR+(TO.dz||0),FLOOR,()=>owner('tomato',TO),TO.x]);vis.forEach(v=>L.push([FLOOR-6,FLOOR,()=>visDraw(v),v.x]));
+ L.sort((a,b)=>a[0]-b[0]);for(const [y,f0,f,X] of L){const s=1+(y-FLOOR)*.0065;x.save();x.fillStyle='rgba(20,24,40,.12)';x.beginPath();x.ellipse(X,y+1,20*s,4.5*s,0,0,7);x.fill();x.translate(X,y);x.scale(s,s);x.translate(-X,-f0);try{f()}catch(e){}x.restore()}}
 function scene(){const r=run||(CO&&!DRIVER&&S.phase==='open'&&FOLT!=null?{t:FOLT}:null),h=r?9+Math.min(r.t,OPEN_SEC)/OPEN_SEC*10:S.phase==='closed'?21:8.6,dark=S.phase==='closed'?.35:Math.max(0,(h-17.5)/1.5)*.18;
  BBX.length=0;x.fillStyle=PAL.bg;x.fillRect(0,0,W,H);backWall();ceiling();sideShelf();floorDraw();wallDraw(x);
  if(S.area&&dateOf(S.day).getMonth()===11){x.strokeStyle='#1f7a4d';x.lineWidth=3;x.beginPath();x.moveTo(160,104);for(let i=160;i<=520;i+=30)x.quadraticCurveTo(i+15,114,i+30,104);x.stroke();for(let i=175;i<520;i+=30){x.fillStyle=['#c8312b','#F5C518','#fff'][(i/30|0)%3];x.beginPath();x.arc(i,111,3,0,7);x.fill()}}
@@ -1824,7 +1838,7 @@ function scene(){const r=run||(CO&&!DRIVER&&S.phase==='open'&&FOLT!=null?{t:FOLT
 if(!boxHide) S.boxes.forEach((b,i)=>{const bx=24+i*14,by=FLOOR-40-i*6;x.fillStyle='#c79a5b';x.fillRect(bx,by,46,40);x.strokeStyle='#8a6532';x.lineWidth=2;x.strokeRect(bx,by,46,40);x.fillStyle='#fff';x.fillRect(bx+6,by+6,22,10)});
  if(S.boxes.length&&!boxHide&&S.phase!=='open'){x.fillStyle=PAL.deep;x.font='600 14px "IBM Plex Sans KR", sans-serif';x.textAlign='center';x.fillText('검수!',50,FLOOR-56-S.boxes.length*6+Math.sin(performance.now()/200)*3)}
  if(chipC){x.fillStyle='rgba(245,197,24,.6)';x.beginPath();x.ellipse(chipC.x,chipC.y+4,24,6,0,0,7);x.fill()}
- cust.filter(c=>c.state!=='sit2').forEach(person);albaDraw();if(TR.x<=700)owner('tree',TR);owner('tomato',TO);vis.forEach(visDraw);peersDraw();
+ depthDraw();peersDraw();
  tablesDraw();cust.filter(c=>c.state==='sit2').forEach(person);peersDrawSit();
  if(TO.goal){x.fillStyle='rgba(200,49,43,.8)';x.beginPath();x.arc(TO.tx,FLOOR+14,4,0,7);x.fill()}
  if(dark>0){x.fillStyle=`rgba(10,14,30,${dark})`;x.fillRect(0,0,W,H)}
@@ -2553,7 +2567,7 @@ var PRD={
 };
 
 /* ================= 연습게임 (묶음 9, 12/12) =================
-   원본 game/practice.js. 본게임 첫 장면을 짧게 자른 한 판 — 개점 전날, 3~5분.
+   원본 game/practice.js. 본게임 첫 장면을 짧게 자른 한 판 — 넘겨받기 전날, 3~5분.
    같은 가게 · 같은 캐릭터 · 같은 조작. 기록은 본게임에 넘기지 않는다(「끝냈다」만 이 기기에).
    서버 · 로그인 · AI 없이 돈다. 법 조항 · 금액 · 전 직장 · 가게 이름 없음. 주소 #practice.
    12/12 21시 메모: 책 셋 → 문에서 판정 → 굵기 다이얼 한 잔 → 흐릿한 주문 → 허세 독서광 · 뒤집힘 → 불 끄기 · 한 줄 평. 말 · 특징 · 대처는 prdata.js(PRD). */
@@ -2646,9 +2660,9 @@ function prBluffA(i){const B=PRD.bluff,o=B.opts[i],v=PR.v;chipsOff();PR.bv=o.v;s
 function prFin(){if(!PR||PR.step==='end')return;PR.step='end';PR.dark=performance.now();pSnd('off');const R=PRD.review,B=PRD.bluff;
  const line=PR.wv==='F'?R.weirdF:(typeof MESS!=='undefined'&&MESS.some(m=>m.pen))?R.messLeft:PR.bv==='X'?R.bluffX:PR.fails?R.fixed:PR.coffee==='off'?R.coffeeOff:PR.tries>1?R.orderHint:R.bluffO,learn=PR.bv?PRD.learn[0]:PRD.learn[PR.tries>1?1:2];
  setTimeout(()=>{if(!PR)return;
-  paper(`<p class="halt">내일 엽니다.</p><p class="fact">${esc(line)}</p><p class="note" style="margin-top:6px">사람에 대해 — ${esc(learn)}</p>
+  paper(`<p class="halt">내일부터 우리가 엽니다.</p><p class="fact">${esc(line)}</p><p class="note" style="margin-top:6px">사람에 대해 — ${esc(learn)}</p>
   <details class="src"><summary>근거</summary><p>${esc(B.fact)}</p><p>표지가 보이게 놓은 책(평대 · 면진열)은 지나가다 멈춰 보는 책, 꽂아 둔 책(책등)은 찾으러 온 사람이 보는 책. — 참부장 현장 원칙</p><p>${esc(PRD.grindSrc)}</p>${(()=>{const w=typeof WEIRD!=='undefined'&&WEIRD.find(q=>q.id===PR.wid);return w&&w.fact?`<p>${esc(w.fact)}</p>`:''})()}</details>
-  <button class="big" data-x="prmore">한 판 더</button><button class="b txt" data-x="prgo1" style="margin-top:6px">본게임 시작</button>`,'talk')},1500)}
+  <button class="big" data-x="prmore">한 판 더</button><button class="b txt" data-x="prgo1" style="margin-top:6px">첫 달로</button>`,'talk')},1500)}
 function prNext(s){if(!PR||PR.step===s)return;PR.step=s;PR.idle=0;PR.hl=null;if(s==='grind')prGrind();if(s==='order')setTimeout(prOrder,600);if(s==='bluff')setTimeout(prBluff,900);if(s==='weird')setTimeout(()=>{if(!PR)return;const v=wFire();if(v)PR.v=v;else prNext('bluff')},900)}
 /* 멈췄을 때: hint초 → 일 하나 + 노랑 한 곳, partner초 → 상대의 한마디. 나무사장 쪽은 말까지, 책팀장 쪽은 노랑만 */
 const prOwner=s=>['grind'].includes(s)?'tree':'tomato';
@@ -2669,7 +2683,7 @@ OV.addEventListener('click',e=>{const b=e.target.closest('[data-x]');if(!b)retur
  if(k==='prm'){prStart(b.dataset.m)}else if(k==='prskip'||k==='prgo1'){prEnd()}else if(k==='prmore'){const m=PR.mode;PR.saved=PR.saved;prStart(m)}else if(k==='prgo'){ov=null;OV.classList.remove('show');OV.innerHTML='';prChoose()}});
 /* 그리기: 첫 한 줄 · 나 표시 · 문에서 본 화면 · 스팀 · 불 끄기 */
 {const sc=scene;scene=function(){sc();if(!PR)return;const now=performance.now();x.save();
- if(now<PR.line){x.globalAlpha=Math.min(1,(PR.line-now)/600);x.fillStyle=PAL.ink;x.font='24px "Gowun Batang", serif';x.textAlign='center';x.fillText('내일 엽니다.',(VIEW.x0+VIEW.x1)/2,62);x.globalAlpha=1}
+ if(now<PR.line){x.globalAlpha=Math.min(1,(PR.line-now)/600);x.fillStyle=PAL.ink;x.font='24px "Gowun Batang", serif';x.textAlign='center';x.fillText('내일부터 우리가 엽니다.',(VIEW.x0+VIEW.x1)/2,62);x.globalAlpha=1}
  const me=[];if(PR.mode!=='tree')me.push([TO,PW('tomato').col]);if(PR.mode!=='tomato')me.push([TR,PW('tree').col]);
  me.forEach(([c,col])=>{x.fillStyle=col;x.beginPath();x.arc(c.x-12,FLOOR+18,4,0,7);x.fill();x.fillStyle=PAL.ink;x.font='600 12px "IBM Plex Sans KR", sans-serif';x.textAlign='left';x.fillText('나',c.x-5,FLOOR+22)});
  if(PR.mode==='both'){x.strokeStyle='rgba(22,23,22,.12)';x.setLineDash([4,6]);x.beginPath();x.moveTo(PRD.zone.split,80);x.lineTo(PRD.zone.split,H);x.stroke();x.setLineDash([])}
@@ -3426,6 +3440,107 @@ window.__NT=()=>({hug:NT.hug,hugDone:NT.hugDone,arw:NT.arw,dayK:dayK(),min:OV.cl
  setInterval(()=>{const ready=!isPr()&&S&&S.area&&!GM&&S.phase==='morning'&&S.eqDone&&canOpen()&&(!ov||OV.classList.contains('min'));ob.hidden=!ready;
   const ph=S&&S.phase;if(ph0==='morning'&&ph==='open'&&!isPr()){tst.innerHTML=`<b>영업 시작</b><span>${dstr(S.day)}</span>`;tst.classList.remove('go');void tst.offsetWidth;tst.classList.add('go');try{if(soundOn){if(!AC)snd('ding');snd('door');setTimeout(()=>snd('ding'),500)}}catch(_){}}
   if(ph0==='open'&&ph==='closed'&&!isPr()){tst.innerHTML=`<b>영업 끝</b><span>오늘 수고했어요</span>`;tst.classList.remove('go');void tst.offsetWidth;tst.classList.add('go')}ph0=ph},300)}}
+
+/* ================= 설정: 빌린 한 달, 그리고 나간다 (12/12) =================
+   원본 game/story.js. 본게임은 두 장.
+   1장 빌린 한 달 — 원래 있던 서점 겸 카페를 한 달 맡아 굴리며 배운다. 차리는 일은 없다.
+     주마다 하나씩 넘겨받는다: 첫 주 업무(여닫기 · 진열 · 응대) → 둘째 주 구매(발주 · 반품 · 재료) → 셋째 주부터 회계(마감).
+     일하는 틈에 나갈 준비도 한다(할 일 카드): 시장조사 · 집기 알아보기 · 빈 자리 보기 · 견적 · 거래처와 단골에게 알리기.
+     한 일은 「내 가게 수첩」에 남는다. 수첩에는 써 본 것만 적힌다.
+   2장 내 가게 — 빈 자리를 골라 나간다. 구매 · 준비 · 개점. 수첩에 적힌 집기는 값과 크기를 알고 산다.
+   주인은 쪽지로만 말한다(두 줄까지). 정답이 아니라 왜 그렇게 해 왔는지만. 계약 · 신고 모양은 1장에 내지 않는다(「주인이 맡겼다」까지). */
+const CH1D=30,CH1AREA='sc';
+const isPr2=()=>typeof PR!=='undefined'&&PR;
+const wk=()=>S&&S.ch===1?Math.floor((S.day-(S.ch1From||S.day))/7):-1;
+const NBK=()=>(S.nb=S.nb||{eq:{},mkt:[],site:[],quote:0,sup:0,reg:0});
+GOAL.t='한 달 배우고, 내 가게 열기';
+/* ---------- 1장 시작 ---------- */
+const BORROW={case:3,flat:1,face:1,pophold:1,hook:1,test:1,pos:1,scanner:1,labeler:1,machine:1,grinder:1,fridge:1,toaster:1,mug:18,plate:12,cutlery:12,table:3,aboard:1,elec:1,plumb:1,floor:15,light:1,sink:1,barset:1,clean:1,ext:2,roll:1};
+function ch1Intro(){render();act();paper(`<p class="halt" style="margin:0 0 10px">한 달만 빌린 서점입니다.<br>배워서 나갑니다.</p>
+ <p style="font-size:15px;line-height:1.75;margin:0 0 12px">회사만 다니던 두 사람이 서점과 카페를 한 달 빌렸습니다.<br>책장도 기계도 단골도 그대로입니다. 모르는 것은 우리뿐입니다.<br>첫 주는 일을, 둘째 주는 주문을, 셋째 주는 장부를 넘겨받습니다.<br>한 달 뒤에는 비워 줘야 합니다. 그때까지 우리 자리를 찾습니다.</p>
+ <button class="big" data-st="go">첫날</button>`,'talk')}
+function ch1Begin(){const a=AREAS.find(q=>q.id===CH1AREA);S=fresh();S.ch=1;S.area=CH1AREA;S.dep=0;S.ch1From=S.day;S.ch1End=S.day+CH1D;
+ S.eq={...BORROW};S.eqDone=1;S.lic=1;S.law={cafe:'fixed'};S.proc={i:typeof PROC!=='undefined'?PROC.length:99,st:'todo',ans:{},done:1};
+ ITEMS.forEach(it=>{const s=st(it.id);s.n=it.kind==='stat'?8+(Math.random()*8|0):2+(Math.random()*4|0);s.c=Math.round(it.p*(it.kind==='stat'?.6:.7))});
+ S.cups=800;S.bags=300;S.bean=3;S.bread=30;S.reg=14;S.rep=55;S.disp={trend:'flat',lit:'face',study:'spine'};
+ NEWS.forEach((n,i)=>{if(n.at<=S.day+2)S.seen['n'+i]=1});NBK();save();ov=null;OV.classList.remove('show');OV.innerHTML='';morning();
+ setTimeout(()=>say('tomato','오늘부터 한 달, 여기가 우리 가게야. 빌린 거지만.',3),900);setTimeout(()=>say('tree','머신이 우리 거보다 좋네. 잘 봐 둬야지.',3),3200);setTimeout(()=>note(0),5200)}
+{const s0=start;start=function(){if(!isPr2()&&!S.area&&!S.ch&&prDone()&&location.hash!=='#practice'&&(location.hash!=='#fast'||window.__CH1)){ch1Intro();return}if(!isPr2()&&!S.area&&S.ch===2){ch2Area();return}return s0()}}
+/* ---------- 주인 쪽지 ---------- */
+const ONOTES=[
+ ['여는 건 아홉 시 반. 불, 포스, 그다음 평대.','평대는 문에서 보이게 둬요. 거기서 다 정해져요.'],
+ ['이번 주부터 주문은 둘이 해요.','많이 시키면 반품이 일이고, 적게 시키면 손님이 일이에요.'],
+ ['장부 넘겨요. 틀려도 돼요.','저도 처음 석 달은 매일 틀렸어요. 고치는 게 일이에요.'],
+ ['짐 쌀 준비는 하고 있죠?','여기서 좋았던 건 수첩에 적어 가요. 나가면 물어볼 데가 없어요.']];
+function note(i,t){const st=document.querySelector('.stage');if(!st||isPr2())return;let el=document.getElementById('onote');if(!el){el=document.createElement('div');el.id='onote';st.appendChild(el);el.addEventListener('pointerdown',e=>e.stopPropagation());el.addEventListener('click',e=>{e.stopPropagation();el.classList.remove('on')})}
+ const L=t||ONOTES[i];el.innerHTML=`<small>주인 쪽지</small>${L.map(l=>`<p>${esc(l)}</p>`).join('')}`;el.classList.remove('on');void el.offsetWidth;el.classList.add('on');try{if(typeof pSnd==='function')pSnd('paper')}catch(_){}clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('on'),9000)}
+setInterval(()=>{if(isPr2()||!S||S.ch!==1||S.phase!=='morning'||ov)return;S.noteSeen=S.noteSeen||{};const d=S.day-S.ch1From,k=d>=CH1D-4?3:d>=14?2:d>=7?1:-1;if(k>=0&&!S.noteSeen[k]){S.noteSeen[k]=1;save();note(k)}},1500);
+/* 발주서: 첫 주는 주인이 해 둔 것을 본다 */
+{const op=orderPaper;orderPaper=function(){op();if(S.ch===1&&wk()===0){const P=OV.querySelector('.paper');if(P){const h=P.querySelector('h2');(h||P.firstChild).insertAdjacentHTML(h?'afterend':'beforebegin','<p class="onote2"><small>주인 쪽지</small>이번 주 발주는 제가 해 뒀어요. 숫자만 보고 넘겨요. 왜 그 숫자인지 맞혀 보면서.</p>')}}}}
+/* ---------- 남은 날 ---------- */
+{const hd=hud;hud=function(t,X,al,Y){if(typeof t==='string'&&/^현금 /.test(t)&&S&&S.ch===1&&!isPr2())t+=` · 빌린 가게 ${Math.max(0,S.ch1End-S.day)}일 남음`;return hd(t,X,al,Y)}}
+/* ---------- 나갈 준비: 할 일 카드 ---------- */
+const MKT=['길 건너 카페: 오후 세 시에 자리가 꽉 찬다. 콘센트 자리부터.','역 앞 큰 서점: 문제집이 입구에, 소설은 안쪽에.','골목 빵집: 소금빵이 열한 시에 다 나간다.','동네 문구점: 제트스트림이 계산대 옆에 꽂혀 있다.','새로 연 카페: 메뉴가 셋뿐. 줄은 제일 길다.','독립서점: 책마다 손글씨 한 줄. 다들 그걸 읽고 산다.','프랜차이즈 카페: 테이크아웃 손님이 반 넘게.'];
+const EQNOTE={case:'이 서가 좋다. 책등이 눈높이에 다 보인다.',flat:'평대는 하나 더 있어야겠다. 신간이 늘 모자라.',face:'표지진열대 — 표지 보이는 책이 확실히 더 나간다.',machine:'이 머신은 우리한테 좀 크다. 점심 줄엔 딱이지만.',grinder:'그라인더 소리가 커. 손님 자리에서 먼 데 두자.',fridge:'냉장고는 이 크기면 된다. 우유 · 버터 · 계란.',table:'테이블은 2인이 좋다. 붙이면 4인.',pos:'포스는 카드 단말기 붙은 거. 따로면 손이 두 번 간다.',sink:'싱크는 두 칸. 머그 씻는 게 일의 반.',light:'조명은 따뜻한 색. 표지가 산다.',toaster:'토스터 네 구는 아침에 모자라다.',hook:'문구벽은 걸어 두니 손님이 집어 본다.',labeler:'라벨 프린터 — 손글씨 가격표보다 덜 묻는다.',aboard:'입간판은 보도 쪽에 서야 보인다.'};
+const PREP={
+ mkt:{nm:'시장조사 · 동네 둘러보기',x:()=>34,w:0,act:'paper',ms:3200,done:()=>{const nb=NBK(),m=MKT.find(q=>!nb.mkt.includes(q));if(m)nb.mkt.push(m);return m||'동네 한 바퀴. 새로 본 건 없다.'}},
+ eqlook:{nm:'집기 알아보기',x:()=>{const id=nextEq();return id?eqX(id):SPOT.trend.x},w:0,act:'tidy',ms:2600,ok:()=>!!nextEq(),done:()=>{const id=nextEq(),nb=NBK();if(!id)return '';const e=EQI(id),z=S.eqSz&&S.eqSz[id];nb.eq[id]={t:EQNOTE[id]||`${eqNm(e.nm)[0]} — 써 봤다. 이 크기면 된다.`,sz:z==null?1:z};return nb.eq[id].t}},
+ site:{nm:'빈 자리 보러 가기',x:()=>34,w:1,act:'paper',ms:3600,ok:()=>AREAS.some(a=>!NBK().site.includes(a.id)),done:()=>{const nb=NBK(),a=AREAS.find(q=>!nb.site.includes(q.id)&&q.id!==CH1AREA)||AREAS.find(q=>!nb.site.includes(q.id));if(!a)return '';nb.site.push(a.id);return `${a.nm} 빈 자리 — 월세 ${a.rent}만 · ${a.note}`}},
+ quote:{nm:'공사 견적 받기',x:()=>SPOT.desk.x,w:2,act:'paper',ms:3000,ok:()=>!NBK().quote,done:()=>{NBK().quote=1;return '전기 · 배관 · 바닥 견적 받아 둠. 이제 공사 값을 안다.'}},
+ tellsup:{nm:'거래처에 「옮겨 갑니다」',x:()=>SPOT.counter.x,w:2,act:'paper',ms:2600,ok:()=>!NBK().sup,done:()=>{NBK().sup=1;return '거래처: 「자리 잡으면 연락 줘요. 조건 그대로 갈게요.」'}},
+ tellreg:{nm:'단골에게 알리기',x:()=>SPOT.counter.x,w:3,act:'paper',ms:2600,ok:()=>!NBK().reg,done:()=>{NBK().reg=1;return '단골 몇 분이 「새 데 열면 꼭 갈게요」 했다.'}}};
+Object.keys(PREP).forEach(k=>{DREQ['p_'+k]={nm:PREP[k].nm,self:'',ask:''}});
+const EQX={case:()=>SPOT.trend.x,flat:()=>SPOT.trend.x+20,face:()=>SPOT.lit.x,pos:()=>SPOT.counter.x,labeler:()=>SPOT.counter.x,hook:()=>SPOT.study.x,machine:()=>640,grinder:()=>640,fridge:()=>640,sink:()=>640,toaster:()=>640,table:()=>260,light:()=>SPOT.lit.x,aboard:()=>60};
+const eqX=id=>(EQX[id]||(()=>SPOT.counter.x))();
+function nextEq(){const nb=NBK();return Object.keys(EQNOTE).find(id=>(S.eq[id]||0)>0&&!nb.eq[id])}
+function prepTask(){if(S.ch!==1)return null;const w=wk(),now=performance.now();const pool=Object.keys(PREP).filter(k=>PREP[k].w<=w&&(!PREP[k].ok||PREP[k].ok())&&!(S.prepDone&&S.prepDone[k]===S.day&&k!=='eqlook'));if(!pool.length)return null;
+ if(!DK.pp||!pool.includes(DK.pp))DK.pp=pool[(S.day+pool.length)%pool.length];const k=DK.pp,P=PREP[k];
+ return {id:'p_'+k,who:'tomato',x:P.x,run:async()=>{await walkTo(TO,P.x());if(P.x()<60){TO.out=1}await workAt(TO,P.ms,P.act);TO.out=0;const t=P.done();S.prepDone=S.prepDone||{};S.prepDone[k]=S.day;DK.pp=null;save();if(t){fx.push({x:TO.x,y:FLOOR-180,t:1.4,txt:'수첩 +1'});fSnd('done');setTimeout(()=>say('tomato',t,3.4),300);nbFlash()}}}}
+{const dl=deckList;deckList=function(){const L=dl();if(isPr2()||!S||S.ch!==1||!(S.phase==='open'||S.phase==='morning'))return L;const p=prepTask();return p?[p,L[0]].filter(Boolean):L}}
+/* 구매는 1장에 없다 */
+{const ep=equipPaper;equipPaper=function(){if(S.ch===1&&!isPr2()){say('tomato','여긴 빌린 가게야. 사는 건 나가서. 써 보고 수첩에 적어 두자.',3);return}return ep()}}
+/* ---------- 내 가게 수첩 ---------- */
+function nbPaper(){const nb=NBK(),eq=Object.keys(nb.eq);paper(`<h2>내 가게 수첩</h2><p class="note">써 본 것만 적힌다. 여기 없는 집기는 나가서 모르고 사야 한다.</p>
+ <h3 class="eqh">써 본 집기 ${eq.length}</h3>${eq.length?`<ul class="nbl">${eq.map(id=>`<li><b>${esc(eqNm(EQI(id).nm)[0])}</b> ${esc(nb.eq[id].t)}</li>`).join('')}</ul>`:'<p class="note">아직 없음 — 「집기 알아보기」</p>'}
+ <h3 class="eqh">동네 ${nb.mkt.length}</h3>${nb.mkt.length?`<ul class="nbl">${nb.mkt.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`:'<p class="note">아직 없음 — 「시장조사」</p>'}
+ <h3 class="eqh">본 자리 ${nb.site.length}</h3>${nb.site.length?`<ul class="nbl">${nb.site.map(id=>{const a=AREAS.find(q=>q.id===id);return `<li><b>${esc(a.nm)}</b> 월세 ${a.rent}만 · ${esc(a.note)}</li>`}).join('')}</ul>`:`<p class="note">${wk()<1&&S.ch===1?'둘째 주부터':'아직 없음'} — 「빈 자리 보러 가기」</p>`}
+ <h3 class="eqh">나갈 준비</h3><ul class="nbl nbl2"><li>${nb.quote?'✓':'·'} 공사 견적</li><li>${nb.sup?'✓':'·'} 거래처에 알림</li><li>${nb.reg?'✓':'·'} 단골에게 알림</li></ul>
+ <button class="big" data-a="close">닫기</button>`,'nbp')}
+function nbFlash(){const b=document.getElementById('nbk');if(b){b.classList.remove('fl');void b.offsetWidth;b.classList.add('fl')}}
+{const st=document.querySelector('.stage');if(st){const b=document.createElement('button');b.type='button';b.id='nbk';b.textContent='수첩';b.hidden=true;st.appendChild(b);b.addEventListener('pointerdown',e=>e.stopPropagation());b.addEventListener('click',e=>{e.stopPropagation();if(!ov)nbPaper()});
+ setInterval(()=>{b.hidden=!!isPr2()||!S||!S.ch||!S.area&&S.ch!==2},600)}}
+/* ---------- 한 달 끝: 마감 미팅 → 2장 ---------- */
+setInterval(()=>{if(isPr2()||!S||S.ch!==1||S.phase!=='morning'||ov||S.day<S.ch1End)return;monthEnd()},1200);
+function monthEnd(){const H=(S.hist||[]).slice(-CH1D),sale=H.reduce((a,h)=>a+(h.sales||h.sale||0),0),net=H.reduce((a,h)=>a+(h.net||0),0),rent=AREAS.find(q=>q.id===CH1AREA).rent*10000;
+ const opts=(v)=>{const d=Math.max(Math.round(Math.abs(v)*.2/10000)*10000,300000),r=[v,v+d,v-d];return r.sort(()=>Math.random()-.5)};S.meQ={sale:Math.round(sale/10000)*10000,net:Math.round(net/10000)*10000,rent};
+ const q=(k,t,v)=>`<div class="fq"><small>${t}</small><div>${opts(v).map(o=>`<button class="pb" data-me="${k}" data-v="${o}">${won(o)}</button>`).join('')}</div></div>`;
+ paper(`<h2>한 달 마감 — 주인과</h2><p class="onote2"><small>주인</small>마감은 둘이 해 봐요. 저는 틀린 데만 짚을게요.</p>
+ <div class="mk">${q('sale','이번 달 매출은?',S.meQ.sale)}${q('net','이번 달 남은 돈(이익)은?',S.meQ.net)}${q('rent','이번 달 월세는?',rent)}</div><p id="meres" class="note"></p>
+ <button class="big" data-me="go" disabled>열쇠 돌려주기</button>`,'talk');S.meA={}}
+OV.addEventListener('click',e=>{const b=e.target.closest('[data-me],[data-st]');if(!b)return;e.stopPropagation();if(b.dataset.st==='go'){ch1Begin();return}
+ const k=b.dataset.me;if(k==='go'){ch2Begin();return}S.meA[k]=+b.dataset.v;b.parentNode.querySelectorAll('button').forEach(q=>q.classList.toggle('sel',q===b));
+ if(Object.keys(S.meA).length===3){const bad=Object.keys(S.meA).filter(q=>S.meA[q]!==S.meQ[q]),nm={sale:'매출',net:'이익',rent:'월세'};const r=document.getElementById('meres');
+  if(r)r.innerHTML=bad.length?`주인: 「${bad.map(q=>nm[q]).join(' · ')}만 다시 봐요. 장부 맨 아래 줄이요.」`:'주인: 「다 맞았어요. 이제 어디 가서도 마감은 하겠네요.」';OV.querySelector('[data-me="go"]').disabled=false}},true);
+function ch2Begin(){const nb=NBK(),H=(S.hist||[]).slice(-CH1D);S.ch1={net:H.reduce((a,h)=>a+(h.net||0),0),reg:S.reg,rep:S.rep};S.ch=2;
+ S.reg=Math.round(S.reg*(nb.reg?.7:.25)*(S.rep/60));if(!nb.sup)S.trust={};S.eq={};S.eqSz={};S.eqDone=0;S.lic=0;S.law={};S.proc={i:0,st:'todo',ans:{},done:0};S.stock={};S.boxes=[];S.orders=[];S.keeps=[];S.cups=0;S.bags=0;S.bean=0;S.bread=0;S.area=null;S.phase=null;S.papers=[];
+ save();ov=null;OV.classList.remove('show');OV.innerHTML='';say('tree','열쇠 돌려줬다. 이제 진짜 우리 가게.',3);setTimeout(ch2Area,900)}
+function ch2Area(){render();act();const nb=NBK();paper(`<h2>우리 자리 고르기</h2><div class="meta">들고 나온 돈 ${won(S.cash)}. 모자라면 줄여서 연다. ${nb.site.length?'수첩에 적은 자리는 이미 가 본 곳.':'가 본 자리가 없다. 월세 말고는 모른다.'}</div>
+ <div class="area">${AREAS.map(a=>{const seen=nb.site.includes(a.id);return `<button data-a="area" data-id="${a.id}"><b>${a.nm}${seen?' <small style="color:#0B3A8C">· 가 봄</small>':''}</b><small>${a.gu} · 보증금 ${a.dep.toLocaleString()}만 · 월세 ${a.rent}만<br>${seen?esc(a.note):'안 가 봄'}</small></button>`}).join('')}</div>`)}
+/* 2장 구매: 수첩에 있는 것은 값을 알고, 없는 것은 더 든다 */
+{const pr=eqPrice;eqPrice=function(){pr();if(S.ch!==2)return;const nb=NBK();EQ.forEach(e=>{if(!eqKnown(e.id,nb))e.p=Math.round(e.p*1.15/1000)*1000})}}
+function eqKnown(id,nb){nb=nb||NBK();const e=EQI(id);return !!nb.eq[id]||(e.cat==='공사'&&nb.quote)||e.cat==='소모품'||e.cat==='비품'||e.cat==='그릇'}
+{const ep=equipPaper;equipPaper=function(){const r=ep();if(S.ch!==2)return r;const nb=NBK();OV.querySelectorAll('.eqc').forEach(c=>{const b=c.querySelector('[data-x="eq"]');if(!b)return;const id=b.dataset.id,h=c.querySelector('.eqd>b');if(!h)return;
+  if(nb.eq[id])h.insertAdjacentHTML('beforeend','<i class="nbk2">수첩</i>');else if(!eqKnown(id,nb)){h.insertAdjacentHTML('beforeend','<i class="unk">써 본 적 없음</i>');const dd=c.querySelectorAll('.eqd dd');if(dd[1])dd[1].insertAdjacentHTML('beforeend',' <small>(모르고 사면 더 든다)</small>')}});
+ const add=EQ.reduce((a,e)=>a+Math.max(0,((S.eqCart||{})[e.id]||0)-(['cup','bag'].includes(e.id)?0:eqN(e.id)))*e.p,0),bt=OV.querySelector('[data-x="eqbuy"]');if(bt&&S.cash-add<0){bt.disabled=true;bt.textContent='돈이 모자라요 · 줄이기'}return r}}
+/* 원근: 둘이 가까우면 토마토가 한 걸음 앞으로 */
+setInterval(()=>{const near=Math.abs(TO.x-TR.x)<70&&TR.x<700,tg=near?16:4;TO.dz=(TO.dz||4)+(tg-(TO.dz||4))*.25},60);
+window.__ST=()=>({ch:S.ch,day:S.day,from:S.ch1From,end:S.ch1End,wk:wk(),nb:S.nb,deck:(DK.L||[]).map(t=>t.id),eqDone:S.eqDone,area:S.area,cash:S.cash});
+window.__STGO=(d)=>{S.day=S.ch1From+d};
+window.__ME=()=>{ov=null;OV.classList.remove('show');monthEnd()};
+setInterval(()=>{const sk=document.getElementById('skip');if(sk&&S&&S.ch===1&&!isPr2())sk.hidden=true},400);
+/* 연습게임: 상자 옆 주인 쪽지 */
+{const sc=scene;scene=function(){sc();if(!isPr2()||PR.mode==='tree')return;const X=86,Y=FLOOR-58;x.save();x.translate(X,Y);x.rotate(-.12);x.fillStyle='#fffdf4';x.shadowColor='rgba(0,0,0,.2)';x.shadowBlur=4;x.fillRect(0,0,64,40);x.shadowBlur=0;x.fillStyle='#0B3A8C';x.font='9px "IBM Plex Sans KR", sans-serif';x.textAlign='left';x.fillText('주인 쪽지',5,11);x.fillStyle='#161716';x.font='10px "Gowun Batang", serif';x.fillText('평대는 문에서',5,24);x.fillText('보이게.',5,35);x.restore()}}
+window.__TOTR=()=>[TO,TR];
 
 /*}PLUS*/
 if(BR&&BR.market)BR.market().then(m=>{if(m&&m.date){const isNew=!S.mk||S.mk.date!==m.date;S.mk=m;if(isNew)say('tree',`${m.date} 시세 왔어. 원가 다시 계산했어.`);save();if(tab==='mk')render()}});
