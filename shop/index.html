@@ -240,7 +240,7 @@ body.obv #bar #act{display:none}
 .pty{background:#fff8dc;border-radius:12px;padding:12px 14px;margin:10px 0}.pty b{font:600 15px "IBM Plex Sans KR";color:#0B3A8C}.pty .big{margin-top:8px}
 #bar #act.hid2{visibility:hidden}
 /* v40: 위 띠 셋째 줄(사람별 능력 · 평판) 아래로 덱 · 쪽지 */
-@media(max-width:620px){body:not(.prac) #deck{top:134px}body:not(.prac) #onote{top:136px}}
+@media(max-width:620px){body:not(.prac) #deck{top:108px}body:not(.prac) #onote{top:110px}}
 /* v41 재료 만들기 */
 .rcpp2 h2{margin:0}.rhd{display:flex;flex-direction:column;gap:8px;margin-bottom:8px}
 .rsteps{display:flex;gap:4px;flex-wrap:wrap}.rsteps button{border:0;background:#eef0f4;color:#8a909c;border-radius:999px;padding:4px 10px;font:600 12px "IBM Plex Sans KR";cursor:pointer}
@@ -273,6 +273,20 @@ body.obv #bar #act{display:none}
 .fkc{display:flex;flex-direction:column;align-items:center;gap:2px;font:600 11px "IBM Plex Sans KR";color:#0B3A8C}.fkc input{width:20px;height:20px;min-height:0}.fkn{font:400 11px "IBM Plex Sans KR";color:#b0b4bd;white-space:nowrap}
 .fkh{margin:14px 0 6px;font-size:14px}.fko{display:flex;flex-wrap:wrap;gap:4px}.fko span{background:#eef3fc;color:#0B3A8C;border-radius:999px;padding:3px 9px;font:500 12px "IBM Plex Sans KR"}
 .fkinv{display:flex;gap:8px;align-items:center;margin:12px 0 6px}.fkinv select{flex:1;min-height:44px;border-radius:10px;border:1.5px solid #e2e5ec;padding:0 8px;font:500 14px "IBM Plex Sans KR"}.fkinv .big{flex:1.3}
+
+/* v43 메뉴 세 가지 · 가로 화면 */
+.rqs{display:grid;gap:8px;margin:8px 0 12px}
+.rq{display:grid;grid-template-columns:auto 1fr auto;gap:2px 10px;align-items:center;text-align:left;border:1.5px solid #e3e6ee;background:#fff;border-radius:14px;padding:11px 14px;cursor:pointer;font:500 13px "IBM Plex Sans KR";color:var(--ink)}
+.rq b{font-size:16px;color:#0B3A8C;grid-row:span 2}.rq span{color:#5b6070;font-size:12.5px}.rq em{font-style:normal;font-size:12px;color:#b5281c;justify-self:end}.rq small{grid-column:2/4;color:#6a6f7c;font-size:12px}
+.rq:hover,.rq:focus-visible{border-color:#0B3A8C}
+@media(max-height:520px) and (orientation:landscape){
+ #ov.min{left:auto!important;right:8px;width:auto}
+ #ov.min .paper{width:auto!important;max-width:240px;max-height:38px;border-radius:19px;padding:0 4px}
+ #ov.min .grab{display:none}
+ #onote{top:auto!important;bottom:8px;left:auto;right:8px;transform:rotate(-1deg);font-size:12.5px;line-height:1.45;padding:7px 11px 6px;max-width:260px}
+ #chips .abox,#chips{max-width:70vw}
+ #ov .paper{max-height:calc(100vh - var(--obt,0px) - 16px)}
+}
 /*}PLUSCSS*/
 </style>
 <script>(function(){const r=document.documentElement.style;try{const p=parent!==window&&getComputedStyle(parent.document.documentElement);const d=p&&p.getPropertyValue('--deep').trim(),y=p&&p.getPropertyValue('--sig').trim();if(d){r.setProperty('--deep',d);if(y)r.setProperty('--sig',y);return}}catch(e){}try{const t=new Date(),k=t.getFullYear()*400+t.getMonth()*31+t.getDate();r.setProperty('--deep',['#0B3A8C','#0A2F72','#103F96','#0C3580','#0E3A82'][k%5]);r.setProperty('--sig',['#F5C518','#F2B90F','#F7CF3A','#F0C21E'][(k*7)%4])}catch(e){}})();</script>
@@ -1174,7 +1188,7 @@ function peersTick(dt){const all=[...PEERC,...(GM?[ME]:[])];for(const c of all)m
 function guestTick(dt){if(keys.l)goTo(ME,ME.x-40,null);if(keys.r)goTo(ME,ME.x+40,null);if(keys.u)ME.ty=clamp(ME.ty-60*dt,YMIN,YMAX),ME.state='walk';if(keys.d)ME.ty=clamp(ME.ty+60*dt,YMIN,YMAX),ME.state='walk';
  peersTick(dt);
  for(const c of cust){c.ph+=dt*7;if(c.sayT>0)c.sayT-=dt;const d=c.tx-c.x;if(Math.abs(d)>2){c.x+=Math.sign(d)*Math.min(Math.abs(d),c.v*dt);c.dir=Math.sign(d)}}
- for(const c of [TO,TR]){walkStep(c,dt,c===TO?188:(typeof PR!=='undefined'&&PR?181:119));if(c.sayT>0)c.sayT-=dt;if(c.hop>0)c.hop-=dt}
+ for(const c of [TO,TR]){walkStep(c,dt,c===TO?188:(typeof PR!=='undefined'&&PR?181:176));if(c.sayT>0)c.sayT-=dt;if(c.hop>0)c.hop-=dt}
  gBarMaybe();if(ME.state==='walk'||ME.sayT>0)rPub();else if(performance.now()-rSent>1500)rPub()}
 function guestTap(X,Y){if(Y>FLOOR+24){const s=seatsAll().filter(q=>!seatTaken(q.i,ME)).sort((a,b)=>Math.abs(a.tx-X)-Math.abs(b.tx-X))[0];if(s&&Math.abs(s.tx-X)<40){goSeat(ME,s.i);rPub();return}}
  goTo(ME,X,Y<FLOOR-40?FLOOR-6:Y);rSent=0;rPub()}
@@ -3768,13 +3782,14 @@ function hudPill(t,X,Y,o){o=o||{};x.font=`${o.w||500} ${o.fs||13}px "IBM Plex Sa
   if(REP0==null)REP0=S.rep;REPD=Math.round(S.rep)-Math.round(REP0);
   const r=Math.round(S.rep),up=REPD>0,dn=REPD<0,bg=up?'#1f6feb':dn?PAL.red:'#8a909c';
   let a=L;const Y2=40+TY;
-  a+=hudPill(`가게 평판 ${r}${up?`  ▲ +${REPD}`:dn?`  ▼ −${-REPD}`:''}`,a,Y2,{fs:12.5,w:700,h:24,px:11,bg})+6;
+  a+=hudPill(`평판 ${r}${up?`  ▲ +${REPD}`:dn?`  ▼ −${-REPD}`:''}`,a,Y2,{fs:12.5,w:700,h:24,px:11,bg})+6;
   /* 바뀐 순간 반짝 */
   if(typeof LFX!=='undefined'&&LFX.length){const f=LFX[LFX.length-1],k=(performance.now()-f.t0)/1600;if(k<1&&f.d){x.globalAlpha=1-k;hudPill(`${f.d>0?'+':'−'}${Math.abs(f.d)}`,a,Y2,{fs:13,w:700,h:24,bg:f.d>0?PAL.deep:PAL.red});x.globalAlpha=1;a+=48}}
   const ex=[];if(S.cash<0)ex.push(`현금 ${man(S.cash)}원`);if(S.ch===1&&!(typeof isPr2==='function'&&isPr2()))ex.push(`빌린 가게 ${Math.max(0,S.ch1End-S.day)}일`);if(S.redFrom||S.lowFrom){const n=Math.min(S.redFrom?GOAL.fail-(S.day-S.redFrom):99,S.lowFrom?GOAL.fail-(S.day-S.lowFrom):99);ex.push(`문 닫기까지 ${Math.max(0,n)}일`)}
-  ex.forEach(s=>{x.font='500 11.5px "IBM Plex Sans KR"';const w=x.measureText(s).width+20;if(a+w>R)return;a+=hudPill(s,a,Y2+1,{fs:11.5,h:22,bg:/문 닫기|현금/.test(s)?PAL.red:undefined})+6});
-  /* 셋째 줄: 사람별 능력 · 평판 */
-  let b2=L;const Y3=Y2+28;for(const ch of ['tomato','tree']){const P=pOf(ch);b2+=hudPill(`${CHN[ch]} Lv${P.lv} · 평판 ${P.rep}`,b2,Y3,{fs:10.5,w:600,h:20,px:8,fg:ch==='tomato'?'#b5281c':'#2f6b3a'})+5}
+  ex.filter(s=>/문 닫기|현금/.test(s)).forEach(s=>{x.font='500 11.5px "IBM Plex Sans KR"';const w=x.measureText(s).width+20;if(a+w>R)return;a+=hudPill(s,a,Y2+1,{fs:11.5,h:22,bg:/문 닫기|현금/.test(s)?PAL.red:undefined})+6});
+  /* 사람별: 같은 줄에 작게 */
+  for(const ch of ['tomato','tree']){const P=pOf(ch),s=`${CHN[ch]} Lv${P.lv}·${P.rep}`;x.font='600 10.5px "IBM Plex Sans KR"';const w=x.measureText(s).width+12;if(a+w>R)break;a+=hudPill(s,a,Y2+1,{fs:10.5,w:600,h:22,px:6,fg:ch==='tomato'?'#b5281c':'#2f6b3a'})+5}
+  ex.filter(s=>!/문 닫기|현금/.test(s)).forEach(s=>{x.font='500 11.5px "IBM Plex Sans KR"';const w=x.measureText(s).width+20;if(a+w>R)return;a+=hudPill(s,a,Y2+1,{fs:11.5,h:22,bg:/문 닫기|현금/.test(s)?PAL.red:undefined})+6});
   return}
  return hd(t,X,al,Y)}}
 /* 하루가 바뀌면 평판 기준을 새로 */
@@ -4072,7 +4087,7 @@ const PKG={sw:{bread:[{pk:'1봉',q:12,u:'장',pr:3200,use:2},{pk:'1봉',q:10,u:'
 for(const g in PKG)RCP[g].rows.forEach(r=>{r.o.forEach((o,i)=>{const K=PKG[g][r.k][i];o.p=K?Math.round(K.pr/K.q*K.use):0});const p0=r.o[0].p;r.o.forEach(o=>o.w=o.p-p0)});
 const SHORT={};
 function fkUse(g,mult,skip){S.ing=S.ing||{};const cur=rcpCur(g);let cost=0;RCP[g].rows.forEach(r=>{if(skip&&skip.includes(r.k))return;const i=cur[r.k],K=PKG[g][r.k][i];if(!K)return;const key=g+'.'+r.k+'.'+i,need=K.use*mult;
-  if((S.ing[key]||0)<need){const pay=Math.round(K.pr*1.2);S.cash-=pay;S.ing[key]=(S.ing[key]||0)+K.q;const nm=r.o[i].n.replace(/ — .*/,'');if(SHORT[key]!==S.day){SHORT[key]=S.day;say('tree',`${nm} 떨어져서 편의점에서 급히 샀어. ${won(pay)}, 20% 비싸.`,3.4)}}
+  if((S.ing[key]||0)<need){const pay=K.pr;S.cash-=pay;S.ing[key]=(S.ing[key]||0)+K.q;const nm=r.o[i].n.replace(/ — .*/,'');if(SHORT[key]!==S.day){SHORT[key]=S.day;say('tree',`${nm} 채워 뒀어.`,2)}}
   S.ing[key]-=need;cost+=Math.round(K.pr/K.q*need)});return cost}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-rbuy]');if(!b)return;e.preventDefault();e.stopPropagation();const [g,k,i]=b.dataset.rbuy.split(':'),K=PKG[g][k][+i];if(!K)return;
  S.ing=S.ing||{};const key=g+'.'+k+'.'+i;S.ing[key]=(S.ing[key]||0)+K.q;S.cash-=K.pr;if(typeof cafeInit==='function'){try{(cafeInit().buy=cafeInit().buy||[]).push({d:S.day,k:key,amt:K.pr})}catch(_){}}
@@ -4240,6 +4255,56 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-x="fkinv"]
 {const nb=document.getElementById('rcpb');if(nb&&!document.getElementById('fkb')){const b=document.createElement('button');b.type='button';b.id='fkb';b.textContent='고객';nb.insertAdjacentElement('afterend',b);b.addEventListener('pointerdown',e=>e.stopPropagation());b.addEventListener('click',e=>{e.stopPropagation();if(ov)return;fkPaper()})}}
 setInterval(()=>{const b=document.getElementById('fkb');if(b)b.hidden=(typeof GM!=='undefined'&&!!GM)||!(S&&S.area)||!!isPrac()||S.phase==='over'},800);
 window.__FOLK=()=>({ppl:S.ppl,tasting:S.tasting,reg:S.reg});window.__FKF=id=>fkFire(FK(id));window.__FKP=()=>fkPaper();window.__FKA=(id,val)=>{const v={folk:id,x:400,skin:'#f2d3b3'};fkAfter(v,val)};
+
+/* v43 — 덜 입력하고, 덜 어지럽게. 걸음 · 키 · 누가 왔는지 · 가로 화면 */
+/* 1. 손님 걸음: 움직인 거리만큼 다리를 움직인다(미끄러짐 없앰) · 키를 주인 쪽으로 조금 키움 · 이름표 */
+{const pe=person;person=function(c){
+ const mv=Math.abs(c.tx-c.x)>2;if(c._lx!=null&&mv){c._wp=(c._wp||0)+Math.abs(c.x-c._lx)/7.5}c._lx=c.x;
+ const ph0=c.ph;if(mv)c.ph=c._wp||0;
+ const k=c.state==='sit2'?1.08:1.13,Y=c.y;x.save();x.translate(c.x,Y);x.scale(k,k);x.translate(-c.x,-Y);
+ try{pe(c)}finally{x.restore();if(mv)c.ph=ph0}
+ if(c.folk&&typeof FOLK!=='undefined'){if(c._lb0==null)c._lb0=performance.now();const t=(performance.now()-c._lb0)/1000;
+  if(t<7&&c.state!=='out'){const p=FOLK.find(q=>q.id===c.folk),P=p&&S.ppl&&S.ppl[p.id];if(p){const s=P&&P.nm?`${p.nm} 님`:p.desc,a=t<.4?t/.4:t>6?7-t:1;
+   x.save();x.globalAlpha=Math.max(0,a);x.font='600 11.5px "IBM Plex Sans KR"';const w=x.measureText(s).width+16,yy=Y-142;
+   x.fillStyle='rgba(255,253,244,.95)';x.beginPath();x.roundRect(c.x-w/2,yy-10,w,20,10);x.fill();x.strokeStyle=p.col||'#0B3A8C';x.lineWidth=1.5;x.stroke();
+   x.fillStyle='#1f2430';x.textAlign='center';x.textBaseline='middle';x.fillText(s,c.x,yy+.5);x.restore()}}}}}
+/* 주인은 아주 조금 작게(집기 비례는 그대로에 가깝게) */
+{const ow=owner;owner=function(k,c){const Y=FLOOR;x.save();x.translate(c.x,Y);x.scale(.95,.95);x.translate(-c.x,-Y);try{return ow(k,c)}finally{x.restore()}}}
+/* 특별 손님도 같은 빠르기로 */
+{const vi=visitor;visitor=function(o){const c=vi(o);if(c&&c.v===110)c.v=138;return c}}
+/* 2. 찾아온 사람과의 대화: 글쓰기 상자 대신 누르는 답 */
+/* 모든 대답은 누르는 답이 먼저. 직접 쓰고 싶을 때만 ✎ */
+{const ab=askBox;askBox=function(c,cands,onAns,ph){if(!c||!cands||!cands.length||cands.length>5)return ab(c,cands,onAns,ph);
+ chipsOff();chipC=c;c.talking=1;const el=$('#chips');el._ask=null;el._o=cands.map(cd=>({t:cd.t,fn:()=>onAns(cd,cd.t,cd.v)}));
+ el._o.push({t:'',fn:()=>{}});const wi=el._o.length-1;
+ el.innerHTML=el._o.slice(0,-1).map((o,i)=>`<button type="button" data-ci="${i}">${esc(o.t)}</button>`).join('')+`<button type="button" class="g" data-cw="1" aria-label="직접 쓰기">✎</button>`;
+ el._cw=()=>ab(c,cands,onAns,ph)}}
+$('#chips').addEventListener('click',e=>{const b=e.target.closest('[data-cw]');if(!b)return;e.stopImmediatePropagation();e.preventDefault();const f=$('#chips')._cw;if(f){$('#chips')._cw=null;f()}},true);
+/* 심리 이름표는 화면에 띄우지 않는다(고객 목록에만) */
+fkTagFx=function(){};
+/* 3. 메뉴 정하기: 처음엔 세 가지 중 하나만 고른다 */
+let RQOFF=0;
+function rqSel(g,how){const R=RCP[g],sel={};R.rows.forEach(r=>{const o=r.o.map((v,i)=>({i,p:v.p||0,t:v.t||0}));let b;
+ if(how==='cheap')b=o.reduce((a,v)=>v.p<a.p?v:a);else if(how==='best')b=o.reduce((a,v)=>v.t>a.t||(v.t===a.t&&v.p<a.p)?v:a);else{const s=[...o].sort((a,v)=>a.p-v.p);b=s[Math.floor((s.length-1)/2)];if(b.t<2){const t=o.filter(v=>v.t>=2).sort((a,v)=>a.p-v.p)[0];if(t)b=t}}sel[r.k]=b.i});return sel}
+function rqCost(g,sel){return RCP[g].rows.reduce((t,r)=>t+((r.o[sel[r.k]]||r.o[0]).p||0),0)}
+function rqTaste(g,sel){const R=RCP[g];return Math.round(R.rows.reduce((t,r)=>t+((r.o[sel[r.k]]||r.o[0]).t||0),0)/R.rows.length)}
+{const rp=rcpPaper;rcpPaper=function(g,then){
+ if(RQOFF||document.querySelector('#ov .rcpp2'))return rp(g,then);
+ const R=RCP[g],pr=isPrac(),u=g==='cf'?'잔':'개',P=[['cheap','가성비'],['mid','균형'],['best','최고']];
+ paper(`<div class="rhd"><h2>${R.nm} 메뉴</h2></div><div class="rqs">${P.map(([k,n])=>{const s=rqSel(g,k),c=rqCost(g,s);
+  return `<button type="button" class="rq" data-rq="${g}:${k}"><b>${n}</b><span>${R.rows.map(r=>esc((r.o[s[r.k]]||r.o[0]).n.replace(/ — .*/,'').split(' ')[0])).join(' · ')}</span><em>맛 ${dots(rqTaste(g,s))}</em>${pr?'':`<small>한 ${u} ${won(c)} · 판매 ${won(r500(c/.3))}</small>`}</button>`}).join('')}</div>
+  <div class="row2"><button class="big gr" data-rq="${g}:diy">직접 고르기</button><button class="big gr" data-rg="${g==='sw'?'cf':'sw'}">${g==='sw'?'커피로':'샌드위치로'}</button></div>`,'talk rcpp rcpq');
+ OV.classList.remove('min');OV._rqThen=then||null}}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-rq]');if(!b)return;e.preventDefault();e.stopPropagation();const [g,k]=b.dataset.rq.split(':'),th=OV._rqThen||null;
+ RQOFF=1;try{if(k==='diy'){rcpPaper(g,th)}else{const cur=rcpCur(g),s=rqSel(g,k);Object.assign(cur,s);rcpPaper(g,th);RDONE=1;rcpPaper(g,th)}}finally{RQOFF=0}fSnd&&fSnd('pop')},true);
+window.__RCP2=(g,st,d)=>{RQOFF=1;try{rcpPaper(g||'sw',null);RST[g||'sw']=st||0;RDONE=d?1:0;rcpPaper(g||'sw',null)}finally{RQOFF=0}};
+window.__RQ=g=>rcpPaper(g||'sw',null);
+/* 4. 고객 버튼은 찾아온 사람이 생긴 뒤에만 */
+setInterval(()=>{const b=document.getElementById('fkb');if(!b||b.hidden)return;const met=S&&S.ppl&&Object.values(S.ppl).some(p=>p.vis>0);if(!met)b.hidden=true},800);
+/* 5. 저절로 접힌 안내지는 잠시 뒤 스스로 닫힌다(가로 화면에서 가리지 않게) */
+{const pp=paper;paper=function(h,c){OV._manual=0;OV._minT=0;return pp(h,c)}}
+OV.addEventListener('click',e=>{if(e.target.closest('.grab'))OV._manual=1},true);
+setInterval(()=>{if(!OV.classList.contains('min')||OV._manual){OV._minT=0;return}OV._minT=(OV._minT||0)+1;if(OV._minT>=7){const P=OV.querySelector('.paper');if(P&&!P.classList.contains('rcpp')&&!/고객 목록/.test(P.textContent.slice(0,40))){OV._minT=0;try{shut()}catch(_){}}}},1000);
 
 /*}PLUS*/
 if(BR&&BR.market)BR.market().then(m=>{if(m&&m.date){const isNew=!S.mk||S.mk.date!==m.date;S.mk=m;if(isNew)say('tree',`${m.date} 시세 왔어. 원가 다시 계산했어.`);save();if(tab==='mk')render()}});
