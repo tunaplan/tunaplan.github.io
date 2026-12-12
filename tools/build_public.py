@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""공개 판 만들기: Claude 판(아티팩트) index.html → 이 저장소의 index.html
+"""공개 판 만들기: 원본(비공개 저장소 tuna-src의 index.html) → 이 저장소의 index.html
 
-쓰는 법:  python3 tools/build_public.py <아티팩트에서 받은 index.html>
+쓰는 법:  python3 tools/build_public.py            (기본: 옆 폴더 ../tuna-src/index.html)
+          python3 tools/build_public.py <원본 index.html>
 
 하는 일(규칙은 CLAUDE.md와 같다):
   1. 3째 줄 뒤에 relay 넘김 스크립트 · /local.js · 아이콘 · manifest · 링크 미리보기(og)
@@ -11,8 +12,9 @@
 """
 import re, sys, pathlib
 
-src = pathlib.Path(sys.argv[1]).read_text(encoding='utf-8')
 root = pathlib.Path(__file__).resolve().parent.parent
+src_path = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else root.parent / 'tuna-src' / 'index.html'
+src = src_path.read_text(encoding='utf-8')
 SITE = 'https://tunaplan.github.io'
 
 HEAD = '''<script>(function(){var h=location.hash,q=location.search,m=h.match(/[#&]k=([\\w-]+)/);if(m){try{localStorage.setItem('nn-key',m[1])}catch(e){}history.replaceState(null,'','/#relay')}else if(/[?&](roll|demo|card)\\b/.test(q)){window.__relayQ=q.slice(1);history.replaceState(null,'','/#relay')}})();</script>

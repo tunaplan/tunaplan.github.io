@@ -3,7 +3,10 @@
 짧게 둔다(200줄 아래). 잇기 놀이의 긴 규칙은 `relay/CLAUDE.md`, 반복하는 일은 `.claude/skills/`.
 
 ## 무엇
-- **루트 `/` = tu:na** — 보는 것을 그리는 손. Claude 밖에서 누구나 쓰는 판. 원본은 claude.ai 아티팩트 「tu:na」(slug `9c1f77c7-e0d2-4424-bf35-06eb6c824248`), 이 저장소의 `index.html`은 거기서 만든 사본이다. **`index.html`을 직접 고치지 않는다** — 원본을 고치고 `tools/build_public.py`로 다시 만든다.
+- **루트 `/` = tu:na** — 보는 것을 그리는 손. Claude 밖에서 누구나 쓰는 판. **원본은 비공개 저장소 `tunaplan/tuna-src`의 `index.html`**(이 저장소 옆 폴더 `../tuna-src/`). 이 저장소의 `index.html`은 거기서 만든 사본, claude.ai 아티팩트 「tu:na」(slug `9c1f77c7-e0d2-4424-bf35-06eb6c824248`)는 원본을 그대로 올린 Claude 판이다.
+- **고치는 순서**: `tuna-src/index.html` 고침 → tuna-src 커밋 → `python3 tools/build_public.py`(기본 입력 `../tuna-src/index.html`)로 공개 판 만들기 → 이 저장소 커밋 → 아티팩트에 `tuna-src/index.html`을 그대로 올리기.
+- **공개 판 `index.html`과 아티팩트는 직접 고치지 않는다.** 원본은 이 저장소에 넣지 않는다(임시 파일로도).
+- 앱 작업은 한 번에 한 세션만. 시작할 때 두 저장소(이 저장소 · tuna-src)의 최신 커밋을 받는다.
 - **`/relay/` = 잇기 놀이**(앞 장의 끝만 보고 잇기). 루트 메뉴 「잇기」가 iframe으로 연다.
 - 주 사용 환경은 휴대폰. 모든 화면은 폰 세로 먼저.
 
@@ -28,7 +31,7 @@
 - 공개 보관: `archive/archive.json` + `archive/pub-*.jpg|mp4` + `archive/t/`.
 
 ## 도구 (`tools/`)
-- `build_public.py <원본 index.html>` — 공개 판 만들기(relay 넘김 · local.js · og · 더숲 계정 빼기 · 글꼴 줄이기).
+- `build_public.py [원본 index.html]` — 공개 판 만들기(인자 없으면 `../tuna-src/index.html`)(relay 넘김 · local.js · og · 더숲 계정 빼기 · 글꼴 줄이기).
 - `thumbs.py` — `archive/t/` 작은 그림.
 - `shot.py <주소> <png> [폭] [높이]` — 화면 찍기. `flow.py <사진>` — 방문자 흐름(대문 → 우연 → 내 사진 → 보관 → 작업) 눌러 보기. `forms.py <폴더> 형식[:작업id] …` — 우연 형식 그려 보기(대문 그림도 이걸로).
 - `patch_323.py` — 3.23에서 원본에 넣은 변경 전부(기록용, 읽으면 무엇을 어디에 넣었는지 보인다).
