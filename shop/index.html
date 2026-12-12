@@ -241,6 +241,23 @@ body.obv #bar #act{display:none}
 #bar #act.hid2{visibility:hidden}
 /* v40: 위 띠 셋째 줄(사람별 능력 · 평판) 아래로 덱 · 쪽지 */
 @media(max-width:620px){body:not(.prac) #deck{top:134px}body:not(.prac) #onote{top:136px}}
+/* v41 재료 만들기 */
+.rcpp2 h2{margin:0}.rhd{display:flex;flex-direction:column;gap:8px;margin-bottom:8px}
+.rsteps{display:flex;gap:4px;flex-wrap:wrap}.rsteps button{border:0;background:#eef0f4;color:#8a909c;border-radius:999px;padding:4px 10px;font:600 12px "IBM Plex Sans KR";cursor:pointer}
+.rsteps button.ok{background:#e4ecfa;color:#0B3A8C}.rsteps button.on{background:#0B3A8C;color:#fff}
+.rbox{display:flex;align-items:center;gap:12px;background:linear-gradient(180deg,#fffaf0,#f7efe1);border-radius:14px;padding:10px 12px;margin-bottom:10px}
+.rbox .rstk{width:150px;height:auto;flex:none}.rbox.done{justify-content:center}.rbox.done .rstk{width:220px}
+.rnow{display:flex;flex-direction:column;gap:4px}.rnow small{color:#8a7a60;font:600 12px "IBM Plex Sans KR"}.rnow b{font:700 17px "IBM Plex Sans KR";color:#2b2418}
+.rcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:8px;margin-bottom:6px}
+.rcard{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;border:1.5px solid #e6e2d8;background:#fff;border-radius:14px;padding:8px 10px 10px;cursor:pointer;color:var(--ink);word-break:keep-all;transition:transform .12s,border-color .12s}
+.rcard svg{align-self:center;margin:2px 0 4px}.rcard .rn{font:600 13.5px/1.3 "IBM Plex Sans KR"}.rcard small{font:400 11.5px "IBM Plex Sans KR";color:#8a909c}
+.rcard em{font:700 14px "IBM Plex Sans KR";font-style:normal;color:#0B3A8C;margin-top:4px}.rcard i{font:400 11px "IBM Plex Sans KR";font-style:normal;color:#b08a3a;letter-spacing:.04em}
+.rcard.on{border-color:#0B3A8C;background:#f3f7fe;box-shadow:0 0 0 2px #0B3A8C inset;transform:translateY(-2px)}
+.rsum{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;margin:2px 0 8px}.rsum span{background:#f4efe4;border-radius:999px;padding:3px 9px;font:500 12px "IBM Plex Sans KR";color:#5a4a30}
+.rtot{display:flex;gap:8px;justify-content:center;margin-bottom:10px}.rtot div{background:#fff;border:1.5px solid #ece6d8;border-radius:12px;padding:6px 12px;text-align:center;min-width:84px}
+.rtot small{display:block;color:#8a909c;font:500 11px "IBM Plex Sans KR"}.rtot b{font:700 15px "IBM Plex Sans KR";color:#2b2418}
+.rstk .ly{animation:rdrop .45s cubic-bezier(.2,.9,.3,1.25) both;animation-delay:var(--d)}
+@keyframes rdrop{from{transform:translateY(-40px);opacity:0}to{transform:none;opacity:1}}
 /*}PLUSCSS*/
 </style>
 <script>(function(){const r=document.documentElement.style;try{const p=parent!==window&&getComputedStyle(parent.document.documentElement);const d=p&&p.getPropertyValue('--deep').trim(),y=p&&p.getPropertyValue('--sig').trim();if(d){r.setProperty('--deep',d);if(y)r.setProperty('--sig',y);return}}catch(e){}try{const t=new Date(),k=t.getFullYear()*400+t.getMonth()*31+t.getDate();r.setProperty('--deep',['#0B3A8C','#0A2F72','#103F96','#0C3580','#0E3A82'][k%5]);r.setProperty('--sig',['#F5C518','#F2B90F','#F7CF3A','#F0C21E'][(k*7)%4])}catch(e){}})();</script>
@@ -3935,6 +3952,92 @@ if(location.hash==='#practice')setTimeout(()=>{if(typeof PR!=='undefined'&&!PR&&
 /* v40.1: 걸음 · 동작 25% 빠르게 — 손님 걸음, 일하는 시간(workAt) */
 {const sp3=spawn;spawn=function(){const c=sp3.apply(this,arguments);if(c&&c.v&&!c._vf){c.v*=1.25;c._vf=1}return c}}
 {const wa=workAt;workAt=function(c,ms,act){return wa(c,Math.round(ms*.8),act)}}
+/* v41: 옆모습 걷기 — 걸을 때는 몸을 옆으로: 좁은 몸통, 뒤 다리 · 뒤 팔은 어둡게 몸 뒤로, 앞 다리 · 앞 팔은 몸 앞으로,
+   걸음마다 살짝 오르내림, 신발 코는 가는 쪽. 머리는 원래 그림(옆 얼굴)을 그대로 쓴다. */
+function sideBody(c,P){const X=c.x,s=Math.sin(c.ph),co=Math.cos(c.ph),dr=c.dir||1,hop=c.hop>0?Math.sin(c.hop/.35*Math.PI)*(P.tree?7:9):0,bob=Math.abs(s)*2.4,Y=P.y-hop-bob,
+  J=(x0,y0,a,l)=>[x0+Math.sin(a)*l,y0+Math.cos(a)*l];x.lineCap='round';x.lineJoin='round';
+ const leg=(i,col)=>{const th=dr*.55*s*i,kn=Math.max(0,co*i)*.95,[kx,ky]=J(X,Y-P.hip,th,P.lg),[fx,fy]=J(kx,ky,th-dr*kn,P.lg),fy2=Math.min(Y-2,fy);
+  x.strokeStyle=col;x.lineWidth=P.lw;x.beginPath();x.moveTo(X,Y-P.hip);x.lineTo(kx,ky);x.lineTo(fx,fy2);x.stroke();
+  x.fillStyle=i<0?P.shoeB:P.shoe;x.beginPath();x.ellipse(fx+dr*3.5,fy2+1,7,3.4,0,0,7);x.fill()};
+ const arm=(i,col)=>{const ua=-dr*.6*s*i,fa=ua+dr*.45,[ex,ey]=J(X+dr*1,Y-P.sh,ua,P.al),[hx,hy]=J(ex,ey,fa,P.al);x.strokeStyle=col;x.lineWidth=P.aw;x.beginPath();x.moveTo(X+dr*1,Y-P.sh);x.lineTo(ex,ey);x.lineTo(hx,hy);x.stroke();
+  if(P.hand){x.fillStyle=P.hand;x.beginPath();x.arc(hx,hy,3.6,0,7);x.fill()}};
+ /* 뒤 */ leg(-1,P.legB);if(!c.carry)arm(-1,P.armB);
+ /* 몸통 */ x.fillStyle=P.body;x.beginPath();x.roundRect(X-P.bw/2,Y-P.top,P.bw,P.bh,9);x.fill();P.deco&&P.deco(X,Y,dr);
+ /* 앞 */ leg(1,P.leg);
+ if(c.carry){x.strokeStyle=P.arm;x.lineWidth=P.aw;x.beginPath();x.moveTo(X+dr,Y-P.sh);x.lineTo(X+dr*12,Y-P.sh+10);x.lineTo(X+dr*20,Y-P.sh+4);x.stroke()}else arm(1,P.arm);
+ return Y}
+{const ow=owner;owner=function(k,c){const mv=Math.abs(c.tx-c.x)>2;if(!mv||(k==='tomato'&&c.lie)||(typeof window.__NOSIDE!=='undefined'&&window.__NOSIDE))return ow(k,c);
+ try{c.view='side';
+ if(k==='tomato'){const Y=sideBody(c,{y:FLOOR,hip:36,lg:18,lw:6,leg:'#3a2a20',legB:'#241811',shoe:'#2a1d16',shoeB:'#1a110c',sh:70,al:13,aw:6,arm:'#E0402F',armB:'#a82a1d',body:'#fff',bw:24,bh:46,top:78,
+   deco:(X,Y,dr)=>{x.fillStyle='#0B3A8C';x.fillRect(dr>0?X+2:X-12,Y-60,10,28);x.strokeStyle='#0B3A8C';x.lineWidth=2;x.beginPath();x.moveTo(X-dr*12,Y-58);x.lineTo(X+dr*4,Y-60);x.stroke()}});
+  head('tomato',c.x,Y-112,c);
+  if(c.carry){const it=IT(c.carry),X=c.x+(c.dir||1)*20;x.fillStyle=it.kind==='stat'?'#c8312b':'#F5C518';x.fillRect(X-16,Y-82,32,16);x.fillStyle=it.kind==='stat'?'#fff':'#161716';x.font='10px "IBM Plex Sans KR", sans-serif';x.textAlign='center';x.fillText(it.nm.slice(0,4),X,Y-70)}
+  return}
+ /* 초록: 몸은 옆모습, 머리는 원래 그림에서 목 위만 잘라 쓴다 */
+ c.y=c.x>700?FLOOR-40:FLOOR;const Y=sideBody(c,{y:c.y,hip:38,lg:17,lw:9,leg:'#40618f',legB:'#2f4a70',shoe:'#f1efe9',shoeB:'#cfccc4',sh:76,al:15,aw:8,arm:'#6f9a62',armB:'#557c4b',hand:'#f3dcc3',body:'#6f9a62',bw:26,bh:50,top:84,
+   deco:(X,Y,dr)=>{x.fillStyle='#5c8651';x.fillRect(X-13,Y-40,26,6);x.strokeStyle='rgba(30,60,30,.25)';x.lineWidth=1.4;x.beginPath();for(let y=Y-78;y<Y-44;y+=6){x.moveTo(X+dr*3-2,y);x.quadraticCurveTo(X+dr*3+2,y+3,X+dr*3-2,y+6)}x.stroke()}});
+ x.fillStyle='#7a5a3e';x.fillRect(c.x-4,Y-96,8,14);
+ const oy=c.y,obob=Y-c.y;x.save();x.beginPath();x.rect(c.x-80,Y-260,160,260-92);x.clip();x.translate(0,obob);const ph=c.ph;treeGuy(c);c.ph=ph;x.restore();return}catch(e){return ow(k,c)}}}
+window.__SIDE=1;
+/* v41: 재료 고르기를 만드는 과정으로 — 한 단계씩(빵 → 달걀 → 치즈 → 햄 → 채소 → 소스 / 원두 → 우유 → 시럽).
+   카드마다 그림 · 브랜드 · 1인분 값. 위에는 지금까지 쌓은 모양과 원가. 마지막에 층이 하나씩 내려앉으며 완성, 권장 판매가(원가율 30%).
+   연습게임은 값 대신 ●○로만(돈 숫자 없음). 값은 일반 소매가로 잡은 1인분 어림. */
+const RP={sw:{bread:[400,1100,1500],egg:[300,750,550],cheese:[330,480,800,0],ham:[600,650,1400,0],veg:[200,500,700],sauce:[50,110,170,120]},
+ cf:{bean:[450,530,650],milk:[380,470,680],syrup:[0,150,150]}};
+for(const g in RP)RCP[g].rows.forEach(r=>{const P=RP[g][r.k];r.o.forEach((o,i)=>{o.p=P[i];o.w=P[i]-P[0]})});
+const RCOL={sw:{bread:[['#d9a45b','#fff3d6'],['#c98f4a','#f1dfb8'],['#7d4f25','#d8b98a']],egg:[['#f6b21a'],['#f08a0c'],['#f7c948']],cheese:[['#f5c542'],['#f2b632'],['#f3d27a'],null],
+  ham:[['#f2a6a6','#f8cfcf'],['#ee9a9a','#f6c3c3'],['#c9606a','#f3e2dc'],null],veg:[['#8cc63f'],['#5aa832','#e2483a'],['#3f7d2a']],sauce:[['#fbf6e4'],['#fff9ea'],['#c99a2e'],['#f6d77a']]},
+ cf:{bean:[['#8a5a35'],['#6b4226'],['#5a3a28']],milk:[['#2f6fd0'],['#0e7a6b'],['#c9a978']],syrup:[null,['#f1e3c2'],['#c47a2c']]}};
+function rIcon(g,k,i){const c=(RCOL[g][k]||[])[i];const S2=(b)=>`<svg viewBox="0 0 64 48" width="64" height="48" aria-hidden="true">${b}</svg>`;
+ if(!c)return S2(`<rect x="14" y="10" width="36" height="28" rx="8" fill="none" stroke="#c7ccd6" stroke-width="2" stroke-dasharray="4 4"/><path d="M24 30 40 18" stroke="#c7ccd6" stroke-width="2"/>`);
+ if(k==='bread')return S2(`<path d="M12 42V22c0-9 8-14 20-14s20 5 20 14v20z" fill="${c[0]}"/><path d="M16 40V23c0-6 7-11 16-11s16 5 16 11v17z" fill="${c[1]}"/>${i===1?'<g fill="#c9a26a"><circle cx="26" cy="26" r="1.4"/><circle cx="36" cy="30" r="1.4"/><circle cx="31" cy="35" r="1.4"/><circle cx="40" cy="22" r="1.2"/></g>':''}${i===2?'<path d="M22 20l6 4M34 18l5 5M26 32l6 3" stroke="#a37a4a" stroke-width="1.6"/>':''}`);
+ if(k==='egg')return S2(`<path d="M10 28c0-10 9-16 18-15 6-6 18-4 22 4 6 3 7 13 0 17-6 6-30 6-37 1-3-2-3-5-3-7z" fill="#fff" stroke="#eee" /><circle cx="32" cy="26" r="9" fill="${c[0]}"/><circle cx="29" cy="23" r="2.4" fill="#fff" opacity=".6"/>`);
+ if(k==='cheese')return S2(`<path d="M10 14h44v26H10z" fill="${c[0]}"/><path d="M10 14l8-6h36l-8 6z" fill="${c[0]}" opacity=".75"/>${i===2?'<g fill="#e0b24a"><circle cx="22" cy="24" r="3"/><circle cx="38" cy="30" r="4"/><circle cx="46" cy="20" r="2"/></g>':''}`);
+ if(k==='ham')return S2(`<ellipse cx="32" cy="26" rx="22" ry="15" fill="${c[1]}"/><ellipse cx="32" cy="26" rx="18" ry="12" fill="${c[0]}"/>${i===2?'<path d="M14 26c6-6 30-6 36 0" stroke="#fff" stroke-width="2" fill="none" opacity=".7"/>':''}`);
+ if(k==='veg'){if(i===1)return S2(`<path d="M8 32c6-14 18-20 30-12 8-6 16 2 18 12z" fill="${c[0]}"/><circle cx="24" cy="30" r="9" fill="${c[1]}"/><circle cx="24" cy="30" r="5" fill="#f07a6c"/><circle cx="42" cy="32" r="8" fill="${c[1]}"/>`);
+  return S2(`<path d="M8 34c4-12 10-18 16-14 4-8 12-8 16 0 6-4 14 2 16 14-8 4-40 4-48 0z" fill="${c[0]}"/><path d="M16 32c6-6 10-8 16-8s12 4 16 8" stroke="#fff" stroke-width="1.5" fill="none" opacity=".5"/>`)}
+ if(k==='sauce'){if(i===3)return S2(`<rect x="14" y="20" width="36" height="18" rx="3" fill="${c[0]}"/><rect x="14" y="16" width="36" height="6" rx="2" fill="#fbe7a8"/>`);
+  return S2(`<path d="M26 6h12v6l4 6v24a4 4 0 0 1-4 4H26a4 4 0 0 1-4-4V18l4-6z" fill="${c[0]}" stroke="#e1d8bd"/><rect x="25" y="4" width="14" height="5" rx="2" fill="${i===0?'#e23a2f':i===1?'#e7457d':'#20202a'}"/>${i===2?'<g fill="#7a5512"><circle cx="30" cy="28" r="1.3"/><circle cx="35" cy="33" r="1.3"/><circle cx="31" cy="37" r="1.3"/></g>':''}`)}
+ if(k==='bean')return S2(`${[[22,24,-.4],[34,20,.3],[42,30,-.2],[28,34,.5]].map(([a,b2,r])=>`<g transform="translate(${a} ${b2}) rotate(${r*57})"><ellipse rx="7" ry="9.5" fill="${c[0]}"/><path d="M0-8c-3 4 3 12 0 16" stroke="#2a1a10" stroke-width="1.4" fill="none"/></g>`).join('')}`);
+ if(k==='milk')return S2(`<path d="M22 14l6-8h8l6 8v28H22z" fill="#fff" stroke="#dde2ea"/><rect x="22" y="22" width="20" height="12" fill="${c[0]}"/><path d="M28 6h8l-2-3h-4z" fill="${c[0]}"/>`);
+ if(k==='syrup')return S2(`<path d="M27 4h10v8c5 3 7 7 7 12v18a4 4 0 0 1-4 4H24a4 4 0 0 1-4-4V24c0-5 2-9 7-12z" fill="${c[0]}" opacity=".95" stroke="#d8c7a0"/><rect x="22" y="26" width="20" height="10" rx="2" fill="#fff" opacity=".8"/>`);
+ return ''}
+/* 쌓은 모양: 샌드위치 단면 · 커피 잔 */
+function rStack(g,upto,drop){const cur=rcpCur(g),R=RCP[g];
+ if(g==='cf'){const b=RCOL.cf.bean[cur.bean]||RCOL.cf.bean[0],m=cur.milk!=null&&upto>=1,s=upto>=2&&(RCOL.cf.syrup[cur.syrup]);
+  return `<svg viewBox="0 0 160 120" class="rstk"><ellipse cx="80" cy="110" rx="52" ry="6" fill="rgba(0,0,0,.08)"/><path d="M40 30h80l-8 74a8 8 0 0 1-8 7H56a8 8 0 0 1-8-7z" fill="#fff" stroke="#d6dbe4" stroke-width="2"/>
+   <path d="M47 84h66l-2 20a6 6 0 0 1-6 5H55a6 6 0 0 1-6-5z" fill="${b[0]}" class="${drop?'ly':''}" style="--d:0s"/>${m?`<path d="M45 56h70l-3 28H48z" fill="#f4ead9" class="${drop?'ly':''}" style="--d:.35s"/>`:''}${s?`<path d="M44 46h72l-1 10H45z" fill="${s[0]}" opacity=".85" class="${drop?'ly':''}" style="--d:.7s"/>`:''}
+   <path d="M120 50c14 0 14 26 0 26" stroke="#d6dbe4" stroke-width="5" fill="none"/></svg>`}
+ const L=[];let y=96,n=0;const lay=(h,fill,extra,top)=>{y-=h;const Y=y;L.push(`<g class="${drop?'ly':''}" style="--d:${(n++)*.22}s">${top?top(Y):`<rect x="22" y="${Y}" width="116" height="${h}" rx="${Math.min(6,h/2)}" fill="${fill}"/>`}${extra?extra(Y):''}</g>`)};
+ const has=k=>R.rows.findIndex(r=>r.k===k)<=upto;const col=k=>(RCOL.sw[k]||[])[cur[k]];
+ const br=col('bread')||RCOL.sw.bread[0];lay(12,br[0],Y=>`<rect x="26" y="${Y+1}" width="108" height="6" rx="3" fill="${br[1]}"/>`);
+ if(has('sauce')&&col('sauce'))lay(2,['#fbf6e4','#fff9ea'].includes(col('sauce')[0])?'#efe3bd':col('sauce')[0]);
+ if(has('veg')&&col('veg')){const v=col('veg');lay(8,v[0],v[1]?Y=>`<g fill="${v[1]}">${[44,80,116].map(cx=>`<ellipse cx="${cx}" cy="${Y+2}" rx="13" ry="4"/>`).join('')}</g>`:null,Y=>`<rect x="20" y="${Y+2}" width="120" height="6" rx="3" fill="${v[0]}"/><path d="M18 ${Y+4}q6-7 12 0t12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0v4H18z" fill="${v[0]}"/>`)}
+ if(has('ham')&&col('ham')){const h=col('ham');lay(7,h[0],Y=>`<rect x="22" y="${Y}" width="116" height="2" rx="1" fill="${h[1]}"/>`)}
+ if(has('cheese')&&col('cheese'))lay(3,col('cheese')[0],null,Y=>`<path d="M17 ${Y}h126l-5 3H22z" fill="${col('cheese')[0]}"/>`);
+ if(has('egg')&&col('egg'))lay(7,'#fffdf6',Y=>`<ellipse cx="80" cy="${Y+3.5}" rx="20" ry="3.5" fill="${col('egg')[0]}"/>`);
+ if(upto>=R.rows.length-1||drop)lay(14,br[0],Y=>`<path d="M26 ${Y+14}v-5c0-4 3-6 8-6h92c5 0 8 2 8 6v5z" fill="${br[1]}"/>`,Y=>`<path d="M22 ${Y+14}v-7c0-5 4-7 10-7h96c6 0 10 2 10 7v7z" fill="${br[0]}"/>`);
+ return `<svg viewBox="0 0 160 110" class="rstk"><ellipse cx="80" cy="102" rx="66" ry="6" fill="rgba(0,0,0,.08)"/><rect x="12" y="96" width="136" height="5" rx="2.5" fill="#e9e1d2"/>${L.join('')}</svg>`}
+const RST={sw:0,cf:0};let RDONE=0;
+function rCost(g){const cur=rcpCur(g);return RCP[g].rows.reduce((t,r)=>t+((r.o[cur[r.k]]||r.o[0]).p||0),0)}
+const r500=v=>Math.max(500,Math.round(v/500)*500);
+rcpPaper=function(g,then){const R=RCP[g],cur=rcpCur(g),pr=isPrac();if(!document.querySelector('#ov .rcpp2')||RCPDONE!==(then||null)){RST[g]=0;RDONE=0}RCPDONE=then||null;
+ const st=Math.min(RST[g],R.rows.length-1),row=R.rows[st],sc=rcpScore(g),cost=rCost(g),u=g==='cf'?'잔':'개';
+ const head=`<div class="rhd"><h2>${R.nm} ${RDONE?'완성':'만들기'}</h2><div class="rsteps">${R.rows.map((r,i)=>`<button type="button" data-rj="${g}:${i}" class="${i===st&&!RDONE?'on':i<st||RDONE?'ok':''}">${r.nm}</button>`).join('')}</div></div>`;
+ if(RDONE){const sale=r500(cost/.3);
+  paper(`${head}<div class="rbox done">${rStack(g,R.rows.length,1)}</div>
+  <div class="rsum">${R.rows.map(r=>`<span>${esc((r.o[cur[r.k]]||r.o[0]).n.replace(/ — .*/,''))}</span>`).join('')}</div>
+  <div class="rtot"><div><small>맛</small><b>${dots(sc.t)}</b></div>${pr?'':`<div><small>한 ${u} 원가</small><b>${won(cost)}</b></div><div><small>권장 판매가</small><b>${won(sale)}</b></div>`}</div>
+  <div class="row2"><button class="big gr" data-rj="${g}:0">다시 고르기</button><button class="big" data-x="rcpok">${pr?'싸기':'정하기'}</button></div>`,'talk rcpp rcpp2');OV.classList.remove('min');return}
+ paper(`${head}<div class="rbox">${rStack(g,st,0)}<div class="rnow"><small>${st+1} / ${R.rows.length} · ${row.nm}</small>${pr?`<b>맛 ${dots(sc.t)}</b>`:`<b>한 ${u} ${won(cost)}</b>`}</div></div>
+ <div class="rcards">${row.o.map((o,i)=>{const nm=o.n.split(' — ');return `<button type="button" class="rcard ${cur[row.k]===i?'on':''}" data-rc="${g}:${row.k}:${i}">${rIcon(g,row.k,i)}<span class="rn">${esc(nm[0])}</span>${nm[1]?`<small>${esc(nm[1])}</small>`:''}<em>${pr?`값 ${dots(o.c)}`:o.p?won(o.p):'0원'}</em><i>맛 ${dots(o.t)}</i></button>`}).join('')}</div>
+ <div class="row2">${st>0?`<button class="big gr" data-rj="${g}:${st-1}">이전</button>`:`<button class="big gr" data-rg="${g==='sw'?'cf':'sw'}">${g==='sw'?'커피로':'샌드위치로'}</button>`}${st<R.rows.length-1?`<button class="big" data-rj="${g}:${st+1}">다음</button>`:`<button class="big" data-x="rcpmk" data-g="${g}">만들기</button>`}</div>`,'talk rcpp rcpp2');OV.classList.remove('min')};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-rj],[data-x="rcpmk"]');if(!b)return;e.preventDefault();e.stopPropagation();
+ if(b.dataset.rj){const [g,i]=b.dataset.rj.split(':');RST[g]=+i;RDONE=0;rcpPaper(g,RCPDONE);fSnd&&fSnd('pick');return}
+ const g=b.dataset.g;RDONE=1;rcpPaper(g,RCPDONE);fSnd&&fSnd('pop')},true);
+/* 고르면 다음 단계로 저절로(마지막 빼고) */
+document.addEventListener('click',e=>{const b=e.target.closest('[data-rc]');if(!b)return;const [g]=b.dataset.rc.split(':');setTimeout(()=>{if(RST[g]<RCP[g].rows.length-1){RST[g]++;rcpPaper(g,RCPDONE)}},260)},true);
+window.__RCP2=(g,st,d)=>{rcpPaper(g||'sw',null);RST[g||'sw']=st||0;RDONE=d?1:0;rcpPaper(g||'sw',null)};
 
 /*}PLUS*/
 if(BR&&BR.market)BR.market().then(m=>{if(m&&m.date){const isNew=!S.mk||S.mk.date!==m.date;S.mk=m;if(isNew)say('tree',`${m.date} 시세 왔어. 원가 다시 계산했어.`);save();if(tab==='mk')render()}});
