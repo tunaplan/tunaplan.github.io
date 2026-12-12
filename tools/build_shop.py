@@ -14,4 +14,8 @@ r=src.parent/'ref'
 if r.is_dir():
     (root/'shop'/'ref').mkdir(exist_ok=True)
     for f in r.glob('*.json'):shutil.copy(f,root/'shop'/'ref'/f.name)
+mu=src.parent/'music'
+if mu.is_dir():
+    (root/'shop'/'music').mkdir(exist_ok=True)
+    for f in mu.glob('*.mp3'):shutil.copy(f,root/'shop'/'music'/f.name)
 print('shop/index.html',len(s))

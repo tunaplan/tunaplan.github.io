@@ -106,6 +106,32 @@ body.full #cv{width:auto;height:100%;max-width:none;transform-origin:0 0;will-ch
 body.prac main.in,body.prac #sType,body.prac #sMic,body.prac #skip,body.prac #chips button.g{display:none!important}
 .prpick{display:grid;gap:6px}.prpick .opt{display:flex;align-items:center;gap:8px;font-size:17px}.pdot{display:inline-block;width:10px;height:10px;border-radius:50%}
 #sndb{position:absolute;left:8px;bottom:8px;width:34px;height:34px;border-radius:50%;border:0;background:rgba(22,24,32,.45);display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer;z-index:3;line-height:0}
+#chips .abox{pointer-events:auto;display:flex;gap:6px;width:100%;max-width:520px;align-items:center}
+#chips .abox input{flex:1;min-width:0;border:0;border-radius:16px;padding:10px 14px;font:15px "IBM Plex Sans KR";background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.15)}
+#chips .abox button{max-width:none;flex:none;white-space:nowrap}
+#chips .abox button.au{background:rgba(255,255,255,.8)}
+#chips .abox button.pri{background:#0B3A8C;color:#fff}
+#chips .abox input.shake{animation:shk .35s}
+@keyframes shk{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+#deck{position:absolute;top:10px;right:10px;display:flex;flex-direction:column;gap:6px;z-index:3;line-height:1.3;align-items:flex-end;pointer-events:none}
+body:not(.prac) #deck{top:74px}
+#deck button{pointer-events:auto;display:flex;align-items:center;gap:7px;border:0;border-radius:14px;background:rgba(255,255,255,.94);color:var(--ink);padding:8px 12px;font:14px "IBM Plex Sans KR";box-shadow:0 1px 4px rgba(0,0,0,.18);cursor:pointer;animation:drop .25s ease-out}
+#deck button i{width:8px;height:8px;border-radius:50%;flex:none}
+#deck button.on{opacity:.55}
+#deck button.wait{opacity:.45}
+#np{position:absolute;left:50px;bottom:8px;z-index:3;border:0;border-radius:17px;background:rgba(22,24,32,.55);color:#fff;padding:5px 12px;display:flex;flex-direction:column;align-items:flex-start;line-height:1.25;font:12px "IBM Plex Sans KR";cursor:pointer;max-width:60%}
+#np b{font-weight:600;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}#np span{font-size:10.5px;opacity:.85}
+#mpick,#smenu{position:absolute;left:8px;bottom:50px;z-index:4;background:#fff;border-radius:14px;box-shadow:0 2px 10px rgba(0,0,0,.22);padding:10px;display:flex;flex-direction:column;gap:6px;line-height:1.3;min-width:200px;animation:drop .2s ease-out}
+#mpick p{margin:0 0 2px;font:600 13px "IBM Plex Sans KR";color:var(--ink)}
+#mpick button,#smenu button{border:0;border-radius:10px;background:#eef0f2;color:var(--ink);padding:9px 12px;font:14px "IBM Plex Sans KR";text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:2px}
+#mpick button span{font-size:11.5px;color:#666}
+#mpick button.on{background:#0B3A8C;color:#fff}#mpick button.on span{color:#d6e1f5}
+#mpick button.st{background:transparent;color:#555;font-size:13px}
+#mpick button.x{position:absolute;top:4px;right:6px;background:transparent;padding:4px 8px;font-size:18px;color:#888}
+#smenu button.on{background:#0B3A8C;color:#fff}
+#chips .abox{margin-left:40px}
+#np{top:10px;left:10px;bottom:auto}
+body:not(.prac) #np{top:74px}
 /*}PLUSCSS*/
 </style>
 <script>(function(){const r=document.documentElement.style;try{const p=parent!==window&&getComputedStyle(parent.document.documentElement);const d=p&&p.getPropertyValue('--deep').trim(),y=p&&p.getPropertyValue('--sig').trim();if(d){r.setProperty('--deep',d);if(y)r.setProperty('--sig',y);return}}catch(e){}try{const t=new Date(),k=t.getFullYear()*400+t.getMonth()*31+t.getDate();r.setProperty('--deep',['#0B3A8C','#0A2F72','#103F96','#0C3580','#0E3A82'][k%5]);r.setProperty('--sig',['#F5C518','#F2B90F','#F7CF3A','#F0C21E'][(k*7)%4])}catch(e){}})();</script>
@@ -2459,7 +2485,7 @@ var PRD={
  /* 사람에 대해 알게 된 것 — 임시(참부장 말로 바꿀 자리) */
  learn:['아는 척은 대개 모르는 게 들킬까 봐서다.','제목을 모르는 손님은 특징을 말한다. 특징이 곧 주문이다.','표지가 보이면 사람이 멈춘다.'],
  /* 멈췄을 때 일 하나 */
- tasks:{walk:'상자 앞까지.',carry:'상자를 꾹 — 책 들기.',place:'평대에 놓기.',fix:'서가에서 하나 빼서 평대로.',grind:'굵기를 맞추고 내리기.',order:'손님을 눌러 보기.',weird:'하나 골라 답하기.',bluff:'하나 골라 답하기.'},
+ tasks:{walk:'상자부터 열어 볼까.',carry:'상자 꾹 눌러서 한 권 들자.',place:'이건 평대에. 표지 보이게.',fix:'책등만 보이네… 하나 빼서 평대로.',grind:'굵기부터 맞춰 볼까.',order:'뭘 찾으시는 걸까… 한번 여쭤볼까.',weird:'음… 뭐라고 하지.',bluff:'음… 뭐라고 답하지.'},
  partner:{tomato:'팀장님, 평대 쪽이요.',tree:'사장님, 굵기부터요.'}
 };
 
@@ -2827,7 +2853,7 @@ if(location.hash==='#fast')setTimeout(()=>{if(window.__T)Object.assign(window.__
 
 /* ================= 덜 심심하게 (12/12) =================
    원본 game/fun.js. 나무사장 혼자 연습할 때 카페 개점 준비(로스터 · 쇼케이스),
-   캐릭터를 누르면 폴짝 + 기지개, 배경음(웹 오디오로 그때그때 만든다, 파일 없음), 소리 단추. */
+   캐릭터를 누르면 폴짝 + 기지개, 노래(「노래 틀기」 일, music/*.mp3), 소리 단추(효과음 · 노래 따로). */
 const FUN={roastMs:4200};
 function fSnd(k){if(!soundOn)return;try{if(!AC)AC=new(window.AudioContext||window.webkitAudioContext)();const t=AC.currentTime;
  const nz=(d,f,q,v,t0)=>{const n=Math.floor(AC.sampleRate*d),b=AC.createBuffer(1,n,AC.sampleRate),a=b.getChannelData(0);for(let i=0;i<n;i++)a[i]=Math.random()*2-1;const s=AC.createBufferSource(),fl=AC.createBiquadFilter(),g=AC.createGain();fl.type='bandpass';fl.frequency.value=f;fl.Q.value=q;s.buffer=b;g.gain.setValueAtTime(v,t0);g.gain.exponentialRampToValueAtTime(.0001,t0+d);s.connect(fl);fl.connect(g);g.connect(AC.destination);s.start(t0)};
@@ -2837,15 +2863,15 @@ function fSnd(k){if(!soundOn)return;try{if(!AC)AC=new(window.AudioContext||windo
  else if(k==='done'){[784,988,1175].forEach((f,i)=>tn(f,.35,.04,t+i*.09,'triangle'))}}catch(e){}}
 /* 나무사장 개점 준비: 로스터 → 쇼케이스 네 칸 → 앞에 나와 보기 → 테이블 닦기 → 바닥 걸레질 → 카운터로. 둘이 할 땐 로스터 · 쇼케이스만 */
 const prTT=()=>PR&&PR.mode!=='tomato'?(PR.tt=PR.tt||{rs:0,roast:0,cs:0,idle:0,front:0,tbl:0,mop:0,back:0,mk:0}):null;
-const prTList=()=>PR.mode==='tree'?['roast','case','front','table','mop','back']:['roast','case'];
+const prTList=()=>PR.mode==='tree'?['roast','case','sandwich','front','table','mop','milk','statement','back']:['roast','case'];
 function prTCur(){const T=prTT();if(!T)return null;for(const k of prTList()){if(k==='roast'&&!(T.roast||T.rs))return k;if(k==='case'&&T.cs<4)return k;if(k!=='roast'&&k!=='case'&&!T[k==='table'?'tblD':k])return k}return T.roast?null:'wait'}
 const prTDone=()=>{const T=prTT();return !T||(T.roast&&!prTCur())};
 const prTFree=()=>!!(PR&&PR.mode==='tree'&&!prTDone());
 {const pn=prNext;prNext=function(s){if(PR&&s==='grind'&&!prTDone()){PR.waitGrind=1;PR.step='prep';return}pn(s)}}
 function prTCheck(){const T=prTT();if(!T)return;const k=prTCur();
- if(k==='table'&&!T.mk){T.mk=1;[0,1].forEach(i=>messAdd('table',230+i*78,FLOOR+40,{i,by:'tree',task:1}));say('tree','테이블에 컵 자국. 닦자.',2.4)}
- if(k==='mop'&&!T.mk2){T.mk2=1;messAdd('puddle',140,FLOOR+20,{by:'tree',task:1});say('tree','문 앞 물기. 걸레질.',2.4)}
- if(k==='back'&&!T.bs){T.bs=1;say('tree','이제 카운터로.',2)}
+ if(k==='table'&&!T.mk){T.mk=1;[0,1].forEach(i=>messAdd('table',230+i*78,FLOOR+40,{i,by:'tree',task:1}))}
+ if(k==='mop'&&!T.mk2){T.mk2=1;messAdd('puddle',140,FLOOR+20,{by:'tree',task:1})}
+ 
  if(PR.waitGrind&&prTDone()){PR.waitGrind=0;PR.step='judge';setTimeout(()=>{if(PR){say('tree','준비 끝. 이제 커피.',2.4);prNext('grind')}},900)}}
 {const mc=messClean;messClean=function(m){mc(m);if(m.by==='tree'){TR.wipeT=1.4;if(m.k==='puddle')TR.mopT=performance.now()+1500;const T=prTT();if(T){if(m.k==='table'){T.tbl++;if(T.tbl>=2)T.tblD=1}if(m.k==='puddle')T.mop=1;T.idle=0;prTCheck()}}}}
 const CASEN=['소금빵','크루아상','베이글','식빵'];
@@ -2863,10 +2889,10 @@ function pokeCh(c,who){c.hop=.35;c._pk=performance.now()+2600;c._force=pick(['st
 /* 어디로: 지금 할 일의 자리 */
 function prTSpot(k){return k==='roast'?[718,262]:k==='case'?[758,376]:k==='front'?[690,FLOOR-110]:k==='table'?(()=>{const m=MESS.find(q=>q.by==='tree'&&q.k==='table');return m?[m.x,m.y-34]:null})():k==='mop'?(()=>{const m=MESS.find(q=>q.by==='tree'&&q.k==='puddle');return m?[m.x,m.y-30]:null})():k==='back'?[790,FLOOR-170]:null}
 setInterval(()=>{const T=prTT();if(!T||ov||prTDone()||PR.step==='end')return;const k=prTCur();
- if(k==='front'&&TR.x<716){T.front=1;T.idle=0;say('tree','앞에서 보니 잘 보이네. 크루아상이 제일 먼저 눈에 들어와.',3);prTCheck()}
+ if(!T.front&&TR.x<716){T.front=1;T.idle=0;say('tree','앞에서 보니 잘 보이네. 크루아상이 제일 먼저 눈에 들어와.',3);prTCheck()}
  if(k==='back'&&TR.x>740){T.back=1;prTCheck()}MESS.forEach(m=>{if(m.by==='tree'&&!m.claim&&Math.abs(TR.x-m.x)<34&&TR.x<=700)m.claim=1})},300);
 setInterval(()=>{const T=prTT();if(!T||ov||prTDone()||PR.step==='end')return;T.idle++;const k=prTCur();
- if(T.idle===(PR.mode==='both'?8:5)){const sp=prTSpot(k);if(sp)PR.hl=[sp[0],sp[1]+30];const L={roast:'로스터부터 돌리자.',case:'쇼케이스를 채우자.',front:'앞으로 나가서 손님 눈으로 보자.',table:'테이블부터 닦자.',mop:'바닥 물기!',back:'카운터로 돌아가자.'};if(L[k])say('tree',L[k],2.6)}if(T.idle>14)T.idle=0},1000);
+ if(T.idle===(PR.mode==='both'?8:5)){const sp=prTSpot(k);if(sp)PR.hl=[sp[0],sp[1]+30];}if(T.idle>14)T.idle=0},1000);
 function prArrowAt(){if(!PR||ov||chipC||['judge','end'].includes(PR.step))return null;const k=prTCur();
  if(k&&k!=='wait'&&(PR.mode==='tree'||PR.step==='prep'))return prTSpot(k);
  if(PR.mode!=='tree'&&['walk','carry','fix'].includes(PR.step)){const s=prSpot(PR.step);return s?[s[0],s[1]-40]:null}
@@ -2881,33 +2907,261 @@ function prArrowAt(){if(!PR||ov||chipC||['judge','end'].includes(PR.step))return
  if(T.roast){x.fillStyle='#5a3418';for(let i=0;i<12;i++){x.beginPath();x.ellipse(rx+9+sr(i)*28,324+sr(i+9)*3,2.2,1.4,0,0,7);x.fill()}}}}
 {const cf=cafeFront;cafeFront=function(){cf();const T=typeof PR!=='undefined'&&PR?PR.tt:null;if(!T||T.cs>=4)return;const L=716,T0=380,B=462;x.fillStyle='#f4f7f8';
  const slot=[[L+4,T0+26,40,13],[L+46,T0+22,38,17],[L+4,B-19,44,14],[L+50,B-30,32,25]];for(let i=T.cs;i<4;i++){const s2=slot[i];x.fillRect(s2[0],s2[1],s2[2],s2[3])}}}
-/* 배경음: 통기타 스트럼(카플러스-스트롱 줄 뜯기) · 콘트라베이스 · 카혼 · 셰이커 · 가끔 멜로디. C-G-Am-F, 104박 */
-const BGM={g:null,next:0,st:0,ks:{}};
-const mf=m=>440*Math.pow(2,(m-69)/12);
-function ksBuf(m,dur,dec,br){const k=m+':'+dur+':'+dec;if(BGM.ks[k])return BGM.ks[k];const sr=AC.sampleRate,N=Math.max(2,Math.round(sr/mf(m))),len=Math.floor(sr*dur),b=AC.createBuffer(1,len,sr),d=b.getChannelData(0),q=new Float32Array(N);
- let p=0;for(let i=0;i<N;i++){p=p*(1-br)+(Math.random()*2-1)*br;q[i]=p}let ix=0;for(let i=0;i<len;i++){const a=q[ix],c=q[(ix+1)%N];q[ix]=(a+c)*.5*dec;d[i]=a;ix=(ix+1)%N}return BGM.ks[k]=b}
-function pluck(m,t,v,dur,dec,br,pan){const s=AC.createBufferSource(),g=AC.createGain();s.buffer=ksBuf(m,dur||1.6,dec||.996,br||.6);g.gain.setValueAtTime(v,t);g.gain.setTargetAtTime(.0001,t+(dur||1.6)*.7,.15);let o=g;if(AC.createStereoPanner&&pan){const P=AC.createStereoPanner();P.pan.value=pan;g.connect(P);o=P}s.connect(g);o.connect(BGM.g);s.start(t);s.stop(t+(dur||1.6))}
-function bnz(t,d,v,f,ty){const n=Math.floor(AC.sampleRate*d),b=AC.createBuffer(1,n,AC.sampleRate),a=b.getChannelData(0);for(let i=0;i<n;i++)a[i]=Math.random()*2-1;const s=AC.createBufferSource(),fl=AC.createBiquadFilter(),g=AC.createGain();fl.type=ty||'highpass';fl.frequency.value=f;s.buffer=b;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);s.connect(fl);fl.connect(g);g.connect(BGM.g);s.start(t)}
-function kick(t,v){const o=AC.createOscillator(),g=AC.createGain();o.frequency.setValueAtTime(130,t);o.frequency.exponentialRampToValueAtTime(48,t+.14);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+.22);o.connect(g);g.connect(BGM.g);o.start(t);o.stop(t+.25)}
-const GCH=[[48,52,55,60,64],[43,47,50,55,59],[45,52,57,60,64],[41,48,53,57,60]],GROOT=[36,31,33,29],GMEL=[72,74,76,79,81,84],STRUM=[[1,.9],0,[1,.6],[-1,.5],0,[-1,.55],[1,.7],[-1,.5]];
-function bgmStart(){if(!soundOn||BGM.g||document.hidden)return;try{if(!AC)AC=new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();const g=AC.createGain(),cp=AC.createDynamicsCompressor();g.gain.setValueAtTime(0,AC.currentTime);g.gain.linearRampToValueAtTime(.5,AC.currentTime+2);g.connect(cp);cp.connect(AC.destination);BGM.g=g;BGM.next=AC.currentTime+.15;BGM.st=0;
- GCH.flat().concat(GMEL,GROOT).forEach(m=>{ksBuf(m,1.6,.996,.6)});GROOT.forEach(m=>ksBuf(m,1.2,.993,.35))}catch(e){}}
-function bgmStop(){const g=BGM.g;if(!g)return;BGM.g=null;try{g.gain.cancelScheduledValues(AC.currentTime);g.gain.setTargetAtTime(0,AC.currentTime,.25);setTimeout(()=>{try{g.disconnect()}catch(e){}},1500)}catch(e){}}
-setInterval(()=>{if(!BGM.g)return;const e8=60/104/2;while(BGM.next<AC.currentTime+.5){const st=BGM.st,bar=(st>>3)%4,b8=st%8,t=BGM.next+(b8%2?e8*.12:0),ch=GCH[bar],S8=STRUM[b8];
- if(S8){const[dir,v]=S8,notes=dir>0?ch:ch.slice(2).reverse();notes.forEach((m,i)=>pluck(m,t+i*.011,v*.16,1.6,.996,dir>0?.6:.75,(i/notes.length-.5)*.5))}
- if(b8===0)pluck(GROOT[bar],t,.55,1.2,.993,.35);if(b8===4)pluck(GROOT[bar]+7,t,.45,1.2,.993,.35);if(b8===7)pluck(GROOT[bar]+(bar===3?-1:2),t,.3,.5,.99,.35);
- if(b8===0||b8===3||b8===4)kick(t,b8===3?.35:.5);if(b8===2||b8===6){bnz(t,.12,.22,1800,'bandpass');bnz(t,.06,.1,5000)}
- bnz(t,.045,b8%2?.05:.08,7000);bnz(t+e8/2,.035,.04,7000);
- if(bar%2===1&&Math.random()<.3){const cand=GMEL.filter(m=>ch.some(c=>(m-c)%12===0));pluck(pick(cand.length?cand:GMEL),t,.22,1.4,.997,.8,.3)}
- BGM.next+=e8;BGM.st++}},120);
-document.addEventListener('visibilitychange',()=>{if(document.hidden)bgmStop();else if(soundOn&&AC)bgmStart()});
-addEventListener('pointerdown',()=>{if(soundOn&&!BGM.g)setTimeout(bgmStart,50)});
-/* 소리 단추: 무대 왼쪽 아래 작은 동그라미 */
-{const st=document.querySelector('.stage');if(st){const b=document.createElement('button');b.id='sndb';b.type='button';
- const draw=()=>{b.setAttribute('aria-label',soundOn?'소리 끄기':'소리 켜기');b.innerHTML=`<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#fff"/>${soundOn?'<path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/>':'<path d="M16 9l5 6M21 9l-5 6"/>'}</svg>`};draw();
- b.addEventListener('pointerdown',e=>e.stopPropagation());b.addEventListener('click',e=>{e.stopPropagation();soundOn=!soundOn;try{localStorage.setItem('tuna-snd',soundOn?'1':'0')}catch(_){}if(soundOn)bgmStart();else bgmStop();draw()});st.appendChild(b)}}
-if(location.hash==='#fast')setTimeout(()=>{if(window.__T)Object.assign(window.__T,{bgm:()=>!!BGM.g,tt:()=>PR&&PR.tt})},96);
+/* 노래: 만든 배경음은 뺐다. 가게 노래는 「노래 틀기」 일로 고른다. 효과음 · 노래는 소리 단추에서 따로 끈다. */
+const MUSIC=[{t:'Wait You Out',cr:'만든 사람 책실장',f:'music/wait-you-out.mp3'},{t:"Tokyo Lounge '96",cr:'작곡 책실장',f:'music/tokyo-lounge-96.mp3'}];
+const MUCDN='https://cdn.jsdelivr.net/gh/tunaplan/tunaplan.github.io@'+(typeof MUREF!=='undefined'?MUREF:'main')+'/shop/';
+let musOn=true;try{musOn=localStorage.getItem('tuna-mus')!=='0'}catch(_){}
+const MU={a:null,cur:null};
+function songPlay(i){const m=MUSIC[i];if(!m)return;songStop();musOn=true;try{localStorage.setItem('tuna-mus','1')}catch(_){}
+ const a=new Audio();a.loop=true;a.volume=.6;a.preload='auto';let tried=0;a.onerror=()=>{if(tried++)return;a.src=MUCDN+m.f;a.play().catch(()=>{})};a.src=m.f;a.play().catch(()=>{});MU.a=a;MU.cur=i;npDraw();sndDraw()}
+function songStop(){if(MU.a){try{MU.a.pause()}catch(_){}MU.a.src='';MU.a=null}MU.cur=null;npDraw();sndDraw()}
+document.addEventListener('visibilitychange',()=>{if(!MU.a)return;if(document.hidden)MU.a.pause();else if(musOn)MU.a.play().catch(()=>{})});
+const stEl=()=>document.querySelector('.stage');
+function npDraw(){let el=document.getElementById('np');const st=stEl();if(!st)return;if(MU.cur==null||!musOn){if(el)el.remove();return}
+ if(!el){el=document.createElement('button');el.id='np';el.type='button';st.appendChild(el);el.addEventListener('pointerdown',e=>e.stopPropagation());el.addEventListener('click',e=>{e.stopPropagation();songPick()})}
+ const m=MUSIC[MU.cur];el.innerHTML=`<b>♪ ${esc(m.t)}</b><span>${esc(m.cr)}</span>`}
+/* 노래 고르기 — 무대 위 작은 종이 */
+function songPick(onDone){const st=stEl();if(!st)return;let el=document.getElementById('mpick');if(el)el.remove();el=document.createElement('div');el.id='mpick';
+ el.innerHTML=`<p>노래</p>${MUSIC.map((m,i)=>`<button type="button" data-m="${i}" class="${MU.cur===i?'on':''}"><b>${esc(m.t)}</b><span>${esc(m.cr)}</span></button>`).join('')}<button type="button" data-m="stop" class="st">그만 듣기</button><button type="button" data-m="x" class="x" aria-label="닫기">×</button>`;
+ st.appendChild(el);el.addEventListener('pointerdown',e=>e.stopPropagation());el.addEventListener('click',e=>{e.stopPropagation();const b=e.target.closest('button');if(!b)return;const k=b.dataset.m;
+  if(k==='stop')songStop();else if(k!=='x')songPlay(+k);el.remove();if(onDone)onDone(k)})}
+/* 소리 단추: 누르면 효과음 · 노래를 따로 켜고 끈다 */
+function sndDraw(){const b=document.getElementById('sndb');if(!b)return;const off=!soundOn&&!(musOn&&MU.cur!=null);b.setAttribute('aria-label','소리');
+ b.innerHTML=`<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#fff"/>${off?'<path d="M16 9l5 6M21 9l-5 6"/>':'<path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/>'}</svg>`;
+ const m=document.getElementById('smenu');if(m)m.innerHTML=`<button type="button" data-s="fx" class="${soundOn?'on':''}">효과음 ${soundOn?'켜짐':'꺼짐'}</button><button type="button" data-s="mu" class="${musOn?'on':''}">노래 ${musOn?'켜짐':'꺼짐'}</button><button type="button" data-s="pick">노래 고르기</button>`}
+{const st=stEl();if(st){const b=document.createElement('button');b.id='sndb';b.type='button';st.appendChild(b);
+ b.addEventListener('pointerdown',e=>e.stopPropagation());b.addEventListener('click',e=>{e.stopPropagation();let m=document.getElementById('smenu');if(m){m.remove();return}
+  m=document.createElement('div');m.id='smenu';st.appendChild(m);m.addEventListener('pointerdown',e=>e.stopPropagation());
+  m.addEventListener('click',e=>{e.stopPropagation();const q=e.target.closest('button');if(!q)return;const k=q.dataset.s;
+   if(k==='fx'){soundOn=!soundOn;try{localStorage.setItem('tuna-snd',soundOn?'1':'0')}catch(_){}}
+   else if(k==='mu'){musOn=!musOn;try{localStorage.setItem('tuna-mus',musOn?'1':'0')}catch(_){}if(MU.a){if(musOn)MU.a.play().catch(()=>{});else MU.a.pause()}npDraw()}
+   else if(k==='pick'){m.remove();songPick();return}sndDraw()});sndDraw()});sndDraw()}}
+if(location.hash==='#fast')setTimeout(()=>{if(window.__T)Object.assign(window.__T,{tt:()=>PR&&PR.tt})},96);
+window.__MU=()=>({cur:MU.cur,musOn,soundOn,src:MU.a?MU.a.src:null});
 window.__PRTT=()=>PR&&PR.tt?Object.assign({step:PR.step,arr:PR._arr,trx:Math.round(TR.x)},PR.tt):null;
+
+/* ================= 말: 기본 응대 · 대답 칸 · 만든 대사 (12/12) =================
+   원본 game/talk.js.
+   1) 기본 응대는 저절로 — 「어서 오세요」 「안녕히 가세요」, 놀랄 때 「악!」 「헉…」(손님도).
+   2) 판단이 필요한 것(클레임 · 질문 · 추천 · 흥정)은 대답 칸: 직접 쓰거나 「자동」(알맞은 말이 칸에 써진다) → 보내기.
+      쓴 말은 규칙으로 읽는다(인공지능 아님). 기준 — 불만 응대 HEARD(듣기 · 공감 · 사과 · 해결 · 감사),
+      서비스 회복의 공정성(결과 · 절차 · 대하는 태도), 교류분석(화난 사람에게 같이 화내지 않고 어른 자아로 사실 · 제안).
+   3) 사람마다 다른 말: 역할 6 × 상황 × 기질 5 × 물건 · 때 · 날씨를 엮어 만든다(TG). 실명 · 가게 이름 · 법 조항 · 금액 없음. */
+const BASIC={
+ hi:['어서 오세요!','안녕하세요, 어서 오세요.','어서 오세요~'],
+ hiC:['안녕하세요.','네~','(꾸벅)','아, 안녕하세요.'],
+ what:['어떤 걸로 드릴까요?','찾으시는 거 있으세요?','천천히 보세요.'],
+ bye:['안녕히 가세요!','감사합니다. 또 오세요.','조심히 가세요~'],
+ byeC:['수고하세요.','잘 먹을게요.','또 올게요.','(손 흔든다)'],
+ oops:['악!','헉…','어떡해!','앗!','어어…'],
+ oopsC:['어머.','헉.','앗 뜨거.','아이고.']};
+const BTIME={};
+function basic(who,k,c){const now=performance.now(),key=who+(c?c.id:'');if(BTIME[key]&&now-BTIME[key]<2600)return;BTIME[key]=now;
+ if(c){if(!(c.sayT>0))custSay(c,pick(BASIC[k]),1.8);return}const ch=who==='tree'?TR:TO;if(ch.sayT>0)return;say(who,pick(BASIC[k]),1.8)}
+const staffNear=X=>{if(typeof PR!=='undefined'&&PR&&PR.mode!=='both')return PR.mode;return Math.abs(X-TR.x)<Math.abs(X-TO.x)?'tree':'tomato'};
+/* 들어오면 인사, 나가면 배웅 */
+{const vs=visitor;visitor=function(o){const c=vs(o);if(c&&!c.hide)setTimeout(()=>{if(!cust.includes(c)||c.hide)return;const w=staffNear(Math.max(c.x,200));basic(w,'hi');setTimeout(()=>{if(cust.includes(c)&&Math.random()<.6)basic('',('hiC'),c)},900)},1100);return c}}
+{const lv=leaveV;leaveV=function(v,ms){lv(v,ms);if(v&&!v.hide&&!v.byeSaid){v.byeSaid=1;setTimeout(()=>{const w=staffNear(v.x);basic(w,'bye');if(Math.random()<.5)setTimeout(()=>basic('','byeC',v),700)},Math.max(300,(ms||1500)-900))}}}
+{const ma=messAdd;messAdd=function(k,X,Y,o){const m=ma(k,X,Y,o);if(m&&!(o&&o.task)){const c=cust.find(q=>Math.abs(q.x-X)<90);if(c)basic('','oopsC',c);setTimeout(()=>basic(staffNear(X),'oops'),500)}return m}}
+{const rf=repFx;repFx=function(d,X,Y,why){rf(d,X,Y,why);if(d<=-1)setTimeout(()=>basic(staffNear(X),'oops'),200)}}
+/* 쓴 말 읽기 — 점수 · 판정 */
+const HEARD=[[/불편|그러셨|속상|맞아요|그렇죠|이해|그럴 수|많이 기다|놀라셨|당황/,1,'공감'],[/죄송|미안/,1,'사과'],[/드릴게|해 드릴|드릴까|바꿔|다시|확인해|찾아|알려 드|추천|가져다|닦아|챙겨|보여 드/,1,'해결'],[/감사|고맙/,.7,'감사'],[/라는 거죠|말씀이시죠|그러니까|맞으시죠/,.6,'듣기'],[/^(네|예|아 네)[.!~ ]*$/,.6,'대답']];
+function judgeText(t){t=(t||'').trim();if(!t)return {v:'X',s:0,why:[]};let s=0;const why=[];
+ HEARD.forEach(([re,p,nm])=>{if(re.test(t)){s+=p;why.push(nm)}});
+ if(/(요|다|까|죠|세요|니다)[.!?…~ )]*$/.test(t))s+=.5;else if(t.length>3)s-=.7;
+ const bad=/몰라|싫어|안 ?돼|짜증|그쪽이|알아서 하|꺼져|됐거든|어쩌라고|귀찮/;if(bad.test(t)){s-=2.5;why.push('날 선 말')}
+ if(/[?？]$/.test(t)&&/왜요/.test(t)){s-=1}
+ const v=s<=-2?'F':s>=2?'O':s>=.6?'△':'X';return {v,s,why}}
+const vRank={O:3,'△':2,X:1,F:0};
+function simi(a,b){const A=new Set(a.replace(/\s/g,'')),B=b.replace(/\s/g,'');let n=0;for(const ch of B)if(A.has(ch))n++;return n/Math.max(4,B.length)}
+function pickCand(cands,text,v){if(!cands.length)return null;const ex=cands.find(c=>c.t===text);if(ex)return ex;
+ let best=null,bs=-9;cands.forEach(c=>{const sc=simi(text,c.t)*2-(c.v&&v?Math.abs(vRank[c.v]-vRank[v]):0);if(sc>bs){bs=sc;best=c}});return best}
+function autoCand(cands){const w=c=>c.v==null?1:{O:.55,'△':.35,X:.1,F:0}[c.v]||.1;const tot=cands.reduce((a,c)=>a+w(c),0);let r=Math.random()*tot;for(const c of cands){r-=w(c);if(r<=0)return c}return cands[0]}
+/* 대답 칸 — #chips 자리에. cands: [{t, v?}] 들어갈 만한 말들. onAns(cand, text, v) */
+function askBox(c,cands,onAns,ph){chipsOff();chipC=c;if(c)c.talking=1;const el=$('#chips');el._o=[];el._ask={c,cands,onAns,auto:null};
+ el.innerHTML=`<div class="abox"><input id="aIn" type="text" maxlength="70" placeholder="${esc(ph||'대답 쓰기')}" autocomplete="off"><button type="button" class="au" data-ci="auto">자동</button><button type="button" class="pri" data-ci="send">보내기</button></div>`}
+function askSend(){const el=$('#chips'),A=el._ask;if(!A)return;const inp=$('#aIn'),text=(inp&&inp.value||'').trim();if(!text){if(inp){inp.classList.add('shake');setTimeout(()=>inp.classList.remove('shake'),400)}return}
+ const j=A.auto&&A.auto.t===text?{v:A.auto.v||judgeText(text).v}:judgeText(text),cand=A.auto&&A.auto.t===text?A.auto:pickCand(A.cands,text,j.v);el._ask=null;chipsOff();A.onAns(cand,text,j.v)}
+$('#chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.ci,A=$('#chips')._ask;if(!A||(k!=='auto'&&k!=='send'))return;e.stopImmediatePropagation();
+ if(k==='auto'){const c=autoCand(A.cands);A.auto=c;const inp=$('#aIn');if(inp)inp.value=c.t}else askSend()},true);
+$('#chips').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='aIn'){e.preventDefault();askSend()}});
+$('#chips').addEventListener('pointerdown',e=>e.stopPropagation());
+/* 이상한 손님 · 허세 독서광을 대답 칸으로 */
+function wEnd2(v,i,j,text,vv){const w=v.weird,f0=w.opts[i].fin[j],fv=vv||f0.v,f=fv===f0.v?f0:(w.opts[i].fin.find(q=>q.v===fv)||{end:fv==='O'?'아, 네. 고마워요.':fv==='F'?'뭐라고요? 됐어요.':'…네.',v:fv}),who=v.wWho||whoFor(w),d=REPV[fv];
+ v.wDone=1;chipsOff();say(who,text||f0.t,2.8);
+ setTimeout(()=>{if(!cust.includes(v))return;custSay(v,f.end,3);v.mood=fv==='O'?'up':fv==='F'||fv==='X'?'down':'mid';if(fv==='O')v.happy=1;
+  repFx(d,v.x+(v.x<TO.x?-46:46),FLOOR-70,fv==='F'?'말다툼':'');VERD={v:fv==='F'?'X':fv,t:2.6,x:v.x,y:FLOOR-175,from:'reg',nm:''};
+  if(fv==='F'){pSnd&&pSnd('off');cust.forEach(c=>{if(c!==v&&Math.abs(c.x-v.x)<260)c.mood='down'})}
+  if(typeof caseLogPush==='function'&&!(typeof PR!=='undefined'&&PR))caseLogPush({id:'weird-'+w.id,t:w.open.slice(0,18),v:fv==='F'?'X':fv,ch:who,stat:w.topic==='cafe'?'serve':'cur'});
+  if(typeof PR!=='undefined'&&PR&&!v.role){PR.wv=fv;PR.wid=w.id}if(v.onEnd)v.onEnd(fv);
+  leaveV(v,fv==='F'?900:2400);setTimeout(()=>{WON=null;if(typeof PR!=='undefined'&&PR&&PR.step==='weird')prNext('bluff')},fv==='F'?1600:3000)},1000)}
+wEnd=function(v,i,j){wEnd2(v,i,j)};
+wPick=function(v,i,text){const w=v.weird,o=w.opts[i],who=whoFor(w);v.wStep=1;v.wI=i;v.wWho=who;chipsOff();say(who,text||o.t,3);
+ setTimeout(()=>{if(!cust.includes(v))return;custSay(v,o.re,99);v.mood='o';setTimeout(()=>{if(cust.includes(v))askBox(v,o.fin.map((f,j)=>({t:f.t,v:f.v,j})),(cd,t,vv)=>wEnd2(v,i,cd?cd.j:0,t,vv))},500)},1300)};
+function prBluffA2(i,text,vv){const B=PRD.bluff,o=B.opts[i],v=PR.v,fv=vv||o.v,alt=B.opts.find(q=>q.v===fv)||o;chipsOff();PR.bv=fv;say(prMe()||'tomato',text||o.t,3);
+ setTimeout(()=>{if(!PR)return;custSay(v,alt.re,2.6);v.mood=fv==='O'?'up':'mid';VERD={v:fv==='F'?'X':fv,t:3,x:v.x,y:FLOOR-170,from:'reg',nm:''}},1300);
+ setTimeout(()=>{if(!PR)return;custSay(v,B.flip[0],2.6);v.mood='down'},4400);
+ setTimeout(()=>{if(!PR)return;custSay(v,B.flip[1],2.8);v.mood='mid'},7100);
+ setTimeout(()=>{if(!PR)return;say(prMe()||'tomato',B.flipOk,2.6);pSnd('book',prMe()||'tomato');v.happy=1;v.mood='up';leaveV(v,1800)},9900);
+ setTimeout(prFin,12400)}
+{const ch=chips;chips=function(c,opts){
+ if(c&&c.weird&&!c.wStep&&!c.wDone&&opts.length===c.weird.opts.length){askBox(c,c.weird.opts.map((o,i)=>({t:o.t,i})),(cd,t)=>wPick(c,cd?cd.i:0,t));return}
+ if(typeof PR!=='undefined'&&PR&&PR.v===c&&PR.step==='bluff'&&opts.length===PRD.bluff.opts.length&&opts[0].t===PRD.bluff.opts[0].t){askBox(c,PRD.bluff.opts.map((o,i)=>({t:o.t,v:o.v,i})),(cd,t,vv)=>prBluffA2(cd?cd.i:0,t,vv));return}
+ return ch(c,opts)}}
+/* 직접 말하기(아래 입력줄)로 이상한 손님에게 답해도 읽는다 */
+{const rs=respond;respond=function(c,s){if(c&&c.weird&&!c.wDone){const w=c.weird;if(!c.wStep){const cd=pickCand(w.opts.map((o,i)=>({t:o.t,i})),s,null);wPick(c,cd?cd.i:0,s)}else{const i=c.wI||0,j=judgeText(s),cd=pickCand(w.opts[i].fin.map((f,k)=>({t:f.t,v:f.v,k})),s,j.v);wEnd2(c,i,cd?cd.k:0,s,j.v)}return}rs(c,s)}}
+/* ---------- 만든 대사: 역할 × 상황 × 기질 × 빈칸 ---------- */
+const TG={
+ temper:{
+  급함:{pre:['저기요, ','빨리요, ','죄송한데 급해서요, '],suf:[' 시간이 없어서요.',' 빨리 부탁해요.',''],re:{O:'아, 다행이다. 고마워요!',':':'…네, 빨리만요.',X:'아 진짜, 바쁜데.',F:'됐어요. 다른 데 갈게요.'}},
+  수다:{pre:['아 그게요, ','제가 오늘 아침에요, ','들어 보세요, '],suf:[' 근데 그건 그렇고요.',' 아 이 얘기 길어요.',''],re:{O:'역시! 말이 통하네. 다음에 또 얘기해요.',':':'음, 그렇구나~ 아 그리고요,',X:'…제 얘기 안 들으셨죠?',F:'말을 왜 그렇게 해요?'}},
+  의심:{pre:['솔직히 말해 봐요, ','진짜예요? ','혹시 '],suf:[' 맞는 거죠?',' 확인한 거예요?',''],re:{O:'…그렇게 말하니 믿을게요.',':':'흠, 일단 알겠어요.',X:'그럴 줄 알았어.',F:'역시 그렇네. 여기 다신 안 와요.'}},
+  다정:{pre:['혹시 바쁘시면 나중에요, ','아유 고생 많으세요. ','실례지만요, '],suf:[' 천천히 하셔도 돼요.',' 괜찮으시면요.',''],re:{O:'어머, 친절하셔라. 고마워요.',':':'네네, 괜찮아요.',X:'아… 네, 알겠어요.',F:'…제가 뭘 잘못했나요?'}},
+  무뚝뚝:{pre:['',''],suf:['',' 됐죠?'],re:{O:'네.',':':'…',X:'흠.',F:'(문을 세게 닫고 나간다)'}}},
+ fill:{goods:['우유','원두','책 상자','종이컵','식빵','휴지'],when:['오늘','이번 주','다음 달','주말에','내일 아침'],wx:['비 오는데','눈 오는데','더운데','추운데','바람 부는데'],item:['그 책','라떼','샌드위치','노트','소금빵','어린 왕자']},
+ role:{
+  vendor:{nm:'거래처',tmp:['급함','다정','무뚝뚝','수다'],sits:[
+   {k:'배송',open:['{goods} 왔습니다~ 어디에 둘까요?','{wx} {goods} 가져왔어요. 서명 좀요.','{goods} 들어왔어요. 수량 확인하실래요?'],re:'네, 여기다 둘게요. 명세서도 같이 드려요.',
+    O:['고생 많으셨어요. 냉장고 앞에 놔 주세요. 수량 확인할게요.','감사해요! 여기 서명할게요.'],D:['아, 거기 아무 데나 두세요.'],X:['나중에 오세요. 지금 바빠요.'],F:['왜 이제 와요? 알아서 하세요.']},
+   {k:'단가',open:['{when}부터 {goods} 단가가 조금 오릅니다.','죄송한데 {goods} 값이 {when} 올라요.'],re:'원자재가 올라서요. 저희도 어쩔 수 없어요.',
+    O:['알려 주셔서 감사해요. 인상 폭은 문서로 받아 볼 수 있을까요?','그러셨군요. 다른 품목이랑 묶으면 조정되는지 확인해 주실래요?'],D:['음… 알겠어요.'],X:['그럼 거래 끊어요.'],F:['장난해요? 알아서 하세요.']},
+   {k:'품절',open:['{goods}가 {when} 품절이라 늦게 들어가요.','이번엔 {goods}가 반만 들어가요.'],re:'대신 다른 걸로 보내 드릴 수는 있어요.',
+    O:['미리 말씀해 주셔서 다행이에요. 비슷한 걸로 반만 보내 주세요.','확인해 주셔서 감사해요. 들어오는 날 알려 주세요.'],D:['그럼 기다릴게요.'],X:['그럼 장사를 어떻게 해요.'],F:['몰라요. 그쪽이 알아서 해요.']}]},
+  officer:{nm:'구청 직원',tmp:['다정','무뚝뚝'],sits:[
+   {k:'점검',open:['{when} 위생 점검 나왔습니다. 잠깐 보겠습니다.','구청에서 나왔어요. 신고증 좀 보여 주세요.'],re:'냉장고 온도랑 유통기한 표시 볼게요.',
+    O:['네, 여기 있습니다. 냉장고는 이쪽이에요.','안내 감사합니다. 보여 드릴게요.'],D:['아… 네, 보세요.'],X:['지금 손님 있는데요.'],F:['왜 우리만 와요? 알아서 보세요.']},
+   {k:'안내',open:['분리수거 요일이 {when}부터 바뀝니다.','간판 안전 점검 안내 드리러 왔어요.'],re:'안내문 붙여 주시면 돼요.',
+    O:['알려 주셔서 감사합니다. 잘 보이는 데 붙일게요.','그러셨군요. 바뀌는 날짜 한 번 더 확인할게요.'],D:['네, 알겠어요.'],X:['그런 건 문자로 주세요.'],F:['귀찮게 왜 자꾸 와요.']}]},
+  sales:{nm:'영업 사원',tmp:['수다','다정','급함'],sits:[
+   {k:'영업',open:['안녕하세요! 포스 바꾸시면 {when} 수수료 없어요.','커피 머신 렌탈 한번 보시겠어요? 요즘 다들 해요.','가게 광고 한번 해 보세요, {when}만 특가요.'],re:'자료만 두고 갈게요. 생각 있으시면 연락 주세요.',
+    O:['감사해요. 자료는 두고 가시면 비교해 보고 연락드릴게요.','관심 주셔서 감사해요. 지금은 괜찮아요.'],D:['아… 네.'],X:['됐어요, 바빠요.'],F:['꺼져요.']}]},
+  landlord:{nm:'건물주',tmp:['수다','의심','무뚝뚝','다정'],sits:[
+   {k:'소음',open:['위층에서 커피 냄새 좋다고… 아니 소음 민원이 들어왔어요.','저녁에 의자 끄는 소리가 울린대요.'],re:'서로 좋게 가자는 거예요.',
+    O:['불편하셨겠어요. 의자 다리에 덧대고 시간도 맞춰 볼게요.','말씀 감사해요. 어느 시간대인지 여쭤봐 주실 수 있을까요?'],D:['네, 알겠어요.'],X:['그건 저희 탓 아닌데요.'],F:['알아서 하세요. 짜증 나네.']},
+   {k:'상자',open:['계단에 상자 좀 치워 주세요.','{wx} 입구에 택배 상자가 쌓여 있던데요.'],re:'지나가다 넘어질 뻔했어요.',
+    O:['죄송해요, 놀라셨죠. 지금 바로 치울게요.','말씀 감사해요. 오늘부터 안으로 들여놓을게요.'],D:['이따 치울게요.'],X:['저희 거 아닌데요.'],F:['그쪽이 치우세요.']},
+   {k:'재계약',open:['{when} 재계약 얘기 좀 해요.','계약 만료가 다가와서요. 한번 앉아요.'],re:'요즘 시세가 좀 올라서요.',
+    O:['네, 말씀해 주셔서 감사해요. 날짜 잡아서 자료 보고 얘기 나눠요.','그러셨군요. 저희 사정도 정리해서 말씀드릴게요.'],D:['네… 생각해 볼게요.'],X:['올리면 나가요.'],F:['장난해요? 알아서 하세요.']}]},
+  karen:{nm:'진상 손님',tmp:['급함','의심','무뚝뚝','수다'],sits:[
+   {k:'흥정',open:['{item} 비싸요. 깎아 주세요.','{item} 하나 더 주면 안 돼요? 단골인데.','쿠폰 없는데 찍어 준 셈 쳐요.'],re:'그럼 다른 데 가고요.',
+    O:['아쉬우시죠. 값은 그대로인데, 대신 물은 더 드릴게요.','마음은 알겠어요. 다음 방문 때 쓰시게 쿠폰 드릴게요.'],D:['…이번만이에요.'],X:['안 돼요.'],F:['그럼 가세요.']},
+   {k:'반품',open:['{item} 다 읽었는데 재미없어서 환불해 주세요.','이거 어제 산 건데 맘에 안 들어요.'],re:'영수증은 없어요.',
+    O:['많이 아쉬우셨나 봐요. 상태 확인해 보고 교환으로 도와드릴게요.','말씀 감사해요. 기준을 보여 드리고 가능한 걸 찾아볼게요.'],D:['음… 이번만 볼게요.'],X:['그건 안 돼요.'],F:['다 읽고 환불이요? 장난해요?']},
+   {k:'자리',open:['{item} 하나 시키고 네 시간 있어도 되죠?','충전기 좀 빌려 주세요. 제 건 없어요.'],re:'다른 데도 다 해 줘요.',
+    O:['편하게 계세요. 다만 붐비면 자리 한 번만 양보 부탁드려요.','충전기는 계산대 옆에 있어요. 쓰시고 돌려주세요.'],D:['…네.'],X:['안 돼요.'],F:['그럼 나가세요.']}]},
+  guest:{nm:'손님',sits:[
+   {k:'추천',open:['{wx} 읽기 좋은 책 하나 골라 주세요.','{item}랑 어울리는 거 추천해 주세요.','선물할 건데 뭐가 좋아요?'],re:'너무 어려운 건 말고요.',
+    O:['어떤 분께 드릴 거예요? 요즘은 이 책을 많이 찾으세요. 보여 드릴게요.','그러셨군요. 짧고 따뜻한 걸로 두 권 가져다 드릴게요.'],D:['음… 이거요.'],X:['알아서 고르세요.'],F:['그런 거 몰라요.']},
+   {k:'질문',open:['와이파이 비밀번호가 뭐예요?','화장실은 어디예요?','{item} 아직 있어요?'],re:'아까도 물어봤는데 까먹었어요.',
+    O:['괜찮아요. 영수증 밑에 적혀 있고, 다시 알려 드릴게요.','그럼요, 제가 보여 드릴게요.'],D:['저기요.'],X:['써 있잖아요.'],F:['몰라요.']}]}}};
+function tgFill(s){return s.replace(/\{(\w+)\}/g,(_,k)=>pick(TG.fill[k]||['']))}
+/* 한 장면 만들기 → 이상한 손님과 같은 꼴 */
+function tgMake(role,sitK,tmpK){const R=TG.role[role]||TG.role.guest,sit=sitK?R.sits.find(s=>s.k===sitK)||pick(R.sits):pick(R.sits),tk=tmpK||pick(R.tmp||Object.keys(TG.temper)),T=TG.temper[tk];
+ const open=(pick(T.pre)+tgFill(pick(sit.open))+pick(T.suf)).trim(),re=tgFill(sit.re),rl=T.re;
+ const fin=[...sit.O.map(t=>({t:tgFill(t),v:'O',end:rl.O})),...sit.D.map(t=>({t:tgFill(t),v:'△',end:rl[':']})),...sit.X.map(t=>({t,v:'X',end:rl.X})),...sit.F.map(t=>({t,v:'F',end:rl.F}))];
+ const first=[{t:pick(['네, 말씀하세요.','아, 그러세요?','네? 다시 한 번만요.']),re,fin}];
+ return {id:'g-'+role+'-'+sit.k,topic:role==='guest'?'book':'etc',who:R.nm+' · '+tk,open,talk:tk==='수다'?[pick(['그래서 제가 뭐라고 했냐면요,','아무튼요,'])]:null,opts:first,gen:1,role,temper:tk}}
+function tgCount(){let n=0;const F=TG.fill,cnt=s=>{let m=1;(s.match(/\{(\w+)\}/g)||[]).forEach(k=>m*=(F[k.slice(1,-1)]||[1]).length);return m};
+ Object.values(TG.role).forEach(R=>R.sits.forEach(s=>{const o=s.open.reduce((a,t)=>a+cnt(t),0);(R.tmp||Object.keys(TG.temper)).map(k=>TG.temper[k]).forEach(T=>{n+=o*T.pre.length*T.suf.length*(s.O.length+s.D.length+s.X.length+s.F.length)})}));return n}
+/* 만든 장면을 손님으로 보내기 — 이상한 손님 흐름을 그대로 탄다 */
+function tgFire(role,sitK,tmp){if(typeof WEIRD==='undefined')return null;const w=tgMake(role,sitK,tmp);WEIRD.push(w);const v=wFire(w.id);WEIRD.splice(WEIRD.indexOf(w),1);if(v){v.col=role==='officer'?'#3d4a5c':role==='vendor'?'#5e7d4f':role==='landlord'?'#7a6a58':role==='sales'?'#2f3e6b':v.col;v.role=role}return v}
+/* 본게임: 문 연 동안 가끔 거래처 · 구청 · 영업 · 건물주 · 진상이 온다 */
+setInterval(()=>{if(typeof PR!=='undefined'&&PR)return;if(!S||S.phase!=='open'||ov||chipC||WON||!run)return;if(Math.random()<.04)tgFire(pick(['vendor','vendor','officer','sales','landlord','karen','karen','guest','guest']))},1000);
+if(location.hash==='#fast')setTimeout(()=>{if(window.__T)Object.assign(window.__T,{judgeText,tgMake,tgCount,tgFire,askBox})},97);
+window.__TG={judge:t=>judgeText(t),count:()=>tgCount(),make:(r,s,t)=>tgMake(r,s,t)};
+
+/* ================= 할 일 카드 (12/12) =================
+   원본 game/day.js. 화면 오른쪽 위에 할 일이 늘 두 장. 누르면 그 캐릭터가 그 자리로 가서 한다. 하나 끝나면 다음 장이 뜬다.
+   할 일은 서점 · 카페 운영자의 하루에서 왔다: 여는 준비(로스터 · 쇼케이스 · 샌드위치 · 우유 넣기 · 테이블 · 바닥),
+   서가(상자 풀기 · 평대 · 줄 맞추기 · POP · 먼지), 사무(명세서 정리 · 주문 넣기 · 반품 묶기).
+   부탁하는 말은 사람 말로: 「물기가 있네… 좀 닦아 줄래?」 혼자 할 땐 혼잣말로: 「어, 물기가 있네… 닦아야겠다.」 */
+const DREQ={
+ roast:{nm:'로스터 돌리기',self:'콩부터 볶아 둘까.',ask:'로스터 좀 돌려 줄래?'},
+ case:{nm:'쇼케이스 채우기',self:'쇼케이스가 텅 비었네.',ask:'쇼케이스 좀 채워 줄래?'},
+ sandwich:{nm:'샌드위치 만들기',self:'샌드위치 네 개만 미리 싸 두자.',ask:'샌드위치 좀 만들어 줄래? 네 개만.'},
+ front:{nm:'앞에서 보기',self:'손님 자리에서 한번 봐야지.',ask:'앞에 나가서 한번 봐 줄래? 손님 눈으로.'},
+ table:{nm:'테이블 닦기',self:'어, 테이블에 컵 자국… 닦아야겠다.',ask:'테이블에 컵 자국 있네… 좀 닦아 줄래?'},
+ mop:{nm:'물기 닦기',self:'어, 문 앞에 물기가 있네… 닦아야겠다.',ask:'물기가 있네… 좀 닦아 줄래?'},
+ milk:{nm:'우유 넣기',self:'우유 왔다. 냉장고에 넣자.',ask:'우유 왔어. 냉장고에 좀 넣어 줄래?'},
+ statement:{nm:'명세서 정리',self:'명세서 쌓였네… 정리하자.',ask:'명세서 좀 정리해 줄래?'},
+ back:{nm:'카운터로',self:'자, 이제 카운터로.',ask:'이제 카운터로 와 줄래?'},
+ pick:{nm:'상자에서 책 꺼내기',self:'상자부터 열자.',ask:'상자에서 책 좀 꺼내 줄래?'},
+ place:{nm:'평대에 놓기',self:'이건 평대에. 표지가 보이게.',ask:'평대에 좀 놓아 줄래? 표지 보이게.'},
+ move:{nm:'서가 책 평대로',self:'책등만 보이네… 평대로 옮기자.',ask:'서가 책 평대로 좀 옮겨 줄래?'},
+ pop:{nm:'POP 붙이기',self:'평대에 손글씨 하나 붙이자.',ask:'POP 하나 붙여 줄래?'},
+ dust:{nm:'평대 먼지 털기',self:'평대에 먼지가 앉았네.',ask:'평대 먼지 좀 털어 줄래?'},
+ tidy:{nm:'서가 줄 맞추기',self:'서가 줄이 삐뚤삐뚤하네.',ask:'서가 줄 좀 맞춰 줄래?'},
+ order:{nm:'주문 넣기',self:'모자란 책, 주문 넣어야지.',ask:'모자란 거 주문 좀 넣어 줄래?'},
+ ret:{nm:'반품 상자 묶기',self:'반품할 책 묶어 두자.',ask:'반품 상자 좀 묶어 줄래?'},
+ stmt2:{nm:'명세서 정리',self:'거래처 명세서 맞춰 보자.',ask:'명세서 좀 맞춰 줄래?'},
+ music:{nm:'노래 틀기',self:'가게가 너무 조용하네… 노래 하나 틀까.',ask:'노래 하나 틀어 줄래?'}};
+const DK={el:null,shown:{},busy:{},last:''};
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+async function walkTo(c,X){c.tx=clamp(X,20,940);if(c===TO)TO.goal=null;const t0=performance.now();while(Math.abs(c.x-c.tx)>4&&performance.now()-t0<9000){await sleep(90);if(!PRorMain())return false}return true}
+const PRorMain=()=>(typeof PR!=='undefined'&&PR)||(S&&S.area&&!ov);
+async function workAt(c,ms,act){c.work={t0:performance.now(),dur:ms,act};if(act==='wipe'&&c===TR)TR.wipeT=ms/1000;if(act==='tidy'&&c===TO)TO.tidyT=ms/1000;await sleep(ms);c.work=null}
+/* 연습: 나무사장 할 일 */
+const DT={
+ roast:{who:'tree',x:776,run:async()=>{const T=prTT();await walkTo(TR,776);if(!T.rs&&!T.roast){T.rs=performance.now();fSnd('roast');setTimeout(()=>{if(!PR)return;T.roast=1;T.rs=0;fSnd('done');fx.push({x:718,y:250,t:1.2,txt:'로스팅 끝'});prTCheck()},FUN.roastMs)}}},
+ case:{who:'tree',x:765,run:async()=>{const T=prTT();await walkTo(TR,765);while(T.cs<4&&PR){fx.push({x:758,y:360,t:1,txt:CASEN[T.cs]});T.cs++;fSnd('pop');await sleep(420)}}},
+ sandwich:{who:'tree',x:835,run:async()=>{const T=prTT();await walkTo(TR,835);await workAt(TR,3200,'make');T.sandwich=1;fx.push({x:835,y:330,t:1.2,txt:'샌드위치 넷'});fSnd('done')}},
+ front:{who:'tree',x:700,run:async()=>{await walkTo(TR,700)}},
+ table:{who:'tree',x:()=>{const m=MESS.find(q=>q.by==='tree'&&q.k==='table');return m?m.x:270},run:async()=>{for(let k=0;k<3;k++){const m=MESS.find(q=>q.by==='tree'&&q.k==='table');if(!m||!PR)break;await walkTo(TR,m.x);await workAt(TR,900,'wipe');await sleep(400)}}},
+ mop:{who:'tree',x:()=>{const m=MESS.find(q=>q.by==='tree'&&q.k==='puddle');return m?m.x:140},run:async()=>{const m=MESS.find(q=>q.by==='tree'&&q.k==='puddle');if(m){await walkTo(TR,m.x);await sleep(600)}}},
+ milk:{who:'tree',x:70,need:()=>prTT().milkIn,run:async()=>{const T=prTT();if(!T.milkIn){say('tree','아직 안 왔네.',1.6);return}await walkTo(TR,70);TR.crate=1;fSnd('pop');await walkTo(TR,905);await workAt(TR,1400,'put');TR.crate=0;T.milk=1;fx.push({x:905,y:330,t:1.2,txt:'냉장고'})}},
+ statement:{who:'tree',x:820,run:async()=>{const T=prTT();await walkTo(TR,820);await workAt(TR,2800,'paper');T.statement=1;fx.push({x:820,y:330,t:1.2,txt:'명세서 정리'})}},
+ back:{who:'tree',x:790,run:async()=>{await walkTo(TR,790);const T=prTT();if(prTList().every(k=>k==='back'||(k==='roast'?T.roast||T.rs:k==='case'?T.cs>=4:k==='table'?T.tblD:T[k]))){T.back=1;prTCheck()}}}};
+/* 연습: 책팀장 할 일(튜토리얼 단계에 따라) · 짬 일 */
+const DO={
+ pick:{who:'tomato',x:80,run:async()=>{TO.goal={t:'box',x:80};TO.tx=80;PR.hold=1}},
+ place:{who:'tomato',x:()=>SPOT.trend.x,run:async()=>{TO.goal={t:'spot',sp:'trend',x:SPOT.trend.x};TO.tx=SPOT.trend.x}},
+ move:{who:'tomato',x:()=>SPOT.lit.x,run:async()=>{TO.goal={t:'spot',sp:'lit',x:SPOT.lit.x};TO.tx=SPOT.lit.x}}};
+const DC={tree:{music:()=>800},tomato:{music:()=>SPOT.counter.x,pop:()=>SPOT.trend.x,dust:()=>SPOT.trend.x+30,tidy:()=>SPOT.lit.x,order:()=>SPOT.desk.x,ret:()=>90,stmt2:()=>SPOT.counter.x}};
+const DACT={music:'pick',pop:'paper',dust:'wipe',tidy:'tidy',order:'paper',ret:'tidy',stmt2:'paper'};
+function choreTask(id,who){return {id,who,x:DC[who][id],run:async()=>{const c=who==='tree'?TR:TO;await walkTo(c,DC[who][id]());if(id==='music'){await new Promise(r=>songPick(r));DK.done=DK.done||{};DK.done[id]=performance.now();return}await workAt(c,2400,DACT[id]);repFx(.5,c.x,FLOOR-160,'');fSnd('done');DK.done=DK.done||{};DK.done[id]=performance.now()}}}
+function prTomTask(){if(!PR||PR.mode==='tree')return null;const s=PR.step;if(!['walk','carry','fix'].includes(s))return null;
+ if(s==='fix'){if(TO.carry)return 'place';return PR.shelf.length?'move':null}if(TO.carry)return 'place';if(prN()<3)return 'pick';return null}
+/* 지금 보여 줄 두 장 */
+function deckList(){const L=[];if(typeof PR!=='undefined'&&PR){if(PR.step==='end'||PR.step==='judge')return L;
+  if(PR.mode!=='tomato'&&prTT()&&!prTDone()){const T=prTT();prTList().forEach(k=>{const d=k==='roast'?(T.roast||T.rs):k==='case'?T.cs>=4:k==='table'?T.tblD:T[k];if(!d)L.push({id:k,...DT[k]})})}
+  const tk=prTomTask();if(tk)L.unshift({id:tk,...DO[tk]});
+  if(PR.mode!=='tree'&&L.filter(t=>t.who==='tomato').length<2&&!['order','bluff','weird'].includes(PR.step)){const now=performance.now(),pool=Object.keys(DC.tomato).filter(k=>!(DK.done&&DK.done[k]&&now-DK.done[k]<60000)&&!(k==='music'&&MU.cur!=null));if(pool.length){if(!DK.ch||!pool.includes(DK.ch))DK.ch=pick(pool);L.push(choreTask(DK.ch,'tomato'))}}
+  if(PR.mode==='tree'&&MU.cur==null&&!(DK.done&&DK.done.music)&&L.length)L.splice(1,0,choreTask('music','tree'));
+  if(PR.mode==='both'){const a=L.find(t=>t.who==='tomato'),b=L.find(t=>t.who==='tree');return [a,b].filter(Boolean)}
+  return L.slice(0,2)}
+ if(!S||!S.area||GM||CO||!(S.phase==='open'||S.phase==='morning'))return L;const now=performance.now(),pool=Object.keys(DC.tomato).filter(k=>!(DK.done&&DK.done[k]&&now-DK.done[k]<90000)&&!(k==='music'&&MU.cur!=null));
+ DK.mc=(DK.mc||[]).filter(k=>pool.includes(k));while(DK.mc.length<2&&pool.length>DK.mc.length){const k=pick(pool.filter(q=>!DK.mc.includes(q)));DK.mc.push(k)}return DK.mc.map(k=>choreTask(k,'tomato'))}
+function deckShow(t){if(DK.shown[t.id])return;DK.shown[t.id]=1;const R=DREQ[t.id];if(!R)return;
+ if(t.id==='table'){const T=prTT();if(T&&!T.mk){T.mk=1;[0,1].forEach(i=>messAdd('table',230+i*78,FLOOR+40,{i,by:'tree',task:1}))}}
+ if(t.id==='mop'){const T=prTT();if(T&&!T.mk2){T.mk2=1;messAdd('puddle',140,FLOOR+20,{by:'tree',task:1})}}
+ if(t.id==='milk'){const T=prTT();if(T&&!T.milkCall){T.milkCall=1;setTimeout(milkCome,1500)}}
+ const solo=!(PR&&PR.mode==='both'),me=t.who,other=me==='tree'?'tomato':'tree';if(Math.random()<(PR?.85:.35))setTimeout(()=>{if(solo||!PR)say(me,R.self,2.6);else say(other,R.ask,2.8)},350)}
+/* 우유 배달: 거래처가 온다(만든 대사 · 대답 칸) */
+function milkCome(){if(!PR)return;const T=prTT();if(chipC||WON){setTimeout(milkCome,1500);return}const v=typeof tgFire==='function'?tgFire('vendor','배송'):null;
+ if(!v){T.milkIn=1;return}v.prop='crate';v.onEnd=()=>{T.milkIn=1;deckDraw(1)};if(PR.mode==='tree'){v.x=Math.max(v.x,480);v.tx=600}}
+function deckDraw(force){if(!DK.el){const st=document.querySelector('.stage');if(!st)return;DK.el=document.createElement('div');DK.el.id='deck';st.appendChild(DK.el);
+  DK.el.addEventListener('pointerdown',e=>e.stopPropagation());DK.el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;e.stopPropagation();deckRun(b.dataset.t)})}
+ const L=(ov&&!PR)?[]:deckList();L.forEach(deckShow);const key=L.map(t=>t.id+(DK.busy[t.who]?'*':'')+(t.need&&!t.need()?'w':'')).join(',');if(key===DK.last&&!force)return;DK.last=key;DK.L=L;
+ DK.el.innerHTML=L.map(t=>`<button type="button" data-t="${t.id}" class="${DK.busy[t.who]===t.id?'on':t.need&&!t.need()?'wait':''}"><i style="background:${t.who==='tree'?'#3f8a3a':'#e0483a'}"></i>${esc(DREQ[t.id]?DREQ[t.id].nm:t.id)}</button>`).join('')}
+async function deckRun(id){const t=(DK.L||[]).find(q=>q.id===id);if(!t||DK.busy[t.who])return;if(PR&&PR.mode!=='both'&&PR.mode!==t.who)return;
+ DK.busy[t.who]=id;deckDraw(1);if(PR)PR.hl=null;try{await t.run()}catch(e){}DK.busy[t.who]=null;if(typeof prTCheck==='function')prTCheck();deckDraw(1)}
+setInterval(()=>{try{deckDraw()}catch(e){}},300);
+/* 화살표는 첫 장을 가리킨다 */
+prArrowAt=function(){if(!PR||ov||chipC||['judge','end'].includes(PR.step))return null;const t=(DK.L||[])[0];if(t&&!DK.busy[t.who]){const X=typeof t.x==='function'?t.x():t.x;return [X,FLOOR-(t.who==='tree'&&X>700?190:150)]}
+ if(PR.mode!=='tomato'&&PR.step==='grind')return [858,200];return null};
+/* 하는 중: 머리 위 고리 · 손에 든 것 */
+{const sc=scene;scene=function(){sc();const now=performance.now();[TO,TR].forEach(c=>{if(!c.work)return;const k=Math.min(1,(now-c.work.t0)/c.work.dur),X=c.x,Y=(c===TR?(TR.y||FLOOR):FLOOR)-(c===TR?178:168);
+  x.save();x.strokeStyle='rgba(255,255,255,.85)';x.lineWidth=6;x.beginPath();x.arc(X,Y,12,0,7);x.stroke();x.strokeStyle=PAL.deep;x.lineWidth=4;x.beginPath();x.arc(X,Y,12,-Math.PI/2,-Math.PI/2+k*Math.PI*2);x.stroke();
+  const a=c.work.act,hx=X+(c.dir||1)*22,hy=(c===TR?(TR.y||FLOOR):FLOOR)-70;
+  if(a==='make'){const n=Math.min(4,Math.floor(k*5));for(let i=0;i<n;i++){x.fillStyle=['#f1e2c4','#e6a06a','#9fc77a','#f1e2c4'][i];x.fillRect(hx-10,hy-i*4,20,4)}}
+  else if(a==='paper'){x.fillStyle='#fff';x.strokeStyle='#bbb';x.lineWidth=1;for(let i=0;i<3;i++){x.save();x.translate(hx,hy-i*3);x.rotate(Math.sin(now/200+i)*.15);x.fillRect(-8,-10,16,20);x.strokeRect(-8,-10,16,20);x.restore()}}
+  else if(a==='put'){x.fillStyle='#fff';x.fillRect(hx-6,hy-14,12,18);x.fillStyle='#4a8ad6';x.fillRect(hx-6,hy-8,12,5)}
+  x.restore()});
+ if(TR.crate){const X=TR.x+(TR.dir||1)*20,Y=(TR.y||FLOOR)-62;x.fillStyle='#4a8ad6';x.fillRect(X-14,Y-12,28,16);x.fillStyle='#fff';for(let i=0;i<3;i++)x.fillRect(X-11+i*8,Y-22,6,11)}
+ const T=typeof PR!=='undefined'&&PR?PR.tt:null;if(T&&T.milkIn&&!T.milk&&!TR.crate){x.fillStyle='#4a8ad6';x.fillRect(56,FLOOR-14,28,16);x.fillStyle='#fff';for(let i=0;i<3;i++)x.fillRect(59+i*8,FLOOR-24,6,11)}}}
+{const pe=prEnd;prEnd=function(g){DK.shown={};DK.busy={};DK.ch=null;TR.crate=0;TO.work=null;TR.work=null;return pe(g)}}
+{const ps=prStart;prStart=function(m){DK.shown={};DK.busy={};DK.ch=null;DK.done={};TR.crate=0;TO.work=null;TR.work=null;return ps(m)}}
+window.__DK=()=>({L:(DK.L||[]).map(t=>t.id),busy:DK.busy});window.__DKRUN=id=>deckRun(id);
 
 /*}PLUS*/
 if(BR&&BR.market)BR.market().then(m=>{if(m&&m.date){const isNew=!S.mk||S.mk.date!==m.date;S.mk=m;if(isNew)say('tree',`${m.date} 시세 왔어. 원가 다시 계산했어.`);save();if(tab==='mk')render()}});
