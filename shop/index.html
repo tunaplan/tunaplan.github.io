@@ -490,7 +490,7 @@ const NPC=[
       ['네, 거의요.','오… (작별하지 않는다를 집어 든다) 이거 결말 말해 주지 마요.',{buy:'farewell'}]],idle:'다음에 하나 추천해 줘요.'},
  {id:'clothes',nm:'동네 주민',w:a=>a.read+.2,col:'#c9b6e4',hair:'#4a3426',open:'여기 원래 옷가게였죠? 그 사장님은 어디 가셨대요?',
   ch:[['저희도 잘 몰라요. 책방 많이 놀러 오세요.','책방은 오래 해요. 여기 자꾸 바뀌어서. (모나미 153 하나를 산다)',{buy:'mona',reg:1}],
-      ['장사 안 돼서 나가셨대요.','…아. (주변을 둘러본다) 힘내요.',{rep:.3}]],idle:'오래 해요, 여기.'},
+      ['장사 안 돼서 나가셨대요.','…아. (주변을 둘러본다) 홧팅!',{rep:.3}]],idle:'오래 해요, 여기.'},
  {id:'sign',nm:'책 좋아하는 손님',w:a=>a.read+.2,col:'#2F93B4',hair:'#161716',open:'혹시 사인본 들어오는 거 있어요?',
   ch:[['북토크 하면 작가님 사인회도 해요. 인스타 소식 봐 주세요.','팔로우했어요. 북토크 공짜예요? 작년에 저 동네 책방은 서울형책방이라 공짜던데.',{grantHint:1,reg:1}],
       ['지금은 없어요.','아 네. 그럼 소년이 온다 하나요. 선물이에요.',{buy:'boy'}]],idle:'인스타 볼게요.'},
@@ -1116,7 +1116,7 @@ function gWait(){if(!GM||HOSTP)return;say('tomato','지금은 주인이 자리�
 function gNote(t){const n=$('#gnote');if(n)n.textContent=t;else LOG.unshift(esc(t)),logOut()}
 function canDo(a){const A=ACTS[a],pl=placeAt(ME.x);if(ME.state==='sit2')return a==='ask';return A.at==='any'||(A.at==='shelf'&&['trend','lit','study','desk'].includes(pl))||A.at===pl}
 /* 들어온 사람 화면 아래: 역할 · 행동 · 표정 · 앉기 (모양은 최소한) */
-function gBar(){if(!GM)return;const R=ROLES[ME.role],b=$('#act');b.textContent=`${R.nm} ${ME.nm}`;b.disabled=true;b.onclick=null;const sk=$('#skip');if(sk)sk.hidden=true;
+function gBar(){if(!GM)return;const R=ROLES[ME.role],b=$('#act');b.textContent=R.nm===ME.nm||!ME.nm?R.nm:`${R.nm} ${ME.nm}`;b.disabled=true;b.onclick=null;const sk=$('#skip');if(sk)sk.hidden=true;
  const body=$('#body');body.hidden=false;const pend=ME.want!==ME.role&&!(HOSTP&&HOSTP.presence.shop&&HOSTP.presence.shop.as&&HOSTP.presence.shop.as[MYPEER]);
  body.innerHTML=`<p class="note" id="gnote">${HOSTP?'':'주인을 기다리는 중'}${pend&&ME.want!=='guest'?` · ${ROLES[ME.want].nm} 요청을 보냈어요`:''}</p>
  <p style="display:flex;flex-wrap:wrap;gap:6px">${R.acts.map(a=>`<button class="b${canDo(a)?' pri':''}" data-g="act" data-a2="${a}" ${canDo(a)?'':'disabled'}>${ACTS[a].nm}</button>`).join('')}
@@ -1212,7 +1212,7 @@ const VCOOP=()=>{const inv=S.inv||[],cos=CO?Object.entries(CO.ids||{}):[];return
 async function roomInit(){if(!BR||!BR.room)return;let r=null;try{r=await BR.room()}catch(_){r=null}if(!r)return;ROOM=r;try{r.onPeers(onRoom,()=>{ROOM=null})}catch(_){ROOM=null;return}
  let own=true;try{own=BR.isOwner?await BR.isOwner():true}catch(_){}
  /* 들어오기(v42): 주인 → 참토, 예나(#join-co로 한 번 등록) → 초록, 역할 링크 → 그 역할, 그 밖 → 손님. 고르는 종이 없음 */
- setTimeout(()=>{if(GM||CO||own)return;const m=location.hash.match(/join[-=](\w+)/),w=m&&m[1];if(w==='co'||w==='tree')return;if(w&&ROLES[w]){joinAs(w);ME.role=w;ME.col=ROLES[w].col||ME.col;gBar()}else{if(w)ME.inv=w;joinAs('guest')}},1800);
+ setTimeout(()=>{if(GM||CO||own)return;const m=location.hash.match(/join[-=](\w+)/),w=m&&m[1];if(!w&&!HOSTON)return;if(w==='co'||w==='tree')return;if(w&&ROLES[w]){joinAs(w);ME.role=w;ME.col=ROLES[w].col||ME.col;gBar()}else{if(w)ME.inv=w;joinAs('guest')}},1800);
  setInterval(()=>{if(!GM&&ROOM&&PEERC.length)rPub()},700)}
 /* ================= 아래 버튼 · 말하기 ================= */
 function act(){if(GM){gBar();return}const b=$('#act');b.disabled=false;const sk=$('#skip');if(sk){const nx=S.area&&S.eqDone&&S.phase==='morning'?nextEvent():0;sk.hidden=!(nx&&nx-S.day>=1&&S.day<DAYS);if(!sk.hidden){sk.textContent=`${dstr(nx)}까지 건너뛰기`;sk.onclick=()=>skipTo(nx)}}
@@ -1945,7 +1945,7 @@ if(!boxHide) S.boxes.forEach((b,i)=>{const bx=24+i*14,by=FLOOR-40-i*6;x.fillStyl
  cust.forEach(c=>{if(c.thinkT>0&&c.think&&!(c.sayT>0))cloud(c.x,c.y-(c.state==='sit2'?128:104),c.think,c.thinkT*1.4)});
  if(AL.sayT>0&&S.alba)bubble(AL.x,FLOOR-118,AL.say,AL.sayT*2);if(TR.sayT>0)bubble(TR.x,(TR.y||FLOOR)-168,TR.say,TR.sayT*2);if(TO.sayT>0)bubble(TO.x-(TO.lie?90:0),FLOOR-(TO.lie?110:164),TO.say,TO.sayT*2);vis.forEach(v=>{if(v.sayT>0&&v.delay<=0)bubble(v.x,FLOOR-112,v.say,v.sayT*2)});peersBubbles();
  fx.forEach(f=>{x.globalAlpha=clamp(f.t,0,1);x.fillStyle=f.small?'#6a4f2a':PAL.deep;x.font=f.small?'600 12px "IBM Plex Sans KR", sans-serif':'600 16px "IBM Plex Sans KR", sans-serif';x.textAlign='center';x.fillText(f.txt,f.x,f.y-(1.4-f.t)*40);x.globalAlpha=1});
- if(S.area){hud(`${dateOf(S.day).getFullYear()}. ${dstr(S.day)} · ${S.phase==='open'?`${String(Math.floor(h)).padStart(2,'0')}:${String(Math.floor(h%1*60)).padStart(2,'0')}`:S.phase==='morning'?'아침 준비 · 키오스크':'마감 · 키오스크'}`,(typeof VIEW!=='undefined'?VIEW.x0:0)+12,'left');hud(GM?`${ROLES[ME.role].nm} ${ME.nm}(으)로 들어옴${HOSTP?'':' · 주인 기다리는 중'}`:`현금 ${man(S.cash)}원 · 평판 ${Math.round(S.rep)}${PEERC.length?' · 함께 '+PEERC.length+'명':''}`,...(typeof VIEW!=='undefined'&&VIEW.x1-VIEW.x0<560?[VIEW.x0+12,'left',40]:[(typeof VIEW!=='undefined'?VIEW.x1:W)-12,'right']))}}
+ if(S.area){hud(`${dateOf(S.day).getFullYear()}. ${dstr(S.day)} · ${S.phase==='open'?`${String(Math.floor(h)).padStart(2,'0')}:${String(Math.floor(h%1*60)).padStart(2,'0')}`:S.phase==='morning'?'아침 준비 · 키오스크':'마감 · 키오스크'}`,(typeof VIEW!=='undefined'?VIEW.x0:0)+12,'left');hud(GM?`${(q=>q+((k=>k>=0&&k<11172&&k%28&&k%28!==8?'으로':'로')(q.charCodeAt(q.length-1)-0xAC00)))(ROLES[ME.role].nm===ME.nm||!ME.nm?ROLES[ME.role].nm:ROLES[ME.role].nm+' '+ME.nm)} 들어옴${HOSTP?'':' · 주인 기다리는 중'}`:`현금 ${man(S.cash)}원 · 평판 ${Math.round(S.rep)}${PEERC.length?' · 함께 '+PEERC.length+'명':''}`,...(typeof VIEW!=='undefined'&&VIEW.x1-VIEW.x0<560?[VIEW.x0+12,'left',40]:[(typeof VIEW!=='undefined'?VIEW.x1:W)-12,'right']))}}
 
 const keys={};let pt=performance.now();
 function frame(n){const dt=Math.min(.05,(n-pt)/1000);pt=n;
@@ -3389,7 +3389,7 @@ const isPr=()=>typeof PR!=='undefined'&&PR;
 const idle=c=>!c.work&&Math.abs(c.tx-c.x)<2&&!(c===TO&&TO.carry);
 /* ---------- 1) 비켜서기 · 안아 주기 ---------- */
 const HUGL={O:['오늘도 잘 해 보자.','고생했어, 진짜.','우리 꽤 괜찮은 팀이야.','잠깐만 이렇게.','힘 나라고.','손 차가워. 커피 만지다 왔지?'],T:['응, 같이 하면 금방이지.','너도. 커피 한 잔 내려 줄게.','그럼, 우린 둘이니까.','충전 완료.','에스프레소보다 낫네.','앗, 앞치마에 우유 묻었어.']};
-const KISL={O:['이건 비밀.','오늘 수고비.','기운 충전.'],T:['…손님 보셔.','잎이 빨개졌어.','어, 어… 일하자.']};
+const KISL={O:['이건 비밀.','오늘 수고비.','홧팅!'],T:['…손님 보셔.','잎이 빨개졌어.','어, 어… 일하자.']};
 NT.next=performance.now()+20000;
 function hugGo(kiss){const a=TO,b=TR;if(NT.hug)return;NT.hug=performance.now();NT.kiss=!!kiss;const mid=clamp((a.x+b.x)/2,120,660),g=kiss?13:17;a.tx=mid-g;b.tx=mid+g;if(a===TO)TO.goal=null;
  setTimeout(()=>{if(!NT.hug)return;TO.dir=1;TR.dir=-1;TO.hop=.35;if(!kiss)TR.hop=.35;fSnd('pop');const L=kiss?KISL:HUGL;say('tomato',pick(L.O),2.2);setTimeout(()=>say('tree',pick(L.T),2.2),900)},1400);
@@ -4153,7 +4153,7 @@ const FOLK=[
   ['비 와서 장사가 영 없네요. 같이 커피나 해요.','혼자 있으니 처지더라고요.',['제가 내려 드릴게요. 앉아요.','비 오는 날 책 한 권씩 바꿔 읽어요.'],'바빠서요.','지금 손님 받아야 해요.','혼자 드세요.',['이런 날이 좋네.','그래요.','네…','(우산을 펼친다)']]]},
  {id:'teen',type:'손님',desc:'교복 입은 고3',nm:'하은',col:'#2f3e6b',hair:'#161716',reg:1,small:['문제집만 보고 갈게요.','시험 기간이라 잠깐만요.'],beats:[
   ['EBS 국어 남은 거 있어요? 다 팔렸다던데.','내일 수업에 필요해서요.',['한 권 남았어요. 따로 빼 둘게요.','없으면 내일 아침에 들어오게 주문할게요.'],'저쪽 보세요.','다 팔렸어요.','인터넷으로 사요.',['살았다.','네.','아…','(휴대폰을 본다)']],
-  ['모의고사 망했어요…','그냥 들어왔어요.',['망한 시험이 제일 많이 가르쳐 준대요. 따뜻한 거 하나 줄게요.','오늘은 문제집 말고 시 한 편 읽고 가요.'],'힘내요.','공부하세요.','다들 망해요.',['…고마워요. 진짜로.','네.','네…','(눈을 피한다)']],
+  ['모의고사 망했어요…','그냥 들어왔어요.',['망한 시험이 제일 많이 가르쳐 준대요. 따뜻한 거 하나 줄게요.','오늘은 문제집 말고 시 한 편 읽고 가요.'],'홧팅!','공부하세요.','다들 망해요.',['…고마워요. 진짜로.','네.','네…','(눈을 피한다)']],
   ['수시 붙었어요! 이제 소설 읽어도 돼요?','제일 재밌는 걸로요.',['축하해! 소설은 이 코너부터, 첫 권은 내가 골라 줄게.','붙은 날 읽는 책은 따로 있지. 이거.'],'축하해요.','소설 코너는 저쪽.','그래요.',['여기 평생 올 거예요.','헤헤.','네.','(혼자 고른다)']]]},
  {id:'rider',type:'지나가는 사람',desc:'헬멧 쓴 배달 라이더',nm:'태성',col:'#2d2d2d',hair:'#161716',reg:1,small:['잠깐 물만 마시고 갈게요.','콜 기다리는 중이에요.'],beats:[
   ['화장실 잠깐 쓸 수 있을까요? 콜이 밀려서.','죄송해요, 급해서.',['그럼요. 안쪽 문이에요. 물도 가져가요.','편하게 쓰세요. 비번은 계산대에 적혀 있어요.'],'손님용인데… 쓰세요.','손님만 돼요.','안 돼요.',['은혜 갚을게요.','감사합니다.','…네.','(헬멧을 쓰고 나간다)']],
