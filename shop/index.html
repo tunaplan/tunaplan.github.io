@@ -195,7 +195,7 @@ body.prac #mtog{display:none}
 /* story.js */
 #onote{position:absolute;left:50%;top:120px;transform:translateX(-50%) rotate(-1.5deg);z-index:3;background:#fffdf4;color:var(--ink);border-radius:4px;padding:10px 16px 8px;box-shadow:0 3px 12px rgba(0,0,0,.2);font:400 15px/1.55 "Gowun Batang",serif;max-width:min(320px,80%);opacity:0;pointer-events:none;transition:opacity .3s}
 #onote.on{opacity:1;pointer-events:auto}#onote small{display:block;font:500 11px "IBM Plex Sans KR";color:#0B3A8C;margin-bottom:2px}#onote p{margin:0}
-.onote2{background:#fffdf4;border-left:3px solid #0B3A8C;padding:6px 10px;margin:6px 0 10px;font:400 14px/1.55 "Gowun Batang",serif}.onote2 small{display:block;font:500 11px "IBM Plex Sans KR";color:#0B3A8C}
+.onote2{background:#f4efe4;border-radius:8px;padding:10px 14px;margin:6px 0 10px;font:400 14px/1.55 "Gowun Batang",serif}.onote2 small{display:block;font:500 12px "IBM Plex Sans KR";letter-spacing:.14em;color:var(--sub);margin-bottom:2px}
 #nbk{position:absolute;left:8px;bottom:50px;z-index:3;border:0;border-radius:17px;background:#fffdf4;color:#0B3A8C;padding:7px 12px;font:600 13px "IBM Plex Sans KR";box-shadow:0 1px 5px rgba(0,0,0,.22);cursor:pointer}
 #nbk[hidden]{display:none}#nbk.fl{animation:nbf .9s ease-out}@keyframes nbf{30%{transform:scale(1.25);background:#0B3A8C;color:#fff}}
 .nbl{margin:2px 0 6px;padding-left:18px;font-size:13.5px;line-height:1.6}.nbl b{font-weight:600}
@@ -321,6 +321,31 @@ body.promo #ov{bottom:0!important;max-height:none!important}body.promo #ov .pape
 #chips button.duoO::before,#chips button.duoT::before{content:'';display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:1px}
 #chips button.duoO::before{background:#e8452c}#chips button.duoT::before{background:#3f8a4f}
 .paper .duo{background:#f6f3ea;border-radius:10px;padding:8px 12px;margin:8px 0;font-size:14px}.paper .duo b{font-size:12.5px;color:#0B3A8C;display:block;margin-bottom:2px}.paper .duo p{margin:2px 0}
+/* v51 ★ 종이의 꼴: 라벨(작게 · 자간 · 회색) → 내용(본문). 묶음 사이는 빈 줄, 선 · 테두리 없음 */
+.paper .pg{margin:18px 0 0}.paper .meta+.pg{margin-top:12px}
+.paper .pl{font-size:12px;letter-spacing:.14em;color:var(--sub);margin:0 0 4px;font-weight:500}
+.paper .pr{display:flex;align-items:baseline;gap:12px;padding:3px 0 3px 2px;line-height:1.5}
+.paper .pr .k{flex:0 0 76px;color:var(--sub);font-size:13px;white-space:nowrap}
+.paper .pr .v{flex:1;min-width:0;word-break:keep-all}.paper .pr .n{margin-left:auto;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.paper .pr.pbold .n,.paper .pr.pbold .k{font-weight:700;color:var(--ink)}
+.paper .pt{word-break:keep-all;padding-left:1em;text-indent:-1em;line-height:1.55}
+.paper .px{border:0;background:none;color:var(--sub);font:inherit;font-size:13px;padding:0 2px;cursor:pointer;min-height:28px}
+.paper .pxt{display:block;margin:2px 0 0 auto}
+.paper .pd{margin:6px 0 0;padding:12px 14px;background:#f4efe4;border-radius:8px}.paper .pd[hidden]{display:none}
+.paper .pd .pe+.pe{margin-top:12px}.paper .pd table{margin:0}
+.paper .pmore summary{font-size:13px;color:var(--sub);cursor:pointer;padding:4px 0;list-style:none}.paper .pmore summary::-webkit-details-marker{display:none}
+.paper .pmore[open] summary{display:none}
+.paper .pd .pmore{margin:8px 0}.paper .pd .pmore .pe{margin-top:12px}
+/* 종이 밖 카드(쪽지 · 자리 비운 동안)도 같은 틀 */
+#onote .pl,#away .pl{font-size:12px;letter-spacing:.14em;color:var(--sub);margin:0 0 4px;font-weight:500}
+#onote .pt{line-height:1.5}
+#away .pr{display:flex;gap:12px;align-items:baseline;padding:2px 0}#away .pr .k{flex:0 0 76px;color:var(--sub)}#away .pr .v{flex:1;text-align:right;font-weight:600;white-space:nowrap}
+.paper .pr:not(:has(.k)) .v{padding-left:0}
+.paper .pt.last{margin-top:8px;font-weight:600}
+.paper .fq small,.paper th,.paper small,.paper .note,main.in small,main.in .note,main.in .tag{font-size:12px}
+.paper .pl-o{color:var(--sub)}.paper .pl-o select{font:inherit;letter-spacing:normal;font-size:13px}
+.paper .psub{font-size:12px;color:var(--sub);margin:-2px 0 6px}.paper .psum{font-size:13px;margin:4px 0 0;color:var(--sub)}
+.paper .ptot{margin-top:12px}
 /*}PLUSCSS*/
 </style>
 <script>(function(){const r=document.documentElement.style;try{const p=parent!==window&&getComputedStyle(parent.document.documentElement);const d=p&&p.getPropertyValue('--deep').trim(),y=p&&p.getPropertyValue('--sig').trim();if(d){r.setProperty('--deep',d);if(y)r.setProperty('--sig',y);return}}catch(e){}try{const t=new Date(),k=t.getFullYear()*400+t.getMonth()*31+t.getDate();r.setProperty('--deep',['#0B3A8C','#0A2F72','#103F96','#0C3580','#0E3A82'][k%5]);r.setProperty('--sig',['#F5C518','#F2B90F','#F7CF3A','#F0C21E'][(k*7)%4])}catch(e){}})();</script>
@@ -2011,6 +2036,16 @@ function emit(ev,...a){const L=HK[ev];if(!L)return;for(const f of L){try{f(...a)
 {const o=scene;scene=function(...a){const r=o.apply(this,a);emit('draw');return r}}
 {const o=visitor;visitor=function(op){const c=o(op);if(c)emit('visitor',c,op||{});return c}}
 {const o=spawn;spawn=function(...a){const c=o.apply(this,a);if(c)emit('spawn',c,a[0]);return c}}
+/* ---------- v51 ★ 종이의 꼴: 공통 틀 (paper.js 설명 참고) ---------- */
+const KNUM=['','하나','둘','셋','넷','다섯','여섯','일곱','여덟','아홉','열'],knum=n=>n<=10?KNUM[n]:String(n);
+const DOWN=d=>'일월화수목금토'[dateOf(d).getDay()]+'요일';
+/* 묶음: 라벨 + 줄(최대 셋, 넘으면 「더 보기 n」) */
+function pG(lab,rows,o){o=o||{};const max=o.max||3,vis=rows.slice(0,max),rest=rows.slice(max);
+ return `<section class="pg${o.cls?' '+o.cls:''}">${lab?`<div class="pl">${esc(lab)}</div>`:''}${vis.join('')}${rest.length?`<details class="pmore"><summary>더 보기 ${rest.length}</summary>${rest.join('')}</details>`:''}${o.tail||''}</section>`}
+/* 줄: 왼쪽 이름 · 오른쪽 내용(숫자면 오른쪽 끝) */
+function pR(k,v,o){o=o||{};return `<div class="pr${o.cls?' '+o.cls:''}">${k!=null?`<span class="k">${esc(k)}</span>`:''}<span class="${o.num?'n':'v'}">${o.html?v:esc(v)}</span>${o.end||''}</div>`}
+/* 글줄(라벨 없이 묶음 안에서 한 문장 한 줄) */
+const pT=(t,cls)=>`<div class="pt${cls?' '+cls:''}">${String(t).split('\n').map(esc).join('<br>')}</div>`;
 
 /* ================= v19: 뼈대 · 절차 · 판정 · 능력치 · 미팅 · 제안 · 추천 · 자료 =================
    원본은 game/plus.js — tools/build_shop.py가 shop.html의 PLUS 표시 사이에 넣는다. shop.html 안에서 직접 고치지 않는다.
@@ -2625,9 +2660,11 @@ if(location.hash==='#fast')setTimeout(()=>{if(W__.__T)W__.__T.spawn=k=>spawn(k)}
 var VIEW={x0:0,x1:W},VPREF=1,VCUR=null,VPAN=null,VHOLD=0;
 const vFull=()=>document.body.classList.contains('full');
 function viewStep(){const st=$('.stage'),bar=$('#bar');if(!st||!bar)return;
- const want=(!ov||innerWidth<900)&&VPREF&&!bar.classList.contains('typing');if(want!==vFull()){document.body.classList.toggle('full',want);VCUR=null}
+ /* v51: 넓은 화면에서 종이가 열려도 장면은 높이를 채운다(종이는 옆에 얹힌다) — 아래 흰 빈칸 없앰 */
+ const want=VPREF&&!bar.classList.contains('typing');if(want!==vFull()){document.body.classList.toggle('full',want);VCUR=null}
  if(!want){st.style.height='';cv.style.transform='';cv.style.width='';cv.style.height='';VIEW.x0=0;VIEW.x1=W;return}
- const hgt=Math.max(260,Math.round(innerHeight-bar.offsetHeight-38));if(st.style.height!==hgt+'px')st.style.height=hgt+'px';
+ /* 아래 띠가 화면 바닥에 붙도록: 띠 밑에 남는 만큼 장면을 늘린다(밑 흰 빈칸 없앰) */
+ const cur=parseFloat(st.style.height)||Math.round(innerHeight-bar.offsetHeight-38),gap=Math.round(innerHeight-bar.getBoundingClientRect().bottom-scrollY*0),hgt=Math.max(260,scrollY>2?cur:cur+gap);if(st.style.height!==hgt+'px')st.style.height=hgt+'px';
  const cw=hgt*W/H,vw=st.clientWidth,k=cw/W;let off;if(cv.style.width){cv.style.width='';cv.style.height=''}
  if(cw<=vw){if(innerWidth>innerHeight&&cw<vw*.92){const ch=vw*H/W;cv.style.width=vw+'px';cv.style.height=ch+'px';VIEW.x0=0;VIEW.x1=W;VCUR=null;cv.style.transform=`translateY(${(hgt-ch).toFixed(1)}px)`;VIEW.y0=Math.max(0,(ch-hgt)*W/vw);return}VIEW.y0=0;off=(vw-cw)/2;VIEW.x0=0;VIEW.x1=W}
  else{const me=typeof PR!=='undefined'&&PR&&PR.mode!=='both'?(PR.mode==='tree'||PR.step==='grind'?TR:TO):MYCH()==='tree'?TR:TO;let tx=chipC&&cust.includes(chipC)?(chipC.x+me.x)/2:me.x;if(VHOLD>performance.now()&&VPAN!=null)tx=VPAN;
@@ -3633,8 +3670,9 @@ const NBK=()=>(S.nb=S.nb||{eq:{},mkt:[],site:[],quote:0,sup:0,reg:0});
 GOAL.t='한 달 배우고, 내 가게 열기';
 /* ---------- 1장 시작 ---------- */
 const BORROW={case:3,flat:1,face:1,pophold:1,hook:1,test:1,pos:1,scanner:1,labeler:1,machine:1,grinder:1,fridge:1,toaster:1,mug:18,plate:12,cutlery:12,table:3,aboard:1,elec:1,plumb:1,floor:15,light:1,sink:1,barset:1,clean:1,ext:2,roll:1};
-function ch1Intro(){render();act();paper(`<p class="halt" style="margin:0 0 10px">한 달만 빌린 서점입니다.<br>배워서 나갑니다.</p>
- <p style="font-size:15px;line-height:1.75;margin:0 0 12px">회사만 다니던 두 사람이 서점과 카페를 한 달 빌렸습니다.<br>책장도 기계도 단골도 그대로입니다. 모르는 것은 우리뿐입니다.<br>첫 주는 일을, 둘째 주는 주문을, 셋째 주는 장부를 넘겨받습니다.<br>한 달 뒤에는 비워 줘야 합니다. 그때까지 우리 자리를 찾습니다.</p>
+/* v51 종이의 꼴: 제목 + 세 줄 + 「첫날」(덜어낸 줄: 책장도 기계도… · 그때까지 우리 자리를…) */
+function ch1Intro(){render();act();paper(`<h2 class="halt">한 달만 빌린 서점입니다.<br>배워서 나갑니다.</h2>
+ <section class="pg">${pT('회사만 다니던 두 사람이\n서점과 카페를 한 달 빌렸습니다.')}${pT('첫 주는 일을, 둘째 주는 주문을,\n셋째 주는 장부를 넘겨받습니다.')}${pT('한 달 뒤에는 비워 줘야 합니다.')}</section>
  <button class="big" data-st="go">첫날</button>`,'talk')}
 function ch1Begin(){const a=AREAS.find(q=>q.id===CH1AREA);S=fresh();S.ch=1;S.area=CH1AREA;S.dep=0;S.ch1From=S.day;S.ch1End=S.day+CH1D;
  S.eq={...BORROW};S.eqDone=1;S.lic=1;S.law={cafe:'fixed'};S.proc={i:typeof PROC!=='undefined'?PROC.length:99,st:'todo',ans:{},done:1};
@@ -3650,7 +3688,7 @@ const ONOTES=[
  ['장부 넘겨요. 틀려도 돼요.','저도 처음 석 달은 매일 틀렸어요. 고치는 게 일이에요.'],
  ['짐 쌀 준비는 하고 있죠?','여기서 좋았던 건 수첩에 적어 가요. 나가면 물어볼 데가 없어요.']];
 function note(i,t){const st=document.querySelector('.stage');if(!st||isPr2())return;let el=document.getElementById('onote');if(!el){el=document.createElement('div');el.id='onote';st.appendChild(el);el.addEventListener('pointerdown',e=>e.stopPropagation());el.addEventListener('click',e=>{e.stopPropagation();el.classList.remove('on')})}
- const L=t||ONOTES[i];el.innerHTML=`<small>주인 쪽지</small>${L.map(l=>`<p>${esc(l)}</p>`).join('')}`;el.classList.remove('on');void el.offsetWidth;el.classList.add('on');try{if(typeof pSnd==='function')pSnd('paper')}catch(_){}clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('on'),9000)}
+ const L=t||ONOTES[i];el.innerHTML=`<div class="pl">주인 쪽지</div>${L.slice(0,3).map(l=>pT(l)).join('')}`;el.classList.remove('on');void el.offsetWidth;el.classList.add('on');try{if(typeof pSnd==='function')pSnd('paper')}catch(_){}clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('on'),9000)}
 setInterval(()=>{if(isPr2()||!S||S.ch!==1||S.phase!=='morning'||ov)return;S.noteSeen=S.noteSeen||{};const d=S.day-S.ch1From,k=d>=CH1D-4?3:d>=14?2:d>=7?1:-1;if(k>=0&&!S.noteSeen[k]){S.noteSeen[k]=1;save();note(k)}},1500);
 /* 발주서: 첫 주는 주인이 해 둔 것을 본다 */
 {const op=orderPaper;orderPaper=function(){op();if(S.ch===1&&wk()===0){const P=OV.querySelector('.paper');if(P){const h=P.querySelector('h2');(h||P.firstChild).insertAdjacentHTML(h?'afterend':'beforebegin','<p class="onote2"><small>주인 쪽지</small>이번 주 발주는 제가 해 뒀어요. 숫자만 보고 넘겨요. 왜 그 숫자인지 맞혀 보면서.</p>')}}}}
@@ -3677,11 +3715,14 @@ function prepTask(){if(S.ch!==1)return null;const w=wk(),now=performance.now();c
 /* 구매는 1장에 없다 */
 {const ep=equipPaper;equipPaper=function(){if(S.ch===1&&!isPr2()){say('tomato','여긴 빌린 가게야. 사는 건 나가서. 써 보고 수첩에 적어 두자.',3);return}return ep()}}
 /* ---------- 내 가게 수첩 ---------- */
-function nbPaper(){const nb=NBK(),eq=Object.keys(nb.eq);paper(`<h2>내 가게 수첩</h2><p class="note">써 본 것만 적힌다. 여기 없는 집기는 나가서 모르고 사야 한다.</p>
- <h3 class="eqh">써 본 집기 ${eq.length}</h3>${eq.length?`<ul class="nbl">${eq.map(id=>`<li><b>${esc(eqNm(EQI(id).nm)[0])}</b> ${esc(nb.eq[id].t)}</li>`).join('')}</ul>`:'<p class="note">아직 없음 — 「집기 알아보기」</p>'}
- <h3 class="eqh">동네 ${nb.mkt.length}</h3>${nb.mkt.length?`<ul class="nbl">${nb.mkt.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`:'<p class="note">아직 없음 — 「시장조사」</p>'}
- <h3 class="eqh">본 자리 ${nb.site.length}</h3>${nb.site.length?`<ul class="nbl">${nb.site.map(id=>{const a=AREAS.find(q=>q.id===id);return `<li><b>${esc(a.nm)}</b> 월세 ${a.rent}만 · ${esc(a.note)}</li>`}).join('')}</ul>`:`<p class="note">${wk()<1&&S.ch===1?'둘째 주부터':'아직 없음'} — 「빈 자리 보기」</p>`}
- <h3 class="eqh">나갈 준비</h3><ul class="nbl nbl2"><li>${nb.quote?'✓':'·'} 공사 견적</li><li>${nb.sup?'✓':'·'} 거래처에 알림</li><li>${nb.reg?'✓':'·'} 단골에게 알림</li></ul>
+/* v51 종이의 꼴: 묶음 셋(써 본 집기 · 동네 · 자리 · 나갈 준비), 칸마다 최근 셋 — 나머지는 「더 보기」 */
+function nbPaper(){const nb=NBK(),eq=Object.keys(nb.eq),last=a=>a.slice().reverse();
+ const g1=eq.length?last(eq).map(id=>pR(eqNm(EQI(id).nm)[0],nb.eq[id].t)):[pR(null,'아직 없음 — 「집기 알아보기」')];
+ const g2=[...last(nb.site).map(id=>{const a=AREAS.find(q=>q.id===id);return pR(a.nm,`월세 ${a.rent}만 · ${a.note}`)}),...last(nb.mkt).map(t=>pR('동네',t))];
+ if(!g2.length)g2.push(pR(null,`${wk()<1&&S.ch===1?'둘째 주부터':'아직 없음'} — 「시장조사」 · 「빈 자리 보기」`));
+ const g3=[pR('공사 견적',nb.quote?'했음':'아직'),pR('거래처',nb.sup?'알렸음':'아직'),pR('단골',nb.reg?'알렸음':'아직')];
+ paper(`<h2>내 가게 수첩</h2><div class="meta">써 본 것만 적힌다. 여기 없는 집기는 나가서 모르고 사야 한다.</div>
+ ${pG(`써 본 집기 ${eq.length}`,g1)}${pG(`동네 · 자리 ${nb.mkt.length+nb.site.length}`,g2)}${pG('나갈 준비',g3)}
  <button class="big" data-a="close">닫기</button>`,'nbp')}
 function nbFlash(){const b=document.getElementById('nbk');if(b){b.classList.remove('fl');void b.offsetWidth;b.classList.add('fl')}}
 {const st=document.querySelector('.stage');if(st){const b=document.createElement('button');b.type='button';b.id='nbk';b.textContent='수첩';b.hidden=true;st.appendChild(b);b.addEventListener('pointerdown',e=>e.stopPropagation());b.addEventListener('click',e=>{e.stopPropagation();if(!ov)nbPaper()});
@@ -3814,7 +3855,9 @@ setInterval(()=>{if(typeof PR!=='undefined'&&PR)return;if(!S||S.phase!=='open'||
 function awShow(a,b){const st=document.querySelector('.stage');if(!st)return;let el=document.getElementById('away');if(!el){el=document.createElement('div');el.id='away';st.appendChild(el);el.addEventListener('pointerdown',e=>e.stopPropagation());el.addEventListener('click',e=>{e.stopPropagation();el.classList.remove('on')})}
  /* v50 A1: 내린 평판 · 벌은 보이지 않는다(자리 비운 동안은 보통). 알아서 한 일은 polish.js의 AWAY가 센다 */
  const k=AWAY||{odd:0,qz:0,ans:0};const hh=h=>h>=24?'마감':`${String(Math.floor(h)).padStart(2,'0')}:${String(Math.floor(h%1*60)).padStart(2,'0')}`,dr=b.rep-a.rep,ms=Math.max(0,b.mess-a.mess);
- el.innerHTML=`<small>자리 비운 동안 · ${hh(a.h)}–${hh(b.h)}</small><dl><dt>매출</dt><dd>${won(b.sale-a.sale)}</dd><dt>손님</dt><dd>${b.served-a.served}명</dd>${b.lost-a.lost?`<dt>그냥 간 손님</dt><dd>${b.lost-a.lost}명</dd>`:''}${dr>=.5?`<dt>평판</dt><dd>+${dr.toFixed(1)}</dd>`:''}${ms?`<dt>치울 것</dt><dd>${ms}곳</dd>`:''}${k.odd+k.qz+k.ans?`<dt>알아서 한 일</dt><dd>${k.odd+k.qz+k.ans}번</dd>`:''}</dl>`;
+ /* v51 종이의 꼴: 판 것 · 알아서 한 일 · 기다리는 것 — 일어난 것만(덜어낸 줄: 그냥 간 손님 · 평판) */
+ const done=k.odd+k.qz+k.ans,sv=b.served-a.served;
+ el.innerHTML=`<div class="pl">자리 비운 동안 · ${hh(a.h)}–${hh(b.h)}</div>${pR('판 것',`${won(b.sale-a.sale)} · 손님 ${knum(sv)||'없음'}`)}${done?pR('알아서 한 일',`${done}번`):''}${ms?pR('기다리는 것',`치울 것 ${ms}곳`):''}`;
  el.classList.remove('on');void el.offsetWidth;el.classList.add('on');clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('on'),8000)}
 /* ---------- 연습만(클로드 없이): 주소에 #practice ---------- */
 const PRONLY=/[#?&]practice/.test(location.href)||document.documentElement.dataset.only==='practice';
@@ -3980,7 +4023,7 @@ function partyPaper(){paper(`<h2>회식</h2><div class="meta">오늘 매출 ${wo
 document.addEventListener('click',e=>{const b=e.target.closest('[data-party]');if(!b)return;e.preventDefault();e.stopPropagation();const f=PFOOD[b.dataset.party];shut();
  S.cash-=f.p;S.partyDone=S.day;try{save()}catch(_){}PARTY.show={k:b.dataset.party,t0:performance.now()};TO.tx=430;TR.tx=500;if(TR.x>700)TR.x=700;
  setTimeout(()=>say('tomato','오늘 고생했어. 건배!',2.4),1400);setTimeout(()=>{say('tree','건배!',2);if(typeof fSnd==='function')fSnd('pop')},2600);setTimeout(()=>say('tomato',f.ln[0],2.2),5000);setTimeout(()=>say('tree',f.ln[1],2.4),6800);setTimeout(()=>{if(typeof hugGo==='function')hugGo(Math.random()<.4)},9200);setTimeout(()=>{PARTY.show=null},15000)},true);
-{const cd=closeDay;closeDay=function(){const s=todaySales();cd.apply(this,arguments);if(S.partyDay===S.day&&S.partyDone!==S.day){PARTY.sales=s;setTimeout(()=>{const P=OV.querySelector('.paper');if(ov&&P){const h=P.querySelector('.meta')||P.querySelector('h2');const blk=`<div class="pty"><b>매출 100만원. 오늘은 회식.</b><div class="row2">${Object.keys(PFOOD).map(k=>`<button class="big ${k==='chicken'?'':'gr'}" data-party="${k}">${PFOOD[k].nm}</button>`).join('')}</div></div>`;if(h)h.insertAdjacentHTML('afterend',blk);else P.insertAdjacentHTML('afterbegin',blk);OV.classList.remove('min')}else if(S.phase==='closed')partyPaper()},400)}}}
+{const cd=closeDay;closeDay=function(){const s=todaySales();cd.apply(this,arguments);if(S.partyDay===S.day&&S.partyDone!==S.day){PARTY.sales=s;setTimeout(()=>{const P=OV.querySelector('.paper');if(ov&&P){const h=P.querySelector('.g3')||P.querySelector('.meta')||P.querySelector('h2');const blk=`<div class="pty"><b>매출 100만원. 오늘은 회식.</b><div class="row2">${Object.keys(PFOOD).map(k=>`<button class="big ${k==='chicken'?'':'gr'}" data-party="${k}">${PFOOD[k].nm}</button>`).join('')}</div></div>`;if(h)h.insertAdjacentHTML('afterend',blk);else P.insertAdjacentHTML('afterbegin',blk);OV.classList.remove('min')}else if(S.phase==='closed')partyPaper()},400)}}}
 {const sc=scene;scene=function(){const P0=PARTY.show;if(P0){TO.tx=430;TR.tx=500;if(TR.x>700)TR.x=700}sc();const P=PARTY.show;if(!P)return;const now=performance.now(),k=Math.min(1,(now-P.t0)/900),X=(TO.x+TR.x)/2,Y=FLOOR-36;x.save();x.globalAlpha=k;
  x.fillStyle='#8a5a3b';x.fillRect(X-58,Y,116,8);x.fillRect(X-50,Y+8,6,34);x.fillRect(X+44,Y+8,6,34);
  if(P.k==='chicken'){x.fillStyle='#f3efe6';x.beginPath();x.ellipse(X,Y-4,30,8,0,0,7);x.fill();x.fillStyle='#c98a3a';for(let i=0;i<6;i++){x.beginPath();x.ellipse(X-18+i*7,Y-10-(i%2)*4,7,5,i,0,7);x.fill()}}
@@ -4531,6 +4574,8 @@ oddFire=function(e,tries){tries=tries||0;if(!S||S.phase!=='open'||(typeof PR!=='
  if(OSTEP[e.id]){setTimeout(()=>oddSolve(e),t);return}
  if(e.why){setTimeout(()=>say(e.why[0],e.why[1],3),t);t+=2800}setTimeout(()=>oddAsk(e),t)};
 W__.__ODDO=()=>OSOLVE&&{id:OSOLVE.e.id,done:OSOLVE.done,busy:OSOLVE.busy};W__.__ODDD=i=>oddDo(i);
+/* v51: 문 닫으면 남은 돌발 해결 표시(수도 확인 같은 단추)는 걷는다 — 마감 종이를 덮지 않게 */
+on('dayclose',()=>{if(OSOLVE){OSOLVE=null;oddDraw()}ODDON=null;try{oddVis('')}catch(_){}});
 
 /* v46 — 질문으로 배우기: 손님이 진짜 커피 · 샌드위치 · 책 질문을 한다. 답을 고르면 배운다.
    틀린 질문은 며칠 뒤 다시 온다(간격 반복). 안 고르면 캐릭터가 스스로 답한다(강요 없음). 사실은 일반 지식만. */
@@ -4614,7 +4659,7 @@ const ODDBACK={smell:'어제 그 냄새, 오늘은 괜찮네. 옆 가게 사장�
  return op()}}
 {const og=oddGo;oddGo=function(e,i,auto,bias){S.oddLast={id:e.id,day:S.day};return og(e,i,auto,bias)}}
 
-const DUOD={"_":"docs/자료_둘의생각.md(12/13 19:30 · 19:35 현장 기준 고침)을 문장 그대로 옮김. O=책팀장 T=나무사장 C=손님. 셋째 원소는 지문(말풍선 밖). 값 · 권수는 게임 속 숫자(값은 예시).","dec":[{"id":"d01","nm":"샌드위치 값","when":"메뉴를 정한 날","O":["8,000원.","동네 값이에요. 처음 오는 사람이 메뉴판에서 돌아서면 끝이에요."],"T":["9,500원.","재료를 봐. 이 값이면 팔수록 우리가 닳아."],"rule":"단골 10명 아래면 책, 넘으면 나. 비 오는 주는 책.","end":{"O":"값은 책팀장 말이 맞았다. 열둘이 나갔다.","T":"값은 나무사장 말이 맞았다. 셋 덜 팔렸지만 남은 돈은 늘었다."},"sore":{"O":"…다음엔 제 말 들어요.","T":"계산기는 내가 맞았는데."},"leaves":{"O":["동네 값",7],"T":["값 올림",7]}},{"id":"d02","nm":"신간 발주","when":"화요일 발주","O":["세 권.","평대에 한 권은 견본이지 진열이 아니에요. 셋은 돼야 놓였다고 해요."],"T":["한 권.","우리는 동네책방이야. 한두 권이 맞아. 반품 상자는 지난달에도 내가 쌌어."],"rule":"가게 크기와 그 주 소식. 빌린 가게(동네책방 크기)에서는 대개 나무사장 말이 맞다. 그 주 소식에 그 책 얘기가 있을 때만 책팀장 말이 맞다. 2장에서 큰 자리를 고르면 기준이 세 권으로 올라간다.","end":{"O":"세 권이 사흘에 나갔다.","T":"한 권이 맞았다. 그 한 권이 금요일에 나갔다."},"sore":{"O":"그 책은 될 줄 알았는데.","T":"…두 권은 할걸."},"leaves":{"O":["평대 가득",5],"T":["평대 빔",3]}},{"id":"d03","nm":"평대에 올릴 책","when":"주마다 평대를 바꿀 때","O":["잘 나가는 책.","이번 달은 월세부터예요. 좋아하는 책은 다음 달에."],"T":["우리가 좋아하는 책.","잘 나가는 건 어디에나 있어. 여기 와야 있는 걸 놔."],"rule":"현금이 월세의 두 배 아래면 책, 넘으면 나.","end":{"O":"평대가 월세를 냈다.","T":"처음 온 손님이 평대 사진을 찍어 갔다."},"sore":{"O":"좋아하는 책도 팔아 보고 싶었는데.","T":"월세 얘기 나오면 내가 할 말이 없지."},"leaves":{"O":["잘 나가는 평대",7],"T":["우리 평대",7]}},{"id":"d04","nm":"남은 빵","when":"마감 한 시간 전, 빵이 넷 넘게 남았을 때","O":["반값.","버리는 것보다 나아요."],"T":["내일 아침 토스트.","반값을 한 번 보면 일곱 시까지 기다려."],"rule":"입지. 번화한 동네 중심지면 나, 주택가면 책. 나눠 주면 어디서든 옆 가게와 사이 좋음.","end":{"O":"빵이 다 나갔다.","T":"아침 토스트가 먼저 떨어졌다."},"sore":{"O":"토스트는 생각 못 했네요.","T":"…귤은 맛있더라."},"leaves":{"O":null,"T":["아침 토스트",2]},"X":{"t":"옆 가게에 나눠 준다.","end":"옆 가게에서 귤이 왔다.","leaves":["옆 가게와 사이 좋음",14]}},{"id":"d05","nm":"비 오는 날 닫는 시각","when":"비 · 눈, 저녁 손님 0명이 한 시간","O":["일찍 닫는다.","전기세가 매출보다 많이 나와요."],"T":["끝까지.","열려 있다고 믿고 오는 사람이 하나는 있어."],"rule":"단골 가운데 저녁에 오는 사람이 있으면 나.","end":{"O":"일찍 닫았다. 아무도 안 왔다. 둘 다 일찍 잤다.","T":"아홉 시에 한 사람이 왔다. 젖은 채로 한 시간 읽다 갔다."},"sore":{"O":"…그 한 사람 때문에.","T":"오늘은 진짜 아무도 안 왔네."},"leaves":{"O":["일찍 닫은 날",3],"T":["늦게까지 여는 집",7]}},{"id":"d06","nm":"단체 주문 서른 잔","when":"전화로 「내일 아침 서른 잔 되나요?」","O":["받는다.","서른 잔이면 하루 치예요."],"T":["안 받는다.","서른 잔 뽑는 동안 가게에 온 손님은 누가 봐. 머신도 하나야."],"rule":"알바가 있으면 책. 없으면 나.","end":{"O":"서른 잔이 나갔다. 명함이 한 장 남았다.","T":"안 받았다. 아침 손님 여섯이 기다리지 않고 받아 갔다."},"sore":{"O":"서른 잔인데…","T":"팔이 아프긴 했겠다."},"leaves":{"O":["단체 받는 집",14],"T":null}},{"id":"d07","nm":"관공서 대량 주문","when":"구청 · 학교 · 도서관에서 「책 스무 권 되나요?」 전화, 이체일 때만","O":["받는다.","일주일 안에 들어와요. 한 번 넣으면 다음에도 전화가 와요."],"T":["받되 월세 날을 본다.","이번 주가 월세야. 책값이 먼저 나가고 돈은 다음 주에 오면 이틀이 빈다."],"rule":"월세 내는 주와 겹치고 현금이 그 책값의 두 배 아래일 때만 나, 그 밖에는 책.","end":{"O":"스무 권이 나갔다. 돈은 {n}일 뒤에 들어왔다.","T":"받았다. 월세 날에 통장이 얇았다. 이틀 뒤에 채워졌다."},"sore":{"O":"그런 주문 하나가 한 주를 버티게 해요.","T":"받지 말자는 게 아니었어. 날짜를 보자는 거였지."},"leaves":{"O":["이체 기다림",7],"T":["이체 기다림",7]}},{"id":"d08","nm":"오래 앉는 손님","when":"한 잔으로 네 시간째, 자리 다 참","O":["그냥 둔다.","저 사람이 여기서 쓰는 글이 책이 될 수도 있어요."],"T":["두 시간 안내를 붙인다.","자리가 없어서 돌아간 사람이 셋이야."],"rule":"주말이면 나, 평일이면 책.","end":{"O":"그 손님이 나가며 한 잔을 더 시켰다. 가져간 건 아니고 두고 갔다.","T":"안내를 붙였다. 아무도 뭐라 하지 않았다. 자리가 두 번 돌았다."},"sore":{"O":"종이 한 장이 가게 얼굴인데.","T":"그 사람 책 나오면 사인은 받아 둬."},"leaves":{"O":["오래 있어도 되는 집",14],"T":["두 시간 안내",30]}},{"id":"d09","nm":"원두 바꾸기","when":"원두 납품 기사가 새 원두를 권할 때","O":["바꾼다.","한 달뿐인데 해 보고 싶은 걸 해요."],"T":["그대로.","단골이 그 맛으로 온 거야. 한 달이니까 더 못 바꿔."],"rule":"단골 10명 넘으면 나. 아래면 책.","end":{"O":"새 원두를 알아본 손님이 둘 있었다.","T":"아무도 원두 얘기를 안 했다. 그게 답이었다."},"sore":{"O":"한 번은 써 보고 싶었는데.","T":"…한 봉지만 따로 받아 올게."},"leaves":{"O":["새 원두",7],"T":null}},{"id":"d10","nm":"주말 알바","when":"토요일에 놓친 손님이 다섯 넘은 다음 날","O":["쓴다.","둘이서는 토요일을 못 버텨요."],"T":["안 쓴다.","가르치는 데 2주야. 우리가 여기 있는 게 4주고."],"rule":"남은 날이 14일 넘으면 책. 아래면 나.","end":{"O":"알바가 왔다. 첫날은 우리가 더 바빴다.","T":"둘이 했다. 토요일 저녁에 둘 다 말이 없었다."},"sore":{"O":"토요일에 한번 서 봐요, 혼자.","T":"가르치는 건 내가 할게."},"leaves":{"O":["알바 구하는 중",7],"T":null}},{"id":"d11","nm":"스탬프 쿠폰","when":"옆 골목에 새 카페가 생긴 주","O":["만든다.","열 잔에 한 잔. 다들 하는 거잖아요."],"T":["안 만든다.","한 달 뒤에 우리가 없는데 아홉 개 찍힌 종이는 어떡해."],"rule":"늘 나무사장 말이 맞다(빌린 가게다). 다만 만들면 그 주 손님은 는다.","end":{"O":"쿠폰이 스무 장 나갔다.","T":"쿠폰은 안 만들었다. 대신 이름을 외웠다."},"sore":{"O":"…그 생각은 못 했어요.","T":"그 주에 손님은 네 말대로 늘었어."},"leaves":{"O":["쿠폰 돌림",30],"T":null},"endLast":"아홉 개 찍힌 쿠폰을 든 손님이 왔다. 한 잔을 그냥 드렸다."},{"id":"d12","nm":"쉬는 날","when":"둘째 주, 둘 다 실수가 늘 때","O":["하루 쉰다.","오늘 거스름돈을 두 번 틀렸어요."],"T":["안 쉰다.","한 달이야. 쉬는 건 다음 달에 해."],"rule":"연달아 연 날이 10일 넘으면 책(안 쉬면 실수 · 다툼 문턱이 내려간다).","end":{"O":"하루 닫았다. 문 앞에 쪽지 두 장이 붙어 있었다.","T":"열었다. 저녁에 둘이 계산대에서 졸았다."},"sore":{"O":"쉰다고 망하지 않아요.","T":"…쪽지 붙이고 간 사람은 누굴까."},"leaves":{"O":["쉬는 날 쪽지",1],"T":["지친 둘",7]}}],"feud":{"burst":[[["O","제 말은 왜 매번 다음이에요?"],["T","다음이 아니라 지금 안 되는 거야."],["O","지금 되는 건 늘 사장님 안이고요."]],[["T","숫자는 내가 보잖아."],["O","숫자만 보니까요."],["T","…그 말은 좀 그렇다."]],[["O","한 달이라면서요. 한 달이니까 해 보자는 거예요."],["T","한 달이니까 틀리면 못 고쳐."],["O","그럼 뭘 배워요, 여기서."]],[["T","토요일에 나 혼자 바에 서 있었어."],["O","저는 놀았어요?"],["T","그 얘기가 아니잖아."]]],"leave":[["O","창고 정리하고 올게요.","정리할 게 없다"],["T","머신 닦는다.","이미 닦았다"],["O","…반품 상자 싸야 해서요.",""],["T","원두 받으러 나갔다 올게.","기사는 내일 온다"]],"note":[["O","라떼 둘. — 책"],["T","계산대 잔돈 없음. — 나"],["O","3번 서가 빈칸. 재고 창고 왼쪽. — 책"],["T","샌드위치 끝. 메뉴판 내림. — 나"],["O","점심 먼저 먹어요. — 책","풀리기 직전"]],"cust":[[["C","오늘 두 분 조용하시네요."],["O","…바빠서요."]],[["C","주문을 쪽지로 넘기세요? 신기하다."],["T","새로 해 보는 거예요."]],[["C","싸웠구나.","단골"],["O","아니에요."],["C","우리 집도 그래. 커피는 맛있네."]],[["C","아저씨랑 아줌마 왜 말 안 해요?","아이"],["T","…일하는 중이라서."]]],"make":[[["O","아까는 제가 급했어요."],["T","나도 말이 짧았어."]],[["T","식기 전에.","커피 한 잔을 내려놓으며"],["O","…고마워요."]],[["O","반은 사장님 말이 맞았어요."],["T","반만?"],["O","반만요."]],[["T","네 안대로 한 번 해 보자. 틀리면 내가 놀릴 거야."],["O","맞으면요?"],["T","그럼 네가 놀려."]]],"after":[[["O","근데 진짜 왜 싸웠죠?"],["T","빵 값."],["O","…빵 값으로요."]],[["T","다음 가게에서도 이럴 거야?"],["O","아마요."],["T","그래. 그럼 됐어."]],[["O","쪽지 재밌던데요."],["T","그건 계속하자."]],[["T","닭다리는 너 먹어."]]]},"end":{"fact":{"feud":"다툰 날 {n}.","nofeud":"한 번도 안 다퉜다.","follow":"{n}번 가운데 {m}번은 {이름} 말대로 했다.","firstAll":"먼저 말을 건 사람은 {n}번 다 {이름}이었다.","firstMix":"번갈아 먼저 말을 걸었다.","notes":"쪽지가 {n}장 오갔다.","meals":"같이 먹은 저녁이 {n}번.","mark":"{가장 오래 남은 흔적} 얘기를 마지막 날까지 했다."},"how":{"hiLo":"마지막 주에는 말없이 서로 일을 받았다.","hiHi":"자주 다퉜고, 그만큼 자주 풀었다.","loLo":"다투지 않았다. 묻지도 않았다.","loHi":"마지막 주에는 쪽지만 오갔다.","debt":"{이름}이 더 많이 물러섰다. 본인은 세고 있었다.","even":"물러선 횟수가 같았다. 아무도 세지 않았는데."},"next":{"hi":"둘은 다음 가게를 같이 보러 다닌다.","hiDebt":"다음 가게도 같이 한다. 이번에는 {물러선 쪽}이 먼저 고르기로 했다.","mid":"같이 할지는 한 달 더 생각하기로 했다. 그 한 달도 같이 밥은 먹는다.","loSore":"각자 가게를 알아본다. 열면 서로 첫 손님이 되기로 했다.","lo":"한 사람은 가게를 연다. 한 사람은 회사로 돌아간다. 원두는 계속 거기서 산다.","last":"배워서 나간다."}}};
+const DUOD={"_":"docs/자료_둘의생각.md(12/13 19:30 · 19:35 현장 기준 고침)을 문장 그대로 옮김. O=책팀장 T=나무사장 C=손님. 셋째 원소는 지문(말풍선 밖). 값 · 권수는 게임 속 숫자(값은 예시). 화면 꼴(라벨 · 안 · 짧은 결과)은 자료 맨 위 표(19:55).","dec":[{"id":"d01","nm":"샌드위치 값","when":"메뉴를 정한 날","O":["8,000원.","동네 값이에요. 처음 오는 사람이 메뉴판에서 돌아서면 끝이에요."],"T":["9,500원.","재료를 봐. 이 값이면 팔수록 우리가 닳아."],"rule":"단골 10명 아래면 책, 넘으면 나. 비 오는 주는 책.","end":{"O":"값은 책팀장 말이 맞았다. 열둘이 나갔다.","T":"값은 나무사장 말이 맞았다. 셋 덜 팔렸지만 남은 돈은 늘었다."},"sore":{"O":"…다음엔 제 말 들어요.","T":"계산기는 내가 맞았는데."},"leaves":{"O":["동네 값",7],"T":["값 올림",7]},"lab":"샌드위치 값","opt":{"O":"8,000원","T":"9,500원"},"res":{"O":"열둘이 나갔다.","T":"셋 덜 팔렸고, 남은 돈은 늘었다."}},{"id":"d02","nm":"신간 발주","when":"화요일 발주","O":["세 권.","평대에 한 권은 견본이지 진열이 아니에요. 셋은 돼야 놓였다고 해요."],"T":["한 권.","우리는 동네책방이야. 한두 권이 맞아. 반품 상자는 지난달에도 내가 쌌어."],"rule":"가게 크기와 그 주 소식. 빌린 가게(동네책방 크기)에서는 대개 나무사장 말이 맞다. 그 주 소식에 그 책 얘기가 있을 때만 책팀장 말이 맞다. 2장에서 큰 자리를 고르면 기준이 세 권으로 올라간다.","end":{"O":"세 권이 사흘에 나갔다.","T":"한 권이 맞았다. 그 한 권이 금요일에 나갔다."},"sore":{"O":"그 책은 될 줄 알았는데.","T":"…두 권은 할걸."},"leaves":{"O":["평대 가득",5],"T":["평대 빔",3]},"lab":"신간 발주","opt":{"O":"세 권","T":"한 권"},"res":{"O":"세 권이 사흘에 나갔다.","T":"한 권이면 됐다."}},{"id":"d03","nm":"평대에 올릴 책","when":"주마다 평대를 바꿀 때","O":["잘 나가는 책.","이번 달은 월세부터예요. 좋아하는 책은 다음 달에."],"T":["우리가 좋아하는 책.","잘 나가는 건 어디에나 있어. 여기 와야 있는 걸 놔."],"rule":"현금이 월세의 두 배 아래면 책, 넘으면 나.","end":{"O":"평대가 월세를 냈다.","T":"처음 온 손님이 평대 사진을 찍어 갔다."},"sore":{"O":"좋아하는 책도 팔아 보고 싶었는데.","T":"월세 얘기 나오면 내가 할 말이 없지."},"leaves":{"O":["잘 나가는 평대",7],"T":["우리 평대",7]},"lab":"평대","opt":{"O":"잘 나가는 책","T":"우리가 좋아하는 책"},"res":{"O":"평대가 월세를 냈다.","T":"평대 사진을 찍어 갔다."}},{"id":"d04","nm":"남은 빵","when":"마감 한 시간 전, 빵이 넷 넘게 남았을 때","O":["반값.","버리는 것보다 나아요."],"T":["내일 아침 토스트.","반값을 한 번 보면 일곱 시까지 기다려."],"rule":"입지. 번화한 동네 중심지면 나, 주택가면 책. 나눠 주면 어디서든 옆 가게와 사이 좋음.","end":{"O":"빵이 다 나갔다.","T":"아침 토스트가 먼저 떨어졌다."},"sore":{"O":"토스트는 생각 못 했네요.","T":"…귤은 맛있더라."},"leaves":{"O":null,"T":["아침 토스트",2]},"X":{"t":"옆 가게에 나눠 준다.","end":"옆 가게에서 귤이 왔다.","leaves":["옆 가게와 사이 좋음",14],"opt":"옆 가게에 나눔","res":"귤이 왔다."},"lab":"남은 빵","opt":{"O":"반값","T":"아침 토스트"},"res":{"O":"빵이 다 나갔다.","T":"토스트가 먼저 떨어졌다."}},{"id":"d05","nm":"비 오는 날 닫는 시각","when":"비 · 눈, 저녁 손님 0명이 한 시간","O":["일찍 닫는다.","전기세가 매출보다 많이 나와요."],"T":["끝까지.","열려 있다고 믿고 오는 사람이 하나는 있어."],"rule":"단골 가운데 저녁에 오는 사람이 있으면 나.","end":{"O":"일찍 닫았다. 아무도 안 왔다. 둘 다 일찍 잤다.","T":"아홉 시에 한 사람이 왔다. 젖은 채로 한 시간 읽다 갔다."},"sore":{"O":"…그 한 사람 때문에.","T":"오늘은 진짜 아무도 안 왔네."},"leaves":{"O":["일찍 닫은 날",3],"T":["늦게까지 여는 집",7]},"lab":"비 오는 저녁","opt":{"O":"일찍 닫기","T":"끝까지 열기"},"res":{"O":"아무도 안 왔다. 일찍 잤다.","T":"아홉 시에 한 사람이 왔다."}},{"id":"d06","nm":"단체 주문 서른 잔","when":"전화로 「내일 아침 서른 잔 되나요?」","O":["받는다.","서른 잔이면 하루 치예요."],"T":["안 받는다.","서른 잔 뽑는 동안 가게에 온 손님은 누가 봐. 머신도 하나야."],"rule":"알바가 있으면 책. 없으면 나.","end":{"O":"서른 잔이 나갔다. 명함이 한 장 남았다.","T":"안 받았다. 아침 손님 여섯이 기다리지 않고 받아 갔다."},"sore":{"O":"서른 잔인데…","T":"팔이 아프긴 했겠다."},"leaves":{"O":["단체 받는 집",14],"T":null},"lab":"단체 서른 잔","opt":{"O":"받기","T":"안 받기"},"res":{"O":"서른 잔이 나갔다.","T":"아침 손님이 안 기다렸다."}},{"id":"d07","nm":"관공서 대량 주문","when":"구청 · 학교 · 도서관에서 「책 스무 권 되나요?」 전화, 이체일 때만","O":["받는다.","일주일 안에 들어와요. 한 번 넣으면 다음에도 전화가 와요."],"T":["받되 월세 날을 본다.","이번 주가 월세야. 책값이 먼저 나가고 돈은 다음 주에 오면 이틀이 빈다."],"rule":"월세 내는 주와 겹치고 현금이 그 책값의 두 배 아래일 때만 나, 그 밖에는 책.","end":{"O":"스무 권이 나갔다. 돈은 {n}일 뒤에 들어왔다.","T":"받았다. 월세 날에 통장이 얇았다. 이틀 뒤에 채워졌다."},"sore":{"O":"그런 주문 하나가 한 주를 버티게 해요.","T":"받지 말자는 게 아니었어. 날짜를 보자는 거였지."},"leaves":{"O":["이체 기다림",7],"T":["이체 기다림",7]},"lab":"대량 주문 · 이체","opt":{"O":"받기","T":"월세 날 보고 받기"},"res":{"O":"돈은 {n}일 뒤에 왔다.","T":"월세 날 통장이 얇았다."}},{"id":"d08","nm":"오래 앉는 손님","when":"한 잔으로 네 시간째, 자리 다 참","O":["그냥 둔다.","저 사람이 여기서 쓰는 글이 책이 될 수도 있어요."],"T":["두 시간 안내를 붙인다.","자리가 없어서 돌아간 사람이 셋이야."],"rule":"주말이면 나, 평일이면 책.","end":{"O":"그 손님이 나가며 한 잔을 더 시켰다. 가져간 건 아니고 두고 갔다.","T":"안내를 붙였다. 아무도 뭐라 하지 않았다. 자리가 두 번 돌았다."},"sore":{"O":"종이 한 장이 가게 얼굴인데.","T":"그 사람 책 나오면 사인은 받아 둬."},"leaves":{"O":["오래 있어도 되는 집",14],"T":["두 시간 안내",30]},"lab":"오래 앉는 손님","opt":{"O":"그냥 두기","T":"두 시간 안내"},"res":{"O":"나가며 한 잔 더 시켰다.","T":"자리가 두 번 돌았다."}},{"id":"d09","nm":"원두 바꾸기","when":"원두 납품 기사가 새 원두를 권할 때","O":["바꾼다.","한 달뿐인데 해 보고 싶은 걸 해요."],"T":["그대로.","단골이 그 맛으로 온 거야. 한 달이니까 더 못 바꿔."],"rule":"단골 10명 넘으면 나. 아래면 책.","end":{"O":"새 원두를 알아본 손님이 둘 있었다.","T":"아무도 원두 얘기를 안 했다. 그게 답이었다."},"sore":{"O":"한 번은 써 보고 싶었는데.","T":"…한 봉지만 따로 받아 올게."},"leaves":{"O":["새 원두",7],"T":null},"lab":"원두","opt":{"O":"바꾸기","T":"그대로"},"res":{"O":"알아본 손님이 둘.","T":"아무도 원두 얘기를 안 했다."}},{"id":"d10","nm":"주말 알바","when":"토요일에 놓친 손님이 다섯 넘은 다음 날","O":["쓴다.","둘이서는 토요일을 못 버텨요."],"T":["안 쓴다.","가르치는 데 2주야. 우리가 여기 있는 게 4주고."],"rule":"남은 날이 14일 넘으면 책. 아래면 나.","end":{"O":"알바가 왔다. 첫날은 우리가 더 바빴다.","T":"둘이 했다. 토요일 저녁에 둘 다 말이 없었다."},"sore":{"O":"토요일에 한번 서 봐요, 혼자.","T":"가르치는 건 내가 할게."},"leaves":{"O":["알바 구하는 중",7],"T":null},"lab":"주말 알바","opt":{"O":"쓰기","T":"안 쓰기"},"res":{"O":"첫날은 우리가 더 바빴다.","T":"둘이 했다. 저녁에 말이 없었다."}},{"id":"d11","nm":"스탬프 쿠폰","when":"옆 골목에 새 카페가 생긴 주","O":["만든다.","열 잔에 한 잔. 다들 하는 거잖아요."],"T":["안 만든다.","한 달 뒤에 우리가 없는데 아홉 개 찍힌 종이는 어떡해."],"rule":"늘 나무사장 말이 맞다(빌린 가게다). 다만 만들면 그 주 손님은 는다.","end":{"O":"쿠폰이 스무 장 나갔다.","T":"쿠폰은 안 만들었다. 대신 이름을 외웠다."},"sore":{"O":"…그 생각은 못 했어요.","T":"그 주에 손님은 네 말대로 늘었어."},"leaves":{"O":["쿠폰 돌림",30],"T":null},"endLast":"아홉 개 찍힌 쿠폰을 든 손님이 왔다. 한 잔을 그냥 드렸다.","lab":"쿠폰","opt":{"O":"만들기","T":"안 만들기"},"res":{"O":"스무 장이 나갔다.","T":"대신 이름을 외웠다."}},{"id":"d12","nm":"쉬는 날","when":"둘째 주, 둘 다 실수가 늘 때","O":["하루 쉰다.","오늘 거스름돈을 두 번 틀렸어요."],"T":["안 쉰다.","한 달이야. 쉬는 건 다음 달에 해."],"rule":"연달아 연 날이 10일 넘으면 책(안 쉬면 실수 · 다툼 문턱이 내려간다).","end":{"O":"하루 닫았다. 문 앞에 쪽지 두 장이 붙어 있었다.","T":"열었다. 저녁에 둘이 계산대에서 졸았다."},"sore":{"O":"쉰다고 망하지 않아요.","T":"…쪽지 붙이고 간 사람은 누굴까."},"leaves":{"O":["쉬는 날 쪽지",1],"T":["지친 둘",7]},"lab":"쉬는 날","opt":{"O":"하루 쉬기","T":"열기"},"res":{"O":"문 앞에 쪽지 두 장.","T":"저녁에 계산대에서 졸았다."}}],"feud":{"burst":[[["O","제 말은 왜 매번 다음이에요?"],["T","다음이 아니라 지금 안 되는 거야."],["O","지금 되는 건 늘 사장님 안이고요."]],[["T","숫자는 내가 보잖아."],["O","숫자만 보니까요."],["T","…그 말은 좀 그렇다."]],[["O","한 달이라면서요. 한 달이니까 해 보자는 거예요."],["T","한 달이니까 틀리면 못 고쳐."],["O","그럼 뭘 배워요, 여기서."]],[["T","토요일에 나 혼자 바에 서 있었어."],["O","저는 놀았어요?"],["T","그 얘기가 아니잖아."]]],"leave":[["O","창고 정리하고 올게요.","정리할 게 없다"],["T","머신 닦는다.","이미 닦았다"],["O","…반품 상자 싸야 해서요.",""],["T","원두 받으러 나갔다 올게.","기사는 내일 온다"]],"note":[["O","라떼 둘. — 책"],["T","계산대 잔돈 없음. — 나"],["O","3번 서가 빈칸. 재고 창고 왼쪽. — 책"],["T","샌드위치 끝. 메뉴판 내림. — 나"],["O","점심 먼저 먹어요. — 책","풀리기 직전"]],"cust":[[["C","오늘 두 분 조용하시네요."],["O","…바빠서요."]],[["C","주문을 쪽지로 넘기세요? 신기하다."],["T","새로 해 보는 거예요."]],[["C","싸웠구나.","단골"],["O","아니에요."],["C","우리 집도 그래. 커피는 맛있네."]],[["C","아저씨랑 아줌마 왜 말 안 해요?","아이"],["T","…일하는 중이라서."]]],"make":[[["O","아까는 제가 급했어요."],["T","나도 말이 짧았어."]],[["T","식기 전에.","커피 한 잔을 내려놓으며"],["O","…고마워요."]],[["O","반은 사장님 말이 맞았어요."],["T","반만?"],["O","반만요."]],[["T","네 안대로 한 번 해 보자. 틀리면 내가 놀릴 거야."],["O","맞으면요?"],["T","그럼 네가 놀려."]]],"after":[[["O","근데 진짜 왜 싸웠죠?"],["T","빵 값."],["O","…빵 값으로요."]],[["T","다음 가게에서도 이럴 거야?"],["O","아마요."],["T","그래. 그럼 됐어."]],[["O","쪽지 재밌던데요."],["T","그건 계속하자."]],[["T","닭다리는 너 먹어."]]]},"end":{"fact":{"feud":"다툰 날 {n}.","nofeud":"한 번도 안 다퉜다.","follow":"{n}번 가운데 {m}번은 {이름} 말대로 했다.","firstAll":"먼저 말을 건 사람은 {n}번 다 {이름}이었다.","firstMix":"번갈아 먼저 말을 걸었다.","notes":"쪽지가 {n}장 오갔다.","meals":"같이 먹은 저녁이 {n}번.","mark":"{가장 오래 남은 흔적} 얘기를 마지막 날까지 했다."},"how":{"hiLo":"마지막 주에는 말없이 서로 일을 받았다.","hiHi":"자주 다퉜고, 그만큼 자주 풀었다.","loLo":"다투지 않았다. 묻지도 않았다.","loHi":"마지막 주에는 쪽지만 오갔다.","debt":"{이름}이 더 많이 물러섰다. 본인은 세고 있었다.","even":"물러선 횟수가 같았다. 아무도 세지 않았는데."},"next":{"hi":"둘은 다음 가게를 같이 보러 다닌다.","hiDebt":"다음 가게도 같이 한다. 이번에는 {물러선 쪽}이 먼저 고르기로 했다.","mid":"같이 할지는 한 달 더 생각하기로 했다. 그 한 달도 같이 밥은 먹는다.","loSore":"각자 가게를 알아본다. 열면 서로 첫 손님이 되기로 했다.","lo":"한 사람은 가게를 연다. 한 사람은 회사로 돌아간다. 원두는 계속 거기서 산다.","last":"배워서 나간다."}},"feudLab":"둘 사이","feudLine":{"first":"다퉜다. 먼저 말 건 사람 · {이름}.","auto":"다퉜다. 마감 때 풀렸다."}};
 /* ================= v51 P1 — 동업자: 둘의 생각 · 가끔 다툼 · 관계 숫자 셋 (12/13) =================
    원본 game/duo.js. 내용은 game/data/duo.json(docs/자료_둘의생각.md를 문장 그대로) — 빌드가 DUOD로 넣는다.
    1) 둘의 생각: 하루 1~2번, 그날 맞는 결정(요일 · 비 · 남은 빵 · 날짜) 하나. 책팀장(빨강) · 나무사장(초록)이 다른 안 + 까닭.
@@ -4684,7 +4729,9 @@ function duoPick(q,w){if(w==='X'&&!q.X)w='T';DUOON=null;if(chipC===DUOC){chipsOf
   setTimeout(()=>{if(!FEUD.on)say(chOf(push),q.sore[push],2.6)},900);
   if(d.st.w===w)d.st.n++;else d.st={w,n:1}}
  if(w==='X')d.fol.X++;
- d.today.push({k:q.id,nm:q.nm,w,right,line});
+ /* 결과가 며칠 뒤에 나는 것(d02 사흘 · d07 이체 n일)은 그날 종이에 「결과는 {요일}에.」, 그날이 오면 그 종이에 */
+ const n=1+(Math.random()*7|0),due=q.id==='d02'?S.day+3:q.id==='d07'&&w==='O'?S.day+n:S.day;
+ const rec={k:q.id,nm:q.nm,w,right,line,due,n,day:S.day};d.today.push(rec);if(due>S.day)(d.pend=d.pend||[]).push(rec);
  /* 문턱: 서운함 60↑이고 빚이 3↑ 기울었거나, 한쪽 안만 세 번 연달아 — 믿음 70↑이면 그냥 넘어간다 */
  const push=w==='X'?'':oth(w);
  if(push&&!FEUD.on&&!d.feud&&S.day-d.last>=3&&((R.sore>=60&&Math.abs(R.debt)>=3)||d.st.n>=3)){if(R.trust>=70){R.sore=cl(R.sore-10);d.st={w:'',n:0}}else setTimeout(()=>feudGo(push),3200)}
@@ -4729,9 +4776,7 @@ on('dayopen',()=>{if(typeof PR!=='undefined'&&PR)return;const d=DUO();d.openRun+
  tryAt(T*(.18+Math.random()*.12),8,0);if(Math.random()<.6)tryAt(T*(.62+Math.random()*.12),8,1)});
 /* 마감: 둘의 생각 줄 · 다툼 줄 · 풀린 날 저녁 */
 on('dayclose',()=>{const d=DUO();if(FEUD.on)feudEnd('',1);if(DUOON){DUOON=null;chipsOff.go=1;chipsOff()}
- const P=OV&&OV.querySelector('.paper');const L=d.today.map(r=>esc(r.line));const fd=d.feud;
- if(fd)L.push(fd.first?`오늘은 다퉜다. 먼저 말을 건 사람은 ${nmOf(fd.first)}.`:'오늘은 다퉜다. 마감 때 슬그머니 풀렸다.');
- if(P&&L.length){const m=P.querySelector('.meta');const div=document.createElement('div');div.className='duo';div.innerHTML='<b>둘의 생각</b>'+L.map(t=>`<p>${t}</p>`).join('');if(m)m.after(div);else P.prepend(div)}
+ const fd=d.feud;/* 종이에 찍는 것은 paper.js(종이의 꼴)가 한다 */
  /* 다툰 날 저녁: 같이 먹고, 그때만 어깨 툭 */
  if(fd){d.meals++;d.rel.trust=cl(d.rel.trust+3);const sc=drnd(FEUDL.after);setTimeout(()=>{sc.forEach(([w,t],i)=>setTimeout(()=>say(chOf(w),t,2.6),i*1500));setTimeout(()=>{if(typeof hugGo==='function'){NT.hug=0;hugGo('tap')}},sc.length*1500+300)},900)}});
 /* 큰 날에만 안아 주기: 첫 매출 · 하루 100만원 · 한 달 마감 */
@@ -4751,10 +4796,109 @@ function duoEnding(){const d=DUO(),R=d.rel,F=ENDL.fact,H=ENDL.how,N=ENDL.next,nm
  const yw=R.debt<=-3?'O':R.debt>=3?'T':'';how.push(yw?H.debt.replace('{이름}',nm(yw)):H.even);
  const nx=R.trust>=70?(yw?N.hiDebt.replace('{물러선 쪽}',nm(yw)):N.hi):R.trust>=40?N.mid:(R.sore>=60?N.loSore:N.lo);
  return [...two,...how,nx,N.last]}
+/* 한 달 끝 종이(종이의 꼴): 묶음 「한 달」(있었던 일 둘 · 둘이 어땠나) · 「다음」(다음 · 가져가는 것 · 배워서 나간다.) · 「마감 맞히기」 */
+function duoEndParts(){const d=DUO(),R=d.rel,F=ENDL.fact,H=ENDL.how,N=ENDL.next,nm=w=>nmOf(w);const e=duoEnding();
+ /* duoEnding()은 [있었던 일 둘, 어땠나, 빚 줄, 다음, 배워서 나간다] */
+ const n=e.length,two=e.slice(0,n-4),how=e.slice(n-4,n-2),nx=e[n-2],last=e[n-1];return {two,how,nx,last}}
 {const me=monthEnd;monthEnd=function(){const r=me.apply(this,arguments);const P=OV&&OV.querySelector('.paper');
- if(P){const div=document.createElement('div');div.className='duo';div.innerHTML='<b>둘</b>'+duoEnding().map(t=>`<p>${esc(t)}</p>`).join('');const m=P.querySelector('.mk');if(m)m.before(div);else P.append(div)}
+ if(P){const x=duoEndParts(),nb=typeof NBK==='function'?NBK():{eq:{},mkt:[]},mk=P.querySelector('.mk'),on=P.querySelector('.onote2');
+  const g1=pG('한 달',[...x.two.map((t,i)=>pR(i?'':'있었던 일',t)),...x.how.map((t,i)=>pR(i?'':'둘이 어땠나',t))]);
+  const g2=pG('다음',[pR('다음',x.nx),pR('가져가는 것',`수첩 · 써 본 집기 ${Object.keys(nb.eq||{}).length} · 동네 ${(nb.mkt||[]).length}`),pT(x.last,'last')]);
+  const h2=P.querySelector('h2');h2.insertAdjacentHTML('afterend',g1+g2);
+  if(mk){const sec=document.createElement('section');sec.className='pg';sec.innerHTML='<div class="pl">마감 맞히기</div>'+(on?`<div class="pt">${on.innerHTML.replace(/<small>[^<]*<\/small>/,'주인 · ')}</div>`:'');mk.before(sec);sec.append(mk);if(on)on.remove()}}
  bigHug();return r}}
 W__.__DUO={ask:id=>duoAsk(id||1),feud:w=>feudGo(w||'O'),end:w=>feudEnd(w||'O'),st:()=>({duo:JSON.parse(JSON.stringify(DUO())),feud:FEUD.on,on:!!DUOON&&DUOON.id}),pick:w=>DUOON&&duoPick(DUOON,w),tap:w=>{const c=cOf(w||'T');tap(c.x,FLOOR-70)},rel:r=>{Object.assign(DUO().rel,r||{});return DUO().rel},ending:()=>duoEnding()};
+
+/* ================= v51 ★ 종이의 꼴 (12/13) =================
+   원본 game/paper.js. 화면에 나오는 모든 종이에 같은 규칙(docs/세션_인계.md 「종이의 꼴」 아홉 줄):
+   라벨 → 내용 · 묶음 셋까지 · 묶음은 세 줄까지(넘으면 「더 보기」) · 묶음 사이는 빈 줄 · 한 문장 한 줄 ·
+   일어난 일만 · 같은 말 한 번 · 꼴은 종이마다 하나 · 숫자는 오른쪽 · 채움말 없음.
+   여기서는 공통 틀(pG · pR · pMore)과 일일 마감을 만든다. 다른 종이는 각자 이 틀을 쓴다. */
+/* 공통 틀(pG · pR · pT · knum · DOWN)은 hooks.js 맨 앞에 — 모든 조각이 쓴다 */
+W__.__PAPER=sel=>{const P=document.querySelector(sel||'#ov .paper');if(!P)return null;const vis=e=>e.checkVisibility?e.checkVisibility():e.offsetParent!==null;
+ /* 줄 = 보이는 줄 하나(.pr · .pt · 표의 줄 · 목록 · 그 밖에 글이 바로 든 덩어리). 단추는 세지 않는다 */
+ const R='.pr,.pt,tr,li';const rows=[...P.querySelectorAll(R)].filter(vis);
+ const other=[...P.querySelectorAll('p,div,h3,b,small,label')].filter(e=>vis(e)&&!e.closest(R)&&!e.closest('button,.grab,.peek,.pl,h2,.meta,summary')&&[...e.childNodes].some(n=>n.nodeType===3&&n.textContent.trim().length>1));
+ const all=[...P.querySelectorAll('*')].filter(e=>vis(e)&&[...e.childNodes].some(n=>n.nodeType===3&&n.textContent.trim()));
+ const small=all.filter(e=>parseFloat(getComputedStyle(e).fontSize)<12&&!e.closest('.grab,.peek'));
+ const txt=[...rows,...other].map(e=>e.textContent.trim()).filter(t=>t.length>6);const dup=[...new Set(txt.filter((t,i)=>txt.indexOf(t)!==i))];
+ return {title:((P.querySelector('h2,h3,b')||{}).textContent||'').trim().slice(0,20),groups:P.querySelectorAll('.pg').length,lines:rows.length+other.length,small:small.length,smallTxt:small.slice(0,4).map(e=>e.textContent.trim().slice(0,24)),dup}};
+
+/* ---------- 일일 마감 ---------- */
+let PDAY=null,PBEST=null;on('dayopen',()=>{PDAY={d:S.day,sold:{...(S.sold||{})},soldC:{...(S.soldC||{})}}});
+function bestToday(){if(!PDAY||PDAY.d!==S.day)return null;let best=null;
+ const one=(cur,base,nmOf,unit)=>{for(const k in cur){const n=cur[k]-(base[k]||0);if(n>0&&(!best||n>best.n))best={n,nm:nmOf(k),unit}}};
+ one(S.sold||{},PDAY.sold,k=>{const it=IT(k);return it?it.nm:k},'권');
+ one(S.soldC||{},PDAY.soldC,k=>{const m=CAFE.find(x=>x.id===k);return m?m.nm:k},'잔');
+ if(best){const it=ITEMS.find(i=>i.nm===best.nm);if(it&&it.kind==='stat')best.unit='개'}return best}
+function duoPaperList(){if(typeof DUO!=='function')return [];const d=DUO();
+ const due=(d.pend||[]).filter(r=>r.due===S.day&&r.day!==S.day);d.pend=(d.pend||[]).filter(r=>r.due>S.day);
+ return [...d.today,...due]}
+function duoEntry(r){const q=DUOQ.find(x=>x.id===r.k);if(!q)return '';const lab=q.lab||q.nm;
+ const who=r.w==='X'?q.X.opt:`${nmOf(r.w)} 안 · ${q.opt?q.opt[r.w]:q[r.w][0]}`;
+ const res=r.due>S.day?`결과는 ${DOWN(r.due)}에.`:r.w==='X'?q.X.res:r.w===r.right?q.res[r.right].replace('{n}',r.n):`맞은 안 · ${nmOf(r.right)} ${q.opt?q.opt[r.right]:q[r.right][0]}`;
+ return `<div class="pe"><div class="pl">${esc(lab)}</div>${pT(who)}${pT(res)}</div>`}
+function closeFmt(){const P=OV&&OV.querySelector('.paper');if(!P||!P.querySelector('h2')||!/일일 마감/.test(P.querySelector('h2').textContent))return;
+ const h=S.hist[S.hist.length-1]||{},a=A(),miss=S.lastMissed||{};
+ const meta=P.querySelector('.meta');if(meta)meta.textContent=`${dstr(S.day)} · ${a.nm}`;
+ const tb=P.querySelector('table');[...P.querySelectorAll(':scope>p')].forEach(p=>{if(/없어서 못 판 것/.test(p.textContent))p.remove()});
+ /* ① 오늘의 세 줄 */
+ const b=PBEST,mk=Object.entries(miss).sort((x,y)=>y[1]-x[1])[0];
+ const lost=[mk?`${IT(mk[0])?IT(mk[0]).nm:mk[0]} 없음`:'',h.lost?`손님 ${knum(h.lost)}`:''].filter(Boolean).join(' · ');
+ const L=duoPaperList(),d=typeof DUO==='function'?DUO():null,fd=d&&d.feud;
+ const fl=fd?(fd.first?DUOD.feudLine.first.replace('{이름}',nmOf(fd.first)):DUOD.feudLine.auto):'';
+ const rows=[pR('잘 나간 것',b?`${b.nm} ${b.n}${b.unit}`:'없음'),pR('놓친 것',lost||'없음')];
+ let det='';
+ if(L.length){const q=DUOQ.find(x=>x.id===L[0].k)||{},w=L[0].w;const first=`${q.lab||q.nm} — ${w==='X'?q.X.opt:nmOf(w)+' 안'}`;
+  rows.push(pR('둘의 생각',L.length>1?`${first} 외 ${L.length-1}`:first,{end:'<button type="button" class="px" data-px="duo" aria-expanded="false">▸</button>'}));
+  const ent=L.map(duoEntry),vis=ent.slice(0,2),rest=ent.slice(2);
+  det=`<div class="pd" data-pd="duo" hidden>${vis.join('')}${rest.length?`<details class="pmore"><summary>더 보기 ${rest.length}</summary>${rest.join('')}</details>`:''}${fl?`<div class="pe"><div class="pl">${esc(DUOD.feudLab)}</div>${pT(fl)}</div>`:''}</div>`}
+ else if(fl)rows.push(pR(DUOD.feudLab,fl));
+ /* ② 돈 — 세 줄, 나머지 표는 접힘 */
+ const out=(h.cogs||0)+(h.fixed||0);
+ const money=[pR('매출',won(h.sales||0),{num:1}),pR('나간 돈',won(out),{num:1}),pR('오늘 이익',won(h.net||0),{num:1,cls:'pbold'})];
+ /* ③ 내일 — 하나만 */
+ const tm=S.day+1,wx=wxOf(tm),pd=d&&(d.pend||[]).find(r=>r.due===tm),pq=pd&&DUOQ.find(x=>x.id===pd.k);
+ const nx=pq?`${pq.lab} 결과`:wx==='snow'?'눈 소식':wx==='rain'?'비 소식':'맑음';
+ const html=pG('오늘의 세 줄',rows,{cls:'g3',tail:det})+pG('돈',money,{tail:tb?`<button type="button" class="px pxt" data-px="tb" aria-expanded="false">표 보기 ▸</button><div class="pd" data-pd="tb" hidden></div>`:''})+pG('내일',[pR(null,`${DOWN(tm)} · ${nx}`)]);
+ (meta||P.querySelector('h2')).insertAdjacentHTML('afterend',html);
+ if(tb){tb.classList.add('pt-tb');P.querySelector('[data-pd="tb"]').append(tb)}}
+{const cd=closeDay;closeDay=function(){/* 잘 나간 것은 영업 시간(09–19)만 — 밤 키오스크 판매 전에 센다 */PBEST=bestToday();const r=cd.apply(this,arguments);try{closeFmt()}catch(e){console.error(e)}return r}}
+/* ▸ 누르면 펼침 */
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.px');if(!b)return;const P=b.closest('.paper');const pd=P&&P.querySelector(`[data-pd="${b.dataset.px}"]`);if(!pd)return;
+ e.preventDefault();e.stopPropagation();pd.hidden=!pd.hidden;b.setAttribute('aria-expanded',String(!pd.hidden));b.textContent=b.classList.contains('pxt')?(pd.hidden?'표 보기 ▸':'표 접기 ▾'):(pd.hidden?'▸':'▾')},true);
+/* 시험 · 그림용: 종이 하나를 바로 연다(file:// · #fast만) */
+W__.__PSHOW=k=>{const o={
+ note:()=>note(0),
+ away:()=>{const a={h:10,sale:0,served:0,lost:0,rep:S.rep,mess:0,day:S.day,t0:0},b={h:12.5,sale:38500,served:6,lost:1,rep:S.rep+1,mess:1,day:S.day};awShow(a,b)},
+ order:()=>orderPaper(),
+ mrep:()=>paper(mrepHTML(YM(S.day))+'<button class="big" data-x="mrep">회의 끝. 다음 달로</button>'),
+ mend:()=>monthEnd(),
+ first:()=>ch1Intro()}[k];if(o)o();return !!o};
+/* ---------- 월간 보고: 숫자 셋 / 잘한 것 하나 / 못한 것 하나 — 표와 코멘트는 접힘 ---------- */
+{const mr=mrepHTML;mrepHTML=function(ym,mini){const full=mr(ym,mini);if(mini)return full;
+ const M=(S.ms||{})[ym]||MS(ym),y=Math.floor(ym/100),m=ym%100,ROW=[['trend','경제 · 트렌드'],['lit','소설 · 시'],['study','참고서'],['desk','문구'],['cafe','카페']];
+ const sum=ROW.reduce((a,[k])=>a+(M[k]||0),0),net=(S.hist||[]).filter(h=>YM(h.d)===ym).reduce((a,h)=>a+(h.net||0),0),rent=(A().rent||0)*10000;
+ const it=Object.entries(M.it||{}).filter(([id])=>IT(id)).sort((a,b)=>b[1]-a[1])[0];
+ const zero=ROW.find(([k])=>!(M[k]>0)),low=ROW.slice().sort((a,b)=>(M[a[0]]||0)-(M[b[0]]||0))[0];
+ const good=it?`${IT(it[0]).nm} ${it[1]}${IT(it[0]).kind==='stat'?'개':'권'}`:'',bad=zero?`${zero[1]} 매출 0원`:low?`${low[1]} ${won(M[low[0]]||0)}`:'';
+ const box=document.createElement('div');box.innerHTML=full;const tb=box.querySelector('table'),rest=[...box.children].filter(e=>!/^(H2|TABLE)$/.test(e.tagName)&&!e.classList.contains('meta'));
+ return `<h2>튜나문고 ${String(y).slice(2)}년 ${m}월 매출보고</h2><div class="meta">참토 · 초록 월례 회의</div>`+
+  pG('숫자',[pR('매출',won(sum),{num:1}),pR('이익',won(net),{num:1}),pR('월세',won(rent),{num:1})])+
+  pG('이번 달',[good?pR('잘한 것',good):'',bad?pR('못한 것',bad):''].filter(Boolean),{tail:`<button type="button" class="px pxt" data-px="tb" aria-expanded="false">표 보기 ▸</button><div class="pd" data-pd="tb" hidden>${tb?tb.outerHTML:''}${rest.map(e=>e.outerHTML).join('')}</div>`})}}
+/* ---------- 발주서: 묶음 셋(도서 · 문구 · 카페), 묶음마다 표 + 한 줄, 맨 아래 합계 한 줄 ---------- */
+{const op=orderPaper;orderPaper=function(){const r=op.apply(this,arguments);try{orderFmt()}catch(e){console.error(e)}return r}}
+function orderFmt(){const P=OV&&OV.querySelector('.paper');if(!P||!/발주서/.test((P.querySelector('h2')||{}).textContent||''))return;
+ const meta=P.querySelector('.meta');if(meta)meta.textContent=`${dstr(S.day)} 밤`;
+ const kids=[...P.children];let sec=null;const secs=[];
+ for(const el of kids){if(el.tagName==='B'){sec=document.createElement('section');sec.className='pg';const l=document.createElement('div');l.className='pl pl-o';l.innerHTML=el.innerHTML.replace(/\s*→\s*/,' · ');sec.append(l);el.replaceWith(sec);secs.push(sec);continue}
+  if(!sec)continue;if(el.tagName==='SMALL'){const t=document.createElement('div');t.className='psub';t.textContent=el.textContent;sec.append(t);el.remove();continue}
+  if(el.tagName==='TABLE'){sec.append(el);continue}
+  if(el.tagName==='P'&&!el.querySelector('button')){el.className='psum';el.removeAttribute('style');sec.append(el);continue}
+  sec=null}
+ /* 합계 한 줄 */
+ const d=S.draft||{},bsp=bookSup(),ssp=statSup();const tot=ITEMS.reduce((a,it)=>a+(d[it.id]||0)*costOf(it,it.kind==='stat'?ssp:bsp),0)+(d.bread||0)*BREAD.p+(d.bean||0)*BEAN.p;
+ const last=secs[secs.length-1];if(last)last.insertAdjacentHTML('afterend',`<div class="ptot">${pR('합계',won(tot),{num:1,cls:'pbold'})}</div>`)}
 
 /* v47 — 덜 겹치게 */
 /* 1. 손님 말풍선은 동시에 둘까지. 특별 손님 · 질문 · 찾아온 사람은 늘 말한다 */
