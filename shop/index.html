@@ -1959,7 +1959,8 @@ if(!boxHide) S.boxes.forEach((b,i)=>{const bx=24+i*14,by=FLOOR-40-i*6;x.fillStyl
  if(TO.goal){x.fillStyle='rgba(200,49,43,.8)';x.beginPath();x.arc(TO.tx,FLOOR+14,4,0,7);x.fill()}
  if(dark>0){x.fillStyle=`rgba(10,14,30,${dark})`;x.fillRect(0,0,W,H)}
  if(dark>0&&kioOn()){const X=KIO.x,Y=FLOOR;x.fillStyle='rgba(216,236,255,.55)';x.fillRect(X-11,Y-94,22,36);x.fillStyle='rgba(216,236,255,.12)';x.beginPath();x.ellipse(X,Y-40,46,60,0,0,7);x.fill()}
- cust.forEach(c=>{if(c.sayT>0&&c.say)bubble(c.x,c.y-104,c.say,c.sayT*2,(c.state==='wait'||c.state==='counter'||c.state==='queue')?c.pat/c.patMax:null)});
+ {const sp=cust.filter(c=>c.sayT>0&&c.say),pr=c=>(c===chipC?1e9:0)+(c.weird||c.qz||c.folk?1e8:0)+(c._sayAt||0),top=new Set([...sp].sort((a,b)=>pr(b)-pr(a)).slice(0,2));
+  sp.forEach(c=>{const pt=(c.state==='wait'||c.state==='counter'||c.state==='queue')?c.pat/c.patMax:null;if(top.has(c))bubble(c.x,c.y-104,c.say,c.sayT*2,pt);else bubble(c.x,c.y-104,'…',c.sayT*2,pt)})}
  cust.forEach(c=>{if(c.thinkT>0&&c.think&&!(c.sayT>0))cloud(c.x,c.y-(c.state==='sit2'?128:104),c.think,c.thinkT*1.4)});
  if(AL.sayT>0&&S.alba)bubble(AL.x,FLOOR-118,AL.say,AL.sayT*2);if(TR.sayT>0)bubble(TR.x,(TR.y||FLOOR)-168,TR.say,TR.sayT*2);if(TO.sayT>0)bubble(TO.x-(TO.lie?90:0),FLOOR-(TO.lie?110:164),TO.say,TO.sayT*2);vis.forEach(v=>{if(v.sayT>0&&v.delay<=0)bubble(v.x,FLOOR-112,v.say,v.sayT*2)});peersBubbles();
  fx.forEach(f=>{x.globalAlpha=clamp(f.t,0,1);x.fillStyle=f.small?'#6a4f2a':PAL.deep;x.font=f.small?'600 12px "IBM Plex Sans KR", sans-serif':'600 16px "IBM Plex Sans KR", sans-serif';x.textAlign='center';x.fillText(f.txt,f.x,f.y-(1.4-f.t)*40);x.globalAlpha=1});
@@ -4552,6 +4553,22 @@ const ODDBACK={smell:'어제 그 냄새, 오늘은 괜찮네. 옆 가게 사장�
   const again=['cat','noise','busk','smell'].includes(L.id)&&Math.random()<.25;if(again){const e=ODD.find(x=>x.id===L.id);setTimeout(()=>{say('tomato','어? 어제 그 일이 또!',2.2);oddFire(e)},OPEN_SEC*1000*(.2+Math.random()*.3));return}}
  return op()}}
 {const og=oddGo;oddGo=function(e,i,auto,bias){S.oddLast={id:e.id,day:S.day};return og(e,i,auto,bias)}}
+
+/* v47 — 덜 겹치게 */
+/* 1. 손님 말풍선은 동시에 둘까지. 특별 손님 · 질문 · 찾아온 사람은 늘 말한다 */
+{const cs=custSay;custSay=function(c,t,s){if(c&&!c.weird&&!c.qz&&!c.folk&&!(s>=99)){const n=cust.filter(o=>o!==c&&o.sayT>0&&o.say&&o.state!=='out').length;if(n>=3)return}if(c)c._sayAt=performance.now();return cs.apply(this,arguments)}}
+/* 2. 주인 쪽지는 영업 중엔 미뤘다가 문 닫은 뒤에, 7초만 */
+{const nt=note;note=function(i,t){if(S&&S.phase==='open'){NOTEQ.push([i,t]);return}nt(i,t);const el=document.getElementById('onote');if(el){clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('on'),7000)}}}
+const NOTEQ=[];setInterval(()=>{if(NOTEQ.length&&S&&S.phase!=='open'&&!ov){const [i,t]=NOTEQ.shift();note(i,t)}},2500);
+setInterval(()=>{const el=document.getElementById('onote');if(el&&S&&S.phase==='open'&&el.classList.contains('on')&&!el._keep)el.classList.remove('on')},1000);
+/* 3. 손을 놓고 있으면(15초 넘게 아무것도 안 누름) 놓친 손님 벌점은 1/4만. 가게는 저절로 돈다 */
+let LASTTAP=performance.now();addEventListener('pointerdown',()=>{LASTTAP=performance.now()},true);
+{const lv=leave;leave=function(c,line,lost){const r0=S.rep,o=lv.apply(this,arguments);if(lost&&performance.now()-LASTTAP>15000)S.rep=clamp(r0-(r0-S.rep)*.25,0,100);return o}}
+{const so=sorryOut;sorryOut=function(c){const r0=S.rep,o=so.apply(this,arguments);if(performance.now()-LASTTAP>15000)S.rep=clamp(r0-(r0-S.rep)*.25,0,100);return o}}
+/* 4. 대답 칸이 30초 넘게 그대로면 캐릭터가 알아서 첫 답을 한다(기다리게 하지 않음) */
+{let CK='',CT=0;setInterval(()=>{const el=document.getElementById('chips');if(!el)return;const h=el.innerHTML;if(!h||!el.querySelector('button')){CK='';return}
+ if(h!==CK){CK=h;CT=performance.now();return}const a=document.activeElement;if(a&&a.id==='aIn'&&a.value)return;
+ if(performance.now()-CT>30000&&performance.now()-LASTTAP>12000){const b=el.querySelector('[data-ci="0"],[data-odd="0"],[data-qz],[data-ci="auto"]');CK='';if(b){b.click();if(b.dataset.ci==='auto')setTimeout(()=>{const s=el.querySelector('[data-ci="send"]');if(s)s.click()},400)}}},1000)}
 
 /*}PLUS*/
 if(BR&&BR.market)BR.market().then(m=>{if(m&&m.date){const isNew=!S.mk||S.mk.date!==m.date;S.mk=m;if(isNew)say('tree',`${m.date} 시세 왔어. 원가 다시 계산했어.`);save();if(tab==='mk')render()}});
