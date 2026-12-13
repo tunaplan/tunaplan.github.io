@@ -1962,8 +1962,8 @@ function frame(n){const dt=Math.min(.05,(n-pt)/1000);pt=n;
    else for(const c of cust){c.ph+=dt*7;if(c.sayT>0&&c.sayT<50)c.sayT-=dt;if(c.thinkT>0)c.thinkT-=dt;const d=c.tx-c.x;if(Math.abs(d)>2){c.x+=Math.sign(d)*Math.min(Math.abs(d),c.v*dt);c.dir=Math.sign(d)}}
    {const M=CHR(MYCH());if(keys.l)M.tx=M.x-40;if(keys.r)M.tx=M.x+40;M.tx=clamp(M.tx,M===TO?30:20,M===TO?710:940)}
    const d=TO.tx-TO.x;if(Math.abs(d)>2){TO.x+=Math.sign(d)*Math.min(Math.abs(d),300*dt);TO.dir=Math.sign(d);TO.ph+=dt*13.5}else{TO.ph+=dt*1.5;if(TO.tidyT>0)TO.tidyT-=dt;if(TO.goal){if(!ov){const g=TO.goal;TO.goal=null;arrive(g)}}else if(TO.tidyNext){TO.tidyNext=0;TO.tidyT=2.6;if(Math.random()<.35&&TO.sayT<=0)say('tomato',L('tomato'))}else{TO.idle=(TO.idle||0)+dt;if(TO.idle>9&&!TO.lie&&S.area&&S.phase!=='closed'&&!ov&&!chipC){TO.idle=0;TO.tx=SPOT[pick(['trend','lit','study','desk'])].x+rnd(-20,20);TO.tidyNext=1}}}
-   const td=TR.tx-TR.x;if(Math.abs(td)>2){TR.x+=Math.sign(td)*Math.min(Math.abs(td),(coCtl('tree')?250:88)*dt);TR.dir=Math.sign(td);TR.ph+=dt*11}else TR.ph+=dt*1.5;
-   if(!coCtl('tree')&&!(typeof PR!=='undefined'&&PR)){if(Math.random()<dt*.12)TR.tx=S.phase==='open'?rnd(748,812):rnd(560,690);if(S.phase==='open'&&(TR.tx<740||TR.tx>820))TR.tx=rnd(748,812)}if(TR.wipeT>0)TR.wipeT-=dt;else if(!TR.queue.length&&Math.random()<dt*.15)TR.wipeT=3;if(S.area&&TR.sayT<=0&&TO.sayT<=0&&S.phase!=='closed'&&!TR.queue.length&&!coCtl('tree')&&!(typeof PR!=='undefined'&&PR)&&Math.random()<dt*.012)say('tree',L('tree'));
+   const td=TR.tx-TR.x;if(Math.abs(td)>2){const st=Math.min(Math.abs(td),(coCtl('tree')?250:170)*dt);TR.x+=Math.sign(td)*st;TR.dir=Math.sign(td);TR.ph+=st/9}else TR.ph+=dt*1.5;
+   if(!coCtl('tree')&&!(typeof PR!=='undefined'&&PR)&&!window.__PROMOTR){if(Math.random()<dt*.12)TR.tx=S.phase==='open'?rnd(748,812):rnd(560,690);if(S.phase==='open'&&(TR.tx<740||TR.tx>820))TR.tx=rnd(748,812)}if(TR.wipeT>0)TR.wipeT-=dt;else if(!TR.queue.length&&Math.random()<dt*.15)TR.wipeT=3;if(S.area&&TR.sayT<=0&&TO.sayT<=0&&S.phase!=='closed'&&!TR.queue.length&&!coCtl('tree')&&!(typeof PR!=='undefined'&&PR)&&Math.random()<dt*.012)say('tree',L('tree'));
    for(const c of [TO,TR,AL]){if(c.sayT>0)c.sayT-=dt;if(c.hop>0)c.hop-=dt}
    if(S.alba){const ad=AL.tx-AL.x;if(Math.abs(ad)>2){AL.x+=Math.sign(ad)*Math.min(Math.abs(ad),60*dt);AL.ph+=dt*8}else AL.ph+=dt;if(Math.random()<dt*(S.phase==='open'?.08:.2))AL.tx=S.phase==='open'?rnd(612,640):rnd(130,600);if(S.phase==='open'&&AL.sayT<=0&&Math.random()<dt*.025)say('alba',L('alba'))}
    kioTick(dt);visTick(dt);
@@ -4407,6 +4407,12 @@ function oddPlan(){if(!S||!S.area||(typeof PR!=='undefined'&&PR))return;const T=
  got.forEach((e,i)=>setTimeout(()=>oddFire(e),T*(.15+Math.random()*.55+i*.1)))}
 {const od=openDay;openDay=function(){const was=S.phase;const r=od.apply(this,arguments);try{if(was==='morning'&&S.phase==='open')oddPlan()}catch(_){}return r}}
 window.__ODD=id=>{ODDON=null;oddFire(ODD.find(e=>e.id===id)||oddPick())};window.__ODDS=()=>({on:ODDON&&ODDON.id,chip:!!chipC,odc:chipC===ODDC,ov:!!ov,won:typeof WON!=='undefined'&&!!WON,html:document.getElementById('chips').innerHTML.slice(0,120),log:(S.oddLog||[]).slice(-3)});
+/* 홍보 촬영용 손잡이 */
+window.__PW=(ch,ms,act)=>workAt(ch==='tree'?TR:TO,ms,act);
+window.__PS=(ch,t,s)=>say(ch,t,s||2.6);
+window.__PG=(ch,X)=>{const c=ch==='tree'?TR:TO;c.tx=X;if(ch==='tree')window.__PROMOTR=1};
+window.__PL=(ch,k,label)=>{abUp(ch,k,1);const c=ch==='tree'?TR:TO;workAt(c,2600,'paper');fx.push({x:c.x,y:FLOOR-220,t:2.6,txt:`${label} +1`,small:1})};
+window.__PCAM=(X,ms)=>{VPAN=X;VHOLD=performance.now()+(ms||3000)};
 
 /*}PLUS*/
 if(BR&&BR.market)BR.market().then(m=>{if(m&&m.date){const isNew=!S.mk||S.mk.date!==m.date;S.mk=m;if(isNew)say('tree',`${m.date} 시세 왔어. 원가 다시 계산했어.`);save();if(tab==='mk')render()}});
