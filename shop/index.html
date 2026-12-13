@@ -313,6 +313,14 @@ body.obv #bar #act{display:none}
 #oddm .omk.edge::after{content:attr(data-dir);position:absolute;top:2px;font:700 18px sans-serif;color:#e8452c}
 /* v46 대답 칸이 뜨면 왼쪽 아래 작은 단추는 잠시 숨김(겹침 방지) */
 body:has(#chips button) :is(#nbk,#smenu,#rcpb,#fkb,#sndb,#np){visibility:hidden}
+/* v50 홍보 촬영(W__.__PHIDE) */
+body.promo #bar,body.promo #sndb,body.promo #openb,body.promo #nbk,body.promo #rcpb,body.promo #fkb,body.promo #deck,body.promo #oddm,body.promo #nvl,body.promo #chips,body.promo #away,body.promo .grab,body.promo #onote{display:none!important}
+body.promo #ov{bottom:0!important;max-height:none!important}body.promo #ov .paper{max-height:80vh!important;animation:none!important}
+
+/* v51 P1 둘의 생각: 칩 앞 점(빨강 = 책팀장 · 초록 = 나무사장), 마감 종이 한 줄 */
+#chips button.duoO::before,#chips button.duoT::before{content:'';display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:1px}
+#chips button.duoO::before{background:#e8452c}#chips button.duoT::before{background:#3f8a4f}
+.paper .duo{background:#f6f3ea;border-radius:10px;padding:8px 12px;margin:8px 0;font-size:14px}.paper .duo b{font-size:12.5px;color:#0B3A8C;display:block;margin-bottom:2px}.paper .duo p{margin:2px 0}
 /*}PLUSCSS*/
 </style>
 <script>(function(){const r=document.documentElement.style;try{const p=parent!==window&&getComputedStyle(parent.document.documentElement);const d=p&&p.getPropertyValue('--deep').trim(),y=p&&p.getPropertyValue('--sig').trim();if(d){r.setProperty('--deep',d);if(y)r.setProperty('--sig',y);return}}catch(e){}try{const t=new Date(),k=t.getFullYear()*400+t.getMonth()*31+t.getDate();r.setProperty('--deep',['#0B3A8C','#0A2F72','#103F96','#0C3580','#0E3A82'][k%5]);r.setProperty('--sig',['#F5C518','#F2B90F','#F7CF3A','#F0C21E'][(k*7)%4])}catch(e){}})();</script>
@@ -2180,7 +2188,7 @@ function caseAnswer(i,v){const c=caseOn;if(!c)return;const o=c.opts[i],ch=c.ch||
    chips(g&&cust.includes(g)?g:(v&&cust.includes(v)?v:visitor({tx:-200})),[{t:`쉽게 · 법 · 사례 · 실전`,fn:()=>exPaper(c.ex,c)},{t:vv==='O'?`${CHN[ch]} ${ABN[c.stat]} +1 · 알겠어`:'알겠어',fn:()=>{}}]);leaveV(g,6500)},g?Math.min(1800,Math.abs(g.tx-g.x)/g.v*1000+150):100)},900);save()}
 const guideOf=c=>c.guide||(/law|people/.test(c.topic||'')?'jung':/money|acct/.test(c.topic||'')?'na':'bak');
 /* 판정 도장: 손 위에 큰 O · △ · X */
-on('draw',function(){if(VERD&&VERD.t>0){VERD.t-=1/60;const a=clamp(VERD.t,0,1),k=Math.min(1,(3.2-VERD.t)*4);const vr=bbPlace(null,VERD.x-36,VERD.y-36,72,92,[[0,0],[1.2,0],[-1.2,0],[0,-.6],[1.2,-.6],[-1.2,-.6],[0,.6],[1.2,.6],[-1.2,.6],[2.4,0],[-2.4,0],[0,1.1],[1.2,1.1],[-1.2,1.1]]);x.save();x.globalAlpha=a;x.translate(vr.x+36,vr.y+36-(1-k)*60);x.lineWidth=7;const col=VERD.v==='O'?PAL.deep:VERD.v==='X'?PAL.red:PAL.sub;x.strokeStyle=col;x.fillStyle=col;
+on('draw',function(){if(VERD&&VERD.t>0&&!W__.__PNOHUD){VERD.t-=1/60;const a=clamp(VERD.t,0,1),k=Math.min(1,(3.2-VERD.t)*4);const vr=bbPlace(null,VERD.x-36,VERD.y-36,72,92,[[0,0],[1.2,0],[-1.2,0],[0,-.6],[1.2,-.6],[-1.2,-.6],[0,.6],[1.2,.6],[-1.2,.6],[2.4,0],[-2.4,0],[0,1.1],[1.2,1.1],[-1.2,1.1]]);x.save();x.globalAlpha=a;x.translate(vr.x+36,vr.y+36-(1-k)*60);x.lineWidth=7;const col=VERD.v==='O'?PAL.deep:VERD.v==='X'?PAL.red:PAL.sub;x.strokeStyle=col;x.fillStyle=col;
  if(VERD.v==='O'){x.beginPath();x.arc(0,0,30,0,7);x.stroke()}else if(VERD.v==='X'){x.beginPath();x.moveTo(-24,-24);x.lineTo(24,24);x.moveTo(24,-24);x.lineTo(-24,24);x.stroke()}else{x.beginPath();x.moveTo(0,-28);x.lineTo(28,22);x.lineTo(-28,22);x.closePath();x.stroke()}
  x.font='600 12px "IBM Plex Sans KR", sans-serif';x.textAlign='center';x.fillText(VERD.nm,0,48);x.restore()}});
 
@@ -3412,7 +3420,7 @@ W__.__DK=()=>({L:(DK.L||[]).map(t=>t.id),busy:DK.busy});W__.__DKRUN=id=>deckRun(
 
 /* ================= 자연스럽게 (12/12) =================
    원본 game/natural.js.
-   1) 둘이 겹치면 한쪽이 비켜선다. 하루 한 번(연습은 한 판에 한 번) 서로 안아 준다.
+   1) 둘이 겹치면 한쪽이 비켜선다. 쉬는 틈에 가끔 몸짓(주먹 · 어깨 툭 · 끄덕임). 안아 주기는 큰 날에만(v51).
    2) 할 일 표시: 파란 동그라미 + 일 이름. 누르면 그 일을 한다(카드와 같음).
    3) 혼자 하는 연습에서 다른 한 명도 제 일을 한다(토마토 = 서가 · 사무, 초록 = 카페 바).
    4) 기본 응대는 문장으로, 사람마다 다르게.
@@ -3423,31 +3431,38 @@ W__.__DK=()=>({L:(DK.L||[]).map(t=>t.id),busy:DK.busy});W__.__DKRUN=id=>deckRun(
 const NT={hug:0,hugDay:-1,arw:null,last:0};
 const isPr=()=>typeof PR!=='undefined'&&PR;
 const idle=c=>!c.work&&Math.abs(c.tx-c.x)<2&&!(c===TO&&TO.carry);
-/* ---------- 1) 비켜서기 · 안아 주기 ---------- */
-const HUGL={O:['오늘도 잘 해 보자.','고생했어, 진짜.','우리 꽤 괜찮은 팀이야.','잠깐만 이렇게.','홧팅!','손 차가워. 커피 만지다 왔지?'],T:['응, 같이 하면 금방이지.','너도. 커피 한 잔 내려 줄게.','그럼, 우린 둘이니까.','충전 완료.','에스프레소보다 낫네.','앗, 앞치마에 우유 묻었어.']};
-const KISL={O:['이건 비밀.','오늘 수고비.','홧팅!'],T:['…손님 보셔.','잎이 빨개졌어.','어, 어… 일하자.']};
+/* ---------- 1) 비켜서기 · 몸짓 ---------- */
+/* v51 P1: 둘은 동업자 — 연인 몸짓 없음. 평소엔 주먹 맞대기 · 어깨 한 번 툭 · 고개 끄덕임, 안아 주기는 큰 날(첫 매출 · 하루 100만원 · 한 달 마감)에만 */
+const GESL={
+ fist:{O:['좋아, 이 속도로.','오늘 손발 맞네.','한 건 했다.'],T:['그치.','다음 것도 가자.','응, 깔끔했어.']},
+ tap:{O:['잠깐 쉬어.','바 쪽 괜찮아?','물 마셔 가면서 해.'],T:['고마워.','괜찮아, 줄 금방 빠져.','응, 너도.']},
+ nod:{O:['서가 정리 끝.','신간 다 꽂았어.'],T:['카페도 준비 끝.','원두 채웠어.']},
+ hug:{O:['해냈다!','우리 진짜 했네.'],T:['고생했어, 동업자.','그래, 해냈어.']}};
 NT.next=performance.now()+20000;
-function hugGo(kiss){const a=TO,b=TR;if(NT.hug)return;NT.hug=performance.now();NT.kiss=!!kiss;const mid=clamp((a.x+b.x)/2,120,660),g=kiss?13:17;a.tx=mid-g;b.tx=mid+g;if(a===TO)TO.goal=null;
- setTimeout(()=>{if(!NT.hug)return;TO.dir=1;TR.dir=-1;TO.hop=.35;if(!kiss)TR.hop=.35;fSnd('pop');const L=kiss?KISL:HUGL;say('tomato',pick(L.O),2.2);setTimeout(()=>say('tree',pick(L.T),2.2),900)},1400);
- setTimeout(()=>{NT.hug=0;NT.next=performance.now()+(isPr()?35000:45000)+Math.random()*40000;TO.tx=clamp(TO.x-46,30,660)},kiss?3400:4200)}
-setInterval(()=>{if(ov&&!isPr())return;if(NT.hug)return;const d=TR.x-TO.x,now=performance.now();
- // 안아 주기: 둘 다 쉬고 가까우면 가끔. 다섯 번에 한 번은 뽀뽀
+function hugGo(k){if(k===true||k===false||k==null)k='fist';if(!GESL[k])k='fist';const a=TO,b=TR;if(NT.hug)return;
+ if(typeof FEUD!=='undefined'&&FEUD.on&&k!=='hug')return;
+ NT.hug=performance.now();NT.kind=k;const g={hug:17,fist:26,tap:22,nod:44}[k],mid=clamp((a.x+b.x)/2,120,660);a.tx=mid-g;b.tx=mid+g;if(a===TO)TO.goal=null;
+ setTimeout(()=>{if(!NT.hug)return;TO.dir=1;TR.dir=-1;if(k==='hug'||k==='nod'){TO.hop=.35;TR.hop=.35}else if(k==='tap')TR.hop=.25;fSnd('pop');const L=GESL[k];say('tomato',pick(L.O),2.2);setTimeout(()=>say('tree',pick(L.T),2.2),900)},1400);
+ setTimeout(()=>{NT.hug=0;NT.next=performance.now()+(isPr()?35000:45000)+Math.random()*40000;TO.tx=clamp(TO.x-46,30,660)},k==='hug'?4200:3400)}
+const gesPick=()=>{const r=Math.random();return r<.45?'fist':r<.8?'tap':'nod'};
+setInterval(()=>{if(ov&&!isPr())return;if(NT.hug)return;if(typeof FEUD!=='undefined'&&FEUD.on)return;const d=TR.x-TO.x,now=performance.now();
+ // 몸짓: 둘 다 쉬고 가까우면 가끔(주먹 · 어깨 툭 · 끄덕임)
  const ok=isPr()?PR.mode!=='both'&&!['judge','end','order','bluff','weird','grind'].includes(PR.step):(S&&S.area&&['morning','open','closed'].includes(S.phase));
- if(ok&&now>NT.next&&Math.abs(d)<260&&idle(TO)&&idle(TR)&&!chipC&&TR.x<700&&(TR.y||FLOOR)>FLOOR-30){if(Math.random()<.5){hugGo(Math.random()<.22);return}NT.next=now+8000}
- if(ok&&!isPr()&&now>NT.next&&TR.x>=700&&idle(TO)&&idle(TR)&&!chipC&&!(TR.queue&&TR.queue.length)&&TO.x<700&&TO.x>380){if(Math.random()<.5){NT.out=1;TR.tx=640;setTimeout(()=>{if(idle(TO)&&!NT.hug){hugGo(Math.random()<.22);setTimeout(()=>{if(TR.x<700&&!(TR.work))TR.tx=790;NT.out=0},4600)}else{TR.tx=790;NT.out=0}},2600);NT.next=now+30000;return}NT.next=now+8000}
+ if(ok&&now>NT.next&&Math.abs(d)<260&&idle(TO)&&idle(TR)&&!chipC&&TR.x<700&&(TR.y||FLOOR)>FLOOR-30){if(Math.random()<.5){hugGo(gesPick());return}NT.next=now+8000}
+ if(ok&&!isPr()&&now>NT.next&&TR.x>=700&&idle(TO)&&idle(TR)&&!chipC&&!(TR.queue&&TR.queue.length)&&TO.x<700&&TO.x>380){if(Math.random()<.5){NT.out=1;TR.tx=640;setTimeout(()=>{if(idle(TO)&&!NT.hug){hugGo(gesPick());setTimeout(()=>{if(TR.x<700&&!(TR.work))TR.tx=790;NT.out=0},4600)}else{TR.tx=790;NT.out=0}},2600);NT.next=now+30000;return}NT.next=now+8000}
  // 겹치면 비켜서기: 일하는 쪽 · 내 캐릭터는 그대로, 다른 쪽이 옆으로
  if(Math.abs(d)<40&&idle(TO)&&idle(TR)&&Math.abs((TR.y||FLOOR)-FLOOR)<30){const me=isPr()?PR.mode:MYCH(),mv=me==='tree'?TO:TR,o=mv===TO?TR:TO,dir=mv.x<o.x?-1:1;let nx=o.x+dir*58;if(nx<30||nx>(mv===TR?940:690))nx=o.x-dir*58;mv.tx=clamp(nx,30,940);if(mv===TO)TO.goal=null}},250);
-on('draw',function(){if(!NT.hug)return;const t=(performance.now()-NT.hug-1400)/1000;if(t<=0||t>2.4)return;const mx=(TO.x+TR.x)/2;x.save();
- /* 검은 작은 하트 하나가 둘 사이에서 떠오른다 */
- {const u=t;if(u<1.8){const hx=mx+Math.sin(u*4)*3,hy=FLOOR-128-u*26,s=4.2;x.globalAlpha=Math.max(0,1-u/1.8);x.fillStyle='#161716';
-  x.beginPath();x.moveTo(hx,hy+s*.9);x.bezierCurveTo(hx-s*1.6,hy-s*.2,hx-s*.8,hy-s*1.4,hx,hy-s*.55);x.bezierCurveTo(hx+s*.8,hy-s*1.4,hx+s*1.6,hy-s*.2,hx,hy+s*.9);x.fill()}}
+on('draw',function(){if(!NT.hug||NT.kind!=='fist')return;const t=(performance.now()-NT.hug-1400)/1000;if(t<=0||t>1.2)return;const mx=(TO.x+TR.x)/2,y=FLOOR-74;x.save();
+ /* 주먹 둘이 가운데서 맞닿고, 짧은 선 셋이 튄다 */
+ const k=Math.min(1,t/.25),gap=(1-k)*10;x.fillStyle='#2a2420';x.beginPath();x.arc(mx-6-gap,y,5.5,0,7);x.fill();x.beginPath();x.arc(mx+6+gap,y,5.5,0,7);x.fill();
+ if(k>=1&&t<.8){x.strokeStyle='rgba(42,36,32,'+(1-(t-.25)/.55)+')';x.lineWidth=2;x.lineCap='round';for(const a of [-1.2,-1.57,-1.94]){x.beginPath();x.moveTo(mx+Math.cos(a)*10,y+Math.sin(a)*10);x.lineTo(mx+Math.cos(a)*17,y+Math.sin(a)*17);x.stroke()}}
  x.restore()});
 /* ---------- 2) 할 일 표시 ---------- */
 function arwTarget(){if(W__.__NOHUD)return null;if(ov&&!isPr())return null;{const ob=document.getElementById('openb');if(ob&&!ob.hidden)return null}if(chipC||NT.hug)return null;
  if(isPr()){if(['judge','end'].includes(PR.step))return null;const t=(DK.L||[])[0];if(t&&!DK.busy[t.who]&&!(t.need&&!t.need())&&(PR.mode==='both'||PR.mode===t.who)){const X=typeof t.x==='function'?t.x():t.x;return {X,Y:FLOOR-(t.who==='tree'&&X>700?200:170),id:t.id,nm:DREQ[t.id]?DREQ[t.id].nm:''}}
   if(PR.mode!=='tomato'&&PR.step==='grind')return {X:858,Y:200,id:null,nm:'원두 갈기'};return null}
  if(!S||!S.area||S.hist&&S.hist.length>=3)return null;const t=(DK.L||[])[0];if(!t||DK.busy[t.who])return null;const X=typeof t.x==='function'?t.x():t.x;return {X,Y:FLOOR-170,id:t.id,nm:DREQ[t.id]?DREQ[t.id].nm:''}}
-on('draw',function(){const a=arwTarget();NT.arw=null;if(!a)return;const now=performance.now()/1000,lo=VIEW.x0+30,hi=VIEW.x1-30,edge=a.X<lo?-1:a.X>hi?1:0;
+on('draw',function(){const a=W__.__PNOHUD?null:arwTarget();NT.arw=null;if(!a)return;const now=performance.now()/1000,lo=VIEW.x0+30,hi=VIEW.x1-30,edge=a.X<lo?-1:a.X>hi?1:0;
  let cx=edge?(edge<0?lo:hi):a.X,cy0=edge?FLOOR-170:a.Y-30;{const lw=Math.max(60,(a.nm||'').length*14+24);for(const [dx,dy] of [[0,0],[0,90],[0,150],[-110,40],[110,40],[0,-70]]){const r={x:cx+dx-lw/2,y:cy0+dy-50,w:lw,h:80};const hudHit=r.y<(VIEW.y0||0)+110&&r.x<VIEW.x0+380;if(!hudHit&&(typeof bbFree!=='function'||!BBX.some(o=>r.x<o.x+o.w&&r.x+r.w>o.x&&r.y<o.y+o.h&&r.y+r.h>o.y))){cx+=dx;cy0+=dy;break}}}const cy=cy0-Math.abs(Math.sin(now*3.2))*7;NT.arw={x:cx,y:cy,id:a.id,X:a.X,Y:a.Y};x.save();
  const k=(now*.8)%1;x.strokeStyle=`rgba(11,58,140,${(1-k)*.55})`;x.lineWidth=3;x.beginPath();x.arc(cx,cy,19+k*18,0,7);x.stroke();
  x.fillStyle='#0B3A8C';x.strokeStyle='#fff';x.lineWidth=3;x.beginPath();x.arc(cx,cy,19,0,7);x.fill();x.stroke();
@@ -3584,7 +3599,7 @@ OV.addEventListener('click',e=>{const b=e.target.closest('[data-eq2],[data-eqc]'
  if(k==='later'){S.eqCart=null;shut();say('tomato','좀 더 생각해 보고 사자. 아래 「구매」로 언제든.',3)}},true);
 let EQOPEN=0;OV.addEventListener('click',e=>{const b=e.target.closest('[data-x="eqbuy"]');if(b)EQOPEN=b.dataset.open?1:0},true);
 {const eb=eqBuy;eqBuy=function(){eb();if(EQOPEN&&S.phase==='morning'){EQOPEN=0;setTimeout(()=>{if(!ov&&canOpen())openDay()},1600)}}}
-W__.__NT=()=>({hug:NT.hug,hugDone:NT.hugDone,arw:NT.arw,dayK:dayK(),min:OV.classList.contains('min'),to:Math.round(TO.x),tr:Math.round(TR.x),tow:TO.work&&TO.work.act,trw:TR.work&&TR.work.act});
+W__.__GES=k=>hugGo(k||'fist');W__.__NT=()=>({hug:NT.hug,hugDone:NT.hugDone,arw:NT.arw,dayK:dayK(),min:OV.classList.contains('min'),to:Math.round(TO.x),tr:Math.round(TR.x),tow:TO.work&&TO.work.act,trw:TR.work&&TR.work.act});
 /* ---------- 9) 아래 단추: 연습게임 · 목록 열기/닫기 ---------- */
 {const bar=document.getElementById('bar'),a=document.getElementById('act');if(bar&&a){
  const pb=document.createElement('button');pb.type='button';pb.id='prb';pb.textContent='연습게임';a.after(pb);
@@ -3725,7 +3740,7 @@ const CHAT=[
  [['T','우유는 65도까지만.'],['O','더 데우면?'],['T','단맛이 죽고 비린내가 나.']],
  [['O','물 온도는?'],['T','92도에서 96도. 끓는 물은 너무 써.']],
  [['T','디카페인은 물로 카페인만 빼는 방식이 좋아.'],['O','물로?'],['T','스위스 워터. 화학약품 없이.']],
- [['O','라떼 아트 하트 연습 중이야?'],['T','튤립까진 가야 돼.'],['O','나한텐 하트면 충분해.']],
+ [['O','라떼 아트 하트 연습 중이야?'],['T','튤립까진 가야 돼.'],['O','손님 잔엔 하트면 충분해.']],
  // 책
  [['O','신간은 평대, 오래 가는 책은 서가.'],['T','평대가 신간 무대구나.'],['O','서가는 집이고.']],
  [['T','띠지는 왜 둘러?'],['O','한 줄로 사게 하려고.'],['T','나도 띠지 하나 둘러야겠다.']],
@@ -3816,6 +3831,7 @@ function hudPill(t,X,Y,o){o=o||{};x.font=`${o.w||500} ${o.fs||13}px "IBM Plex Sa
  x.save();x.shadowColor='rgba(10,20,50,.16)';x.shadowBlur=6;x.shadowOffsetY=1;x.fillStyle=o.bg||'rgba(255,255,255,.93)';x.beginPath();x.roundRect(X,Y,w,h,h/2);x.fill();x.restore();if(o.ring){x.strokeStyle=o.ring;x.lineWidth=2;x.stroke()}
  x.fillStyle=o.fg||(o.bg?'#fff':'#1f2430');x.textAlign='left';x.fillText(t,X+(o.px||10),Y+h/2+(o.fs||13)*.36);return w}
 {const hd=hud;hud=function(t,X,al,Y){
+ if(W__.__PNOHUD)return 0;
  if(typeof t!=='string'||(typeof PR!=='undefined'&&PR)||!S||!S.area)return hd(t,X,al,Y);
  const L=(typeof VIEW!=='undefined'?VIEW.x0:0)+12,R=(typeof VIEW!=='undefined'?VIEW.x1:W)-12,TY=(typeof VIEW!=='undefined'&&VIEW.y0)||0;
  if(/^\d{4}\. /.test(t)){
@@ -3959,7 +3975,7 @@ const PARTY={goal:1000000,hit:-1,show:null};
 setInterval(()=>{if(!S||!S.area||isPrac()||S.phase!=='open')return;if(PARTY.hit===S.day)return;if(todaySales()>=PARTY.goal){PARTY.hit=S.day;S.partyDay=S.day;
  const t=document.getElementById('opent');if(t){t.innerHTML='<b>매출 100만원</b><span>오늘은 회식</span>';t.classList.remove('go');void t.offsetWidth;t.classList.add('go')}
  if(typeof fSnd==='function'){fSnd('done');setTimeout(()=>fSnd('done'),260)}say('tomato','100만원 넘었다! 오늘 회식이야.',2.6);setTimeout(()=>say('tree','진짜? 나 치킨!',2.4),1300)}},700);
-const PFOOD={chicken:{nm:'치킨',p:32000,ln:['바삭하다!','닭다리는 너 먹어.']},pork:{nm:'삼겹살',p:54000,ln:['지글지글.','상추 싸 줄게.']},tteok:{nm:'떡볶이',p:18000,ln:['맵다, 맵다!','어묵 국물 더.']}};
+const PFOOD={chicken:{nm:'치킨',p:32000,ln:['바삭하다!','닭다리는 너 먹어.']},pork:{nm:'삼겹살',p:54000,ln:['지글지글.','고기는 내가 굽는다.']},tteok:{nm:'떡볶이',p:18000,ln:['맵다, 맵다!','어묵 국물 더.']}};
 function partyPaper(){paper(`<h2>회식</h2><div class="meta">오늘 매출 ${won(PARTY.sales||0)} · 둘이서</div><p>뭐 먹을까?</p><div class="row2">${Object.keys(PFOOD).map(k=>`<button class="big ${k==='chicken'?'':'gr'}" data-party="${k}">${PFOOD[k].nm}</button>`).join('')}</div><button class="big gr" data-a="close">다음에</button>`,'talk');OV.classList.remove('min')}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-party]');if(!b)return;e.preventDefault();e.stopPropagation();const f=PFOOD[b.dataset.party];shut();
  S.cash-=f.p;S.partyDone=S.day;try{save()}catch(_){}PARTY.show={k:b.dataset.party,t0:performance.now()};TO.tx=430;TR.tx=500;if(TR.x>700)TR.x=700;
@@ -4018,7 +4034,7 @@ if(location.hash==='#practice')setTimeout(()=>{if(typeof PR!=='undefined'&&!PR&&
 {let FE=0,FEm='';const fo=frame;frame=function(n){try{fo(n)}catch(e){FE++;const m=String(e&&e.message||e).slice(0,80);if(m!==FEm){FEm=m;try{localStorage.setItem('tuna-lasterr',m+' @'+new Date().toISOString())}catch(_){}let d=document.getElementById('ferr');if(!d){d=document.createElement('div');d.id='ferr';d.style.cssText='position:fixed;left:8px;bottom:60px;z-index:60;max-width:70vw;font:11px/1.3 system-ui;color:#fff;background:rgba(0,0,0,.55);padding:4px 7px;border-radius:8px;pointer-events:none';document.body.appendChild(d)}d.textContent='오류 · '+m;clearTimeout(d._t);d._t=setTimeout(()=>d.remove(),12000)}requestAnimationFrame(frame)}};W__.__FE=()=>FE}
 /* 폰 그림 지키기: 캔버스 크기 상한(약 300만 화소), 그리기가 멈추면 다시 시작, 폰이 그림을 버리면(앱 다녀옴) 다시 잡기. 계속 비면 진단 한 줄. */
 {let FN=0,FT=performance.now();const fo2=frame;frame=function(n){FN++;FT=performance.now();return fo2(n)};
- const fit2=()=>{const w=cv.clientWidth||960,h=w*H/W,k=Math.min(2,devicePixelRatio||1,Math.sqrt(3.0e6/Math.max(1,w*h)));const nw=Math.round(w*k),nh=Math.round(h*k);if(cv.width!==nw||cv.height!==nh){cv.width=nw;cv.height=nh}};
+ const fit2=()=>{const w=cv.clientWidth||960,h=w*H/W,k=Math.min(2,devicePixelRatio||1,Math.sqrt((W__.__PXCAP||3.0e6)/Math.max(1,w*h)));const nw=Math.round(w*k),nh=Math.round(h*k);if(cv.width!==nw||cv.height!==nh){cv.width=nw;cv.height=nh}};
  fit=fit2;new ResizeObserver(()=>fit2()).observe(cv);fit2();
  const kick=()=>{fit2();if(performance.now()-FT>1200)requestAnimationFrame(frame)};
  cv.addEventListener('contextlost',e=>{e.preventDefault()});cv.addEventListener('contextrestored',()=>{cv.width=cv.width;kick()});
@@ -4456,10 +4472,13 @@ on('dayopen',()=>oddPlan());
 W__.__ODD=id=>{ODDON=null;oddFire(ODD.find(e=>e.id===id)||oddPick())};W__.__ODDS=()=>({on:ODDON&&ODDON.id,chip:!!chipC,odc:chipC===ODDC,ov:!!ov,won:typeof WON!=='undefined'&&!!WON,html:document.getElementById('chips').innerHTML.slice(0,120),log:(S.oddLog||[]).slice(-3)});
 /* 홍보 촬영용 손잡이 */
 W__.__PW=(ch,ms,act)=>workAt(ch==='tree'?TR:TO,ms,act);
-W__.__PS=(ch,t,s)=>say(ch,t,s||2.6);
+W__.__PS=(ch,t,s)=>{W__.__PSAYING=1;try{say(ch,t,s||2.6)}finally{W__.__PSAYING=0}};
 W__.__PG=(ch,X)=>{const c=ch==='tree'?TR:TO;c.tx=X;if(ch==='tree')W__.__PROMOTR=1};
 W__.__PL=(ch,k,label)=>{abUp(ch,k,1);const c=ch==='tree'?TR:TO;workAt(c,2600,'paper');fx.push({x:c.x,y:FLOOR-220,t:2.6,txt:`${label} +1`,small:1})};
 W__.__PCAM=(X,ms)=>{VPAN=X;VHOLD=performance.now()+(ms||3000)};
+/* v50 홍보 촬영: 단추 · 아래 띠 · 할 일 칩을 숨기고 캔버스 화소 상한을 올린다(촬영 때만, 시험 손잡이라 공개 판에는 없음) */
+W__.__PPOS=(to,tr,snap)=>{if(to!=null){TO.tx=to;TO.goal=null;TO.tidyNext=0;TO.tidyT=0;TO.idle=0;TO.empty=0;TO.lie=false;if(snap)TO.x=to}if(tr!=null){TR.tx=tr;W__.__PROMOTR=1;if(snap)TR.x=tr}return{to:TO.x,tr:TR.x,c:cust.map(c=>[c.id,Math.round(c.x),c.state]),ov:!!ov}};W__.__PSPAWN=k=>spawn(k);W__.__PKEEP=L=>{const ids=new Set();for(const [w,t,x] of L){const c=w==='tomato'?TO:w==='tree'?TR:cust.find(q=>q.id===w);if(!c)continue;if(typeof w==='number'){ids.add(w);if(x!=null){c.x=x;if('tx' in c)c.tx=x}}if(t){c.say=t;c.sayT=Math.max(c.sayT||0,1.2)}}cust.forEach(c=>{c.thinkT=0;if(!ids.has(c.id))c.sayT=0});if(typeof vis!=='undefined')vis.forEach(v=>{v.sayT=0})};W__.__PCLR=()=>{cust.forEach(c=>{c.sayT=0});if(typeof vis!=="undefined")vis.forEach(v=>{v.sayT=0})};W__.__PSHUT=()=>shut();W__.__POPEN=()=>openDay();{const s0=say,c0=custSay;say=function(){if(W__.__PLOCK&&!W__.__PSAYING)return;return s0.apply(this,arguments)};custSay=function(){if(W__.__PLOCK&&!W__.__PSAYING)return;return c0.apply(this,arguments)}}W__.__PCUST=(i,x,t,h)=>{const c=cust.find(q=>q.id===i);if(!c)return 0;if(x!=null){c.x=x;if('tx' in c)c.tx=x}if(t){W__.__PSAYING=1;try{custSay(c,t)}finally{W__.__PSAYING=0}if(h)c.sayT=h;c._sayAt=performance.now()}return 1};W__.__PCARRY=v=>{TO.carry=v===1?PRB[0]:v};
+W__.__PHIDE=on=>{document.body.classList.toggle('promo',!!on);W__.__PXCAP=on?1.6e7:0;try{fit()}catch(_){}};
 /* v45 — 의외의 일은 직접 해결한다: 장면 속 표시를 눌러 캐릭터를 보내고, 다 하면 이유가 밝혀지고 마지막 판단 */
 const OSTEP={
  dark:[{who:'tomato',x:662,lb:'손전등 찾기',act:'put',say:'계산대 서랍에 손전등 있다!'},{who:'tomato',x:300,lb:'촛불 켜기',act:'put',say:'자리마다 촛불 하나씩.'},{who:'tree',x:30,lb:'차단기 보기',act:'paper',say:'우리 차단기는 멀쩡해.'}],
@@ -4594,6 +4613,148 @@ const ODDBACK={smell:'어제 그 냄새, 오늘은 괜찮네. 옆 가게 사장�
   const again=['cat','noise','busk','smell'].includes(L.id)&&Math.random()<.25;if(again){const e=ODD.find(x=>x.id===L.id);setTimeout(()=>{say('tomato','어? 어제 그 일이 또!',2.2);oddFire(e)},OPEN_SEC*1000*(.2+Math.random()*.3));return}}
  return op()}}
 {const og=oddGo;oddGo=function(e,i,auto,bias){S.oddLast={id:e.id,day:S.day};return og(e,i,auto,bias)}}
+
+const DUOD={"_":"docs/자료_둘의생각.md(12/13 19:30 · 19:35 현장 기준 고침)을 문장 그대로 옮김. O=책팀장 T=나무사장 C=손님. 셋째 원소는 지문(말풍선 밖). 값 · 권수는 게임 속 숫자(값은 예시).","dec":[{"id":"d01","nm":"샌드위치 값","when":"메뉴를 정한 날","O":["8,000원.","동네 값이에요. 처음 오는 사람이 메뉴판에서 돌아서면 끝이에요."],"T":["9,500원.","재료를 봐. 이 값이면 팔수록 우리가 닳아."],"rule":"단골 10명 아래면 책, 넘으면 나. 비 오는 주는 책.","end":{"O":"값은 책팀장 말이 맞았다. 열둘이 나갔다.","T":"값은 나무사장 말이 맞았다. 셋 덜 팔렸지만 남은 돈은 늘었다."},"sore":{"O":"…다음엔 제 말 들어요.","T":"계산기는 내가 맞았는데."},"leaves":{"O":["동네 값",7],"T":["값 올림",7]}},{"id":"d02","nm":"신간 발주","when":"화요일 발주","O":["세 권.","평대에 한 권은 견본이지 진열이 아니에요. 셋은 돼야 놓였다고 해요."],"T":["한 권.","우리는 동네책방이야. 한두 권이 맞아. 반품 상자는 지난달에도 내가 쌌어."],"rule":"가게 크기와 그 주 소식. 빌린 가게(동네책방 크기)에서는 대개 나무사장 말이 맞다. 그 주 소식에 그 책 얘기가 있을 때만 책팀장 말이 맞다. 2장에서 큰 자리를 고르면 기준이 세 권으로 올라간다.","end":{"O":"세 권이 사흘에 나갔다.","T":"한 권이 맞았다. 그 한 권이 금요일에 나갔다."},"sore":{"O":"그 책은 될 줄 알았는데.","T":"…두 권은 할걸."},"leaves":{"O":["평대 가득",5],"T":["평대 빔",3]}},{"id":"d03","nm":"평대에 올릴 책","when":"주마다 평대를 바꿀 때","O":["잘 나가는 책.","이번 달은 월세부터예요. 좋아하는 책은 다음 달에."],"T":["우리가 좋아하는 책.","잘 나가는 건 어디에나 있어. 여기 와야 있는 걸 놔."],"rule":"현금이 월세의 두 배 아래면 책, 넘으면 나.","end":{"O":"평대가 월세를 냈다.","T":"처음 온 손님이 평대 사진을 찍어 갔다."},"sore":{"O":"좋아하는 책도 팔아 보고 싶었는데.","T":"월세 얘기 나오면 내가 할 말이 없지."},"leaves":{"O":["잘 나가는 평대",7],"T":["우리 평대",7]}},{"id":"d04","nm":"남은 빵","when":"마감 한 시간 전, 빵이 넷 넘게 남았을 때","O":["반값.","버리는 것보다 나아요."],"T":["내일 아침 토스트.","반값을 한 번 보면 일곱 시까지 기다려."],"rule":"입지. 번화한 동네 중심지면 나, 주택가면 책. 나눠 주면 어디서든 옆 가게와 사이 좋음.","end":{"O":"빵이 다 나갔다.","T":"아침 토스트가 먼저 떨어졌다."},"sore":{"O":"토스트는 생각 못 했네요.","T":"…귤은 맛있더라."},"leaves":{"O":null,"T":["아침 토스트",2]},"X":{"t":"옆 가게에 나눠 준다.","end":"옆 가게에서 귤이 왔다.","leaves":["옆 가게와 사이 좋음",14]}},{"id":"d05","nm":"비 오는 날 닫는 시각","when":"비 · 눈, 저녁 손님 0명이 한 시간","O":["일찍 닫는다.","전기세가 매출보다 많이 나와요."],"T":["끝까지.","열려 있다고 믿고 오는 사람이 하나는 있어."],"rule":"단골 가운데 저녁에 오는 사람이 있으면 나.","end":{"O":"일찍 닫았다. 아무도 안 왔다. 둘 다 일찍 잤다.","T":"아홉 시에 한 사람이 왔다. 젖은 채로 한 시간 읽다 갔다."},"sore":{"O":"…그 한 사람 때문에.","T":"오늘은 진짜 아무도 안 왔네."},"leaves":{"O":["일찍 닫은 날",3],"T":["늦게까지 여는 집",7]}},{"id":"d06","nm":"단체 주문 서른 잔","when":"전화로 「내일 아침 서른 잔 되나요?」","O":["받는다.","서른 잔이면 하루 치예요."],"T":["안 받는다.","서른 잔 뽑는 동안 가게에 온 손님은 누가 봐. 머신도 하나야."],"rule":"알바가 있으면 책. 없으면 나.","end":{"O":"서른 잔이 나갔다. 명함이 한 장 남았다.","T":"안 받았다. 아침 손님 여섯이 기다리지 않고 받아 갔다."},"sore":{"O":"서른 잔인데…","T":"팔이 아프긴 했겠다."},"leaves":{"O":["단체 받는 집",14],"T":null}},{"id":"d07","nm":"관공서 대량 주문","when":"구청 · 학교 · 도서관에서 「책 스무 권 되나요?」 전화, 이체일 때만","O":["받는다.","일주일 안에 들어와요. 한 번 넣으면 다음에도 전화가 와요."],"T":["받되 월세 날을 본다.","이번 주가 월세야. 책값이 먼저 나가고 돈은 다음 주에 오면 이틀이 빈다."],"rule":"월세 내는 주와 겹치고 현금이 그 책값의 두 배 아래일 때만 나, 그 밖에는 책.","end":{"O":"스무 권이 나갔다. 돈은 {n}일 뒤에 들어왔다.","T":"받았다. 월세 날에 통장이 얇았다. 이틀 뒤에 채워졌다."},"sore":{"O":"그런 주문 하나가 한 주를 버티게 해요.","T":"받지 말자는 게 아니었어. 날짜를 보자는 거였지."},"leaves":{"O":["이체 기다림",7],"T":["이체 기다림",7]}},{"id":"d08","nm":"오래 앉는 손님","when":"한 잔으로 네 시간째, 자리 다 참","O":["그냥 둔다.","저 사람이 여기서 쓰는 글이 책이 될 수도 있어요."],"T":["두 시간 안내를 붙인다.","자리가 없어서 돌아간 사람이 셋이야."],"rule":"주말이면 나, 평일이면 책.","end":{"O":"그 손님이 나가며 한 잔을 더 시켰다. 가져간 건 아니고 두고 갔다.","T":"안내를 붙였다. 아무도 뭐라 하지 않았다. 자리가 두 번 돌았다."},"sore":{"O":"종이 한 장이 가게 얼굴인데.","T":"그 사람 책 나오면 사인은 받아 둬."},"leaves":{"O":["오래 있어도 되는 집",14],"T":["두 시간 안내",30]}},{"id":"d09","nm":"원두 바꾸기","when":"원두 납품 기사가 새 원두를 권할 때","O":["바꾼다.","한 달뿐인데 해 보고 싶은 걸 해요."],"T":["그대로.","단골이 그 맛으로 온 거야. 한 달이니까 더 못 바꿔."],"rule":"단골 10명 넘으면 나. 아래면 책.","end":{"O":"새 원두를 알아본 손님이 둘 있었다.","T":"아무도 원두 얘기를 안 했다. 그게 답이었다."},"sore":{"O":"한 번은 써 보고 싶었는데.","T":"…한 봉지만 따로 받아 올게."},"leaves":{"O":["새 원두",7],"T":null}},{"id":"d10","nm":"주말 알바","when":"토요일에 놓친 손님이 다섯 넘은 다음 날","O":["쓴다.","둘이서는 토요일을 못 버텨요."],"T":["안 쓴다.","가르치는 데 2주야. 우리가 여기 있는 게 4주고."],"rule":"남은 날이 14일 넘으면 책. 아래면 나.","end":{"O":"알바가 왔다. 첫날은 우리가 더 바빴다.","T":"둘이 했다. 토요일 저녁에 둘 다 말이 없었다."},"sore":{"O":"토요일에 한번 서 봐요, 혼자.","T":"가르치는 건 내가 할게."},"leaves":{"O":["알바 구하는 중",7],"T":null}},{"id":"d11","nm":"스탬프 쿠폰","when":"옆 골목에 새 카페가 생긴 주","O":["만든다.","열 잔에 한 잔. 다들 하는 거잖아요."],"T":["안 만든다.","한 달 뒤에 우리가 없는데 아홉 개 찍힌 종이는 어떡해."],"rule":"늘 나무사장 말이 맞다(빌린 가게다). 다만 만들면 그 주 손님은 는다.","end":{"O":"쿠폰이 스무 장 나갔다.","T":"쿠폰은 안 만들었다. 대신 이름을 외웠다."},"sore":{"O":"…그 생각은 못 했어요.","T":"그 주에 손님은 네 말대로 늘었어."},"leaves":{"O":["쿠폰 돌림",30],"T":null},"endLast":"아홉 개 찍힌 쿠폰을 든 손님이 왔다. 한 잔을 그냥 드렸다."},{"id":"d12","nm":"쉬는 날","when":"둘째 주, 둘 다 실수가 늘 때","O":["하루 쉰다.","오늘 거스름돈을 두 번 틀렸어요."],"T":["안 쉰다.","한 달이야. 쉬는 건 다음 달에 해."],"rule":"연달아 연 날이 10일 넘으면 책(안 쉬면 실수 · 다툼 문턱이 내려간다).","end":{"O":"하루 닫았다. 문 앞에 쪽지 두 장이 붙어 있었다.","T":"열었다. 저녁에 둘이 계산대에서 졸았다."},"sore":{"O":"쉰다고 망하지 않아요.","T":"…쪽지 붙이고 간 사람은 누굴까."},"leaves":{"O":["쉬는 날 쪽지",1],"T":["지친 둘",7]}}],"feud":{"burst":[[["O","제 말은 왜 매번 다음이에요?"],["T","다음이 아니라 지금 안 되는 거야."],["O","지금 되는 건 늘 사장님 안이고요."]],[["T","숫자는 내가 보잖아."],["O","숫자만 보니까요."],["T","…그 말은 좀 그렇다."]],[["O","한 달이라면서요. 한 달이니까 해 보자는 거예요."],["T","한 달이니까 틀리면 못 고쳐."],["O","그럼 뭘 배워요, 여기서."]],[["T","토요일에 나 혼자 바에 서 있었어."],["O","저는 놀았어요?"],["T","그 얘기가 아니잖아."]]],"leave":[["O","창고 정리하고 올게요.","정리할 게 없다"],["T","머신 닦는다.","이미 닦았다"],["O","…반품 상자 싸야 해서요.",""],["T","원두 받으러 나갔다 올게.","기사는 내일 온다"]],"note":[["O","라떼 둘. — 책"],["T","계산대 잔돈 없음. — 나"],["O","3번 서가 빈칸. 재고 창고 왼쪽. — 책"],["T","샌드위치 끝. 메뉴판 내림. — 나"],["O","점심 먼저 먹어요. — 책","풀리기 직전"]],"cust":[[["C","오늘 두 분 조용하시네요."],["O","…바빠서요."]],[["C","주문을 쪽지로 넘기세요? 신기하다."],["T","새로 해 보는 거예요."]],[["C","싸웠구나.","단골"],["O","아니에요."],["C","우리 집도 그래. 커피는 맛있네."]],[["C","아저씨랑 아줌마 왜 말 안 해요?","아이"],["T","…일하는 중이라서."]]],"make":[[["O","아까는 제가 급했어요."],["T","나도 말이 짧았어."]],[["T","식기 전에.","커피 한 잔을 내려놓으며"],["O","…고마워요."]],[["O","반은 사장님 말이 맞았어요."],["T","반만?"],["O","반만요."]],[["T","네 안대로 한 번 해 보자. 틀리면 내가 놀릴 거야."],["O","맞으면요?"],["T","그럼 네가 놀려."]]],"after":[[["O","근데 진짜 왜 싸웠죠?"],["T","빵 값."],["O","…빵 값으로요."]],[["T","다음 가게에서도 이럴 거야?"],["O","아마요."],["T","그래. 그럼 됐어."]],[["O","쪽지 재밌던데요."],["T","그건 계속하자."]],[["T","닭다리는 너 먹어."]]]},"end":{"fact":{"feud":"다툰 날 {n}.","nofeud":"한 번도 안 다퉜다.","follow":"{n}번 가운데 {m}번은 {이름} 말대로 했다.","firstAll":"먼저 말을 건 사람은 {n}번 다 {이름}이었다.","firstMix":"번갈아 먼저 말을 걸었다.","notes":"쪽지가 {n}장 오갔다.","meals":"같이 먹은 저녁이 {n}번.","mark":"{가장 오래 남은 흔적} 얘기를 마지막 날까지 했다."},"how":{"hiLo":"마지막 주에는 말없이 서로 일을 받았다.","hiHi":"자주 다퉜고, 그만큼 자주 풀었다.","loLo":"다투지 않았다. 묻지도 않았다.","loHi":"마지막 주에는 쪽지만 오갔다.","debt":"{이름}이 더 많이 물러섰다. 본인은 세고 있었다.","even":"물러선 횟수가 같았다. 아무도 세지 않았는데."},"next":{"hi":"둘은 다음 가게를 같이 보러 다닌다.","hiDebt":"다음 가게도 같이 한다. 이번에는 {물러선 쪽}이 먼저 고르기로 했다.","mid":"같이 할지는 한 달 더 생각하기로 했다. 그 한 달도 같이 밥은 먹는다.","loSore":"각자 가게를 알아본다. 열면 서로 첫 손님이 되기로 했다.","lo":"한 사람은 가게를 연다. 한 사람은 회사로 돌아간다. 원두는 계속 거기서 산다.","last":"배워서 나간다."}}};
+/* ================= v51 P1 — 동업자: 둘의 생각 · 가끔 다툼 · 관계 숫자 셋 (12/13) =================
+   원본 game/duo.js. 내용은 game/data/duo.json(docs/자료_둘의생각.md를 문장 그대로) — 빌드가 DUOD로 넣는다.
+   1) 둘의 생각: 하루 1~2번, 그날 맞는 결정(요일 · 비 · 남은 빵 · 날짜) 하나. 책팀장(빨강) · 나무사장(초록)이 다른 안 + 까닭.
+      고르는 사람은 플레이어(누르는 답 칸 그대로). 누가 맞는지는 정해 두지 않고 그날 상태(단골 수 · 비 · 현금 · 입지 · 알바 · 남은 날)로 갈린다.
+      맞으면 마감 종이에 그 사람의 마감 줄, 밀린 쪽은 벌 없이 한마디. 결정은 흔적(marks, 며칠)을 남긴다.
+   2) 관계 숫자 셋(숨김, 0~100): 믿음 · 서운함 · 빚(−면 책팀장이, +면 나무사장이 더 물러섬). 다툼은 문턱에서 나온다.
+   3) 다툼: 터지는 말 → 자리 뜨기 → 말 없음(「…」 · 등지고 · 쪽지) → 손님이 알아챔 → 한쪽을 누르면 먼저 말을 건다(아니면 저절로).
+   4) 한 달 끝: 맺음 줄 조립 — [있었던 일 둘] + [둘이 어땠나] + [다음] + 「배워서 나간다.」 점수 · 등급 없음. */
+const DUOQ=DUOD.dec,FEUDL=DUOD.feud,ENDL=DUOD.end;
+const nmOf=w=>w==='O'?'책팀장':'나무사장',chOf=w=>w==='O'?'tomato':'tree',cOf=w=>w==='O'?TO:TR,oth=w=>w==='O'?'T':'O';
+const drnd=a=>a[Math.random()*a.length|0];
+function DUO(){if(!S.duo)S.duo={};const d=S.duo;
+ /* 지난 판(v51 첫 자리) 저장도 그대로 읽힌다 */
+ if(!d.rel)d.rel={trust:50,sore:20,debt:0};if(!d.right)d.right={O:0,T:0};if(!d.first)d.first={O:0,T:0};if(!d.st)d.st={w:'',n:0};if(!d.seen)d.seen={};if(!d.marks)d.marks={};if(!d.fol)d.fol={O:0,T:0,X:0};
+ ['feuds','notes','meals','first1','openRun'].forEach(k=>{if(d[k]==null)d[k]=0});if(d.last==null)d.last=-9;if(d.hugDay==null)d.hugDay=-1;
+ if(d.day!==S.day){d.day=S.day;d.today=[];d.yield='';d.feud=null}return d}
+var DUOON=null;const FEUD={on:0};
+const cl=v=>Math.max(0,Math.min(100,v));
+/* 그날의 상태: 결정의 「언제」와 「갈리는 것」이 읽는다 */
+function duoCtx(){const dt=dateOf(S.day),dim=new Date(dt.getFullYear(),dt.getMonth()+1,0).getDate(),a=(typeof A==='function'&&A())||{};
+ return {dow:dt.getDay(),date:dt.getDate(),left:dim-dt.getDate(),rain:!!wxOf(S.day),reg:S.reg||0,cash:S.cash||0,rent:(a.rent||200)*10000,flow:a.flow||7,alba:!!S.alba,run:DUO().openRun,late:0}}
+/* 언제(되는 날) */
+const DWHEN={d02:c=>c.dow===2,d03:c=>c.dow===1,d04:c=>c.late&&(S.bread||0)>4,d05:c=>c.rain,d07:c=>Math.random()<.2,d10:c=>c.dow===0,d11:c=>!DUO().marks['쿠폰 돌림']&&c.left>7,d12:c=>c.date>=8&&c.date<=14};
+/* 갈리는 것 → 맞는 쪽 */
+const DRIGHT={
+ d01:c=>c.rain||c.reg<10?'O':'T',
+ d02:c=>c.flow>=9&&Math.random()<.5?'O':(Math.random()<.2?'O':'T'),
+ d03:c=>c.cash<c.rent*2?'O':'T',
+ d04:c=>c.flow>=9?'T':'O',
+ d05:c=>c.reg>=5&&Math.random()<.6?'T':'O',
+ d06:c=>c.alba?'O':'T',
+ d07:c=>(c.date>=25||c.date<=3)&&c.cash<400000?'T':'O',
+ d08:c=>c.dow===0||c.dow===6?'T':'O',
+ d09:c=>c.reg>10?'T':'O',
+ d10:c=>c.left>14?'O':'T',
+ d11:c=>'T',
+ d12:c=>c.run>10?'O':'T'};
+const duoOk=()=>S&&S.area&&S.phase==='open'&&!ov&&!chipC&&!DUOON&&!FEUD.on&&!(typeof PR!=='undefined'&&PR)&&!(typeof NT!=='undefined'&&NT.hug)&&!(typeof ODDON!=='undefined'&&ODDON)&&!(typeof QON!=='undefined'&&QON);
+/* 손님 아닌 상대(TO)로 묻는 동안 기본 tick이 칩을 지우지 않게: 붙은 동안만 막는다 */
+const DUOC=TO;{const co=chipsOff;chipsOff=function(){if(DUOON&&chipC===DUOC&&!chipsOff.go&&$('#chips').querySelector('.duoO,.duoT,.duoX'))return;chipsOff.go=0;return co()}}
+$('#chips').addEventListener('click',e=>{if(!DUOON||chipC!==DUOC)return;const b=e.target.closest('button');if(!b||!/^\d+$/.test(b.dataset.ci||''))return;e.stopImmediatePropagation();e.preventDefault();const o=$('#chips')._o[+b.dataset.ci]||{};duoPick(DUOON,o.w||(b.classList.contains('duoO')?'O':b.classList.contains('duoX')?'X':'T'))},true);
+function duoAsk(force,late){const d=DUO();if(!force&&!duoOk())return false;const c=duoCtx();c.late=late?1:0;
+ const ok=q=>!d.today.some(t=>t.k===q.id)&&(force||!DWHEN[q.id]||DWHEN[q.id](c))&&(force||!(d.seen[q.id]>=0&&S.day-(d.lastD||{})[q.id]<7));
+ const L=DUOQ.filter(ok);if(!L.length)return false;
+ const q=typeof force==='string'?DUOQ.find(x=>x.id===force)||L[0]:L.slice().sort((a,b)=>((d.seen[a.id]||0)-(d.seen[b.id]||0))||(Math.random()-.5))[0];
+ d.seen[q.id]=(d.seen[q.id]||0)+1;(d.lastD=d.lastD||{})[q.id]=S.day;
+ DUOON=q;q._c=c;if(typeof CHT!=='undefined')CHT.next=performance.now()+20000;
+ const y=d.yield;say('tomato',q.O[0]+' '+q.O[1],5);setTimeout(()=>{if(DUOON!==q)return;say('tree',q.T[0]+' '+q.T[1],5);
+  setTimeout(()=>{if(DUOON!==q)return;
+   /* 다툼을 먼저 풀어 준 사람이 있으면 그날 한 번은 그 사람 안을 맨 앞에(양보) */
+   const ws=y?[y,oth(y)]:['O','T'];const cands=ws.map(w=>({t:`${nmOf(w)} 안 — ${q[w][0]}`,v:'△',w}));if(q.X)cands.push({t:q.X.t,v:'△',w:'X'});
+   askBox(TO,cands,(cd)=>duoPick(q,cd&&cd.w||cands[0].w));
+   const el=$('#chips');[...el.querySelectorAll('[data-ci]')].forEach(b=>{const i=+b.dataset.ci;if(!(i>=0))return;const t=el._o[i]&&el._o[i].t||'';b.classList.add(t.startsWith('책팀장')?'duoO':t.startsWith('나무사장')?'duoT':'duoX')});el._vh=el.innerHTML},1200)},1500);
+ return true}
+function addMark(m){if(!m)return;const d=DUO();d.marks[m[0]]=Math.max(d.marks[m[0]]||0,S.day+m[1])}
+function duoPick(q,w){if(w==='X'&&!q.X)w='T';DUOON=null;if(chipC===DUOC){chipsOff.go=1;chipsOff()}const d=DUO(),c=q._c||duoCtx(),R=d.rel;d.yield='';
+ const right=DRIGHT[q.id](c);let line;
+ if(w==='X'){line=q.X.end;addMark(q.X.leaves);R.sore=cl(R.sore+3)}
+ else{const push=oth(w);
+  line=w===right?q.end[w]:`${q.nm} — ${nmOf(right)} 말이 맞았던 날.`;
+  if(q.id==='d07'&&w===right&&w==='O')line=line.replace('{n}',1+(Math.random()*7|0));
+  if(q.id==='d11'&&w==='O'&&c.left<=7&&q.endLast)line=q.endLast;
+  addMark(q.leaves[w]);if(q.id==='d04'&&w==='O'&&c.flow>=9)addMark(['반값 기다림',5]);
+  /* 관계: 밀린 쪽 서운함 · 빚 이동 · 맞으면 믿음 */
+  R.sore=cl(R.sore+8);R.debt+=push==='O'?-1:1;if(w===right)R.trust=cl(R.trust+4);else{R.trust=cl(R.trust-1);R.sore=cl(R.sore+6)}
+  d.right[right]++;d.fol[w]++;
+  setTimeout(()=>{if(!FEUD.on)say(chOf(push),q.sore[push],2.6)},900);
+  if(d.st.w===w)d.st.n++;else d.st={w,n:1}}
+ if(w==='X')d.fol.X++;
+ d.today.push({k:q.id,nm:q.nm,w,right,line});
+ /* 문턱: 서운함 60↑이고 빚이 3↑ 기울었거나, 한쪽 안만 세 번 연달아 — 믿음 70↑이면 그냥 넘어간다 */
+ const push=w==='X'?'':oth(w);
+ if(push&&!FEUD.on&&!d.feud&&S.day-d.last>=3&&((R.sore>=60&&Math.abs(R.debt)>=3)||d.st.n>=3)){if(R.trust>=70){R.sore=cl(R.sore-10);d.st={w:'',n:0}}else setTimeout(()=>feudGo(push),3200)}
+ try{save()}catch(_){}}
+/* ---------- 다툼 ---------- */
+/* 다툼 말과 푸는 말이 오가는 동안은 둘의 다른 혼잣말을 막는다(대화는 한 번에 하나) */
+const FSAY=(w,t,s)=>{FEUD.saying=1;try{say(chOf(w),t,s)}finally{FEUD.saying=0}};
+{const s0=say;say=function(who){if(FEUD.hush>performance.now()&&!FEUD.saying&&(who==='tomato'||who==='tree'))return;return s0.apply(this,arguments)}}
+function feudGo(by){if(FEUD.on||!S||S.phase!=='open')return false;const d=DUO();d.last=S.day;d.feuds++;d.st={w:'',n:0};
+ FEUD.on=1;FEUD.by=by;FEUD.t0=performance.now();FEUD.n=0;FEUD.cust=0;FEUD.note=0;d.feud={by,first:''};if(typeof CHT!=='undefined')CHT.next=performance.now()+60000;
+ if(DUOON){DUOON=null;chipsOff.go=1;chipsOff()}
+ const sc=drnd(FEUDL.burst.filter(x=>x[0][0]===by));FEUD.hush=performance.now()+sc.length*1700+3500;
+ sc.forEach(([w,t],i)=>setTimeout(()=>{if(FEUD.on)FSAY(w,t,2.8)},i*1700));
+ /* 한 사람이 자리를 뜬다: 책팀장은 창고로, 나무사장은 머신을 닦는다(지문은 말풍선 밖) */
+ setTimeout(()=>{if(!FEUD.on)return;const lv=by,l=drnd(FEUDL.leave.filter(x=>x[0]===lv));FSAY(lv,l[1],2.4);if(lv==='O'){TO.goal=null;TO.tx=40}else{TR.tx=Math.max(TR.x,800);TR.wipeT=8}
+  fx.push({x:clamp((TO.x+TR.x)/2,120,840),y:FLOOR-200,t:4,txt:'둘 중 한 명을 누르면 먼저 말을 건다',small:1})},sc.length*1700+800);
+ return true}
+function feudEnd(first,auto){if(!FEUD.on)return;FEUD.on=0;const d=DUO(),R=d.rel;if(d.feud)d.feud.first=auto?'':first;
+ R.sore=cl(R.sore-(auto?10:18));
+ if(!auto){d.first[first]++;d.yield=first;R.trust=cl(R.trust+6);R.debt+=first==='O'?-1:1;const o=oth(first),c=cOf(first),q=cOf(o);c.tx=clamp(q.x+(c.x<q.x?-44:44),30,c===TO?710:940);if(c===TO)TO.goal=null;
+  const sc=drnd(FEUDL.make.filter(x=>x[0][0]===first));FEUD.hush=performance.now()+sc.length*1600+2000;sc.forEach(([w,t],i)=>setTimeout(()=>FSAY(w,t,2.8),i*1600))}
+ if(typeof CHT!=='undefined')CHT.next=performance.now()+12000;try{save()}catch(_){}}
+/* 말 없는 동안: 서로 등지고, 가끔 「…」, 부탁은 쪽지, 손님이 알아챈다 */
+function noteGo(n){const w=n[0],c=cOf(w);DUO().notes++;fx.push({x:c.x,y:FLOOR-170,t:3.4,txt:'쪽지 「'+n[1]+'」',small:1})}
+setInterval(()=>{if(!FEUD.on)return;if(!S||S.phase!=='open'){return}const t=(performance.now()-FEUD.t0)/1000,END=OPEN_SEC*.14;FEUD.n++;
+ if(t>9){if(!TO.work&&Math.abs(TO.tx-TO.x)<2)TO.dir=TR.x>TO.x?-1:1;if(!TR.work&&Math.abs(TR.tx-TR.x)<2)TR.dir=TO.x>TR.x?-1:1}
+ if(t>11&&FEUD.n%14===0&&!chipC){const w=Math.random()<.5?'O':'T';if(cOf(w).sayT<=0)say(chOf(w),'…',1.6)}
+ if(t>15&&!FEUD.note){FEUD.note=1;noteGo(drnd(FEUDL.note.filter(x=>!x[2])))}
+ /* 「점심 먼저 먹어요. — 책」이 나오면 풀리기 직전 */
+ if(t>END-8&&FEUD.note===1){FEUD.note=2;noteGo(FEUDL.note.find(x=>x[2]))}
+ if(t>19&&!FEUD.cust&&!chipC){const c=cust.find(c=>c.state!=='out'&&c.sayT<=0&&Math.abs(c.x-TO.x)<300);if(c){FEUD.cust=1;const sc=drnd(FEUDL.cust);
+  sc.forEach(([w,tx],i)=>setTimeout(()=>{if(!FEUD.on)return;if(w==='C'){if(c.state!=='out')custSay(c,tx,3)}else say(chOf(w),tx,2.6)},i*1500))}}
+ /* 게임 속 한두 시간 뒤에는 저절로 누그러진다(먼저 건 사람 없음) — 아니면 마감 때 */
+ if(t>END)feudEnd('',1)},500);
+/* 한쪽을 누르면 먼저 말을 건다 */
+{const tp=tap;tap=function(X,Y){if(FEUD.on&&!ov){for(const w of ['O','T']){const c=cOf(w);if(Math.abs(X-c.x)<30&&Y>FLOOR-160&&Y<FLOOR+10){feudEnd(w);return}}}return tp.apply(this,arguments)}}
+/* 하루에 1~2번 · 서운함은 하루 지나면 조금 빠진다 */
+on('dayopen',()=>{if(typeof PR!=='undefined'&&PR)return;const d=DUO();d.openRun++;d.rel.sore=cl(d.rel.sore-4);
+ for(const k in d.marks)if(d.marks[k]<S.day)delete d.marks[k];
+ const T=OPEN_SEC*1000;
+ const tryAt=(ms,n,late)=>setTimeout(function f(){if(S.phase!=='open')return;if(!duoAsk(0,late)){if(n-->0)setTimeout(f,3000)}},ms);
+ tryAt(T*(.18+Math.random()*.12),8,0);if(Math.random()<.6)tryAt(T*(.62+Math.random()*.12),8,1)});
+/* 마감: 둘의 생각 줄 · 다툼 줄 · 풀린 날 저녁 */
+on('dayclose',()=>{const d=DUO();if(FEUD.on)feudEnd('',1);if(DUOON){DUOON=null;chipsOff.go=1;chipsOff()}
+ const P=OV&&OV.querySelector('.paper');const L=d.today.map(r=>esc(r.line));const fd=d.feud;
+ if(fd)L.push(fd.first?`오늘은 다퉜다. 먼저 말을 건 사람은 ${nmOf(fd.first)}.`:'오늘은 다퉜다. 마감 때 슬그머니 풀렸다.');
+ if(P&&L.length){const m=P.querySelector('.meta');const div=document.createElement('div');div.className='duo';div.innerHTML='<b>둘의 생각</b>'+L.map(t=>`<p>${t}</p>`).join('');if(m)m.after(div);else P.prepend(div)}
+ /* 다툰 날 저녁: 같이 먹고, 그때만 어깨 툭 */
+ if(fd){d.meals++;d.rel.trust=cl(d.rel.trust+3);const sc=drnd(FEUDL.after);setTimeout(()=>{sc.forEach(([w,t],i)=>setTimeout(()=>say(chOf(w),t,2.6),i*1500));setTimeout(()=>{if(typeof hugGo==='function'){NT.hug=0;hugGo('tap')}},sc.length*1500+300)},900)}});
+/* 큰 날에만 안아 주기: 첫 매출 · 하루 100만원 · 한 달 마감 */
+function bigHug(){const d=DUO();if(d.hugDay===S.day)return;d.hugDay=S.day;d.rel.trust=cl(d.rel.trust+5);NT.hug=0;setTimeout(()=>hugGo('hug'),300)}
+setInterval(()=>{if(!S||!S.area||(typeof PR!=='undefined'&&PR)||S.phase!=='open')return;const d=DUO();
+ if(!d.first1&&typeof todaySales==='function'&&todaySales()>0){d.first1=1;if(!FEUD.on&&!ov)bigHug()}
+ if(S.partyDay===S.day&&d.hugDay!==S.day&&!FEUD.on&&!ov){d.meals++;bigHug()}},1000);
+/* 한 달 끝: 맺음 줄 조립 [있었던 일 둘] + [둘이 어땠나] + [다음] + 「배워서 나간다.」 */
+function duoEnding(){const d=DUO(),R=d.rel,F=ENDL.fact,H=ENDL.how,N=ENDL.next,nm=w=>nmOf(w);const facts=[];
+ facts.push(d.feuds?[d.feuds*3,F.feud.replace('{n}',d.feuds)]:[1,F.nofeud]);
+ const tot=d.fol.O+d.fol.T;if(tot){const w=d.fol.O>=d.fol.T?'O':'T';facts.push([d.fol[w],F.follow.replace('{n}',tot).replace('{m}',d.fol[w]).replace('{이름}',nm(w))])}
+ const fs=d.first.O+d.first.T;if(fs>1)facts.push([fs*2,d.first.O&&d.first.T?F.firstMix:F.firstAll.replace('{n}',fs).replace('{이름}',nm(d.first.O?'O':'T'))]);
+ if(d.notes)facts.push([d.notes,F.notes.replace('{n}',d.notes)]);if(d.meals)facts.push([d.meals,F.meals.replace('{n}',d.meals)]);
+ const mk=Object.entries(d.marks).sort((a,b)=>b[1]-a[1])[0];if(mk)facts.push([1.5,F.mark.replace('{가장 오래 남은 흔적}',mk[0])]);
+ const two=facts.sort((a,b)=>b[0]-a[0]).slice(0,2).map(x=>x[1]);
+ const hi=R.trust>=55,sh=R.sore>=50,how=[hi?(sh?H.hiHi:H.hiLo):(sh?H.loHi:H.loLo)];
+ const yw=R.debt<=-3?'O':R.debt>=3?'T':'';how.push(yw?H.debt.replace('{이름}',nm(yw)):H.even);
+ const nx=R.trust>=70?(yw?N.hiDebt.replace('{물러선 쪽}',nm(yw)):N.hi):R.trust>=40?N.mid:(R.sore>=60?N.loSore:N.lo);
+ return [...two,...how,nx,N.last]}
+{const me=monthEnd;monthEnd=function(){const r=me.apply(this,arguments);const P=OV&&OV.querySelector('.paper');
+ if(P){const div=document.createElement('div');div.className='duo';div.innerHTML='<b>둘</b>'+duoEnding().map(t=>`<p>${esc(t)}</p>`).join('');const m=P.querySelector('.mk');if(m)m.before(div);else P.append(div)}
+ bigHug();return r}}
+W__.__DUO={ask:id=>duoAsk(id||1),feud:w=>feudGo(w||'O'),end:w=>feudEnd(w||'O'),st:()=>({duo:JSON.parse(JSON.stringify(DUO())),feud:FEUD.on,on:!!DUOON&&DUOON.id}),pick:w=>DUOON&&duoPick(DUOON,w),tap:w=>{const c=cOf(w||'T');tap(c.x,FLOOR-70)},rel:r=>{Object.assign(DUO().rel,r||{});return DUO().rel},ending:()=>duoEnding()};
 
 /* v47 — 덜 겹치게 */
 /* 1. 손님 말풍선은 동시에 둘까지. 특별 손님 · 질문 · 찾아온 사람은 늘 말한다 */
