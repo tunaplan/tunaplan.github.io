@@ -311,6 +311,8 @@ body.obv #bar #act{display:none}
 @keyframes omp{70%{box-shadow:0 0 0 12px rgba(232,69,44,0)}100%{box-shadow:0 0 0 0 rgba(232,69,44,0)}}
 #oddm .omk.edge i{width:22px;height:22px}#oddm .omk.edge span::before{content:attr(data-d)}
 #oddm .omk.edge::after{content:attr(data-dir);position:absolute;top:2px;font:700 18px sans-serif;color:#e8452c}
+/* v46 대답 칸이 뜨면 왼쪽 아래 작은 단추는 잠시 숨김(겹침 방지) */
+body:has(#chips button) :is(#nbk,#smenu,#rcpb,#fkb,#sndb,#np){visibility:hidden}
 /*}PLUSCSS*/
 </style>
 <script>(function(){const r=document.documentElement.style;try{const p=parent!==window&&getComputedStyle(parent.document.documentElement);const d=p&&p.getPropertyValue('--deep').trim(),y=p&&p.getPropertyValue('--sig').trim();if(d){r.setProperty('--deep',d);if(y)r.setProperty('--sig',y);return}}catch(e){}try{const t=new Date(),k=t.getFullYear()*400+t.getMonth()*31+t.getDate();r.setProperty('--deep',['#0B3A8C','#0A2F72','#103F96','#0C3580','#0E3A82'][k%5]);r.setProperty('--sig',['#F5C518','#F2B90F','#F7CF3A','#F0C21E'][(k*7)%4])}catch(e){}})();</script>
@@ -391,7 +393,7 @@ const won=v=>(v<0?'−':'')+Math.round(Math.abs(v)).toLocaleString('ko-KR')+'원
 const man=v=>(v<0?'−':'')+(Math.round(Math.abs(v)/1000)/10).toLocaleString('ko-KR')+'만';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 /* 캔버스용 튜나색 — :root에서 읽는다 */const PAL={};{const c=getComputedStyle(document.documentElement);for(const n of ['bg','ink','sub','gray','pl','card','deep','sig','red'])PAL[n]=c.getPropertyValue('--'+n).trim()}
-const $=s=>document.querySelector(s),rnd=(a,b)=>a+Math.random()*(b-a),pick=a=>a[Math.random()*a.length|0],clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const $=s=>document.querySelector(s),rnd=(a,b)=>a+Math.random()*(b-a),pick=(()=>{const R=[];return a=>{if(!a||!a.length)return undefined;let v;const g=typeof a[0]==='string'?3:4;for(let i=0;i<7;i++){v=a[Math.random()*a.length|0];if(a.length<g||!R.includes(v))break}if(a.length>=g){R.push(v);if(R.length>80)R.shift()}return v}})(),clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const jo=(w,a,b)=>{const c=w.charCodeAt(w.length-1);return w+((c>=0xac00&&c<=0xd7a3)?((c-0xac00)%28?a:b):a)};
 const WD='일월화수목금토',START=new Date(2026,11,14),DAYS=383;
 const dateOf=d=>{const t=new Date(START);t.setDate(t.getDate()+d-1);return t};
@@ -4470,6 +4472,86 @@ oddFire=function(e,tries){tries=tries||0;if(!S||S.phase!=='open'||(typeof PR!=='
  if(OSTEP[e.id]){setTimeout(()=>oddSolve(e),t);return}
  if(e.why){setTimeout(()=>say(e.why[0],e.why[1],3),t);t+=2800}setTimeout(()=>oddAsk(e),t)};
 window.__ODDO=()=>OSOLVE&&{id:OSOLVE.e.id,done:OSOLVE.done,busy:OSOLVE.busy};window.__ODDD=i=>oddDo(i);
+
+/* v46 — 질문으로 배우기: 손님이 진짜 커피 · 샌드위치 · 책 질문을 한다. 답을 고르면 배운다.
+   틀린 질문은 며칠 뒤 다시 온다(간격 반복). 안 고르면 캐릭터가 스스로 답한다(강요 없음). 사실은 일반 지식만. */
+const QZ=[
+/* 커피 — 나무가 받는다 */
+{id:'c1',k:'cf',lv:1,q:'에스프레소는 몇 초 동안 내려요?',a:['25~30초쯤','5초 안에','2분 넘게'],why:'빠르면 시고, 느리면 써요. 그 사이가 단맛.'},
+{id:'c2',k:'cf',lv:1,q:'디카페인은 카페인이 아예 없어요?',a:['아주 조금 남아요','하나도 없어요','반만 빠져요'],why:'보통 97% 넘게 빼요. 완전히 0은 아니에요.'},
+{id:'c3',k:'cf',lv:1,q:'라떼랑 카푸치노는 뭐가 달라요?',a:['카푸치노가 거품이 더 많아요','원두가 달라요','카푸치노엔 우유가 없어요'],why:'같은 에스프레소에 우유 거품 양이 달라요.'},
+{id:'c4',k:'cf',lv:1,q:'원두는 집에서 어떻게 보관해요?',a:['밀봉해서 서늘하고 어두운 곳','냉장고 안','햇볕 드는 창가'],why:'습기 · 빛 · 공기가 적이에요. 냉장고는 습기를 먹어요.'},
+{id:'c5',k:'cf',lv:1,q:'아메리카노는 뭘로 만들어요?',a:['에스프레소에 물','드립 커피에 우유','커피 가루를 그대로'],why:'에스프레소를 물로 늘린 거예요.'},
+{id:'c6',k:'cf',lv:2,q:'신맛 나는 커피는 상한 거예요?',a:['아니요, 약하게 볶으면 산미가 살아요','네, 오래된 거예요','물이 차가워서예요'],why:'약배전일수록 과일 같은 산미가 남아요.'},
+{id:'c7',k:'cf',lv:2,q:'콜드브루는 아이스커피랑 같아요?',a:['찬물로 오래 우려요','뜨거운 커피를 식힌 거예요','얼음에 에스프레소예요'],why:'찬물로 여러 시간 천천히 우려서 쓴맛이 덜해요.'},
+{id:'c8',k:'cf',lv:2,q:'핸드드립 물은 팔팔 끓여야 해요?',a:['90~96도가 좋아요','100도 팔팔하게','미지근하게 70도'],why:'끓는 물은 쓴맛을 너무 뽑아요.'},
+{id:'c9',k:'cf',lv:2,q:'우유는 왜 너무 뜨겁게 안 데워요?',a:['65도 넘으면 단맛이 죽어요','기계가 고장 나서요','거품이 안 생겨서요'],why:'60~65도에서 우유가 제일 달아요.'},
+{id:'c10',k:'cf',lv:3,q:'로부스타랑 아라비카, 카페인은 어디가 많아요?',a:['로부스타가 두 배쯤','아라비카가 훨씬 많아요','똑같아요'],why:'로부스타는 쓰고 진하고 카페인이 많아요.'},
+{id:'c11',k:'cf',lv:3,q:'플랫화이트는 라떼랑 뭐가 달라요?',a:['우유가 적고 거품이 얇아요','우유가 없어요','크림을 올려요'],why:'커피 맛이 더 진하게 느껴져요.'},
+{id:'c12',k:'cf',lv:3,q:'에스프레소 원두는 가늘게 갈아요, 굵게 갈아요?',a:['아주 가늘게요','굵게요','상관없어요'],why:'짧은 시간에 압력으로 뽑아서 가늘어야 해요.'},
+/* 샌드위치 — 나무가 받는다 */
+{id:'s1',k:'sw',lv:1,q:'샌드위치 빵은 왜 구워요?',a:['겉이 바삭해져서 덜 눅눅해요','칼로리 줄이려고요','오래 두려고요'],why:'구운 면이 소스 물기를 막아 줘요.'},
+{id:'s2',k:'sw',lv:1,q:'양상추 물기는 꼭 털어야 해요?',a:['네, 빵이 눅눅해져요','아니요, 물기가 신선해요','상관없어요'],why:'물기는 샌드위치의 적이에요.'},
+{id:'s3',k:'sw',lv:1,q:'빵에 버터를 얇게 바르는 이유는요?',a:['물기를 막는 벽이에요','색깔 때문이에요','유통기한 때문이에요'],why:'기름막이 채소 물기를 막아요.'},
+{id:'s4',k:'sw',lv:2,q:'토마토는 어디에 넣어요?',a:['빵에 바로 안 닿게 가운데','맨 위 빵에 바로','아무 데나'],why:'즙이 빵에 닿으면 금방 눅눅해져요.'},
+{id:'s5',k:'sw',lv:2,q:'달걀 완숙은 끓는 물에 몇 분이에요?',a:['10~12분쯤','3분','30분'],why:'6~7분은 반숙, 10분 넘으면 완숙.'},
+{id:'s6',k:'sw',lv:2,q:'크루아상 결은 어떻게 생겨요?',a:['버터를 반죽에 겹겹이 접어서','이스트를 많이 넣어서','설탕을 많이 넣어서'],why:'구울 때 버터 층 사이 수증기가 결을 만들어요.'},
+{id:'s7',k:'sw',lv:3,q:'사워도우는 무슨 빵이에요?',a:['천연 발효종으로 부풀린 빵','신 과일 넣은 빵','설탕 없는 케이크'],why:'젖산균 덕에 새콤하고 오래가요.'},
+{id:'s8',k:'sw',lv:3,q:'샌드위치는 왜 대각선으로 잘라요?',a:['단면이 넓어 보이고 잡기 쉬워요','빵이 안 부서져서요','원래 규칙이라서요'],why:'보기에도 먹기에도 좋아요.'},
+{id:'s9',k:'sw',lv:3,q:'알레르기 있으면 뭐부터 물어봐야 해요?',a:['무엇에 알레르기인지 먼저','그냥 빼고 드리면 돼요','안 물어봐도 돼요'],why:'달걀 · 우유 · 밀 · 땅콩처럼 흔한 것부터 확인해요.'},
+/* 책 — 토마토가 받는다 */
+{id:'b1',k:'bk',lv:1,q:'ISBN 맨 끝 숫자는 뭐예요?',a:['검증 숫자예요','출판사 번호예요','가격이에요'],why:'앞 숫자가 맞게 적혔는지 확인하는 숫자예요.'},
+{id:'b2',k:'bk',lv:1,q:'초판 1쇄가 뭐예요?',a:['처음 찍은 판의 첫 인쇄','제일 많이 팔린 판','작가 서명본'],why:'내용이 바뀌면 판, 다시 찍으면 쇄가 올라가요.'},
+{id:'b3',k:'bk',lv:1,q:'평대는 뭐예요?',a:['표지가 보이게 눕혀 놓는 진열대','창고 선반','계산대 옆 서랍'],why:'신간 · 추천을 놓는 서점의 얼굴이에요.'},
+{id:'b4',k:'bk',lv:1,q:'책에 두른 띠는 뭐라고 해요?',a:['띠지요','책갈피요','커버요'],why:'추천사 · 수상 소식을 적는 홍보 띠예요.'},
+{id:'b5',k:'bk',lv:2,q:'양장본이 뭐예요?',a:['딱딱한 표지로 만든 책','종이가 얇은 책','큰 글자 책'],why:'반양장은 부드러운 표지예요.'},
+{id:'b6',k:'bk',lv:2,q:'책등이 어디예요?',a:['꽂았을 때 보이는 옆면','첫 페이지','뒤표지'],why:'서가에선 책등이 간판이에요.'},
+{id:'b7',k:'bk',lv:2,q:'오래된 책은 왜 누렇게 돼요?',a:['종이 성분이 빛 · 공기에 산화돼서','먼지가 쌓여서','잉크가 번져서'],why:'종이 속 리그닌이 산화되면 누래져요.'},
+{id:'b8',k:'bk',lv:2,q:'세계 책의 날은 언제예요?',a:['4월 23일','10월 9일','12월 25일'],why:'세르반테스와 셰익스피어가 세상을 떠난 날이래요.'},
+{id:'b9',k:'bk',lv:3,q:'큐레이션은 그냥 진열이랑 뭐가 달라요?',a:['주제로 골라 묶어 이야기를 만들어요','가나다순으로 꽂아요','할인하는 책만 모아요'],why:'왜 이 책들이 함께인지가 보이게.'},
+{id:'b10',k:'bk',lv:3,q:'판형이 뭐예요?',a:['책의 크기 규격','종이 종류','인쇄 방식'],why:'신국판 · 46판처럼 크기를 말해요.'},
+{id:'b11',k:'bk',lv:3,q:'책 날개는 어디예요?',a:['표지 안쪽으로 접힌 부분','책 맨 뒤 빈 장','책등 위쪽'],why:'작가 소개가 자주 들어가요.'}
+];
+const QAB={cf:['tree','menu'],sw:['tree','menu'],bk:['tomato','cur']};
+let QON=null;
+function qzSt(){S.qz=S.qz||{};S.qzN=S.qzN||0;return S.qz}
+function qzLv(){const n=S.qzN||0;return n>=14?3:n>=5?2:1}
+function qzPick(){const st=qzSt(),lv=qzLv(),today=S.day;
+ const due=QZ.filter(q=>st[q.id]&&st[q.id].due<=today&&st[q.id].last!==today);
+ if(due.length)return pick(due);
+ const fresh=QZ.filter(q=>!st[q.id]&&q.lv<=lv);if(fresh.length){const m=Math.min(...fresh.map(q=>q.lv));return pick(fresh.filter(q=>q.lv===m||Math.random()<.3))||pick(fresh)}
+ return null}
+function qzFire(q,tries){tries=tries||0;if(!S||S.phase!=='open'||(typeof PR!=='undefined'&&PR))return;
+ if(QON||ov||chipC||(typeof WON!=='undefined'&&WON)||(typeof ODDON!=='undefined'&&ODDON)){if(tries<8)setTimeout(()=>qzFire(q,tries+1),6000);return}
+ q=q||qzPick();if(!q)return;const [who]=QAB[q.k],sx=who==='tree'?clamp(TR.x-70,560,760):clamp(TO.x+80,160,640);
+ const v=visitor({tx:sx,dry:1});if(!v)return;QON={q,v,t:0};v.qz=1;
+ setTimeout(()=>{if(QON&&QON.v===v&&cust.includes(v)){custSay(v,q.q,99);v.mood='mid';setTimeout(()=>qzAsk(),900)}},Math.min(3200,Math.abs(v.tx-v.x)/v.v*1000+300))}
+function qzAsk(){const Q=QON;if(!Q)return;if(chipC){setTimeout(qzAsk,1500);return}const q=Q.q,ord=[0,1,2].sort(()=>Math.random()-.5);Q.ord=ord;
+ chipC=Q.v;Q.v.talking=1;const el=$('#chips');el._o=[];el._ask=null;el.innerHTML=ord.map(i=>`<button type="button" data-qz="${i}">${esc(q.a[i])}</button>`).join('');
+ clearTimeout(qzAsk.t);qzAsk.t=setTimeout(()=>{if(QON===Q)qzAns(null)},20000)}
+function qzAns(i){const Q=QON;if(!Q)return;clearTimeout(qzAsk.t);QON=null;if(chipC===Q.v)chipsOff();const q=Q.q,v=Q.v,[who,ab]=QAB[q.k],oth=who==='tree'?'tomato':'tree',st=qzSt();
+ let auto=0;if(i==null){auto=1;const lvl=(abOf(who)[ab]||0);i=Math.random()<Math.min(.9,.45+lvl*.06)?0:1+(Math.random()*2|0)}
+ const ok=i===0,r=st[q.id]||{box:0};r.last=S.day;
+ say(who,q.a[i]+(ok?'.':'… 아마도?'),2.6);
+ setTimeout(()=>{if(ok){custSay(v,pick(['아, 그렇구나!','오, 처음 알았어요.','역시 물어보길 잘했다.','메모해 둘게요.']),2.2);v.mood='up';v.happy=1;
+   setTimeout(()=>say(who,q.why,3.2),900);if(!auto){abUp(who,ab,.5);S.qzN=(S.qzN||0)+1;S.rep=clamp(S.rep+.4,0,100)}r.box=Math.min(3,r.box+1);r.due=S.day+[1,3,7,14][r.box]}
+  else{setTimeout(()=>say(oth,`아니야, ${q.a[0]}. ${q.why}`,3.6),700);setTimeout(()=>{if(cust.includes(v))custSay(v,pick(['아하, 둘 다 배웠네요.','그렇구나. 덕분에 저도 알았어요.']),2.2)},3600);r.box=0;r.due=S.day+1}
+  st[q.id]=r;(S.qzLog=S.qzLog||[]).push(`${dstr(S.day)} ${q.q} → ${ok?'맞음':'틀림'}`);if(S.qzLog.length>60)S.qzLog.shift();
+  if(!auto&&ok&&typeof fx!=='undefined')fx.push({x:(who==='tree'?TR:TO).x,y:FLOOR-215,t:2.2,txt:`${ABN[ab]} +0.5`,small:1});
+  try{save()}catch(_){}
+  setTimeout(()=>{if(cust.includes(v)&&typeof leaveV==='function')leaveV(v,1400)},ok?4600:6200)},1500)}
+$('#chips').addEventListener('click',ev=>{const b=ev.target.closest('[data-qz]');if(!b)return;ev.stopImmediatePropagation();ev.preventDefault();qzAns(+b.dataset.qz)},true);
+/* 하루 1~2번, 영업이 한창일 때 */
+function qzPlan(){if(!S||!S.area||(typeof PR!=='undefined'&&PR))return;const T=OPEN_SEC*1000,n=Math.random()<.55?1:2;
+ for(let i=0;i<n;i++)setTimeout(()=>qzFire(),T*(.1+Math.random()*.7))}
+{const od=openDay;openDay=function(){const was=S.phase;const r=od.apply(this,arguments);try{if(was==='morning'&&S.phase==='open')qzPlan()}catch(_){}return r}}
+window.__QZ=id=>{QON=null;qzFire(id?QZ.find(q=>q.id===id):null)};window.__QZS=()=>({on:QON&&QON.q.id,n:S.qzN,lv:qzLv(),st:S.qz,log:(S.qzLog||[]).slice(-3)});
+/* 돌발은 이어진다: 다음 날 아침 어제 일을 돌아보고, 가끔 그 일이 다시 찾아온다 */
+const ODDBACK={smell:'어제 그 냄새, 오늘은 괜찮네. 옆 가게 사장님이 인사하고 갔어.',noise:'위층 공사 오늘도 하려나. 귀마개 하나 사 뒀어.',dark:'어제 촛불 사진 봤어? 손님이 올렸더라.',cat:'어제 그 고양이, 문 앞에 또 앉아 있었어.',water:'생수 한 박스 사 둘게. 또 끊길지 모르니까.',film:'어제 촬영팀이 고맙다고 문자 보냈어.',alarm:'토스터 청소했어. 경보기도 시험 눌러 봤고.',busk:'어제 그 기타 친구, 오늘 저녁에 또 온대.',sign:'입간판, 벽에 붙이니 오히려 잘 보여.',burnt:'오븐 타이머 새로 샀어. 이번엔 안 태운다.',rain:'우산꽂이 하나 더 사 둘까.',card:'단말기 회사에서 사과 문자 왔어.',wifi:'공유기 선 테이프로 붙여 놨어.',group:'어제 그 학생들, 오늘 또 온대.',late:'어제 못 온 신간, 오늘 들어왔어.'};
+{const op=oddPlan;oddPlan=function(){const L=S.oddLast;if(L&&L.day===S.day-1){setTimeout(()=>{if(ODDBACK[L.id])say('tree',ODDBACK[L.id],3.4)},2600);
+  const again=['cat','noise','busk','smell'].includes(L.id)&&Math.random()<.25;if(again){const e=ODD.find(x=>x.id===L.id);setTimeout(()=>{say('tomato','어? 어제 그 일이 또!',2.2);oddFire(e)},OPEN_SEC*1000*(.2+Math.random()*.3));return}}
+ return op()}}
+{const og=oddGo;oddGo=function(e,i,auto,bias){S.oddLast={id:e.id,day:S.day};return og(e,i,auto,bias)}}
 
 /*}PLUS*/
 if(BR&&BR.market)BR.market().then(m=>{if(m&&m.date){const isNew=!S.mk||S.mk.date!==m.date;S.mk=m;if(isNew)say('tree',`${m.date} 시세 왔어. 원가 다시 계산했어.`);save();if(tab==='mk')render()}});
