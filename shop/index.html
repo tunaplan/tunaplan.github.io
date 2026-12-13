@@ -302,6 +302,15 @@ body.obv #bar #act{display:none}
 #oddv.smell{opacity:1;background:linear-gradient(90deg,transparent 55%,rgba(150,170,60,.10))}
 #oddv.noise{opacity:1;animation:oddsh .18s 6}
 @keyframes oddsh{50%{transform:translate(1px,-1px)}}
+/* v45 해결 표시 */
+#oddm{position:fixed;inset:0;pointer-events:none;z-index:6}
+#oddm .osb{position:fixed;background:#1f2430;color:#fff;border-radius:999px;padding:5px 12px;font:600 12.5px "IBM Plex Sans KR"}
+#oddm .omk{position:fixed;transform:translate(-50%,-50%);pointer-events:auto;border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;padding:4px}
+#oddm .omk i{width:26px;height:26px;border-radius:50%;background:#e8452c;box-shadow:0 0 0 0 rgba(232,69,44,.6);animation:omp 1.2s infinite;border:3px solid #fff}
+#oddm .omk span{background:#fffdf4;color:#1f2430;border-radius:10px;padding:3px 9px;font:600 12px "IBM Plex Sans KR";box-shadow:0 1px 5px rgba(0,0,0,.25);white-space:nowrap}
+@keyframes omp{70%{box-shadow:0 0 0 12px rgba(232,69,44,0)}100%{box-shadow:0 0 0 0 rgba(232,69,44,0)}}
+#oddm .omk.edge i{width:22px;height:22px}#oddm .omk.edge span::before{content:attr(data-d)}
+#oddm .omk.edge::after{content:attr(data-dir);position:absolute;top:2px;font:700 18px sans-serif;color:#e8452c}
 /*}PLUSCSS*/
 </style>
 <script>(function(){const r=document.documentElement.style;try{const p=parent!==window&&getComputedStyle(parent.document.documentElement);const d=p&&p.getPropertyValue('--deep').trim(),y=p&&p.getPropertyValue('--sig').trim();if(d){r.setProperty('--deep',d);if(y)r.setProperty('--sig',y);return}}catch(e){}try{const t=new Date(),k=t.getFullYear()*400+t.getMonth()*31+t.getDate();r.setProperty('--deep',['#0B3A8C','#0A2F72','#103F96','#0C3580','#0E3A82'][k%5]);r.setProperty('--sig',['#F5C518','#F2B90F','#F7CF3A','#F0C21E'][(k*7)%4])}catch(e){}})();</script>
@@ -4413,6 +4422,54 @@ window.__PS=(ch,t,s)=>say(ch,t,s||2.6);
 window.__PG=(ch,X)=>{const c=ch==='tree'?TR:TO;c.tx=X;if(ch==='tree')window.__PROMOTR=1};
 window.__PL=(ch,k,label)=>{abUp(ch,k,1);const c=ch==='tree'?TR:TO;workAt(c,2600,'paper');fx.push({x:c.x,y:FLOOR-220,t:2.6,txt:`${label} +1`,small:1})};
 window.__PCAM=(X,ms)=>{VPAN=X;VHOLD=performance.now()+(ms||3000)};
+/* v45 — 의외의 일은 직접 해결한다: 장면 속 표시를 눌러 캐릭터를 보내고, 다 하면 이유가 밝혀지고 마지막 판단 */
+const OSTEP={
+ dark:[{who:'tomato',x:662,lb:'손전등 찾기',act:'put',say:'계산대 서랍에 손전등 있다!'},{who:'tomato',x:300,lb:'촛불 켜기',act:'put',say:'자리마다 촛불 하나씩.'},{who:'tree',x:30,lb:'차단기 보기',act:'paper',say:'우리 차단기는 멀쩡해.'}],
+ smell:[{who:'tomato',x:900,lb:'창문 닫기',act:'put',say:'창문 닫았어. 조금 낫다.'},{who:'tree',x:30,lb:'밖에 나가 보기',act:'paper',say:'냄새가 옆 가게 환풍기에서 나와.'}],
+ noise:[{who:'tomato',x:560,lb:'음악 키우기',act:'put',say:'음악을 좀 키웠어.'},{who:'tree',x:30,lb:'위층 가 보기',act:'paper',say:'올라가 봤어. 공사 중이야.'}],
+ water:[{who:'tree',x:850,lb:'수도 확인',act:'wipe',say:'수도꼭지는 멀쩡해.'},{who:'tomato',x:662,lb:'관리실 전화',act:'paper',say:'관리실에 전화했어.'}],
+ cat:[{who:'tomato',x:335,lb:'고양이 찾기',act:'tidy',say:'소설 서가 위에 있다!'},{who:'tree',x:662,lb:'상자 가져오기',act:'put',say:'빈 상자 하나 가져왔어.'}],
+ alarm:[{who:'tomato',x:900,lb:'창문 열기',act:'put',say:'창문 활짝!'},{who:'tree',x:850,lb:'토스터 끄기',act:'wipe',say:'토스터 껐어. 연기 원인 찾았다.'}],
+ burnt:[{who:'tree',x:850,lb:'오븐 열기',act:'wipe',say:'…빵이 숯이 됐어.'},{who:'tomato',x:900,lb:'환기하기',act:'put',say:'창문 열었어.'}],
+ card:[{who:'tomato',x:662,lb:'단말기 다시 켜기',act:'put',say:'껐다 켜도 안 돼.'},{who:'tree',x:662,lb:'고객센터 전화',act:'paper',say:'통화했어.'}],
+ wifi:[{who:'tree',x:600,lb:'공유기 찾기',act:'tidy',say:'선이 빠져 있었어.'}],
+ rain:[{who:'tomato',x:30,lb:'우산꽂이 내놓기',act:'put',say:'문 앞에 우산꽂이.'}],
+ cat2:null};
+let OSOLVE=null;
+function oddMk(){let d=document.getElementById('oddm');if(!d){d=document.createElement('div');d.id='oddm';document.body.appendChild(d);
+  d.addEventListener('click',ev=>{const b=ev.target.closest('[data-os]');if(!b)return;ev.preventDefault();ev.stopPropagation();oddDo(+b.dataset.os)})}return d}
+function oddDraw(){const d=oddMk();if(!OSOLVE){d.innerHTML='';d.hidden=true;d._k='';return}d.hidden=false;const O=OSOLVE;
+ const key=O.done.join('')+'|'+O.busy;if(d._k!==key){d._k=key;d.innerHTML=`<div class="osb">${esc(O.nm)} 해결 ${O.done.filter(Boolean).length}/${O.st.length}</div>`+
+  O.st.map((s,i)=>O.done[i]||O.busy===i?'':`<button type="button" class="omk" data-os="${i}"><i></i><span>${esc(s.lb)}</span></button>`).join('')}
+ oddPos()}
+function oddPos(){const d=document.getElementById('oddm');if(!d||!OSOLVE)return;const cv=document.getElementById('cv'),r=cv.getBoundingClientRect(),k=r.width/W,vw=innerWidth;
+ const sb=d.querySelector('.osb');if(sb){sb.style.left=Math.max(8,r.left+8)+'px';sb.style.top=Math.max(8,r.top+r.height*.22)+'px'}
+ const ed={'-1':0,'1':0},used=[];d.querySelectorAll('.omk').forEach(b=>{const s=OSOLVE.st[+b.dataset.os];let X=r.left+s.x*k;const off=X<40?-1:X>vw-40?1:0;X=Math.min(vw-60,Math.max(60,X));
+  let Y=r.top+(FLOOR-150)*k;if(off){Y+=ed[off]*58;ed[off]++}else{while(used.some(u=>Math.abs(u[0]-X)<90&&Math.abs(u[1]-Y)<40))Y+=52}used.push([X,Y]);b.style.left=X.toFixed(0)+'px';b.style.top=Y.toFixed(0)+'px';b.classList.toggle('edge',!!off);b.dataset.dir=off<0?'‹':off>0?'›':''})}
+setInterval(()=>{if(OSOLVE)oddPos()},120);
+async function oddDo(i){const O=OSOLVE;if(!O||O.done[i]||O.busy!=null)return;const s=O.st[i],c=s.who==='tree'?TR:TO;O.busy=i;oddDraw();
+ if(c===TR)window.__PROMOTR=1;c.tx=s.x;const t0=performance.now();while(Math.abs(c.x-s.x)>8&&performance.now()-t0<6000)await sleep(150);
+ await workAt(c,1100,s.act);say(s.who,s.say,2.4);fSnd&&fSnd('pick');O.done[i]=1;O.busy=null;oddDraw();
+ if(O.done.every(Boolean))oddSolved()}
+function oddSolve(e){const st=OSTEP[e.id];OSOLVE={e,st,done:st.map(()=>0),busy:null,t0:performance.now(),nm:e.nm||{dark:'정전',smell:'냄새',noise:'소음',water:'단수',cat:'고양이',alarm:'경보기',burnt:'탄 냄새',card:'단말기',wifi:'와이파이',rain:'비'}[e.id]||'일'};
+ say(st[0].who==='tree'?'tomato':'tree','표시된 곳을 눌러서 하나씩 해결하자.',2.6);oddDraw();
+ clearInterval(oddSolve.iv);oddSolve.iv=setInterval(()=>{const O=OSOLVE;if(!O){clearInterval(oddSolve.iv);return}const s=(performance.now()-O.t0)/1000;
+  if(s>20&&!O.w1){O.w1=1;say('tomato',pick(['손님들이 기다려…','빨리 해결해야 해.']),2)}
+  if(s>20&&Math.floor(s)%12===0){S.rep=clamp(S.rep-.5,0,100)}
+  if(s>75){clearInterval(oddSolve.iv);say('tree','늦었다. 내가 대충 수습할게.',2.6);const E=OSOLVE.e;OSOLVE=null;oddDraw();window.__PROMOTR=0;oddGo(E,0,1,-1)}},1000)}
+function oddSolved(){const O=OSOLVE;OSOLVE=null;oddDraw();window.__PROMOTR=0;clearInterval(oddSolve.iv);const e=O.e,sec=(performance.now()-O.t0)/1000;e._fast=sec<30?1:sec<50?0:-1;
+ let t=500;if(e.why){setTimeout(()=>say(e.why[0],e.why[1],3),t);t+=2900}
+ setTimeout(()=>{if(e._fast>0)say('tomato','빨리 잡았다! 이제 어떻게 할까?',2.2);oddAsk(e)},t)}
+/* 해결이 빠르면 좋은 결과 쪽으로, 늦으면 나쁜 쪽으로 기운다 */
+{const og=oddGo;oddGo=function(e,i,auto,bias){const b=bias!=null?bias:(e._fast||0);if(b){const o=e.opts[i];const sorted=[...o.out].sort((a,z)=>(z.rep||0)-(a.rep||0)+((z.cash||0)-(a.cash||0))/50000);
+  if(Math.random()<.35){const pick=b>0?sorted[0]:sorted[sorted.length-1];const save=o.out;o.out=[{...pick,p:1}];try{return og(e,i,auto)}finally{o.out=save}}}return og(e,i,auto)}}
+/* 시작: 해결 단계가 있으면 이유는 해결한 뒤에 밝혀진다 */
+oddFire=function(e,tries){tries=tries||0;if(!S||S.phase!=='open'||(typeof PR!=='undefined'&&PR))return;
+ if(ODDON||ov||chipC||(typeof WON!=='undefined'&&WON)){if(tries<10)setTimeout(()=>oddFire(e,tries+1),5000);return}
+ ODDON=e;ODDLAST=e.id;e._fast=0;if(e.vis)oddVis(e.vis);let t=0;e.open.forEach(([w,l])=>{setTimeout(()=>say(w,l,2.6),t);t+=2400});
+ if(OSTEP[e.id]){setTimeout(()=>oddSolve(e),t);return}
+ if(e.why){setTimeout(()=>say(e.why[0],e.why[1],3),t);t+=2800}setTimeout(()=>oddAsk(e),t)};
+window.__ODDO=()=>OSOLVE&&{id:OSOLVE.e.id,done:OSOLVE.done,busy:OSOLVE.busy};window.__ODDD=i=>oddDo(i);
 
 /*}PLUS*/
 if(BR&&BR.market)BR.market().then(m=>{if(m&&m.date){const isNew=!S.mk||S.mk.date!==m.date;S.mk=m;if(isNew)say('tree',`${m.date} 시세 왔어. 원가 다시 계산했어.`);save();if(tab==='mk')render()}});
