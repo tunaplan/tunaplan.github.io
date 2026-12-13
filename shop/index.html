@@ -1994,6 +1994,8 @@ addEventListener('keyup',e=>{if(e.key==='ArrowUp')keys.u=0;if(e.key==='ArrowDown
 /*PLUS{*/
 /* v48 — 고리(hook): 「원래 일 뒤에 덧붙이기」는 감싸지 않고 여기에 등록한다. 등록한 순서대로 돈다.
    dayopen(아침→영업으로 바뀐 순간) · dayclose · draw(장면 그린 뒤 덧그리기) · visitor(c,o) · spawn(c,kind) */
+/* v50 A: 자동 답까지 기다리는 시간은 한 값. 자리 비움(AWAY)은 polish.js가 채운다 */
+const AUTO_MS=30000,IDLE_MS=15000;var AWAY=null;
 const HK={};function on(ev,fn){(HK[ev]=HK[ev]||[]).push(fn)}
 function emit(ev,...a){const L=HK[ev];if(!L)return;for(const f of L){try{f(...a)}catch(e){if(!emit.e||emit.e<5){emit.e=(emit.e||0)+1;console.error('hook '+ev,e)}}}}
 {const o=openDay;openDay=function(...a){const was=S.phase;const r=o.apply(this,a);if(was==='morning'&&S.phase==='open')emit('dayopen');return r}}
@@ -3034,7 +3036,7 @@ setInterval(()=>{const pr=typeof PR!=='undefined'&&PR;if(!pr&&!(run&&S.phase==='
  if(!pr){const nt=Math.min(6,eqN('table'));if(nt&&Math.random()<.012){const i=Math.floor(Math.random()*nt);if(!MESS.some(m=>m.k==='table'&&m.i===i))messAdd('table',230+i*78,FLOOR+40,{i})}
   if(Math.random()<.008)messAdd('trash',rnd(170,640),FLOOR+10);
   if(wet()&&Math.random()<.01&&!WON)wFire('umbrella');else if(Math.random()<.006&&!WON)wFire()}
- MESS.forEach(m=>{m.age++;if(!m.pen&&!m.task&&m.age>MESSK[m.k].ttl){m.pen=1;repFx(-1,m.x,m.y-60,MESSK[m.k].nm);cust.forEach(c=>{if(Math.abs(c.x-m.x)<140&&!c.weird)c.mood='down'})}
+ MESS.forEach(m=>{m.age++;if(!m.pen&&!m.task&&m.age>MESSK[m.k].ttl){m.pen=1/* v50 A3: 오래 둔 것도 벌 없음(평판 − · 찡그림 없음). 치우면 +만 */}
   const c=m.by==='tree'||m.x>700?TR:TO;if(m.claim&&Math.abs(c.x-m.x)<34)messClean(m)})},1000);
 /* 그리기: 날씨 · 지저분한 것 · 우산 · 평판 반짝 */
 {const pd=person;person=function(c){pd(c);if(!c.umb||c.hide)return;const dir=c.dir||1,X=c.x+dir*15,Y=c.y,now=performance.now();x.save();x.strokeStyle='#3a3d40';x.lineWidth=2;x.beginPath();x.moveTo(X,Y-46);x.lineTo(X,Y-8);x.stroke();
@@ -3046,7 +3048,7 @@ on('draw',function(){const now=performance.now(),wx=wet();x.save();
  MESS.forEach(m=>{const t=now/1000;if(m.k==='table'){x.strokeStyle='rgba(110,60,25,.7)';x.lineWidth=2;x.beginPath();x.ellipse(m.x+8,m.y-4,6,2.2,0,0,7);x.stroke();x.fillStyle='#d9b38c';[[-6,-3],[-2,-5],[-9,-4]].forEach(([a,b2])=>x.fillRect(m.x+a,m.y+b2,2,1.5))}
   else if(m.k==='trash'){x.fillStyle='#f4f1e8';x.strokeStyle='#b9b5aa';x.lineWidth=1;x.beginPath();x.arc(m.x,m.y-4,5,0,7);x.fill();x.stroke();x.beginPath();x.moveTo(m.x-3,m.y-6);x.lineTo(m.x+2,m.y-3);x.stroke();x.fillStyle='#fbfaf6';x.beginPath();x.moveTo(m.x+8,m.y-2);x.lineTo(m.x+20,m.y-5);x.lineTo(m.x+20,m.y+1);x.lineTo(m.x+8,m.y);x.fill();x.strokeStyle='#c89a6a';x.stroke()}
   else{x.fillStyle='rgba(120,170,220,.45)';x.beginPath();x.ellipse(m.x,m.y,22,5,0,0,7);x.fill();x.fillStyle='rgba(255,255,255,.7)';x.beginPath();x.ellipse(m.x-7,m.y-1,5,1.2,0,0,7);x.fill()}
-  if(m.pen){x.strokeStyle='rgba(90,90,90,.55)';x.lineWidth=1;for(let i=0;i<2;i++){x.beginPath();x.moveTo(m.x-4+i*8,m.y-10);x.quadraticCurveTo(m.x-8+i*8+Math.sin(t*3+i)*3,m.y-18,m.x-4+i*8,m.y-26);x.stroke()}}
+  if(false&&m.pen){/* v50 A3: 냄새 선 뺌 */x.strokeStyle='rgba(90,90,90,.55)';x.lineWidth=1;for(let i=0;i<2;i++){x.beginPath();x.moveTo(m.x-4+i*8,m.y-10);x.quadraticCurveTo(m.x-8+i*8+Math.sin(t*3+i)*3,m.y-18,m.x-4+i*8,m.y-26);x.stroke()}}
   if(m.claim){x.strokeStyle=PAL.deep;x.lineWidth=1.5;x.beginPath();x.ellipse(m.x,m.y,26,7,0,0,7);x.stroke()}});
  LFX=LFX.filter(f=>now-f.t0<2200);LFX.forEach(f=>{const k=(now-f.t0)/2200,col=f.d>0?PAL.deep:f.d<0?PAL.red:'#5b6170',t1=`평판 ${f.d>0?'+':f.d<0?'−':'±'}${Math.abs(f.d)||''}`;
   x.font='700 16px "IBM Plex Sans KR", sans-serif';const w1=x.measureText(t1).width;x.font='600 11px "IBM Plex Sans KR", sans-serif';const w2=f.why?x.measureText(f.why).width:0,bw=Math.max(w1,w2)+26,bh=f.why?44:30,Y0=f.y-62;
@@ -3795,8 +3797,9 @@ const awSnap=()=>({h:run?9+run.t/OPEN_SEC*15:9,sale:todaySales(),served:run?run.
 addEventListener('pointerdown',()=>{const now=performance.now();if(AW.on&&!(typeof PR!=='undefined'&&PR)){const a=AW.on,b=awSnap();AW.on=null;if(a.day===S.day&&now-a.t0>20000)awShow(a,b)}AW.t=now},true);
 setInterval(()=>{if(typeof PR!=='undefined'&&PR)return;if(!S||S.phase!=='open'||!run)return;if(!AW.on&&performance.now()-AW.t>20000){AW.on=Object.assign(awSnap(),{t0:performance.now()})}},1000);
 function awShow(a,b){const st=document.querySelector('.stage');if(!st)return;let el=document.getElementById('away');if(!el){el=document.createElement('div');el.id='away';st.appendChild(el);el.addEventListener('pointerdown',e=>e.stopPropagation());el.addEventListener('click',e=>{e.stopPropagation();el.classList.remove('on')})}
- const hh=h=>`${String(Math.floor(h)).padStart(2,'0')}:${String(Math.floor(h%1*60)).padStart(2,'0')}`,dr=b.rep-a.rep,ms=Math.max(0,b.mess-a.mess);
- el.innerHTML=`<small>자리 비운 동안 · ${hh(a.h)}–${hh(b.h)}</small><dl><dt>매출</dt><dd>${won(b.sale-a.sale)}</dd><dt>손님</dt><dd>${b.served-a.served}명</dd><dt>놓친 손님</dt><dd>${b.lost-a.lost}명</dd><dt>평판</dt><dd>${dr>=0?'+':''}${dr.toFixed(1)}</dd>${ms?`<dt>치울 것</dt><dd>${ms}곳</dd>`:''}</dl>`;
+ /* v50 A1: 내린 평판 · 벌은 보이지 않는다(자리 비운 동안은 보통). 알아서 한 일은 polish.js의 AWAY가 센다 */
+ const k=AWAY||{odd:0,qz:0,ans:0};const hh=h=>h>=24?'마감':`${String(Math.floor(h)).padStart(2,'0')}:${String(Math.floor(h%1*60)).padStart(2,'0')}`,dr=b.rep-a.rep,ms=Math.max(0,b.mess-a.mess);
+ el.innerHTML=`<small>자리 비운 동안 · ${hh(a.h)}–${hh(b.h)}</small><dl><dt>매출</dt><dd>${won(b.sale-a.sale)}</dd><dt>손님</dt><dd>${b.served-a.served}명</dd>${b.lost-a.lost?`<dt>그냥 간 손님</dt><dd>${b.lost-a.lost}명</dd>`:''}${dr>=.5?`<dt>평판</dt><dd>+${dr.toFixed(1)}</dd>`:''}${ms?`<dt>치울 것</dt><dd>${ms}곳</dd>`:''}${k.odd+k.qz+k.ans?`<dt>알아서 한 일</dt><dd>${k.odd+k.qz+k.ans}번</dd>`:''}</dl>`;
  el.classList.remove('on');void el.offsetWidth;el.classList.add('on');clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('on'),8000)}
 /* ---------- 연습만(클로드 없이): 주소에 #practice ---------- */
 const PRONLY=/[#?&]practice/.test(location.href)||document.documentElement.dataset.only==='practice';
@@ -4417,6 +4420,8 @@ const ODD=[
  {t:'솔직히 말하기',out:[{p:.7,who:'tomato',line:'손님들이 웃으면서 괜찮대.',rep:1,cash:-3000},{p:.3,who:'tomato',line:'탄 빵 러스크로 만들어 서비스. 인기 폭발.',rep:2,cash:-1000}]},
  {t:'환기하고 새로 굽기',out:[{p:.8,who:'tree',line:'새로 구웠다. 이번엔 타이머 맞췄어.',rep:0,cash:-3000},{p:.2,who:'tree',line:'또 탔어. 오븐을 의심해 보자.',rep:-1,cash:-6000}]}]}
 ];
+/* v50 A4: 결과마다 reason(왜 이렇게 됐는지 한 줄) 칸. 프로젝트 세션이 채운다. 비어 있으면 지금처럼 결과 말만 */
+ODD.forEach(e=>e.opts.forEach(o=>o.out.forEach(x=>{if(x.reason==null)x.reason=''})));
 const ODDC={talking:0};let ODDON=null,ODDLAST='';
 function oddPick(){const pool=ODD.filter(e=>e.id!==ODDLAST);let t=pool.reduce((a,e)=>a+e.w,0),r=Math.random()*t;for(const e of pool){r-=e.w;if(r<0)return e}return pool[0]}
 function oddVis(on){let d=document.getElementById('oddv');const cv=document.getElementById('cv');if(!cv)return;
@@ -4434,11 +4439,11 @@ function oddFire(e,tries){tries=tries||0;if(!S||S.phase!=='open'||(typeof PR!=='
  setTimeout(()=>oddAsk(e),t)}
 function oddAsk(e,w){w=w||0;if(ODDON!==e)return;if(chipC&&chipC!==ODDC){if(w>=8){oddGo(e,0,1);return}setTimeout(()=>oddAsk(e,w+1),2000);return}chipsOff();chipC=ODDC;const el=$('#chips');el._o=[];el._ask=null;
  el.innerHTML=e.opts.map((o,i)=>`<button type="button" data-odd="${i}">${esc(o.t)}</button>`).join('');
- clearTimeout(oddAsk.t);oddAsk.t=setTimeout(()=>{if(ODDON===e)oddGo(e,0,1)},22000)}
+ clearTimeout(oddAsk.t);oddAsk.t=setTimeout(()=>{if(ODDON===e)oddGo(e,0,1)},AUTO_MS)}
 function oddGo(e,i,auto){if(ODDON!==e)return;clearTimeout(oddAsk.t);if(chipC===ODDC)chipsOff();const o=e.opts[i];
  let r=Math.random(),out=o.out[o.out.length-1];for(const x of o.out){r-=x.p;if(r<0){out=x;break}}
  if(auto)say('tree',`내가 알아서 할게. ${o.t}.`,2.2);
- setTimeout(()=>{say(out.who,out.line,3.4);if(out.rep)S.rep=clamp(S.rep+out.rep,0,100);if(out.cash)S.cash+=out.cash;
+ setTimeout(()=>{say(out.who,out.line,3.4);if(out.reason)setTimeout(()=>say(out.who==='tree'?'tomato':'tree',out.reason,3),3000);if(out.rep)S.rep=clamp(S.rep+out.rep,0,100);if(out.cash)S.cash+=out.cash;
   if(typeof fx!=='undefined'&&(out.rep||out.cash)){const s=[out.rep?`평판 ${out.rep>0?'+':'−'}${Math.abs(out.rep)}`:'',out.cash?`${out.cash>0?'+':'−'}${won(Math.abs(out.cash))}`:''].filter(Boolean).join(' · ');fx.push({x:(out.who==='tree'?TR:TO).x,y:FLOOR-215,t:2.4,txt:s,small:1})}
   (S.oddLog=S.oddLog||[]).push(`${dstr(S.day)} ${e.open[0][1]} → ${o.t}: ${out.line}`);if(S.oddLog.length>40)S.oddLog.shift();try{save()}catch(_){}},auto?2400:600);
  setTimeout(()=>{if(ODDON===e){ODDON=null;oddVis('')}},auto?9000:7000)}
@@ -4488,13 +4493,17 @@ function oddSolve(e){const st=OSTEP[e.id];OSOLVE={e,st,done:st.map(()=>0),busy:n
  say(st[0].who==='tree'?'tomato':'tree','표시된 곳을 눌러서 하나씩 해결하자.',2.6);oddDraw();
  clearInterval(oddSolve.iv);oddSolve.iv=setInterval(()=>{const O=OSOLVE;if(!O){clearInterval(oddSolve.iv);return}const s=(performance.now()-O.t0)/1000;
   if(s>20&&!O.w1){O.w1=1;say('tomato',pick(['손님들이 기다려…','빨리 해결해야 해.']),2)}
-  if(s>20&&Math.floor(s)%12===0){S.rep=clamp(S.rep-.5,0,100)}
+  if(s>20&&Math.floor(s)%12===0&&performance.now()-LASTTAP<IDLE_MS){S.rep=clamp(S.rep-.5,0,100)}/* v50 A1: 자리 비운 동안은 깎지 않는다 */
   if(s>75){clearInterval(oddSolve.iv);say('tree','늦었다. 내가 대충 수습할게.',2.6);const E=OSOLVE.e;OSOLVE=null;oddDraw();W__.__PROMOTR=0;oddGo(E,0,1,-1)}},1000)}
 function oddSolved(){const O=OSOLVE;OSOLVE=null;oddDraw();W__.__PROMOTR=0;clearInterval(oddSolve.iv);const e=O.e,sec=(performance.now()-O.t0)/1000;e._fast=sec<30?1:sec<50?0:-1;
  let t=500;if(e.why){setTimeout(()=>say(e.why[0],e.why[1],3),t);t+=2900}
  setTimeout(()=>{if(e._fast>0)say('tomato','빨리 잡았다! 이제 어떻게 할까?',2.2);oddAsk(e)},t)}
 /* 해결이 빠르면 좋은 결과 쪽으로, 늦으면 나쁜 쪽으로 기운다 */
-{const og=oddGo;oddGo=function(e,i,auto,bias){const b=bias!=null?bias:(e._fast||0);if(b){const o=e.opts[i];const sorted=[...o.out].sort((a,z)=>(z.rep||0)-(a.rep||0)+((z.cash||0)-(a.cash||0))/50000);
+/* v50 A2: 알아서 처리(auto)는 「보통」 — 평판 변화가 0에 가장 가까운 결과. 관리 능력이 높으면 가끔 좋은 쪽 */
+{const og=oddGo;oddGo=function(e,i,auto,bias){if(auto){const o=e.opts[i];if(AWAY)AWAY.odd++;const hi=Math.max(...['tomato','tree'].map(c=>lv((abOf(c).mgmt)||0)))>=3&&Math.random()<.25;
+  const so=[...o.out].sort((a,z)=>hi?(z.rep||0)-(a.rep||0):Math.abs(a.rep||0)-Math.abs(z.rep||0)||(a.rep||0)-(z.rep||0));const save=o.out;o.out=[{...so[0],p:1}];try{return og(e,i,auto)}finally{o.out=save}}
+ return og2(e,i,auto,bias)}
+ function og2(e,i,auto,bias){const b=bias!=null?bias:(e._fast||0);if(b){const o=e.opts[i];const sorted=[...o.out].sort((a,z)=>(z.rep||0)-(a.rep||0)+((z.cash||0)-(a.cash||0))/50000);
   if(Math.random()<.35){const pick=b>0?sorted[0]:sorted[sorted.length-1];const save=o.out;o.out=[{...pick,p:1}];try{return og(e,i,auto)}finally{o.out=save}}}return og(e,i,auto)}}
 /* 시작: 해결 단계가 있으면 이유는 해결한 뒤에 밝혀진다 */
 oddFire=function(e,tries){tries=tries||0;if(!S||S.phase!=='open'||(typeof PR!=='undefined'&&PR))return;
@@ -4561,9 +4570,9 @@ function qzFire(q,tries){tries=tries||0;if(!S||S.phase!=='open'||(typeof PR!=='u
  setTimeout(()=>{if(QON&&QON.v===v&&cust.includes(v)){custSay(v,q.q,99);v.mood='mid';setTimeout(()=>qzAsk(),900)}},Math.min(3200,Math.abs(v.tx-v.x)/v.v*1000+300))}
 function qzAsk(){const Q=QON;if(!Q)return;if(chipC){setTimeout(qzAsk,1500);return}const q=Q.q,ord=[0,1,2];for(let i=2;i>0;i--){const j=Math.random()*(i+1)|0;[ord[i],ord[j]]=[ord[j],ord[i]]}Q.ord=ord;
  chipC=Q.v;Q.v.talking=1;const el=$('#chips');el._o=[];el._ask=null;el.innerHTML=ord.map(i=>`<button type="button" data-qz="${i}">${esc(q.a[i])}</button>`).join('');
- clearTimeout(qzAsk.t);qzAsk.t=setTimeout(()=>{if(QON===Q)qzAns(null)},20000)}
+ clearTimeout(qzAsk.t);qzAsk.t=setTimeout(()=>{if(QON===Q)qzAns(null)},AUTO_MS)}
 function qzAns(i){const Q=QON;if(!Q)return;clearTimeout(qzAsk.t);QON=null;if(chipC===Q.v)chipsOff();const q=Q.q,v=Q.v,[who,ab]=QAB[q.k],oth=who==='tree'?'tomato':'tree',st=qzSt();
- let auto=0;if(i==null){auto=1;const lvl=(abOf(who)[ab]||0);i=Math.random()<Math.min(.9,.45+lvl*.06)?0:1+(Math.random()*2|0)}
+ let auto=0;if(i==null){auto=1;if(AWAY)AWAY.qz++;const lvl=(abOf(who)[ab]||0);i=Math.random()<Math.min(.9,.45+lvl*.06)?0:1+(Math.random()*2|0)}
  const ok=i===0,r=st[q.id]||{box:0};r.last=S.day;
  say(who,q.a[i]+(ok?'.':'… 아마도?'),2.6);
  setTimeout(()=>{if(ok){custSay(v,pick(['아, 그렇구나!','오, 처음 알았어요.','역시 물어보길 잘했다.','메모해 둘게요.']),2.2);v.mood='up';v.happy=1;
@@ -4593,17 +4602,22 @@ const ODDBACK={smell:'어제 그 냄새, 오늘은 괜찮네. 옆 가게 사장�
 {const nt=note;note=function(i,t){if(S&&S.phase==='open'){NOTEQ.push([i,t]);return}nt(i,t);const el=document.getElementById('onote');if(el){clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('on'),7000)}}}
 const NOTEQ=[];setInterval(()=>{if(NOTEQ.length&&S&&S.phase!=='open'&&!ov){const [i,t]=NOTEQ.shift();note(i,t)}},2500);
 setInterval(()=>{const el=document.getElementById('onote');if(el&&S&&S.phase==='open'&&el.classList.contains('on')&&!el._keep)el.classList.remove('on')},1000);
-/* 3. 손을 놓고 있으면(15초 넘게 아무것도 안 누름) 놓친 손님 벌점은 1/4만. 가게는 저절로 돈다 */
-let LASTTAP=performance.now();addEventListener('pointerdown',()=>{LASTTAP=performance.now()},true);
-{const lv=leave;leave=function(c,line,lost){const r0=S.rep,o=lv.apply(this,arguments);if(lost&&performance.now()-LASTTAP>15000)S.rep=clamp(r0-(r0-S.rep)*.25,0,100);return o}}
-{const so=sorryOut;sorryOut=function(c){const r0=S.rep,o=so.apply(this,arguments);if(performance.now()-LASTTAP>15000)S.rep=clamp(r0-(r0-S.rep)*.25,0,100);return o}}
+/* 3. 손을 놓고 있으면(15초 넘게 아무것도 안 누름) 놓친 손님 벌점 없음(v50 A1: 1/4 → 0). 가게는 저절로 「보통」으로 돈다.
+   돌아오면 chat.js의 「자리 비운 동안」 카드 한 장으로만 알린다. AWAY는 알아서 한 일(그날의 일 · 질문 · 대답)을 센다 */
+let LASTTAP=performance.now();
+addEventListener('pointerdown',()=>{LASTTAP=performance.now();AWAY=null},true);/* 카드는 chat.js의 「자리 비운 동안」 하나만(AWAY 수를 거기서 읽는다) */
+setInterval(()=>{if(!AWAY&&S&&S.phase==='open'&&!(typeof PR!=='undefined'&&PR)&&performance.now()-LASTTAP>IDLE_MS)AWAY={t0:performance.now(),sales:typeof todaySales==='function'?todaySales():0,lost:0,odd:0,qz:0,ans:0}},1000);
+{const lv=leave;leave=function(c,line,lost){const r0=S.rep,o=lv.apply(this,arguments);if(lost&&performance.now()-LASTTAP>IDLE_MS){if(S.rep<r0)S.rep=r0;if(AWAY)AWAY.lost++}return o}}
+{const so=sorryOut;sorryOut=function(c){const r0=S.rep,o=so.apply(this,arguments);if(performance.now()-LASTTAP>IDLE_MS){if(S.rep<r0)S.rep=r0;if(AWAY)AWAY.lost++}return o}}
 /* 4. 대답 칸이 30초 넘게 그대로면 캐릭터가 알아서 답한다(기다리게 하지 않음).
    v49: 손을 놓는 것이 가장 좋은 수가 되지 않게 — 결과를 아는 답 칸은 「보통(△)」, 질문은 능력치대로(qzAns(null)), 나머지는 아무거나 하나 */
 {let CK='',CT=0;setInterval(()=>{const el=document.getElementById('chips');if(!el)return;const h=el.innerHTML;if(!h||!el.querySelector('button')){CK='';return}
  if(h!==CK){CK=h;CT=performance.now();return}const a=document.activeElement;if(a&&a.id==='aIn'&&a.value)return;
- if(performance.now()-CT>30000&&performance.now()-LASTTAP>12000){CK='';if(el.querySelector('[data-qz]')&&typeof qzAns==='function'){qzAns(null);return}
+ if(performance.now()-CT>AUTO_MS&&performance.now()-LASTTAP>12000){CK='';if(AWAY)AWAY.ans++;if(el.querySelector('[data-qz]')&&typeof qzAns==='function'){qzAns(null);return}
   let b=null;const V=el._vh===el.innerHTML?el._v:null,ci=[...el.querySelectorAll('[data-ci]')].filter(x=>/^\d+$/.test(x.dataset.ci)),od=[...el.querySelectorAll('[data-odd]')];
-  if(V&&ci.length){const k=V.indexOf('△');b=k>=0?el.querySelector(`[data-ci="${k}"]`):null}
+  /* 보통(△). 응대 능력이 높으면(Lv3 이상) 가끔 좋은 답 */
+  if(V&&ci.length){const hi=Math.max(...['tomato','tree'].map(c=>lv((abOf(c).serve)||0)))>=3&&Math.random()<.25;const k=V.indexOf(hi?'O':'△');b=k>=0?el.querySelector(`[data-ci="${k}"]`):null}
+  if(!ci.length&&od.length&&ODDON){oddGo(ODDON,0,1);return}
   if(!b){const L=ci.length?ci:od;b=L.length?L[Math.random()*L.length|0]:el.querySelector('[data-ci="auto"]')}if(b){b.click();if(b.dataset.ci==='auto')setTimeout(()=>{const s=el.querySelector('[data-ci="send"]');if(s)s.click()},400)}}},1000)}
 
 /*}PLUS*/
