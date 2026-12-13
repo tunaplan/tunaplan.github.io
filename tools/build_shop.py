@@ -9,15 +9,31 @@ bad=re.findall(r'노원|연신내|불광|대지서적|더숲|아카데미하우�
 assert not bad,'공개 전 점검 실패: '+', '.join(sorted(set(bad)))
 k='<meta charset="utf-8">';assert k in s
 s=s.replace(k,k+'\n<meta name="robots" content="noindex"><script src="/shop/shop-sb.js"></script>',1)
-(root/'shop'/'index.html').write_text(s,encoding='utf-8')
+out=root/'shop'/'index.html';old=out.read_text(encoding='utf-8') if out.exists() else None
+out.write_text(s,encoding='utf-8')
+# v49: news.json은 공개하지 않는다(가린 이름이 src 칸에 드러남). 영상 파일은 공개 폴더에 두지 않는다
+SKIP={'news.json'}
 r=src.parent/'ref'
 if r.is_dir():
     (root/'shop'/'ref').mkdir(exist_ok=True)
-    for f in r.glob('*.json'):shutil.copy(f,root/'shop'/'ref'/f.name)
+    for f in r.glob('*.json'):
+        if f.name not in SKIP:shutil.copy(f,root/'shop'/'ref'/f.name)
+for n in SKIP:
+    q=root/'shop'/'ref'/n
+    if q.exists():q.unlink()
 mu=src.parent/'music'
 if mu.is_dir():
     (root/'shop'/'music').mkdir(exist_ok=True)
     for f in mu.glob('*.mp3'):shutil.copy(f,root/'shop'/'music'/f.name)
+# v49: 공개 전 점검(../tuna-src/tools/audit_public.sh --pub). 하나라도 걸리면 index.html을 되돌리고 멈춘다
+import subprocess
+au=src.parent.parent/'tools'/'audit_public.sh'
+if au.exists():
+    rc=subprocess.run(['sh',str(au),'--pub',str(root/'shop')]).returncode
+    if rc:
+        if old is not None:out.write_text(old,encoding='utf-8')
+        sys.exit('공개 전 점검 실패 — shop/index.html 되돌림')
+else:sys.exit('audit_public.sh 없음: '+str(au))
 print('shop/index.html',len(s))
 # 연습게임만: 책팀장(practice.html) · 나무사장(practice-tree.html) 바로 시작. 캐시를 피해 주소에 시각을 붙이고, 고른 역할은 localStorage로도 넘긴다
 def prpage(nm,who):
