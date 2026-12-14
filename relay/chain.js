@@ -1,5 +1,5 @@
 /* 안쪽: 이어 붙인 장들
-   - 보는 건 누구나. 놓는 건 초대 링크(#k=…)를 받은 사람만.
+   - 보는 건 누구나. 놓는 것도 누구나, 혼자서도(12/14). 초대 링크(#k=…)는 옛 길로 살려 둔다.
    - 맨 끝 장은 아래 가장자리 한 줄만 받아온다(서버가 전체를 내주지 않음). */
 (function(){
   const SB = 'https://esxwkzsvxlacymduuncw.supabase.co';
@@ -25,6 +25,15 @@
     if(m){ localStorage.setItem('nn-key', m[1]); history.replaceState(null, '', location.pathname); }
     key = localStorage.getItem('nn-key');
   }catch(e){}
+
+  // 누구나 쓰는 문 열쇠 — 비밀이 아니다(코드에 그대로 둔다). 서버에 supabase-6-door.sql을 한 번 넣으면 열린다.
+  const DOOR = 'nn-open-door';
+  async function findKey(){
+    if(DEMO) return;
+    if(key){ try{ if(await rpc('can_place', {k:key})){ canPlace = true; return; } }catch(e){} }
+    try{ if(await rpc('can_place', {k:DOOR})){ key = DOOR; canPlace = true; return; } }catch(e){}
+    canPlace = false;
+  }
 
   // board = { open: {id,size,sheets:[…]} | null, closed: [{id,size,title,from,to,sheets}] }
   let board = {open:null, closed:[]}, rows = [], size = null, lastId = null, lifting = new Set();
@@ -116,7 +125,7 @@
     const first = !rows.length;
     if(busy) return `<div class="say"><b>누군가 잇는 중</b><span>잠시 뒤에 이어집니다</span></div>`;
     if(canPlace) return `<div class="say"><b>${first ? '첫 장을 그리는 자리' : '여기에 이어 그리기'}</b><span>${first ? '무엇이든 그리거나 사진을 놓으세요' : '위 장의 끝 한 줄만 보고 이어 갑니다'}</span><i>${first ? '그리기' : '잇기'}</i></div>`;
-    return `<div class="say"><b>다음 장이 놓일 자리</b><span>초대받은 사람이 잇습니다. 받은 링크로 열면 여기서 바로 그릴 수 있어요</span></div>`;
+    return `<div class="say"><b>다음 장이 놓일 자리</b><span>잠시 뒤에 다시 열어 주세요</span></div>`;
   }
   function howHTML(){
     const o = document.createElement('ol'); o.className = 'how';
@@ -591,9 +600,9 @@
         note.textContent = '그새 누군가 이어 놓았어요';
         await load(); stageStrip();
       } else if(m.includes('no key')){
-        note.textContent = '이 링크로는 놓을 수 없어요';
-        try{ localStorage.removeItem('nn-key'); }catch(_){}
-        canPlace = false;
+        if(key !== DOOR){ try{ localStorage.removeItem('nn-key'); }catch(_){} key = null; }
+        await findKey();
+        note.textContent = canPlace ? '한 번 더 놓기' : '지금은 놓을 수 없어요';
       } else {
         note.textContent = '잠시 뒤에 다시';
       }
@@ -608,7 +617,7 @@
   
 
   (async ()=>{
-    if(key && !DEMO){ try{ canPlace = !!(await rpc('can_place', {k:key})); }catch(e){ canPlace = false; } }
+    await findKey();
     await pollHeld(); load();
   })();
 })();
