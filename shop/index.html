@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex"><script src="/shop/shop-sb.js"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>튜나문고</title>
-<meta name="claude:search" content="서울 동네 책방 · 문구 · 카페를 직접 걸어 다니며 운영하는 장사 게임. 참토(토마토 머리, 서점 · 문구)를 움직여 손님이 찾는 책과 펜을 꺼내 주고, 초록(나무 머리)은 카페에서 식빵 토스트와 커피를 판다. 거래명세서 검수, 발주서 팩스, 월말 정산서 확인 같은 서류 일이 미니게임으로 나온다.">
+<meta name="claude:search" content="서울 동네 책방 · 문구 · 카페를 직접 걸어 다니며 운영하는 장사 게임. 책팀장(토마토 머리, 서점 · 문구)을 움직여 고객이 찾는 책과 펜을 꺼내 주고, 나무사장(나무 머리)은 카페에서 식빵 토스트와 커피를 판다. 거래명세서 검수, 발주서 팩스, 월말 정산서 확인 같은 서류 일이 미니게임으로 나온다.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap">
 <style>
 :root{color-scheme:light;/* 튜나색 — 색값은 여기 한 곳(앱과 같은 이름). 토마토 · 초록 색은 그림 쪽 TO · TR에 따로 두고 건드리지 않는다 */--bg:#FFFFFF;--ink:#161716;--sub:#5F6360;--gray:#9DA19E;--pl:#EEF0EE;--card:#F5F6F5;--deep:#0B3A8C;--sig:#F5C518;--red:#E3120B;--on:#FFFFFF;--deep2:color-mix(in srgb,var(--deep) 78%,#000);--hi:color-mix(in srgb,var(--deep) 10%,#fff);--dim:rgba(8,20,48,.2)}
@@ -369,6 +369,15 @@ body.lean[data-ph="open"] #deck button:nth-child(n+2){display:none}
 body.mopen.lean .mtl{display:flex;gap:5px;padding:10px 0 6px}
 .mtl button{flex:1 1 auto;border:0;background:#eef0f4;color:var(--ink);border-radius:999px;padding:0 6px;min-height:38px;font:500 13.5px "IBM Plex Sans KR";white-space:nowrap;cursor:pointer}
 .mtl button[hidden]{display:none}
+/* 차례 7 장부 · 한 달 끝 분야 */
+table.ldg th{font:500 12px "IBM Plex Sans KR";color:var(--sub);text-align:left;padding:4px 6px}
+table.ldg th.r{text-align:right}
+table.ldg td{vertical-align:top;padding:6px}
+table.ldg small{color:var(--sub);font-size:12px}
+.pmon .pr{flex-wrap:wrap}
+.pwhy{flex:1 0 100%;font-size:12.5px;color:var(--sub);margin:1px 0 4px}
+/* 12/15 매뉴얼 한 권 */
+table.man{width:100%;border-collapse:collapse;font-size:13px}table.man td{padding:3px 4px;border-top:1px solid #eef0f3;line-height:1.45}table.man th{font-size:12.5px;letter-spacing:.08em;color:var(--deep,#0B3A8C)}
 /*}PLUSCSS*/
 </style>
 <script>(function(){const r=document.documentElement.style;try{const p=parent!==window&&getComputedStyle(parent.document.documentElement);const d=p&&p.getPropertyValue('--deep').trim(),y=p&&p.getPropertyValue('--sig').trim();if(d){r.setProperty('--deep',d);if(y)r.setProperty('--sig',y);return}}catch(e){}try{const t=new Date(),k=t.getFullYear()*400+t.getMonth()*31+t.getDate();r.setProperty('--deep',['#0B3A8C','#0A2F72','#103F96','#0C3580','#0E3A82'][k%5]);r.setProperty('--sig',['#F5C518','#F2B90F','#F7CF3A','#F0C21E'][(k*7)%4])}catch(e){}})();</script>
@@ -422,7 +431,7 @@ W__.__SEED=v=>{if(v!=null){S.seed=v>>>0;seedDay()}return S&&S.seed};
 W__.__STATE=()=>JSON.parse(JSON.stringify({S,rs:RS_,run:run&&{t:run.t,sales:run.sales,served:run.served,lost:run.lost}}));
 /* ================= 상품 =================
    정가는 예시값 — 책은 교보 · 알라딘, 문구는 판매처 정가로 확인해 「거래처」 탭에서 고친다.
-   도서 공급 도매상 70%(참고서 75%, 예시), 판매분 월 마감 → 익월 10일(예시). 문구 매입 50~70%, 반품 불가. */
+   도서 공급 도매상 70%(참고서 75%, 예시), 판매분 월 마감 → 다음 달 20일 · 출판사 직거래 8일(예시). 문구 매입 50~70%, 반품 불가. */
 const ITEMS=[
  {id:'trend27',nm:'트렌드 코리아 2027',kind:'book',sp:'trend',p:20000,pop:9,k:'office young'},
  {id:'seino',nm:'세이노의 가르침',kind:'book',sp:'trend',p:7200,pop:5,k:'office'},
@@ -557,8 +566,8 @@ const D27=(m,d)=>dayOf(new Date(2027,m-1,d));
 /* 소식 — 2025 서울형책방 안내서(서울도서관)를 기준으로, 2027은 같은 틀로 열린다고 가정(예상) */
 const NEWS=[
  {at:1,tag:'가게',t:'튜나문고 문 열기 전',b:'집기부터 산다. 서가 셋 · 포스 · 머신 · 그라인더 · 냉장고는 있어야 문을 연다. 그릇과 컵은 모자라면 초록이 운다.'},
- {at:3,tag:'사람',t:'알바 없이, 둘이서',b:'참토는 서점 · 문구, 초록은 카페. 알바를 하루 4시간 쓰면 2026 최저 10,320원 + 주휴로 하루 49,536원, 한 달 150만원 가까이 — 월세 절반이다. 그래서 둘이 한다.'},
- {at:11,tag:'가게',t:'크리스마스 이브',b:'선물 손님이 몰린다. 종이봉투가 모자라면 포장을 못 한다.'},
+ {at:3,tag:'사람',t:'알바 없이, 둘이서',b:'책팀장은 서점 · 문구, 나무사장은 카페. 알바를 하루 4시간 쓰면 2026 최저 10,320원 + 주휴로 하루 49,536원, 한 달 150만원 가까이 — 월세 절반이다. 그래서 둘이 한다.'},
+ {at:11,tag:'가게',t:'크리스마스 이브',b:'선물 고객이 몰린다. 종이봉투가 모자라면 포장을 못 한다.'},
  {at:D27(1,4),tag:'지원사업',t:'2027 서울형책방 — 지금부터 준비',b:'2025년엔 6/2~6/15 접수, 60개소, 서점 안 문화 프로그램 3회 · 200만원. 2027년도 비슷하다고 보고 미리 준비한다: 특화 주제, 외부 강사, 행사 기록, 공간 제공(힙독클럽 가산점).',src:'2025 서울형책방 문화 프로그램 지원사업 안내서(서울도서관)'},
  {at:D27(1,10),tag:'정산',t:'도매상 12월 판매분 결제일(예시)',b:'팔린 만큼만. 정산서에 같은 줄이 두 번 들어가는지 본다.'},
  {at:D27(2,22),tag:'시즌',t:'새 학기 — 참고서 · 샤프심',b:'개학 전 두 주. 수학의 정석 · EBS · 샤프심 0.5가 빠진다. 참고서 공급률 75%.'},
@@ -783,7 +792,7 @@ function tickCust(dt){const r=run,a=A();
    /* 밤 작업 3회: 장면에 뜨던 「+값」은 위 띠 숫자 옆으로 옮김(look.js SALEFX) */custSay(c,(W__.__GOTLINE&&W__.__GOTLINE(m))||L('got',{m:m.nm}),3);cafeReact(c,m,ves,r);sfx('grind');c.state='done';const ti=(ves==='mug'||ves==='glass')&&dine?sitFree():-1;if(ti>=0){c.sitI=ti;setTimeout(()=>{if(!cust.includes(c))return;c.state='sit2go';c.tx=230+ti*78-30;c.sitT=rnd(9,16)},600)}else if(ves==='mug'&&rand()<.3){setTimeout(()=>{if(!cust.includes(c))return;c.type='browse';c.look=pick(['trend','lit','study']);c.lookT=rnd(2,4);c.state='in';c.tx=SPOT[c.look].x+rnd(-30,30)},1500)}else setTimeout(()=>{c.state='out';c.tx=-60},700);
    if(S.bread>0&&S.bread<=6&&rand()<.5)say('tree',`식빵 ${S.bread}장 남았어!`)}}
   TR.queue.forEach((q,i)=>{if(q.state==='queue')q.tx=690-i*26});
-  if(TR.queue.length>=4&&TR.sayT<=0&&rand()<dt*.6)say('tree',`${TR.queue.length}명 밀렸어! 참토, 카페 좀 거들어 줘!`)}
+  if(TR.queue.length>=4&&TR.sayT<=0&&rand()<dt*.6)say('tree',`${TR.queue.length}명 밀렸어! 책팀장, 카페 좀 거들어 줘!`)}
  if(TR.boost>0)TR.boost-=dt}
 function sitFree(){const n=Math.min(6,eqN('table'));for(let i=0;i<n;i++)if(!cust.some(q=>q.sitI===i&&q.state!=='out'))return i;return -1}
 function checkout(c){if(c.state!=='counter')return;if(c.type==='pickup'){S.rep=clamp(S.rep+1,0,100);say('tomato','주문하신 책 여기 있어요!')}sell(c,c.item);c.item=null}
@@ -871,8 +880,8 @@ function sendOrder(){const d=S.draft,bsp=bookSup(),ssp=statSup(),msg=[];
  if(d.bread||d.bean){S.cash-=d.bread*BREAD.p+d.bean*BEAN.p;S.orders.push({cafe:1,bread:d.bread,bean:d.bean,at:S.day+1})}
  S.draft={};S.lastMissed={};say('tomato',msg.length?`발주 보냈어: ${msg.join(', ')}.`:'오늘은 책 · 문구 발주 없음.')}
 function openPaper(){const p=S.papers[0];if(!p||ov)return;if(p.t==='news')return newsPaper(p);if(p.t==='visit')return visitPaper(p);if(p.t==='hire'){paper(`<div class="who"><b>은재</b> <small style="color:#6b6a64">첫 출근 · 휴학생 · 매일 4시간(14~18시)</small></div><p style="font-size:16px">「안녕하세요, 은재예요. 포스는 편의점 거랑 비슷하죠? 근데 계약서는… 쓰는 거예요?」</p><button class="opt" data-x="hire" data-v="ok">응, 지금 쓰자. 시급 10,320원 · 하루 4시간 · 주휴수당 포함 <small>근로계약서 2부, 한 부는 은재에게</small></button><button class="opt" data-x="hire" data-v="later">일단 해 보고 나중에 쓰자</button>`,'talk');return}if(p.t==='adopt'){const it=IT(p.id),c=Math.round(it.p*.75);paper(`<h2>채택 신호</h2><div class="meta">참고서 · ${p.m}월</div><p style="font-size:15px">${p.m===8?`고3이 「${esc(it.nm)}」만 찾는다. 어제 셋, 오늘 아침 둘. 선택반 채택이다.`:`안 시킨 「${esc(it.nm)}」이 총판에서 몇 부 섞여 왔다. 어제 학생 셋이 같은 책을 사 갔다.`}</p><p class="note">매뉴얼: 학교 · 학년 · 인원을 묻고 당일 총판. 다음 날이면 총판 재고가 없다. 전체 학년 기준으로 잡으면 과재고.</p><button class="opt" data-x="adopt" data-v="now">오늘 총판 가서 ${p.n}부 확보 <small>${won(c*p.n)} · 공급률 75%</small></button><button class="opt" data-x="adopt" data-v="half">반만 — ${Math.ceil(p.n/2)}부 <small>선택반이면 이게 맞다</small></button><button class="opt" data-x="adopt" data-v="later">내일 가자</button>`,'talk');return}if(p.t==='adm'){const a=ADM.find(x=>x.id===p.id),v=a.vat?vatOf(a):null;paper(`<h2>행정 — ${esc(a.nm)}</h2><div class="meta">기한 ${a.m}월 ${a.d}일 · 홈택스</div>${v?`<table><tr><td>과세 매출(문구 · 카페)</td><td class="r">${won(v.sales)}</td></tr><tr><td>매출세액(÷11)</td><td class="r">${won(v.out)}</td></tr><tr><td>매입세액(추정)</td><td class="r">${won(-v.inn)}</td></tr><tr><td>신용카드 매출 세액공제 1.3%</td><td class="r">${won(-v.card)}</td></tr><tr><td><b>낼 세금${a.half?' (직전 기 절반 고지)':''}</b></td><td class="r"><b>${won(v.v)}</b></td></tr><tr><td>면세 도서 매출(신고만)</td><td class="r">${won(v.book)}</td></tr></table>`:`<p>${a.id==='exm'?'작년 도서(면세) 매출과 매입 계산서 합계를 신고한다. 세금은 없지만 안 하면 가산세.':a.id==='inc'?'작년 장부로 종합소득세를 신고한다. 두 사람 공동사업이면 지분대로 나눠 낸다.':'사업장 면적 기준 주민세. 작은 책방은 5만 원 안팎.'}</p>`}<button class="opt" data-x="adm" data-v="self">직접 신고 · 납부 <small>${v?won(v.v):a.id==='loc'?won(55000):a.id==='inc'?'이익의 약 6%':'0원'}</small></button><button class="opt" data-x="adm" data-v="tax">세무사에게 맡기기 <small>+ 수수료 ${won(a.id==='inc'?330000:110000)}</small></button>`);return}
- if(p.t==='quote'){const w=p.w,base=w?320000:240000,add=w?60000:50000;paper(`<h2>${w?'난방기 점검 · 필터 교체':'에어컨 세척 · 냉매 보충'} 견적</h2><div class="meta">설비 업체 견적서 한 장 · 금액 ${won(base)} <b>부가세 별도</b> · 「추가 작업 발생 시 별도 협의」</div><p>초록: 「숫자만 보면 싸 보이는데, 별도면 10% 더 붙고… 추가 작업 칸도 비어 있어.」</p><button class="opt" data-x="quote" data-v="check">내역 · 부가세 · 추가 작업 먼저 확인하고 비교견적 한 장 더 <small>부가세 포함 ${won(Math.round(base*1.1*.9))} 안팎 · 하루 늦게</small></button><button class="opt" data-x="quote" data-v="sign">그냥 이 견적대로 맡긴다 <small>부가세 · 추가 작업까지 ${won(Math.round((base+add)*1.1))}</small></button><button class="opt" data-x="quote" data-v="skip">올해는 넘긴다 <small>0원 · ${w?'겨울 손님이 춥다':'여름 손님이 덥다'} 평판 -3</small></button>`);return}
- if(p.t==='fix'){paper(`<h2>커피머신이 멈췄다</h2><div class="meta">그룹헤드 세척을 며칠 못 했다 · 수리 기사 방문</div><p>초록: 「가스켓이 막혔대. 매일 백플러싱 했으면 안 났을 거래.」</p><button class="opt" data-x="fix" data-v="now">오늘 바로 수리 <small>출장 + 부품 ${won(180000)}</small></button><button class="opt" data-x="fix" data-v="diy">우리가 분해 세척 <small>세정제 ${won(18000)} · 평판 -2</small></button>`);return}
+ if(p.t==='quote'){const w=p.w,base=w?320000:240000,add=w?60000:50000;paper(`<h2>${w?'난방기 점검 · 필터 교체':'에어컨 세척 · 냉매 보충'} 견적</h2><div class="meta">설비 업체 견적서 한 장 · 금액 ${won(base)} <b>부가세 별도</b> · 「추가 작업 발생 시 별도 협의」</div><p>나무사장: 「숫자만 보면 싸 보이는데, 별도면 10% 더 붙고… 추가 작업 칸도 비어 있어.」</p><button class="opt" data-x="quote" data-v="check">내역 · 부가세 · 추가 작업 먼저 확인하고 비교견적 한 장 더 <small>부가세 포함 ${won(Math.round(base*1.1*.9))} 안팎 · 하루 늦게</small></button><button class="opt" data-x="quote" data-v="sign">그냥 이 견적대로 맡긴다 <small>부가세 · 추가 작업까지 ${won(Math.round((base+add)*1.1))}</small></button><button class="opt" data-x="quote" data-v="skip">올해는 넘긴다 <small>0원 · ${w?'겨울 손님이 춥다':'여름 손님이 덥다'} 평판 -3</small></button>`);return}
+ if(p.t==='fix'){paper(`<h2>커피머신이 멈췄다</h2><div class="meta">그룹헤드 세척을 며칠 못 했다 · 수리 기사 방문</div><p>나무사장: 「가스켓이 막혔대. 매일 백플러싱 했으면 안 났을 거래.」</p><button class="opt" data-x="fix" data-v="now">오늘 바로 수리 <small>출장 + 부품 ${won(180000)}</small></button><button class="opt" data-x="fix" data-v="diy">우리가 분해 세척 <small>세정제 ${won(18000)} · 평판 -2</small></button>`);return}
  if(p.t==='mrep'){paper(mrepHTML(p.ym)+'<button class="big" data-x="mrep">회의 끝. 다음 달로</button>');return}if(p.t==='gmsg'){paper(`<h2>${esc(p.h)}</h2><p>${esc(p.b)}</p><button class="big" data-x="gmsg">지원사업 탭 열기</button>`);return}const e=p.e;
  if(!p.made){p.made=1;const lines=Object.entries(e.lines).map(([id,n])=>({id,n,c:costOf(IT(id),SUP(e.sup)||SUP0[0])}));p.bad=rand()<.6&&lines.length?rand()*lines.length|0:-1;if(p.bad>=0)lines.splice(p.bad+1,0,{...lines[p.bad],dup:1});p.lines=lines;p.mark={}}
  paper(`<h2>판매분 정산서</h2><div class="meta">${esc(e.nm)} · 결제일 ${dstr(S.day)}<br>팔린 책만 청구된다. 이상한 줄(두 번 들어간 줄)을 찾으면 「이의」.</div>
@@ -983,7 +992,7 @@ function postText(sb,tone){const a=A(),hours='매일 09:00~19:00 · 그 밖은 �
  const grant=sb.prog!=null?'\n\n이 프로그램은 지역서점이 시민들에게 사랑받는 문화공간으로 자리잡을 수 있도록, 서울도서관 <서울형책방> 사업으로 진행됩니다.':'';
  if(tone==='off')return `${sb.t}\n\n${sb.body}${grant}\n\n튜나문고 ${a.nm}점 · ${hours}`;
  const scene=pick(['오늘 아침 문 앞에 도매상 상자가 두 개 있었다.','초록이 포스를 껐다 켜는 사이에 첫 손님이 왔다.','초록이 첫 샷을 버렸다. 너무 빨리 떨어졌다고.']);
- const quote=pick(['「사장님 이거 작년 거랑 표지 색만 달라요?」 — 초록','「여기 원래 옷가게였죠?」 — 동네 주민','「앉으니까 사게 되네.」 — 서서 읽던 손님']);
+ const quote=pick(['「사장님 이거 작년 거랑 표지 색만 달라요?」 — 나무사장','「여기 원래 옷가게였죠?」 — 동네 주민','「앉으니까 사게 되네.」 — 서서 읽던 손님']);
  return `${scene} ${quote}\n\n${sb.t} — ${sb.body}${grant}\n\n${isSummer()?'더운데 물 자주 드세요':month()>=10||month()<=3?'따뜻하게 입고 오세요':'오늘도 무사하세요'} ${pick(['🫡','🫠','🙃'])}\n참토.`}
 function doPost(f){if(f.ch.sms&&!S.smsConsent&&!(S.law&&S.law.sms)){lawCall('sms');return}const sb=SUBJ().find(x=>x.id===f.subj)||SUBJ()[0],chs=CH.filter(c=>f.ch[c.id]&&(!c.eq||eqN(c.eq))&&(!c.grant||S.grant.result==='pass'));if(!chs.length){say('tomato','채널을 하나는 골라야지.');return}
  let reach=chs.reduce((a,c)=>a+c.reach,0)*(f.txt.off&&f.txt.cham?1.15:1),cost=chs.some(c=>c.id==='sms')?S.reg*20:0;S.cash-=cost;
@@ -1009,7 +1018,7 @@ function appPaper(practice){const G=S.grant,a=G.draft||(G.draft={title:G.theme?G
  paper(`<h2>${practice?'예산표 연습':'2027 서울형책방 참여 신청서'}</h2><div class="meta">${practice?'실제 신청 전에 규칙에 맞게 짜 본다.':'접수 6/1~6/14(예상) · 서울도서관'} · 기준: 2025 안내서</div>
  <label class="f" style="color:#6b6a64">프로그램명<input data-g="title" value="${esc(a.title)}" style="background:#fff;color:#1d1d1b"></label>
  ${[0,1,2].map(i=>`<label class="f" style="color:#6b6a64">${i+1}회차<input data-g="sess${i}" value="${esc(a.sess[i])}" style="background:#fff;color:#1d1d1b"></label>`).join('')}
- <p style="margin:8px 0">강사 <select data-g="who"><option value="ext" ${a.who==='ext'?'selected':''}>외부 작가(섭외)</option><option value="me" ${a.who==='me'?'selected':''}>참토 본인</option><option value="staff" ${a.who==='staff'?'selected':''}>알바 은재</option></select>
+ <p style="margin:8px 0">강사 <select data-g="who"><option value="ext" ${a.who==='ext'?'selected':''}>외부 작가(섭외)</option><option value="me" ${a.who==='me'?'selected':''}>책팀장 본인</option><option value="staff" ${a.who==='staff'?'selected':''}>알바 은재</option></select>
  · 정원 <input data-g="cap" type="number" value="${a.cap}" style="width:70px;min-height:32px;padding:2px 6px;background:#fff;color:#1d1d1b">
  · <label><input type="checkbox" data-g="hip" ${a.hip?'checked':''} style="width:auto;min-height:0"> 힙독클럽 공간 제공</label></p>
  <table>${Object.keys(GDEF).map(k=>`<tr><td>${GNM[k]}</td><td class="r"><input data-gb="${k}" type="number" step="10000" value="${a.b[k]}" style="width:120px;min-height:32px;padding:2px 6px;background:#fff;color:#1d1d1b"></td></tr>`).join('')}</table>
@@ -1027,11 +1036,11 @@ function progStart(){const i=progIdx(),G=S.grant,cap=G.app.cap;const pr=(S.posts
  const came=Math.max(2,Math.min(cap+2,Math.round(cap*(.35+buckets.size*.15+S.rep/400+(pr.some(p=>p.ch.includes('seoul'))?.12:0)))));
  G.cur={i,came,cap,step:0,r:{}};progStep()}
 function progStep(){const G=S.grant,c=G.cur,i=c.i;
- if(c.step===0)paper(`<h2>${i+1}회차 — ${esc(G.app.sess[i]||G.app.title)}</h2><div class="meta">${dstr(S.day)} 19:00 · 정원 ${c.cap} · 온 사람 ${c.came}</div><p>초록: 「다과는 우리 커피랑 식빵 토스트 내면 되잖아. 원가로.」</p>
+ if(c.step===0)paper(`<h2>${i+1}회차 — ${esc(G.app.sess[i]||G.app.title)}</h2><div class="meta">${dstr(S.day)} 19:00 · 정원 ${c.cap} · 온 사람 ${c.came}</div><p>나무사장: 「다과는 우리 커피랑 식빵 토스트 내면 되잖아. 원가로.」</p>
  <button class="opt" data-x="pg" data-v="ok">옆 편의점에서 쿠키 · 생수, 카드 결제 <small>1인 4,000원 이내 · 카드 영수증 + 사진</small></button>
  <button class="opt" data-x="pg" data-v="cafe">우리 카페 커피 · 토스트 <small>초록이 좋아한다</small></button>
  <button class="opt" data-x="pg" data-v="simple">시장 떡집에서 떡, 간이영수증 <small>제일 싸다</small></button>`);
- else if(c.step===1)paper(`<h2>참석자 서명부</h2><div class="meta">${c.came}명이 썼다. 빈 줄 ${Math.max(0,c.cap-c.came)}.</div><p>초록: 「빈 줄 제가 이름 바꿔서 채울까요? 숫자 맞추면 좋잖아요.」</p>
+ else if(c.step===1)paper(`<h2>참석자 서명부</h2><div class="meta">${c.came}명이 썼다. 빈 줄 ${Math.max(0,c.cap-c.came)}.</div><p>나무사장: 「빈 줄 제가 이름 바꿔서 채울까요? 숫자 맞추면 좋잖아요.」</p>
  <button class="opt" data-x="pg" data-v="ok">아니. 온 사람만. 동일인 일괄 작성은 안 돼.</button><button class="opt" data-x="pg" data-v="fake">…조용히 채워 줘.</button>`);
  else if(c.step===2){const ph=[['front','정면 · 참여자 다 보이게'],['side','측면 · 참여자 다 보이게'],['close','강사 얼굴 클로즈업'],['back','뒤통수 열 개']];const sel=c.r.ph||[];
   paper(`<h2>운영 사진 2장</h2><div class="meta">회차별 2장, 다른 각도, 참여자를 모두 확인할 수 있게.</div>${ph.map(([k,n])=>`<button class="opt" data-x="ph" data-k="${k}" style="${sel.includes(k)?'background:#dfe6f3':''}">${sel.includes(k)?'☑':'☐'} ${n}</button>`).join('')}<button class="big" data-x="pg" data-v="ph" ${sel.length!==2?'disabled':''}>두 장 고름</button>`)}
@@ -1054,7 +1063,7 @@ function reportPaper(){const G=S.grant;if(!G.rc){const rc=[];(G.sess||[]).forEac
 function reportSend(){const G=S.grant;let bad=0,miss=0,right=0;const out=[];G.rc.forEach((r,i)=>{const on=!!G.rcm[i];if(on&&!r.ok){bad+=r.amt||50000;out.push(`✕ ${r.nm} — ${r.why}`)}else if(!on&&r.ok){miss+=r.amt;out.push(`△ ${r.nm} — 맞는 증빙인데 뺐다`)}else right++});
  const pay=Math.max(0,1000000-bad-miss*.5|0);S.cash+=pay;G.report={pay,bad,miss,good:right/G.rc.length};save();
  paper(`<h2>정산 결과</h2><div class="meta">사무국 검토 1주</div>${out.map(t=>`<p style="margin:3px 0">${esc(t)}</p>`).join('')||'<p>보완 요청 없음.</p>'}<p>잔금 <b>${won(pay)}</b> 입금${bad?` · 불인정 ${won(bad)}`:''}</p><button class="big" data-a="close">닫기</button>`);
- say('tomato',bad?'영수증 하나로 이렇게 깎이네…':'정산 통과! 초록 고마워.')}
+ say('tomato',bad?'영수증 하나로 이렇게 깎이네…':'정산 통과! 나무사장 고마워.')}
 
 /* ---------- 손님 · 거래처 · 알바와 말하기 ---------- */
 function npcSpawn(){const a=A(),n=wpick(NPC,q=>q.w(a)),c=spawn('browse');c.type='npc';c.npc=n.id;c.look=null;c.col=n.col;c.hair=n.hair;c.tx=SPOT[pick(['trend','lit','study','desk'])].x+rnd(-30,30);return c}
@@ -1106,13 +1115,13 @@ const LAW={
  signb:{t:'간판 허가 · 신고',law:'옥외광고물법 — 크기 · 위치에 따라 허가 또는 신고',rule:'간판은 다는 게 아니라 구청에 먼저 내는 것. 허가 · 신고 없이 달면 불법 광고물.',pen:'제거 명령 · 이행강제금',fine:0,
   open:'간판 업체가 「신고는 저희가 알아서」 했어요? 그 말, 반은 맞고 반은 사장님 책임이에요.',fix:['구청 광고물 담당에 신고 서류 넣기(업체와 함께)'],bye:'아니지~% 3.6m 간판도 건물주 동의서 필요해요. 건물주 전화번호 있죠?'},
  cafe:{t:'휴게음식점 영업신고',law:'식품위생법 — 영업신고 · 식품위생교육 · 건강진단',rule:'커피를 팔려면 신규 위생교육 6시간(한국휴게음식업중앙회) → 건강진단결과서(보건증) → 구청 영업신고(수수료 28,000원). 건물 용도(근린생활시설) · 정화조 용량도 본다.',pen:'미신고 영업은 형사처벌 대상. 해마다 보수교육 3시간 안 들으면 100만원 이하 과태료',fine:1000000,
-  open:'초록 사장님, 보건증 있어요? 영업신고증은요? 머신 소리는 벌써 나던데.',fix:['위생교육 · 보건증 · 영업신고 하고 오기 (28,000원)'],bye:'아니지~% 2026년 8월 31일부터는 영업신고랑 사업자등록 구청에서 한 번에 돼요. 세상 좋아졌어.'},
+  open:'나무사장님, 보건증 있어요? 영업신고증은요? 머신 소리는 벌써 나던데.',fix:['위생교육 · 보건증 · 영업신고 하고 오기 (28,000원)'],bye:'아니지~% 2026년 8월 31일부터는 영업신고랑 사업자등록 구청에서 한 번에 돼요. 세상 좋아졌어.'},
  plastic:{t:'매장 안 플라스틱 컵',law:'자원의 절약과 재활용촉진에 관한 법률',rule:'카페 매장 안에선 일회용 플라스틱 컵을 쓰면 안 된다(테이크아웃은 된다). 종이컵 규제는 2023년 철회됐다가 다시 논의 중.',pen:'과태료(2024년 보도 기준 최대 200만원)',fine:2000000,
   open:'앉아서 드시는 손님한테 플라스틱 아이스컵이요? 머그 다 설거지통에 있죠? 보여요 여기서.',fix:['머그 더 사기','설거지 먼저 하고 내기'],bye:'아니지~% 머그 12개로 카페 하는 건 용기예요. 용기는 다회용이 좋고.'},
  sms:{t:'광고 문자 수신 동의',law:'정보통신망 이용촉진 및 정보보호 등에 관한 법률 제50조',rule:'단골이라도 광고성 문자는 미리 받은 수신 동의가 있어야 보낸다. 문자에 (광고) 표시와 수신 거부 방법도 넣는다.',pen:'과태료(최대 3,000만원)',fine:3000000,
   open:'단골 문자요? 동의서 받았어요? 계산대에서 번호 적어 간 거, 그건 동의가 아니에요.',fix:['계산대에 수신 동의서 두고 받은 사람한테만 보내기'],bye:'아니지~% 첫 줄에 (광고), 끝에 수신 거부. 그게 예의이자 법.'},
  roster:{t:'허위 서명부',law:'서울형책방 운영지침 · 보조금 정산',rule:'참석자 서명부는 온 사람이 직접. 동일인이 여러 줄 쓰면 안 된다. 허위 정산서는 운영비 회수와 다음 공모 참여 제한.',pen:'지원금 회수 · 차년도 참여 제한',fine:0,
-  open:'초록 씨가 이름 바꿔 가며 쓰면, 필체 똑같은 거 사무국이 제일 먼저 봐요.',fix:['온 사람만 남기기'],bye:'아니지~% 다섯 명이 와도 다섯 명이 진짜면 그게 성과예요.'}};
+  open:'나무사장이 이름 바꿔 가며 쓰면, 필체 똑같은 거 사무국이 제일 먼저 봐요.',fix:['온 사람만 남기기'],bye:'아니지~% 다섯 명이 와도 다섯 명이 진짜면 그게 성과예요.'}};
 let lawOn=0;
 function lawCall(id,after){S.law=S.law||{};const L=LAW[id];if(!L||lawOn)return after&&after();lawOn=1;
  const c={id:++cid,x:-20,y:FLOOR+4,v:520,skin:'#e7b98f',col:'#5a6270',hair:'#2a2420',state:'in',say:'멈춰~~ 잠깐$~%',sayT:3,pat:0,patMax:1,ph:0,type:'law',dir:1,tx:clamp(TO.x-60,40,700)};cust.push(c);
@@ -1131,7 +1140,7 @@ function fineCheck(){(S.fines||[]).filter(f=>f.at<=S.day&&!f.done).forEach(f=>{f
 
 /* ================= 시작 · 끝 ================= */
 function start(){
- if(!S.area){render();act();paper(`<h2>어디에 열까</h2><div class="meta">튜나문고 — 참토는 서점 · 문구, 초록은 카페. 동네마다 오는 손님이 다르다. 시작 자금 5,000만원.</div>
+ if(!S.area){render();act();paper(`<h2>어디에 열까</h2><div class="meta">튜나문고 — 책팀장은 서점 · 문구, 나무사장은 카페. 동네마다 오는 손님이 다르다. 시작 자금 5,000만원.</div>
  <div class="area">${AREAS.map(a=>`<button data-a="area" data-id="${a.id}"><b>${a.nm}</b><small>${a.gu} · 보증금 ${a.dep.toLocaleString()}만 · 월세 ${a.rent}만<br>${esc(a.note)}</small></button>`).join('')}</div>`);return}
  if(S.phase==='over'){render();end();return}
  if(S.phase==='closed'){render();act();orderPaper();return}
@@ -1145,7 +1154,7 @@ function end(){S.phase='over';const tot=S.hist.reduce((a,x)=>a+x.net,0);save();a
 /* ================= 공동 운영: 두 사장이 같은 가게를 같은 권한으로 =================
    - 공동 사장 명단: db `shop/co` {ids:{사용자id:'tree'|'tomato'}}. 아티팩트 주인은 참토(tomato), 명단에 오른 사람은 거기 적힌 캐릭터(기본 초록).
    - 가게 상태 S 전체: db `shop/live`(머리) + `shop/live-0..n`(조각). 바뀔 때만, 한 번에 하나씩 쓴다.
-   - 시뮬레이션(손님 · 시간)은 한 화면만 돌린다 = 운전석. 참토가 있으면 참토 화면, 없으면 초록 화면. 다른 화면은 따라 보기 + 같은 권한으로 고치기.
+   - 시뮬레이션(손님 · 시간)은 한 화면만 돌린다 = 운전석. 참토가 있으면 책팀장 화면, 없으면 나무사장 화면. 다른 화면은 따라 보기 + 같은 권한으로 고치기.
    - 내 캐릭터는 내가 움직이고 말한다. 상대 캐릭터는 presence로 받는다. */
 const TAB=randFree().toString(36).slice(2,10);
 let coAuto=0,DBN=null,DRIVER=true,COPEER=null,liveAt=0,liveStr='',liveBusy=false,liveAgain=false,liveTimer=0,coSeq=0;const coSeen={};
@@ -1162,7 +1171,7 @@ function coStart(){if(GM){GM=null;$('#tabs').style.display='';ME.state='in'}shut
   if(DRIVER&&S.phase==='open'&&run)return; // 영업 중 운전석은 자기 계산이 맞다
   let str='';try{for(let i=0;i<(v.n|0);i++){const c=await DBN.doc('shop/live-'+i).get();const cd=c.exists&&c.data();if(!cd||cd.at!==v.at)return;str+=cd.p}const ns=JSON.parse(str);if(!ns||!ns.v)return;liveAt=v.at;liveStr=str;S=ns;
    if(!DRIVER){run=null}const typing=document.activeElement&&document.activeElement.closest&&document.activeElement.closest('#body,#ov');if(!typing){if(!ov)render();act()}}catch(_){}},()=>{});
- say(MYCH(),MYCH()==='tree'?'초록 출근. 같이 하자.':'참토 왔어.');rSent=0;rPub();render();act()}
+ say(MYCH(),MYCH()==='tree'?'나무사장 출근. 같이 하자.':'책팀장 왔어.');rSent=0;rPub();render();act()}
 /* 쓰기: 바뀐 게 있을 때만, 묶어서 */
 function liveQueue(now){if(!CO||!DBN)return;clearTimeout(liveTimer);liveTimer=setTimeout(liveWrite,now?50:(DRIVER&&S.phase==='open'?4000:900))}
 async function liveWrite(){if(liveBusy){liveAgain=true;return}const str=JSON.stringify(S);if(str===liveStr)return;liveBusy=true;const at=Date.now(),K=200000,n=Math.ceil(str.length/K);
@@ -1313,8 +1322,8 @@ function guestKey(e){const k=e.key;if(k==='ArrowUp'){keys.u=1;e.preventDefault()
  if(k==='e'||k==='E'){const a=ROLES[ME.role].acts.find(canDo);if(a)gDo(a);return 1}if('1234'.includes(k)&&k.length===1){gEmo(+k-1);return 1}return 0}
 /* ---------- 주인 화면: 함께 탭 ---------- */
 function invNew(role,memo,one){S.inv=S.inv||[];let c='';const A='abcdefghjkmnpqrstuvwxyz23456789';for(let i=0;i<7;i++)c+=A[Math.floor(randCode()*A.length)];S.inv.push({code:c,role:roleOf(role),memo:String(memo||'').slice(0,20),one:!!one,at:S.day,used:0});save();return c}
-const VCOOP=()=>{const inv=S.inv||[],cos=CO?Object.entries(CO.ids||{}):[];return `<h3>함께하기</h3><div class="card"><b>공동 운영</b> <button class="b" data-cl="1" type="button">초록 링크</button> <span class="note">${CO?`나: ${CO.ch==='tree'?'초록':'참토'} · ${DRIVER?'이 화면이 손님 · 시간을 돌린다':'상대 화면을 따라 본다(고치기는 같은 권한)'}`:'아직 혼자. 들어온 사람 줄에서 「공동 사장(초록)」을 고르면 두 사람이 같은 가게를 같은 권한으로 쓴다.'}</span>${cos.length?`<table>${cos.map(([id,ch])=>`<tr><td>${ch==='tree'?'초록':'참토'} <small class="note">${esc(String(id).slice(0,6))}…${id===CO.me?' · 나':''}</small></td><td class="r">${CO.own&&id!==CO.me?`<button class="b" data-v6="codel" data-id="${esc(id)}">빼기</button>`:''}</td></tr>`).join('')}</table>`:''}</div><p class="note">역할은 주인이 정한다. 초대 코드로 들어오면 그 역할, 코드 없이 들어오면 손님 + 요청. 공유 메뉴에서 먼저 그 사람을 초대해야 들어올 수 있다. 주인이 이 화면을 열어 둔 동안만 같은 가게.</p>
- <div class="card"><b>지금 가게에 ${ROOM?PEERC.length+'명':'연결 안 됨'}</b>${PEERC.length?`<table>${PEERC.map(c=>`<tr><td>${esc(c.nm)}${c.guest?' <small class="note">외부</small>':''}${REQ[c.peer]?` <small class="note">요청: ${ROLES[REQ[c.peer]].nm}</small>`:''}</td><td class="r"><select data-asg="${esc(c.peer)}">${Object.entries(ROLES).map(([k,r])=>`<option value="${k}" ${c.role===k?'selected':''}>${r.nm}</option>`).join('')}<option value="co">공동 사장(초록)</option><option value="out">내보내기</option></select></td></tr>`).join('')}</table>`:'<p class="note">아무도 없다.</p>'}</div>
+const VCOOP=()=>{const inv=S.inv||[],cos=CO?Object.entries(CO.ids||{}):[];return `<h3>함께하기</h3><div class="card"><b>공동 운영</b> <button class="b" data-cl="1" type="button">나무사장 링크</button> <span class="note">${CO?`나: ${CO.ch==='tree'?'나무사장':'책팀장'} · ${DRIVER?'이 화면이 손님 · 시간을 돌린다':'상대 화면을 따라 본다(고치기는 같은 권한)'}`:'아직 혼자. 들어온 사람 줄에서 「공동 사장(나무사장)」을 고르면 두 사람이 같은 가게를 같은 권한으로 쓴다.'}</span>${cos.length?`<table>${cos.map(([id,ch])=>`<tr><td>${ch==='tree'?'나무사장':'책팀장'} <small class="note">${esc(String(id).slice(0,6))}…${id===CO.me?' · 나':''}</small></td><td class="r">${CO.own&&id!==CO.me?`<button class="b" data-v6="codel" data-id="${esc(id)}">빼기</button>`:''}</td></tr>`).join('')}</table>`:''}</div><p class="note">역할은 주인이 정한다. 초대 코드로 들어오면 그 역할, 코드 없이 들어오면 손님 + 요청. 공유 메뉴에서 먼저 그 사람을 초대해야 들어올 수 있다. 주인이 이 화면을 열어 둔 동안만 같은 가게.</p>
+ <div class="card"><b>지금 가게에 ${ROOM?PEERC.length+'명':'연결 안 됨'}</b>${PEERC.length?`<table>${PEERC.map(c=>`<tr><td>${esc(c.nm)}${c.guest?' <small class="note">외부</small>':''}${REQ[c.peer]?` <small class="note">요청: ${ROLES[REQ[c.peer]].nm}</small>`:''}</td><td class="r"><select data-asg="${esc(c.peer)}">${Object.entries(ROLES).map(([k,r])=>`<option value="${k}" ${c.role===k?'selected':''}>${r.nm}</option>`).join('')}<option value="co">공동 사장(나무사장)</option><option value="out">내보내기</option></select></td></tr>`).join('')}</table>`:'<p class="note">아무도 없다.</p>'}</div>
  <div class="card"><b>초대 코드 만들기</b><p style="display:flex;gap:6px;flex-wrap:wrap;margin:6px 0"><select id="invr">${Object.entries(ROLES).map(([k,r])=>`<option value="${k}">${r.nm}</option>`).join('')}</select><input id="invm" maxlength="20" placeholder="누구에게(메모)" style="flex:1;min-height:40px;padding:0 8px"><label class="b" style="display:inline-flex;gap:4px;align-items:center"><input type="checkbox" id="inv1" style="width:auto;min-height:0">한 번만</label><button class="b pri" data-v6="invnew">만들기</button></p>
  ${inv.length?`<table>${inv.slice().reverse().map(v=>`<tr><td>${ROLES[v.role].nm} · ${esc(v.memo||'-')} <small class="note">${v.code} · ${v.used||0}번 씀${v.one?' · 한 번만':''}${v.off?' · 꺼짐':''}</small></td><td class="r"><button class="b" data-v6="invcopy" data-c="${v.code}">링크</button> <button class="b" data-v6="invoff" data-c="${v.code}">${v.off?'켜기':'끄기'}</button></td></tr>`).join('')}</table>`:''}</div>
  <div class="card"><b>역할별로 할 수 있는 것</b><table>${Object.values(ROLES).map(r=>`<tr><td>${r.nm}</td><td>${r.acts.map(a=>ACTS[a].nm).join(' · ')}</td></tr>`).join('')}</table></div>`};
@@ -1349,10 +1358,10 @@ async function hear(text){text=(text||'').trim();if(!text)return;typing(false);i
  if(/계란|한판|달걀/.test(s)){say('tree',`계란 한판(특란 30구) ${won(EGG30.p)} — ${EGG30.src}. 개당 ${won(EGG30.p/30)}, 에그 샌드에 2개.`,8);return}
  if(/집기|그릇|머그|컵/.test(s)&&/사|구매|주문/.test(s)){S.eqCart={...S.eq};equipPaper();return}
  if(/서울형|지원사업|공고/.test(s)){tab='grant';render();say(W2,S.day<D27(6,1)?`공고는 6월 초 예상이에요. 지금은 준비 — 주제, 외부 강사, 기록 3건, 테이블 3개.`:'지원사업 탭 열었어요.');return}
- if(/외상|정산|결제|갚을/.test(s)){say('tomato',S.ap.length?`갚을 돈 ${won(apTotal())}. 도매상은 팔린 만큼만 익월 10일(예시).`:'갚을 돈 없어.');return}
+ if(/외상|정산|결제|갚을/.test(s)){say('tomato',S.ap.length?`갚을 돈 ${won(apTotal())}. 도매상은 팔린 만큼만 다음 달 20일, 출판사 직거래는 8일(예시).`:'갚을 돈 없어.');return}
  const who=/커피|카페|라떼|식빵|빵집|원두|토스트|샌드/.test(s)?'tree':W2;
  if(BR&&BR.has().ai){say(who,'음…',20);const low=ITEMS.filter(i=>st(i.id).n<2).map(i=>i.nm).join(', ')||'없음';
-  const r=await BR.ask(`너는 서울의 작은 서점 겸 카페 「튜나문고」의 ${who==='alba'?'알바 은재(휴학생, 존댓말, 귀찮아하지만 일은 함, 가끔 딴소리)':'초록(카페 담당 공동 사장, 느긋하고 꼼꼼, 반말, 가끔 시니컬)'}이다. 서점 사장 참토가 너에게 말했다: "${text}"
+  const r=await BR.ask(`너는 서울의 작은 서점 겸 카페 「튜나문고」의 ${who==='alba'?'알바 은재(휴학생, 존댓말, 귀찮아하지만 일은 함, 가끔 딴소리)':'나무사장(카페 담당 공동 사장, 느긋하고 꼼꼼, 반말, 가끔 시니컬)'}이다. 서점 사장 참토가 너에게 말했다: "${text}"
 [가게] ${A()?A().nm:'미정'} · ${dstr(S.day)} · 현금 ${won(S.cash)} · 갚을 돈 ${won(apTotal())} · 재고 적은 것: ${low} · 식빵 ${S.bread}장
 [사장 매뉴얼 — 우선] ${(S.manual||MAN0).slice(0,4000)}
 진짜 사람처럼 한두 문장으로 대답한다. 구체적인 상품명을 쓰고, AI 같은 정리 · 설명 · 과한 친절은 금지. 모르는 값은 지어내지 말고 확인하자고 말한다. 대답만 출력.`);
@@ -1398,11 +1407,11 @@ function newReg(c,id){S.regs=S.regs||[];if(S.regs.length>=10)return;const used=S
 /* 하루 한 번: Fable이 오늘 동네 · 뉴스 · 단골의 기억 · 참토가 최근 한 말로 대사를 새로 쓴다. 쓴 것만 쓰고, 안 되면 손으로 쓴 대사. */
 let voicing=false;
 async function voiceGen(){if(voicing||!BR||!BR.has().ai||!S.area)return;if(S.voice&&S.voice.d===S.day)return;voicing=true;
- try{const a=A(),dt=dateOf(S.day),nw=NEWS.filter(n=>n.at<=S.day).slice(-2).map(n=>n.t).join(' / '),mem=(S.mem||[]).slice(-8).map(m=>`${dstr(m.d)} 참토→${m.who}: "${m.said}"${m.out?' ('+m.out+')':''}`).join('\n')||'없음',regs=(S.regs||[]).map(r=>`${r.nm}(${COG[r.cog].nm}) — ${r.note.slice(-2).join(', ')}`).join('\n')||'없음';
-  const r=await BR.ask(`너는 한국 시트콤 작가다. 서울 ${a.gu} ${a.nm}의 작은 서점 겸 카페 「튜나문고」(서점 · 문구: 참토, 카페: 초록. 알바 없이 둘이서 한다 — 인건비 때문에). 오늘 ${dt.getFullYear()}년 ${dt.getMonth()+1}월 ${dt.getDate()}일 ${'일월화수목금토'[dt.getDay()]}요일. 동네: ${a.note}. 소식: ${nw}.
+ try{const a=A(),dt=dateOf(S.day),nw=NEWS.filter(n=>n.at<=S.day).slice(-2).map(n=>n.t).join(' / '),mem=(S.mem||[]).slice(-8).map(m=>`${dstr(m.d)} 책팀장→${m.who}: "${m.said}"${m.out?' ('+m.out+')':''}`).join('\n')||'없음',regs=(S.regs||[]).map(r=>`${r.nm}(${COG[r.cog].nm}) — ${r.note.slice(-2).join(', ')}`).join('\n')||'없음';
+  const r=await BR.ask(`너는 한국 시트콤 작가다. 서울 ${a.gu} ${a.nm}의 작은 서점 겸 카페 「튜나문고」(서점 · 문구: 책팀장, 카페: 나무사장. 알바 없이 둘이서 한다 — 인건비 때문에). 오늘 ${dt.getFullYear()}년 ${dt.getMonth()+1}월 ${dt.getDate()}일 ${'일월화수목금토'[dt.getDay()]}요일. 동네: ${a.note}. 소식: ${nw}.
 [원리] 인지행동 모델: 상황 → 자동적 사고(인지 왜곡) → 감정 → 행동. 사람은 왜곡된 생각을 진지하게 믿는다. 웃음은 그 왜곡과 현실 사이의 틈에서 난다. 인물이 웃기려고 하면 안 된다. 본인은 진지하다.
 [결] 생활 개그(말 정정, 딴소리, 타이밍), 블랙유머(월세 · 폐업 · 최저임금 · 독서율 · 지원사업 서류), 풍자(플랫폼 할인, 도서정가제 논쟁, 서류주의, 자기계발 열풍)를 섞는다. 누구도 조롱하지 않고 구조를 비튼다. 교훈 · 설명 · 정리 · 느낌표 남발 · 이모지 금지. 사실이 아닌 수치를 만들지 않는다.
-[말] 실제 손님 말투: 20~45자, 말끝 흐리기, 자기 말 고치기, 존댓말(손님 · 알바), 반말(초록 · 참토 혼잣말). 상품명은 {n}(책 · 문구), {m}(카페 메뉴), 단골 기억은 {note} 자리표시로 둔다.
+[말] 실제 손님 말투: 20~45자, 말끝 흐리기, 자기 말 고치기, 존댓말(손님 · 알바), 반말(나무사장 · 책팀장 혼잣말). 상품명은 {n}(책 · 문구), {m}(카페 메뉴), 단골 기억은 {note} 자리표시로 둔다.
 [참토가 최근 한 말 — 손님들이 기억할 수 있다]
 ${mem}
 [단골]
@@ -1453,7 +1462,7 @@ function opsDone(id){const o=opsInit(),f=FAC.find(x=>x.id===id);o.fac[id]=S.day;
 function opsView(){const o=opsInit(),t=dateOf(S.day),ym=YM(S.day),M=(S.ms||{})[ym]||{},h=S.hist.slice(-30),days=h.length,sum=k=>h.reduce((a,x)=>a+(x[k]||0),0),G=S.grant,pr=G.sess||[],last=(S.posts||[]).slice(-6).reverse(),off=o.off;
  const facRows=FAC.map(f=>{const g=S.day-o.fac[f.id],late=g>f.ev;return `<tr><td>${esc(f.nm)}<br><small style="color:#6b6a64">${f.ev===1?'매일':f.ev+'일마다'} · 마지막 ${g?g+'일 전':'오늘'}</small></td><td class="r">${late?'<b>밀림</b>':'좋음'}</td><td class="r"><button class="b" data-ops="${f.id}"${g===0?' disabled':''}>했음</button></td></tr>`}).join('');
  const adm=ADM.map(a=>{const k=a.id+t.getFullYear()+'-'+a.m,st2=o.adm[k];return `<tr><td>${a.m}/${a.d}</td><td>${esc(a.nm)}</td><td class="r">${st2==='done'?'☑ 끝':st2==='tax'?'☑ 세무사':st2==='open'?'<b>처리할 것</b>':'—'}</td></tr>`}).join('');
- const wk=[...'일월화수목금토'].map((w,i)=>`<td style="text-align:center">${i===off?'<b>휴무</b>':i%2?'참토 열기<br>초록 닫기':'초록 열기<br>참토 닫기'}</td>`).join('');
+ const wk=[...'일월화수목금토'].map((w,i)=>`<td style="text-align:center">${i===off?'<b>휴무</b>':i%2?'책팀장 열기<br>나무사장 닫기':'나무사장 열기<br>책팀장 닫기'}</td>`).join('');
  const log=o.log.slice(-12).reverse().map(l=>`<tr><td>${dstr(l.d)}</td><td>${esc(l.k)}</td><td>${esc(l.t)}</td></tr>`).join('');
  return `<h3>운영일지</h3><p class="note">두 주인이 가게를 굴리는 기록. 하루를 마감하면 재정이 쌓이고, 점검 · 신고 · 게시 · 행사는 한 일만 남는다.</p>
  <h3>재정 — 최근 ${days}일</h3><table><tr><td>매출</td><td class="r">${won(sum('sales'))}</td></tr><tr><td>매출원가</td><td class="r">${won(-sum('cogs'))}</td></tr><tr><td>월세 · 공과금</td><td class="r">${won(-sum('fixed'))}</td></tr><tr><td><b>영업이익</b></td><td class="r"><b>${won(sum('net'))}</b></td></tr><tr><td>통장</td><td class="r">${won(S.cash)}</td></tr><tr><td>부가세 떼어 둘 돈(문구 · 카페 매출의 약 4%)</td><td class="r">${won(Math.round(((M.desk||0)+(M.cafe||0))*.04))}</td></tr></table>
@@ -1555,7 +1564,7 @@ function mrepHTML(ym,mini){const M=(S.ms||{})[ym]||MS(ym),y=Math.floor(ym/100),m
  const cm=ROW.slice(0,4).map(([k,nm])=>{const t=top(k),d=pct(M[k]||0,pv&&pv[k]);return `<li><b>${nm}</b> : ${t?`「${esc(IT(t[0]).nm)}」 ${t[1]}부로 1위.`:'팔린 게 없다.'}${d===null?'':` 전월비 ${d>0?'+':''}${d}%.`}${k==='study'&&[11,12,4].includes(m)?' 시즌이 꺾이는 달 — 반품 일정을 먼저 잡는다.':''}${k==='desk'&&[2,3].includes(m)?' 신학기 필기구가 받쳤다.':''}</li>`}).join('');
  const tb=`<table><tr><th>분야</th><th class="r">${m}월 매출</th><th class="r">전월비 %</th><th class="r">전년비 %</th></tr>${ROW.map(([k,nm])=>`<tr><td>${nm}</td><td class="r">${won(M[k]||0)}</td><td class="r">${f(pct(M[k]||0,pv&&pv[k]))}</td><td class="r">${f(pct(M[k]||0,py&&py[k]))}</td></tr>`).join('')}<tr><td><b>합 계</b></td><td class="r"><b>${won(sum(M))}</b></td><td class="r">${f(pct(sum(M),sum(pv)))}</td><td class="r">${f(pct(sum(M),sum(py)))}</td></tr></table>`;
  if(mini)return `<div class="card"><b>${String(y).slice(2)}년 ${m}월</b>${tb}</div>`;
- return `<h2>튜나문고 ${String(y).slice(2)}년 ${m}월 매출보고</h2><div class="meta">참토 · 초록 월례 회의 · 회의자료 1장</div>${tb}
+ return `<h2>튜나문고 ${String(y).slice(2)}년 ${m}월 매출보고</h2><div class="meta">책팀장 · 나무사장 월례 회의 · 회의자료 1장</div>${tb}
  <ul style="margin:10px 0 6px 18px;padding:0;line-height:1.6">${cm}</ul>
  <p style="margin:6px 0">*객주문(미구비) <b>${M.order}건</b>${pv?` (전월 ${pv.order}건)`:''} · 신규 단골 <b>${M.newreg}명</b>${pv?` (전월 ${pv.newreg}명)`:''}</p>
  <p class="note">*다음 달 진열 포인트 — ${esc(NEXTM[m]||'')}</p>`}
@@ -1569,7 +1578,7 @@ V.ledger=()=>{const h=S.hist;if(!h.length)return '<h3>장부</h3><p class="note"
  <div class="card"><b>판매</b><table><tr><td>책</td><td class="r">${won(L.cat.book||0)}</td></tr><tr><td>문구</td><td class="r">${won(L.cat.stat||0)}</td></tr><tr><td>카페</td><td class="r">${won(L.cat.cafe||0)}</td></tr></table>
   <p class="note" style="margin-top:8px">많이 팔린 것: ${esc(L.best.join(' · ')||'아직 없음')}<br>카페: ${esc(L.cafe.join(' · ')||'아직 없음')}<br>놓친 수요: ${esc(Object.entries(S.lastMissed||{}).map(([id,n])=>`${IT(id)?IT(id).nm:id} ${n}`).join(' · ')||'없음')}</p></div>
  <div class="card"><b>유통</b><table>${S.sups.map(x=>`<tr><td>${esc(x.nm)} <small style="color:var(--sub)">공급률 ${x.rate}%${x.sold?' · 판매분 정산':x.pay?` · ${x.pay}일 외상`:' · 현금'}</small></td><td class="r">${won(L.ap[x.nm]||0)}</td></tr>`).join('')}</table><p class="note" style="margin-top:8px">갚을 돈 ${won(apTotal())} · 배송 중 ${S.orders.length}건 · 주문 손님 대기 ${S.keeps.filter(k=>!k.ready).length}건</p></div>
- <div class="card"><b>인사</b><table><tr><td>참토 · 서점 · 문구 · 발주 · 검수</td><td class="r">${L.hours}시간</td></tr><tr><td>초록 · 카페 · 빵 발주 · 설거지</td><td class="r">${L.hours}시간</td></tr><tr><td>인건비(알바 없음)</td><td class="r">0원</td></tr></table>
+ <div class="card"><b>인사</b><table><tr><td>책팀장 · 서점 · 문구 · 발주 · 검수</td><td class="r">${L.hours}시간</td></tr><tr><td>나무사장 · 카페 · 빵 발주 · 설거지</td><td class="r">${L.hours}시간</td></tr><tr><td>인건비(알바 없음)</td><td class="r">0원</td></tr></table>
   <p class="note" style="margin-top:8px">알바를 하루 4시간 썼다면 지금까지 ${won(L.alt)}(2026 최저 10,320원 + 주휴). 둘의 시간당 이익 ${won(Math.round(L.tot/Math.max(1,L.hours*2)))}.</p></div></div>
  <div class="card"><table><tr><td>날짜</td><td class="r">책</td><td class="r">문구</td><td class="r">카페</td><td class="r">이익</td><td class="r">응대/놓침</td></tr>${h.slice(-40).map(x=>`<tr><td>${dstr(x.d)}${x.d2?' ~ '+dstr(x.d2):''}</td><td class="r">${x.cat?won(x.cat.book):''}</td><td class="r">${x.cat?won(x.cat.stat):''}</td><td class="r">${x.cat?won(x.cat.cafe):won(x.sales)}</td><td class="r" style="color:${x.net<0?'var(--red)':'inherit'}">${won(x.net)}</td><td class="r">${x.served}/${x.lost}</td></tr>`).join('')}</table></div>
  <h3 style="margin-top:14px">월간 매출보고</h3><div class="grid">${Object.keys(S.ms||{}).sort().slice(-3).reverse().map(k=>mrepHTML(+k,1)).join('')||'<p class="note">한 달이 지나면 회의자료가 쌓인다.</p>'}</div>
@@ -1591,16 +1600,16 @@ const SIGNS={a:{nm:'가로 간판',mm:'3600 × 600mm',w:1200,h:220,svg:()=>`<rec
  <text x="60" y="410" font-family="Gowun Batang, serif" font-size="34" fill="#161716">문구</text><text x="60" y="456" font-family="IBM Plex Sans KR, sans-serif" font-size="25" fill="#161716">제트스트림 · 사라사 · 모나미 153</text>
  <text x="60" y="530" font-family="Gowun Batang, serif" font-size="34" fill="#161716">카페</text><text x="60" y="576" font-family="IBM Plex Sans KR, sans-serif" font-size="25" fill="#161716">식빵 토스트 · 아메리카노</text>${ppl('tomato',200,860,1.3)}${ppl('tree',400,860,1.3)}`}};
 const signDoc=k=>{const g=SIGNS[k]||SIGNS.a;return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${g.w} ${g.h}" width="${g.w}" height="${g.h}">${g.svg()}</svg>`};
-V.sign=()=>{if(!SIGNS[S.sign])S.sign='a';return `<h3>간판</h3><p class="note">참토(서점 · 문구)와 초록(카페). 「모양」 탭에서 로고를 잘라 넣으면 간판에도 그 모양이 들어간다. 인쇄소엔 SVG를 주고 「글자 윤곽선 처리」를 부탁한다.</p>
+V.sign=()=>{if(!SIGNS[S.sign])S.sign='a';return `<h3>간판</h3><p class="note">책팀장(서점 · 문구)과 나무사장(카페). 「모양」 탭에서 로고를 잘라 넣으면 간판에도 그 모양이 들어간다. 인쇄소엔 SVG를 주고 「글자 윤곽선 처리」를 부탁한다.</p>
  <div class="sw">${Object.entries(SIGNS).map(([k,g])=>`<button data-sign="${k}" aria-pressed="${S.sign===k}">${g.nm}</button>`).join('')}</div>
  <div class="card" style="margin-top:10px;padding:10px">${signDoc(S.sign).replace('<svg ','<svg style="width:100%;height:auto;display:block" ')}</div>
  <p class="note">실제 크기 ${SIGNS[S.sign].mm}</p><p><button class="b pri" data-save="svg">SVG 저장</button> <button class="b" data-save="png">PNG 저장</button></p>`};
 let shapeImg=null,shapeSel='tomato',drag=null;
-V.shape=()=>`<h3>모양 — 로고에서 따기</h3><p class="note">참토 · 초록의 머리를 로고 속 토마토 · 나무 모양 그대로 쓴다. tu:na 설정에 넣은 로고가 아래에 뜬다(없으면 파일을 올린다). 고를 부분을 끌어 네모로 감싸면 바로 바뀐다.</p>
- <div class="sw"><button data-shp="tomato" aria-pressed="${shapeSel==='tomato'}">참토 고르기</button><button data-shp="tree" aria-pressed="${shapeSel==='tree'}">초록 고르기</button></div>
+V.shape=()=>`<h3>모양 — 로고에서 따기</h3><p class="note">책팀장 · 나무사장의 머리를 로고 속 토마토 · 나무 모양 그대로 쓴다. tu:na 설정에 넣은 로고가 아래에 뜬다(없으면 파일을 올린다). 고를 부분을 끌어 네모로 감싸면 바로 바뀐다.</p>
+ <div class="sw"><button data-shp="tomato" aria-pressed="${shapeSel==='tomato'}">책팀장 고르기</button><button data-shp="tree" aria-pressed="${shapeSel==='tree'}">나무사장 고르기</button></div>
  <p style="margin:10px 0"><label class="b" style="display:inline-flex;align-items:center">로고 파일 올리기<input type="file" id="logoF" accept="image/*" hidden></label> <button class="b" data-shp="reset">기본 그림으로</button></p>
  <div class="card" style="padding:8px"><canvas id="shc" width="600" height="300" style="width:100%;height:auto;cursor:crosshair;background:#fff;border-radius:6px;touch-action:none"></canvas></div>
- <p class="note">지금: 참토 ${heads.tomato?'로고에서 딴 모양':'기본 그림'} · 초록 ${heads.tree?'로고에서 딴 모양':'기본 그림'}</p>`;
+ <p class="note">지금: 책팀장 ${heads.tomato?'로고에서 딴 모양':'기본 그림'} · 나무사장 ${heads.tree?'로고에서 딴 모양':'기본 그림'}</p>`;
 function shapeInit(){const c=$('#shc');if(!c)return;const g=c.getContext('2d');
  const draw=()=>{g.clearRect(0,0,600,300);if(!shapeImg){g.fillStyle='#888';g.font='16px sans-serif';g.textAlign='center';g.fillText('tu:na 설정에 로고가 없다. 로고 파일을 올려 줘.',300,150);return}
   const k=Math.min(600/shapeImg.width,300/shapeImg.height),w=shapeImg.width*k,h=shapeImg.height*k;c._k={k,ox:(600-w)/2,oy:(300-h)/2};g.drawImage(shapeImg,c._k.ox,c._k.oy,w,h);
@@ -1762,7 +1771,7 @@ $('#body').addEventListener('click',async e=>{const b=e.target.closest('button')
   if(d.save==='png'){const im=new Image();im.src=URL.createObjectURL(blob);await im.decode();const g=SIGNS[k],c=document.createElement('canvas');c.width=g.w*3;c.height=g.h*3;c.getContext('2d').drawImage(im,0,0,c.width,c.height);blob=await new Promise(r=>c.toBlob(r,'image/png'))}
   const ok=BR&&BR.save?await BR.save(blob,fn):false;if(!ok){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=fn;a.click()}say('tomato','간판 파일 저장!')}
  else if(d.shp){if(d.shp==='reset'){heads={};try{localStorage.removeItem('tuna-seorim-heads')}catch(_){}loadHeads()}else shapeSel=d.shp;render()}
- else if(d.ldoc){const L=ledgerText(),t=`튜나문고 장부 — ${dstr(S.day)}\n영업 ${L.open}일 · 매출 ${won(L.sl)} · 이익 ${won(L.tot)}\n[판매] 책 ${won(L.cat.book||0)} · 문구 ${won(L.cat.stat||0)} · 카페 ${won(L.cat.cafe||0)}\n많이 팔린 것: ${L.best.join(' · ')}\n카페: ${L.cafe.join(' · ')}\n[유통] 갚을 돈 ${won(apTotal())}\n[인사] 참토 ${L.hours}시간 · 초록 ${L.hours}시간 · 인건비 0원\n\n${ledgerCSV()}`;const ok=BR&&BR.doc?await BR.doc(`튜나문고 장부 ${dstr(S.day)}`,t):false;say('tomato',ok?'장부 드라이브에 올렸어.':'드라이브는 tu:na를 Claude 안에서 열었을 때 돼. CSV로 받아 둘게.');if(!ok)d.lcsv=1}
+ else if(d.ldoc){const L=ledgerText(),t=`튜나문고 장부 — ${dstr(S.day)}\n영업 ${L.open}일 · 매출 ${won(L.sl)} · 이익 ${won(L.tot)}\n[판매] 책 ${won(L.cat.book||0)} · 문구 ${won(L.cat.stat||0)} · 카페 ${won(L.cat.cafe||0)}\n많이 팔린 것: ${L.best.join(' · ')}\n카페: ${L.cafe.join(' · ')}\n[유통] 갚을 돈 ${won(apTotal())}\n[인사] 책팀장 ${L.hours}시간 · 나무사장 ${L.hours}시간 · 인건비 0원\n\n${ledgerCSV()}`;const ok=BR&&BR.doc?await BR.doc(`튜나문고 장부 ${dstr(S.day)}`,t):false;say('tomato',ok?'장부 드라이브에 올렸어.':'드라이브는 tu:na를 Claude 안에서 열었을 때 돼. CSV로 받아 둘게.');if(!ok)d.lcsv=1}
  if(d.lcsv){const blob=new Blob(['\ufeff'+ledgerCSV()],{type:'text/csv'}),fn=`튜나문고-장부-${dstr(S.day).replace(/[^0-9]/g,'')}.csv`;const ok=BR&&BR.save?await BR.save(blob,fn):false;if(!ok){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=fn;a.click()}}
  else if(d.manual){S.manual=$('#manual').value;save();say('tomato','매뉴얼 읽어 둘게!')}});
 $('#body').addEventListener('click',e=>{const b=e.target.closest('[data-ops]');if(!b)return;opsDone(b.dataset.ops);save();render()});
@@ -1954,7 +1963,7 @@ function shelfUnit(k){const s=SPOT[k],x0=s.x-55,x1=s.x+55,list=ITEMS.filter(i=>i
  const ix=bx0+4,iw=bw-8,hm=rh-5;
  for(let r=0;r<7;r++){const y1=top+(r+1)*rh-1,seed=k.length*100+r*17;
   if(r===0){ // 표지 진열 + 자석식 POP
-   if(m==='curate'&&eqN('pophold')){const SI=S.shot&&S.shot.sp===k?shotImg():null;if(SI){x.fillStyle='rgba(0,0,0,.35)';x.fillRect(ix+1,y1-hm+1,19,hm);x.drawImage(SI,ix,y1-hm,19,hm);x.fillStyle='rgba(255,255,255,.2)';x.fillRect(ix,y1-hm,1,hm)}else cover(ix,y1-hm,19,hm,COV[(seed+2)%6],(list[0]||{nm:'이달의 책'}).nm,p.tail);const px=ix+22;x.fillStyle='#161716';x.fillRect(px,y1-hm+2,iw-22,hm-2);x.fillStyle='#fbfaf6';x.fillRect(px+1.5,y1-hm+3.5,iw-25,hm-5);x.fillStyle='#161716';x.font='6px "Gowun Batang", serif';x.textAlign='left';x.fillText((p.name||'오늘 뭐 읽지?').slice(0,7),px+3,y1-hm+11);x.fillStyle='#5f6360';x.font='4.6px "IBM Plex Sans KR", sans-serif';const tl=(p.tail||'참토가 고른 세 권').replace(/\s+/g,' ');x.fillText(tl.slice(0,9),px+3,y1-hm+18);x.fillText(tl.slice(9,18),px+3,y1-hm+23);x.fillStyle='#c8312b';x.fillText('— 참토',px+iw-40,y1-3)}
+   if(m==='curate'&&eqN('pophold')){const SI=S.shot&&S.shot.sp===k?shotImg():null;if(SI){x.fillStyle='rgba(0,0,0,.35)';x.fillRect(ix+1,y1-hm+1,19,hm);x.drawImage(SI,ix,y1-hm,19,hm);x.fillStyle='rgba(255,255,255,.2)';x.fillRect(ix,y1-hm,1,hm)}else cover(ix,y1-hm,19,hm,COV[(seed+2)%6],(list[0]||{nm:'이달의 책'}).nm,p.tail);const px=ix+22;x.fillStyle='#161716';x.fillRect(px,y1-hm+2,iw-22,hm-2);x.fillStyle='#fbfaf6';x.fillRect(px+1.5,y1-hm+3.5,iw-25,hm-5);x.fillStyle='#161716';x.font='6px "Gowun Batang", serif';x.textAlign='left';x.fillText((p.name||'오늘 뭐 읽지?').slice(0,7),px+3,y1-hm+11);x.fillStyle='#5f6360';x.font='4.6px "IBM Plex Sans KR", sans-serif';const tl=(p.tail||'참토가 고른 세 권').replace(/\s+/g,' ');x.fillText(tl.slice(0,9),px+3,y1-hm+18);x.fillText(tl.slice(9,18),px+3,y1-hm+23);x.fillStyle='#c8312b';x.fillText('— 책팀장',px+iw-52,y1-3)}
    else for(let j=0;j<3;j++){const it=list[j];cover(ix+j*22,y1-hm,20,hm,COV[(seed+j)%6],it?it.nm:['이달의 책','동네 작가','작은 출판사'][j])}}
   else if(r<=4&&list[r-1]){const it=list[r-1],n=st(it.id).n;
    if(m==='face'||m==='curate'){const [show,gp]=shelfGap(it.id,n,2,s.x);for(let j=show;j<show+gp;j++)gapDraw(ix+j*22,y1,20,hm);for(let j=0;j<show;j++)cover(ix+j*22,y1-hm,20,hm,COV[(r*2+j+k.length)%6],it.nm,m==='curate'&&p.tail&&j===0?p.tail:null);backlist(ix+(show+gp)*22+2,y1,iw-(show+gp)*22-2,seed+9,8,hm)}
@@ -2284,10 +2293,10 @@ let CASES=[
  {id:'dc-15',ex:null,exk:'dc',kind:'claim',who:'단골 대학생',open:'사장님~ 저 단골인데 이 책 20%만 빼 주세요.',stat:'serve',topic:'law',
   src:{t:'출판문화산업 진흥법 제22조(도서정가제: 가격 할인 10% 이내, 경제상 이익 포함 15% 이내)',url:'https://www.law.go.kr',date:'2026.12'},
   opts:[{t:'10% 할인에 5% 적립까지가 최대예요.',v:'O',why:'정가제 안에서 줄 수 있는 최대.'},{t:'단골이니까 20% 해 줄게.',v:'X',why:'15% 넘는 할인은 과태료 대상.',cost:-300000,rep:1},{t:'정가제라 안 돼요.',v:'△',why:'맞지만 줄 수 있는 10% + 5%를 안 알려 줬다.',rep:-1}]},
- {id:'sms-ad',ex:null,exk:'sms',kind:'ops',who:'초록',ch:'tree',open:'단골 번호 모아 둔 거 있잖아. 신메뉴 문자 돌릴까?',stat:'mgmt',topic:'law',
+ {id:'sms-ad',ex:null,exk:'sms',kind:'ops',who:'나무사장',ch:'tree',open:'단골 번호 모아 둔 거 있잖아. 신메뉴 문자 돌릴까?',stat:'mgmt',topic:'law',
   src:{t:'정보통신망법 제50조(광고성 정보 전송 — 사전 수신 동의, (광고) 표시, 수신 거부 방법)',url:'https://www.law.go.kr',date:'2026.12'},
   opts:[{t:'수신 동의 받은 사람한테만, (광고) 표시하고.',v:'O',why:'동의 · 표시 · 거부 방법이 다 있어야 한다.'},{t:'단골인데 뭐 어때, 다 보내.',v:'X',why:'동의 없는 광고 문자는 과태료 대상.',cost:-500000},{t:'문자 대신 인스타에만 올리자.',v:'△',why:'안전하지만 동의한 단골에게 닿을 기회를 버렸다.'}]},
- {id:'cup-in',ex:null,exk:'cup',kind:'ops',who:'초록',ch:'tree',open:'머그가 다 설거지통이야. 앉아 있는 손님한테 플라스틱 컵으로 줄까?',stat:'mgmt',topic:'law',
+ {id:'cup-in',ex:null,exk:'cup',kind:'ops',who:'나무사장',ch:'tree',open:'머그가 다 설거지통이야. 앉아 있는 손님한테 플라스틱 컵으로 줄까?',stat:'mgmt',topic:'law',
   src:{t:'자원의 절약과 재활용촉진에 관한 법률(매장 안 일회용 플라스틱 컵 사용 제한)',url:'https://www.law.go.kr',date:'2026.12'},
   opts:[{t:'설거지 먼저 하고 머그로.',v:'O',why:'매장 안에서는 다회용 컵.'},{t:'테이크아웃 컵에 담고 「가져가실 거죠?」',v:'△',why:'손님이 앉아 마시면 결국 같은 문제.'},{t:'그냥 플라스틱 컵.',v:'X',why:'매장 안 일회용 플라스틱 컵은 과태료 대상.',cost:-200000}]},
  {id:'part-contract',ex:null,exk:'contract',kind:'ops',who:'은재(알바 지원자)',open:'일단 해 보고 계약서는 나중에 써도 돼요.',stat:'mgmt',topic:'people',
@@ -3992,9 +4001,12 @@ function hudPill(t,X,Y,o){o=o||{};x.font=`${o.w||500} ${o.fs||13}px "IBM Plex Sa
   let warn='';if(S.redFrom||S.lowFrom){const n=Math.min(S.redFrom?GOAL.fail-(S.day-S.redFrom):99,S.lowFrom?GOAL.fail-(S.day-S.lowFrom):99);warn=`문 닫기까지 ${Math.max(0,n)}일`}else if(S.cash<0)warn=`현금 ${man(S.cash)}원`;
   /* 12/15 참부장: 가진 돈(통장)은 처음부터 늘 보인다. 늘고 주는 것은 통장 옆에 「+4,500」 「−12,000」으로 잠깐 */
   const cashPill=()=>{const now=performance.now(),v=Math.round(S.cash||0);if(CASHFX.v==null)CASHFX.v=v;if(v!==CASHFX.v){CASHFX.d=(now-CASHFX.t0<1000?CASHFX.d:0)+(v-CASHFX.v);CASHFX.t0=now;CASHFX.v=v}
-   /* 늘고 주는 순간 1.4초: 「통장」 글자 자리에 「+13,868」(파랑) · 「−12,000」(빨강) — 알약 크기는 그대로 둔 채 글자만 바꾼다 */
    const k=(now-CASHFX.t0)/1400,fl=k<1&&CASHFX.d,lab=fl?`${CASHFX.d>0?'+':'−'}${Math.abs(CASHFX.d).toLocaleString('ko-KR')}`:'통장';
-   a+=hudPill(`${lab} ${won(v)}`,a,Y2,{fs:12.5,w:700,h:24,px:11,bg:fl?(CASHFX.d>0?PAL.deep:PAL.red):'rgba(255,255,255,.95)',fg:fl?'#fff':v<0?PAL.red:'#1f2430',ring:!fl&&v<0?PAL.red:null})+6};
+   /* 12/15: 통장 숫자는 늘 흰 칸 그대로, 늘고 준 값은 그 옆 작은 칸에 1.4초(파랑 +, 빨강 −). 자리가 모자라면 「−12만」으로 줄인다 */
+   a+=hudPill(`통장 ${won(v)}`,a,Y2,{fs:12.5,w:700,h:24,px:11,bg:'rgba(255,255,255,.95)',fg:v<0?PAL.red:'#1f2430',ring:v<0?PAL.red:null})+6;
+   if(fl){x.font='700 11px "IBM Plex Sans KR", sans-serif';const D=CASHFX.d,sg=D>0?'+':'−',m=Math.abs(D)/1e4,short=`${sg}${m>=10?Math.round(m):Math.round(m*10)/10}만`;
+    let t=lab;if(a-3+x.measureText(t).width+12>R+10&&Math.abs(D)>=1e4)t=short;
+    hudPill(t,a-3,Y2+2,{fs:11,w:700,h:20,px:6,bg:D>0?PAL.deep:PAL.red,fg:'#fff'})}};
   if(warn){a+=hudPill(warn,a,Y2,{fs:12.5,w:700,h:24,px:11,bg:PAL.red})+6;cashPill();return}
   a+=hudPill(`평판 ${r}${up?`  ▲ +${REPD}`:dn?`  ▼ −${-REPD}`:''}`,a,Y2,{fs:12.5,w:700,h:24,px:11,bg})+6;cashPill();
   /* 바뀐 순간 반짝 */
@@ -4280,9 +4292,9 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-rj],[data-
 /* 고르면 다음 단계로 저절로(마지막 빼고) */
 document.addEventListener('click',e=>{const b=e.target.closest('[data-rc]');if(!b)return;const [g]=b.dataset.rc.split(':');setTimeout(()=>{if(RST[g]<RCP[g].rows.length-1){RST[g]++;rcpPaper(g,RCPDONE)}},260)},true);
 W__.__RCP2=(g,st,d)=>{rcpPaper(g||'sw',null);RST[g||'sw']=st||0;RDONE=d?1:0;rcpPaper(g||'sw',null)};
-/* v42: 초록 링크 — 예나가 이 링크로 한 번 들어오면 그 뒤로는 늘 초록 */
+/* v42: 나무사장 링크 — 예나가 이 링크로 한 번 들어오면 그 뒤로는 늘 초록 */
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-cl]');if(!b)return;e.preventDefault();const u=INV_URL+'#join-co';let ok=false;try{await navigator.clipboard.writeText(u);ok=true}catch(_){}
- say('tomato',ok?'초록 링크 복사했어. 예나한테 보내면 돼.':'초록 링크는 '+u,4)});
+ say('tomato',ok?'나무사장 링크 복사했어. 예나한테 보내면 돼.':'나무사장 링크는 '+u,4)});
 
 /* v42: 재료 사기 — 묶음(봉 · 팩 · 병)으로 사고, 그램 · 밀리리터 · 장 · 구로 나눠 1인분 원가를 계산한다.
    값은 일반 마트 소매가 어림. 팔 때마다 재고에서 1인분씩 빠지고, 모자라면 급히 편의점에서 20% 비싸게 산다. */
@@ -5048,7 +5060,7 @@ W__.__PSHOW=k=>{const o={
  const zero=ROW.find(([k])=>!(M[k]>0)),low=ROW.slice().sort((a,b)=>(M[a[0]]||0)-(M[b[0]]||0))[0];
  const good=it?`${IT(it[0]).nm} ${it[1]}${IT(it[0]).kind==='stat'?'개':'권'}`:'',bad=zero?`${zero[1]} 매출 0원`:low?`${low[1]} ${won(M[low[0]]||0)}`:'';
  const box=document.createElement('div');box.innerHTML=full;const tb=box.querySelector('table'),rest=[...box.children].filter(e=>!/^(H2|TABLE)$/.test(e.tagName)&&!e.classList.contains('meta'));
- return `<h2>튜나문고 ${String(y).slice(2)}년 ${m}월 매출보고</h2><div class="meta">참토 · 초록 월례 회의</div>`+
+ return `<h2>튜나문고 ${String(y).slice(2)}년 ${m}월 매출보고</h2><div class="meta">책팀장 · 나무사장 월례 회의</div>`+
   pG('숫자',[pR('매출',won(sum),{num:1}),pR('이익',won(net),{num:1}),pR('월세',won(rent),{num:1})])+
   pG('이번 달',[good?pR('잘한 것',good):'',bad?pR('못한 것',bad):''].filter(Boolean),{tail:`<button type="button" class="px pxt" data-px="tb" aria-expanded="false">표 보기 ▸</button><div class="pd" data-pd="tb" hidden>${tb?tb.outerHTML:''}${rest.map(e=>e.outerHTML).join('')}</div>`})}}
 /* ---------- 발주서: 묶음 셋(도서 · 문구 · 카페), 묶음마다 표 + 한 줄, 맨 아래 합계 한 줄 ---------- */
@@ -5634,10 +5646,10 @@ function mnShow(){const Q=MNQ[MNS.id],a=MNS.a;
  if(MNS.step==='make'){const all=Q.steps.every(s=>a[s.k]);
   paper(`<h2>${Q.t}</h2><div class="meta" style="margin:0">${MNS.tries?`다시 — ${MNS.tries+1}번째 잔`:esc(Q.intro)}</div>
   ${Q.steps.map(s=>`<p style="display:flex;flex-wrap:wrap;align-items:center;gap:4px 5px;margin:5px 0 0"><b style="min-width:4.6em;font-size:.9em">${s.q}</b>${s.o.map(o=>`<button class="pb ${a[s.k]===o?'sel':''}" style="padding:3px 9px;font-size:.88em" data-mn="pick" data-k="${s.k}" data-v="${esc(o)}">${esc(o)}</button>`).join('')}</p>`).join('')}
-  ${MNS.say?`<p class="note" style="margin:6px 0 0">초록: 「${esc(MNS.say)}」</p>`:''}
+  ${MNS.say?`<p class="note" style="margin:6px 0 0">나무사장: 「${esc(MNS.say)}」</p>`:''}
   <p style="display:flex;gap:6px;margin:8px 0 0"><button class="pb ${all?'sel':''}" data-mn="brew" ${all?'':'disabled'}>초록이가 한 잔 만들어 본다</button><button class="pb" data-mn="later">내일 다시</button></p>`,'mn')}
  else if(MNS.step==='name'){
-  paper(`<h2>이름 정하기</h2><div class="meta">초록: 「${esc(Q.ok)}」 이제 이름을 붙인다. 메뉴판 그 줄에 그대로 들어간다.</div>
+  paper(`<h2>이름 정하기</h2><div class="meta">나무사장: 「${esc(Q.ok)}」 이제 이름을 붙인다. 메뉴판 그 줄에 그대로 들어간다.</div>
   <p style="display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0">${Q.names.map(n=>`<button class="pb ${MNS.nm===n?'sel':''}" data-mn="nm" data-v="${esc(n)}">${esc(n)}</button>`).join('')}</p>
   <p style="margin:10px 0 0"><input id="mnIn" maxlength="10" placeholder="직접 쓰기(열 자까지)" value="${MNS.own?esc(MNS.nm):''}" style="width:100%;font:inherit;padding:6px 8px;border:1px solid #ccc;border-radius:8px"></p>
   <p style="display:flex;gap:6px;margin:12px 0 0"><button class="pb sel" data-mn="done" ${MNS.nm?'':'disabled'}>이 이름으로 메뉴판에 올린다</button></p>`,'mn')}}
@@ -5689,7 +5701,13 @@ const P={
  gaL2:{a:[[.05,1.45],[-.55,.9]],l:[[0,0],[0,0]],dx:0,w:.03,n:.03},
  na:{a:[[-.35,.6],[.35,-.6]],l:[[.38,.75],[.38,.75]],dx:0,w:0,n:.14},      /* 나: 두 무릎 굽혔다 펴기, 고개 한 번 */
  da:{a:[[-.25,1.75],[.25,-1.75]],l:[[0,0],[0,0]],dx:0,w:0,n:-.05},          /* 다: 가슴 앞 손뼉 */
- ra:{a:[[-.75,.95],[2.45,2.55]],l:[[-.12,0],[.12,0]],dx:0,w:.1,n:-.08}      /* 라: 한 팔 비스듬히 위로, 반대 손은 허리 */
+ ra:{a:[[-.75,.95],[2.45,2.55]],l:[[-.12,0],[.12,0]],dx:0,w:.1,n:-.08},     /* 라: 한 팔 비스듬히 위로, 반대 손은 허리 */
+ /* 홍보 영상용 큰 자세(12/15, 정지 그림 두 장을 나란히 놓아도 다르게 보이게) — 찍기 손잡이 row로만 쓴다 */
+ up:{a:[[-2.75,-2.95],[2.75,2.95]],l:[[0,0],[0,0]],dx:0,w:0,n:-.1},        /* 두 팔 머리 위로(아래팔 각도도 바닥 기준) */
+ side:{a:[[-1.57,-1.62],[1.57,1.62]],l:[[-.22,0],[.22,0]],dx:0,w:0,n:0},   /* 두 팔 옆으로, 다리 벌림 */
+ sq:{a:[[1.35,1.55],[1.35,1.55]],l:[[.6,1.15],[.6,1.15]],dx:0,w:0,n:.14},  /* 무릎 굽혀 앉듯이, 두 팔 앞으로 */
+ lean:{a:[[-2.4,-2.65],[.35,.6]],l:[[-.25,0],[.08,0]],dx:5,w:.24,n:.1},    /* 몸이 기울고 한 팔 위로 */
+ leanL:{a:[[-.35,-.6],[2.4,2.65]],l:[[-.08,0],[.25,0]],dx:-5,w:-.24,n:-.1}
 };
 const ROW=['gaR1','gaR2','gaL1','gaL2','na','da','na','ra'];
 const lerp2=(a,b,k)=>a+(b-a)*k,ease=k=>k<0?0:k>1?1:k*k*(3-2*k);
@@ -5702,7 +5720,7 @@ function who(kind){const L=[];const vis=c=>!c.hide&&c.state!=='sit2'&&!c._cs&&c.
  L.push({o:TR,nm:'나무사장',row:PRM&&PRM.tr!=null?PRM.tr:0,s:1.15,late:0,L:17});
  if(kind==='group'){if(!TO.hide&&!TO.lie)L.push({o:TO,nm:'책팀장',row:PRM&&PRM.to!=null?PRM.to:1,s:.6,late:0,L:18});
   const cs=cust.filter(vis).sort((a,b)=>Math.abs(a.x-TO.x)-Math.abs(b.x-TO.x));cs.forEach((c,i)=>L.push({o:c,nm:'손님'+c.id,row:PRM&&PRM.c!=null?PRM.c:i===0?1:2,s:.9,late:PRM?0:i===1?1:0,L:13}))}
- L.forEach(w=>{const id=w.o===TR?3:w.o===TO?7:(w.o.id||0);w.off=((id*37)%9-4)/100;if(PRM&&PRM.amp)w.s=Math.min(1.3,w.s*PRM.amp)})/* 시작이 0.04초 안쪽으로 어긋남(주사위 없이) */
+ L.forEach(w=>{const id=w.o===TR?3:w.o===TO?7:(w.o.id||0);w.off=((id*37)%9-4)/100;if(PRM&&PRM.amp)w.s=Math.min(1.3,w.s*PRM.amp);if(PRM&&PRM.same)w.s=1})/* 시작이 0.04초 안쪽으로 어긋남(주사위 없이) */
  return L}
 function start(kind){if(D||!DON())return false;TZF.freeze();D={kind,t:0,day:S.day,who:who(kind),rows:kind==='group'?3:2};D.rl=PRM&&PRM.rl||8;D.nb=PRM&&PRM.nb||D.rows*8;D.end=B0+(D.nb+1)*BT+BT+.6+.25;
  S.danceDay=S.day;D.au=null;try{if(typeof musOn!=='undefined'&&musOn&&!document.hidden&&!document.body.classList.contains('promo')){if(typeof bgmStop==='function')bgmStop();const a=new Audio(DSONG);a.volume=.55;D.au=a;a.play().catch(()=>{})}}catch(_){}
@@ -5726,7 +5744,7 @@ const MV0=.16;
 function poseFor(w){const MV=PRM&&PRM.mv?PRM.mv*BT:MV0;/* 촬영: 박과 박 사이를 쉬지 않고 이어 움직인다(자세는 박에 닿는다) */const e=(D.t-w.off-B0)/BT-w.late,st=w.row*D.rl,last=D.nb-1;
  if(e<st-MV/BT)return null;
  if(e>=last+1){const k=1-ease((e-(last+1))*BT/.6);return k<=0?null:scale(P.ra,k*w.s)}/* 가리키기에서 한 박 멈춘 뒤 내린다 */
- const j=Math.floor(e),cur=j<st?P.rest:P[ROW[j%8]],nxt=j+1>last?P.ra:P[ROW[(j+1)%8]],tt=(j+1-e)*BT;
+ const R=PRM&&PRM.row||ROW,j=Math.floor(e),cur=j<st?P.rest:P[R[j%R.length]],nxt=j+1>last?P.ra:P[R[(j+1)%R.length]],tt=(j+1-e)*BT;
  return scale(tt<MV?mix(cur,nxt,ease(1-tt/MV)):cur,w.s)}
 const CACHE=new Map();
 function dposeOf(o){if(!D)return null;const w=D.who.find(w=>w.o===o);if(!w)return null;const p=poseFor(w);if(!p)return null;
@@ -6005,6 +6023,330 @@ setInterval(()=>{if(S&&S.area&&(!S.cashAM||S.cashAM.d!==S.day)&&(S.phase==='morn
  put();{const m=document.querySelector('main.in');if(m&&typeof MutationObserver!=='undefined')new MutationObserver(()=>{if(!m.querySelector('#plsend'))put()}).observe(m,{childList:true})}
  {const st=document.createElement('style');st.textContent='.plsend{margin:18px 0 8px;text-align:center}.plsend button{font-size:12px;padding:5px 12px;border:1px solid #c9ccd3;border-radius:14px;background:#fff;color:#556}.plsend p{font-size:12px;color:#556;margin:6px 0}.plsend textarea{width:100%;font-size:11px}';document.head.appendChild(st)}
 }
+
+/* ================= 책과 문구가 오가는 길 (12/15 차례 7) =================
+   원본 game/supply.js (build_shop.py가 맨 뒤에 넣는다). 안: docs/넘길것_유통구조.md.
+   게임에는 실제 가게 · 거래처 이름 · 금액을 넣지 않는다 — 비율 · 날짜 규칙 · 방법만, 금액은 게임 가게 크기의 예시.
+   7-1: 장부 한 줄(거래처마다 조건 한 줄) · 지급일 둘(도매상 20일 · 출판사 직거래 8일) · 한 달 끝 종이 = 월 매출보고 틀(분야 × 첫 주 대비 · 까닭 · 다음 할 일).
+   주사위(rand)를 쓰지 않는다 — 첫날 매출이 바뀌지 않게. */
+{
+/* 지급일: 도매상 판매분은 다음 달 20일(전에는 10일) */
+SUP0[0].settle=20;
+const SETL=()=>{if(S&&S.sups)S.sups.forEach(x=>{if(x.id==='booxen'&&x.settle===10)x.settle=20})};
+/* ---------- 조건 한 줄 ---------- */
+const COND=x=>x.fee?`수수료 ${x.fee}%`:x.sold?`판매분 · ${x.settle}일`:x.pay?`사입 · ${x.pay}일`:'현금';
+W__.__COND=COND;
+/* 거래처마다: 재고액(매입가) · 이번 달 판 것(매입가) · 낼 돈 */
+function ledger(){SETL();const ym=YM(S.day),M=MS(),ss=statSup();
+ return S.sups.map(x=>{let inv=0,sold=0;
+  for(const it of ITEMS){const s=st(it.id);const mine=x.kind==='book'?(it.kind!=='stat'&&(s.owe?s.owe===x.id:x.id==='booxen')):(it.kind==='stat'&&ss&&ss.id===x.id);if(!mine)continue;inv+=Math.max(0,s.n)*(s.c||0);sold+=(M.it[it.id]||0)*(s.c||costOf(it,x))}
+  const ap=S.ap.filter(a=>a.sup===x.id),owe=ap.reduce((a,b)=>a+b.amt,0),due=ap.length?Math.min(...ap.map(a=>a.due)):null;
+  return {id:x.id,nm:x.nm,cond:COND(x),inv:Math.round(inv),sold:Math.round(sold),owe:Math.round(owe),due}})}
+W__.__LEDGER=ledger;
+{const vs=V.sup;V.sup=function(){const L=ledger();
+ const head=`<h3>장부</h3><p class="note">거래처마다 한 줄. 기억 말고 이 줄로 굴린다. 금액은 매입가.</p><div class="card"><table class="ldg"><tr><th>거래처 · 조건</th><th class="r">재고</th><th class="r">이번 달 판 것</th><th class="r">낼 돈</th></tr>${L.map(r=>`<tr><td><b>${esc(r.nm)}</b><br><small>${esc(r.cond)}</small></td><td class="r">${won(r.inv)}</td><td class="r">${won(r.sold)}</td><td class="r">${r.owe?won(r.owe)+`<br><small>${dstr(r.due)}</small>`:'—'}</td></tr>`).join('')}</table></div>`;
+ return head+vs.apply(this,arguments)}}
+/* ---------- 하루 분야 기록(마감 때) — 한 달 끝 종이가 쓴다 ---------- */
+const SPK=['study','lit','trend','desk','cafe'],SPN={study:'참고서',lit:'문학',trend:'실용',desk:'문구',cafe:'카페'};
+{const cd=closeDay;closeDay=function(){const r=run,day=S.day;const out=cd.apply(this,arguments);
+ try{const M=MS(YM(day)),ym=YM(day),pv=S.spPrev&&S.spPrev.ym===ym?S.spPrev.v:{};const h=(S.hist||[]).slice().reverse().find(h=>h.d===day&&h.d2==null);
+  if(h){h.sp={};for(const k of SPK)h.sp[k]=Math.max(0,(M[k]||0)-(pv[k]||0));h.cafeN=r&&r.cafeN||0;h.it={};for(const [id,n] of Object.entries(M.it||{})){const d=n-((pv.it||{})[id]||0);if(d>0)h.it[id]=d}}
+  S.spPrev={ym,v:{...Object.fromEntries(SPK.map(k=>[k,M[k]||0])),it:{...(M.it||{})}}}}catch(e){}
+ return out}}
+/* ---------- 한 달 끝 종이: 분야 칸 × 첫 주 대비, 까닭 한 줄, 다음 할 일 · 다음 달 낼 돈 ---------- */
+function monthRows(){const H=(S.hist||[]).filter(h=>h.d2==null&&h.sp).slice(-(typeof CH1D!=='undefined'?CH1D:30));if(H.length<2)return null;
+ const n0=Math.min(7,Math.ceil(H.length/2)),w1=H.slice(0,n0),wl=H.slice(-n0),avg=(A,f)=>A.reduce((a,h)=>a+f(h),0)/Math.max(1,A.length);
+ const pct=(a,b)=>b>0?Math.round((a-b)/b*100):null,sg=v=>v==null?'첫 주 0':`첫 주 대비 ${v>=0?'+':'−'}${Math.abs(v)}%`;
+ const rows=[];
+ for(const k of SPK){const tot=H.reduce((a,h)=>a+(h.sp[k]||0),0);if(!tot)continue;
+  const p=pct(avg(wl,h=>h.sp[k]||0),avg(w1,h=>h.sp[k]||0));let why,next;
+  if(k==='cafe'){const n1=avg(w1,h=>h.cafeN||0),nl=avg(wl,h=>h.cafeN||0),u1=n1?avg(w1,h=>h.sp.cafe||0)/n1:0,ul=nl?avg(wl,h=>h.sp.cafe||0)/nl:0,pn=pct(nl,n1),pu=pct(ul,u1);
+   why=`건수 ${pn==null?'—':(pn>=0?'+':'−')+Math.abs(pn)+'%'} · 객단가 ${pu==null?'—':(pu>=0?'+':'−')+Math.abs(pu)+'%'}`+(pn!=null&&pu!=null?(Math.abs(pn)>=Math.abs(pu)?' — 사람 수가 움직였다':' — 한 사람이 산 값이 움직였다'):'');
+   next=pn!=null&&pn<-5?'오게 하는 일부터(창가 · 아침)':pu!=null&&pu<-5?'음료 주문 때 빵을 한 번 권한다':'그대로 — 전주 같은 요일과 본다'}
+  else{const cnt={};for(const h of H)for(const [id,q] of Object.entries(h.it||{})){const it=IT(id);if(it&&it.sp===k)cnt[id]=(cnt[id]||0)+q}
+   const top=Object.entries(cnt).sort((a,b)=>b[1]-a[1])[0];why=top?`「${IT(top[0]).nm}」 ${top[1]}${k==='desk'?'개가':'권이'} 가장 많이 나갔다`:'한 가지로 몰리지 않았다';
+   next=p==null?'자리 정하기':p>=10?'한 줄 더':p<=-10?(k==='desk'?'종수 줄이기':'자리 바꾸기 · 반품 후보'):'그대로'}
+  rows.push({k,nm:SPN[k],tot,p,line:`${won(tot)} · ${sg(p)}`,why,next})}
+ return rows}
+W__.__MROWS=monthRows;
+function payNext(){const t=dateOf(S.day),nx=new Date(t.getFullYear(),t.getMonth()+1,1);const by={8:0,20:0};
+ for(const a of S.ap){const d=dateOf(a.due);if(d.getFullYear()===nx.getFullYear()&&d.getMonth()===nx.getMonth()){const k=d.getDate()<=10?8:20;by[k]+=a.amt}}
+ return {m:nx.getMonth()+1,by}}
+W__.__PAYNX=payNext;
+/* 시험 손잡이(tests/t41.js) */W__.__SUPX=()=>({S,V,owe,SUP,dateOf,st,morning:()=>morning(),openPaper:()=>{ov=null;openPaper()},live:()=>live(),orderPaper:()=>{ov=null;orderPaper()},ap:()=>S.ap});
+{const me=monthEnd;monthEnd=function(){const r=me.apply(this,arguments);try{const P=OV&&OV.querySelector('.paper');if(!P)return r;
+  const R=monthRows(),pn=payNext(),h2=P.querySelector('h2');let html='';
+  if(R&&R.length)html+=pG('분야',R.map(x=>pR(x.nm,x.line,{num:1,end:`<div class="pwhy">${esc(x.why)} <span style="white-space:nowrap">→ ${esc(x.next)}</span></div>`})),{max:5,cls:'pmon'});
+  html+=pG('다음 달 낼 돈',[pR(`${pn.m}월 8일 · 출판사`,won(pn.by[8]),{num:1}),pR(`${pn.m}월 20일 · 도매상`,won(pn.by[20]),{num:1}),...(S.ret&&S.ret.length?[pR('반품으로 줄인 잔고',won(S.ret.reduce((a,x)=>a+x.amt,0)),{num:1})]:[]),...(S.firm0?[pR('매절 남은 부수',`${IT(S.firm0.id).nm} ${S.firm[S.firm0.id]>0?Math.min(S.firm[S.firm0.id],st(S.firm0.id).n):0}권 / ${S.firm0.n}권`)]:[]),pT('통장에 남아 보여도 이만큼은 내 돈이 아니다.','pnote')]);
+  const mk=[...P.querySelectorAll('section.pg')].find(s=>/마감 맞히기/.test(s.textContent));if(mk)mk.insertAdjacentHTML('beforebegin',html);else if(h2)h2.insertAdjacentHTML('afterend',html)}catch(e){}return r}}
+
+/* ================= 7-2: 출판사 직거래 · 거래 형태(위탁 · 매절) · 옛 장부 쪽지 · 반품 날 ================= */
+/* 출판사 직거래(예시): 도매상보다 공급률이 조금 낮고, 2부부터, 이틀 걸림, 판매분 다음 달 8일 */
+const PUB={id:'pubD',nm:'출판사 직거래(예시)',kind:'book',rate:65,ref:70,ship:3000,free:50000,lead:2,pay:0,sold:1,settle:8,min:2,who:'',memo:'2부부터. 하루 늦게 온다. 조건은 예시'};
+SUP0.push({...PUB});
+const PUBX=()=>{if(S&&S.sups&&!S.sups.some(x=>x.id==='pubD'))S.sups.push({...PUB})};
+const daysIn=()=>(S.hist||[]).filter(h=>h.d2==null).length;
+const live=()=>S&&S.area&&!(typeof PR!=='undefined'&&PR)&&!W__.__PLOCK&&!W__.__NOSUP;
+const once=k=>{S.s7=S.s7||{};if(S.s7[k])return false;S.s7[k]=S.day;return true};
+/* 옛 장부 쪽지 다섯 — 서랍에서 한 장씩(월요일 아침) */
+const OLD=[['사입','값을 다 치르고 사 오는 것. 반품이 안 되니 잘 도는 것만.'],['한도','한 해 거래를 해야 열어 준다. 정한 금액까지 외상.'],['잔액 대비','남은 잔고만큼 다시 받는 거래. 잔고가 줄면 받을 책도 준다.'],['매입액 전액','들어온 만큼 다 치르는 거래. 판 것과 상관없다.'],['월말(잡지)','잡지는 달마다 마감. 지난 호는 돌려보낸다.']];
+/* 매절로 받은 부수는 판매분 정산에 안 들어간다(이미 치렀다) */
+{const ow=owe;owe=function(supId,id,n,c){const F=S.firm||{};if(F[id]>0){const k=Math.min(F[id],n);F[id]-=k;n-=k;if(n<=0)return}return ow.call(this,supId,id,n,c)}}
+/* 들어온 날 · 마지막으로 팔린 날 — 반품 후보 고르기에 쓴다 */
+{const cd=closeDay;closeDay=function(){const out=cd.apply(this,arguments);try{if(S.area){S.inD=S.inD||{};S.lastSold=S.lastSold||{};const h=(S.hist||[]).slice().reverse().find(h=>h.sp);
+  for(const it of ITEMS){if(st(it.id).n>0&&S.inD[it.id]==null)S.inD[it.id]=S.day;if(h&&h.d===S.day&&h.it&&h.it[it.id])S.lastSold[it.id]=S.day}
+  if(live()&&DOWN(S.day)==='금요일'&&daysIn()>=7){const c=retCands();if(c.length&&S.s7?.retD!==S.day){S.s7=S.s7||{};S.s7.retD=S.day;S.papers.push({t:'s7',k:'ret',ids:c.map(x=>x.id)})}}}}catch(e){}return out}}
+/* 반품 후보: 들어온 지 2주가 지났고 그사이 한 권도 안 팔린 위탁 책. 매절 · 문구는 안 나온다 */
+function retCands(){const F=S.firm||{};return ITEMS.filter(it=>it.kind!=='stat'&&!(F[it.id]>0)&&st(it.id).n>0&&S.inD&&S.inD[it.id]!=null&&S.day-S.inD[it.id]>=14&&S.day-((S.lastSold||{})[it.id]??S.inD[it.id])>=14).map(it=>({id:it.id,nm:it.nm,n:st(it.id).n,amt:Math.round(st(it.id).n*(st(it.id).c||0))}))}
+W__.__RETC=retCands;
+{const mo=morning;morning=function(){const r=mo.apply(this,arguments);try{PUBX();if(!live())return r;const n=daysIn();
+  if(n>=2&&once('pub'))S.papers.push({t:'s7',k:'pub'});
+  else if(n>=5&&once('firm'))S.papers.push({t:'s7',k:'firm'});
+  else if(n>=7&&DOWN(S.day)==='월요일'){S.s7.old=S.s7.old||0;if(S.s7.old<OLD.length&&S.s7.oldD!==S.day){S.s7.oldD=S.day;S.papers.push({t:'s7',k:'old',i:S.s7.old++})}}}catch(e){}return r}}
+const PUBB='boy',FIRMB='trend27',FIRMN=10;
+function s7Paper(p){const it=IT(p.k==='pub'?PUBB:FIRMB);
+ if(p.k==='pub')paper(`<h2>출판사 직거래</h2><div class="meta">전화 한 통 · 조건은 예시</div>${pG(null,[pR('책',it.nm),pR('조건','공급률 65% · 2부부터 · 이틀 걸림 · 다음 달 8일')])}
+  <div class="duo2"><button class="opt" data-s7="pub:sup"><small>책팀장</small>빨리 오는 도매상 그대로</button><button class="opt" data-s7="pub:pub"><small>나무사장</small>싼 출판사로 2부</button></div>`);
+ else if(p.k==='firm')paper(`<h2>매절 제안</h2><div class="meta">도매상 담당 · 한 번만 · 조건은 예시</div>${pG(null,[pR('책',it.nm),pR('조건',`${FIRMN}부 · 공급률 60% · 반품 안 됨 · 지금 치름`),pR('치를 돈',won(Math.round(it.p*.6*FIRMN)),{num:1})])}
+  <div class="duo2"><button class="opt" data-s7="firm:no"><small>책팀장</small>반품 안 돼. 남으면 우리 거</button><button class="opt" data-s7="firm:yes"><small>나무사장</small>10%p면 커. 받자</button></div>`);
+ else if(p.k==='old'){const [h,b]=OLD[p.i];paper(`<h2>옛 장부 쪽지</h2><div class="meta">서랍에서 나온 가게 주인의 쪽지</div>${pG(null,[pR(h,b)])}<button class="big" data-s7="old:ok">덮는다</button>`)}
+ else if(p.k==='ret'){const c=retCands().filter(x=>p.ids.includes(x.id)),tot=c.reduce((a,x)=>a+x.amt,0);if(!c.length){S.papers.shift();shut();return}
+  paper(`<h2>반품서</h2><div class="meta">금요일 마감 뒤 · 두 장 · 보낸 뒤에는 못 고친다</div>${pG('책팀장이 고른 것',c.map(x=>pR(x.nm,`${x.n}권 · ${won(x.amt)}`,{num:1})),{max:5})}${pG(null,[pR('줄어드는 잔고',won(tot),{num:1}),pT('들어온 지 2주, 한 권도 안 팔린 위탁 책. 진짜 가게는 6개월.','pnote')])}
+  <div class="duo2"><button class="opt" data-s7="ret:keep"><small>나무사장</small>언젠가 팔리겠지. 남긴다</button><button class="opt" data-s7="ret:send"><small>책팀장</small>묶인 돈이야. 보낸다</button></div>`)}}
+{const op=openPaper;openPaper=function(){const p=S.papers[0];if(p&&p.t==='s7'&&!ov)return s7Paper(p);return op.apply(this,arguments)}}
+/* 닫거나(×) 고르지 않고 영업을 시작하면 두 주인이 알아서 한다(쉬는 사람을 벌하지 않는다): 직거래 → 도매상, 매절 → 안 받음, 반품 → 책팀장이 보냄, 쪽지 → 덮음 */
+const S7DEF={pub:'pub:sup',firm:'firm:no',old:'old:ok',ret:'ret:send'};
+function s7Auto(){let k=0;while(S.papers.length&&S.papers[0].t==='s7'&&k++<9)s7Pick(S7DEF[S.papers[0].k]||'old:ok',1)}
+OV.addEventListener('click',e=>{const x=e.target.closest('.pxc,[data-a="close"]');if(!x||!S.papers[0]||S.papers[0].t!=='s7'||!OV.querySelector('[data-s7]'))return;e.stopPropagation();e.preventDefault();s7Pick(S7DEF[S.papers[0].k]||'old:ok')},true);
+{const od=openDay;openDay=function(){try{if(S&&S.papers&&S.papers.some(p=>p.t==='s7')){const a=S.papers.filter(p=>p.t==='s7'),b=S.papers.filter(p=>p.t!=='s7');S.papers=[...a,...b];s7Auto();if(OV.querySelector('[data-s7]')){ov=null;OV.classList.remove('show');OV.innerHTML=''}}}catch(e){}return od.apply(this,arguments)}}
+OV.addEventListener('click',e=>{const b=e.target.closest('[data-s7]');if(!b)return;e.stopPropagation();s7Pick(b.dataset.s7)},true);
+function s7Pick(code,quiet){const [k,v]=code.split(':'),p=S.papers[0];if(!p||p.t!=='s7')return;S.papers.shift();
+ if(k==='pub'){if(v==='pub'){S.orders.push({sup:'pubD',lines:[{id:PUBB,n:2}],at:S.day+2});setTimeout(()=>say('tomato','그래서 직거래는 2부부터야. 모레 와.',3),400)}else setTimeout(()=>say('tomato','도매상은 내일 와. 빠른 게 낫지.',3),400);S.s7.pubPick=v}
+ if(k==='firm'){if(v==='yes'){const it=IT(FIRMB),s=st(FIRMB),c=it.p*.6,amt=Math.round(c*FIRMN);S.cash-=amt;s.c=(s.c*Math.max(0,s.n)+c*FIRMN)/Math.max(1,s.n+FIRMN);s.n+=FIRMN;S.firm=S.firm||{};S.firm[FIRMB]=(S.firm[FIRMB]||0)+FIRMN;S.firm0={id:FIRMB,n:FIRMN,d:S.day};setTimeout(()=>say('tree','열 권. 다 팔면 우리가 이긴 거야.',3),400)}else setTimeout(()=>say('tomato','안 남는 게 이기는 거야.',3),400);S.s7.firmPick=v}
+ if(k==='ret'){const c=retCands().filter(x=>p.ids.includes(x.id));if(v==='send'&&c.length){const tot=c.reduce((a,x)=>a+x.amt,0);for(const x of c){st(x.id).n=0}S.ret=S.ret||[];S.ret.push({d:S.day,amt:tot,ids:c.map(x=>x.id)});setTimeout(()=>say('tomato',`반품 ${c.length}종. 빈 자리는 표지가 보이게 꽂을게.`,3),400)}
+  else{S.retKeep=(S.retKeep||0)+1;setTimeout(()=>say('tree','다음 금요일에 다시 보자.',3),400)}}
+ if(!quiet)shut()}
+W__.__S7=()=>({s7:S.s7,firm:S.firm,ret:S.ret,pub:SUP('pubD')&&{...SUP('pubD')},papers:S.papers.map(p=>p.t+':'+(p.k||''))});
+
+/* ================= 7-3: 주문 수 — 책팀장이 먼저 적어 둔다 ================= */
+/* 그날 판 만큼 다시 / 많이 팔린 책(하루 2권 이상)은 하루 판매의 2배, 금 · 토 앞(목 · 금 밤)은 3배 / 직거래는 2부부터 / 주문 고객 몫 먼저 */
+function toQty(){const h=(S.hist||[]).slice().reverse().find(h=>h.it)||{it:{}},dw=DOWN(S.day),big=dw==='목요일'||dw==='금요일'?3:2,out={};
+ for(const it of ITEMS){if(it.kind==='stat')continue;const sold=h.it[it.id]||0,k=S.keeps.filter(q=>q.id===it.id&&!q.ready).length,m=(S.lastMissed||{})[it.id]||0;
+  let n=sold>=2?sold*big:sold;n=Math.max(n,k,m);if(n>0||k)out[it.id]=n}
+ return out}
+W__.__TOQTY=toQty;
+{const op=orderPaper;orderPaper=function(){if(S.area&&!(typeof PR!=='undefined'&&PR)){const d=S.draft=S.draft||{};if(!d._to){const q=toQty();for(const it of ITEMS)if(it.kind!=='stat'&&d[it.id]==null)d[it.id]=q[it.id]||0;d._to=S.day}}
+ const r=op.apply(this,arguments);try{const m=OV.querySelector('.paper .meta');if(m&&S.draft&&S.draft._to===S.day&&!OV.querySelector('.tonote'))m.insertAdjacentHTML('afterend',`<p class="tonote" style="margin:6px 0 10px;font-size:13px"><b>책팀장이 먼저 적음</b> — 그날 판 만큼 · 많이 팔린 책은 2배(금 · 토 앞 3배) · 주문 고객 몫 먼저. 고치기만 하면 된다.</p>`)}catch(e){}return r}}
+{const so=sendOrder;sendOrder=function(){try{const d=S.draft||{},tot=ITEMS.filter(i=>i.kind!=='stat').reduce((a,i)=>a+(d[i.id]||0),0);if(tot>30)setTimeout(()=>say('tree','창고 30%는 비워 두랬잖아. 너무 많아.',3),600)}catch(e){}const r=so.apply(this,arguments);if(S.draft)delete S.draft._to;return r}}
+
+/* 7-3 오후 1시 입고(넘길것_유통구조 7 · 11 §4): 책 상자는 아침이 아니라 영업 중 13시에 문 앞에 온다.
+   오전은 응대 · 정리, 오후는 상자 · 명세서 · 진열. 고객 주문 책이 든 줄을 명세서 맨 위로. 문 닫을 때까지 안 왔으면 마감 때 들인다.
+   첫날(개업)에는 오지 않는다 — 주문이 아직 없다. */
+const BK13=b=>{const sp=SUP(b.sup);return sp&&sp.kind==='book'};
+const keepFirst=b=>{const K=new Set((S.keeps||[]).filter(k=>!k.ready).map(k=>k.id));b.lines.sort((a,c)=>(K.has(c.id)?1:0)-(K.has(a.id)?1:0));return b};
+{const mo=morning;morning=function(){const n0=(S.boxes||[]).length;const r=mo.apply(this,arguments);
+ try{if(S.area&&!(typeof PR!=='undefined'&&PR)&&S.boxes){const nw=S.boxes.slice(n0),bk=nw.filter(BK13);if(bk.length){S.pm=(S.pm||[]).concat(bk);S.boxes=S.boxes.slice(0,n0).concat(nw.filter(b=>!BK13(b)));
+  if(!S.boxes.length){boxHide=0;vis=vis.filter(v=>v.kind!=='box')}render()}}}catch(e){}return r}}
+const hr13=()=>run?9+Math.min(run.t,OPEN_SEC)/OPEN_SEC*15:0;
+const in13=()=>{if(!S.pm||!S.pm.length)return 0;const n=S.pm.length;S.boxes=S.boxes.concat(S.pm.map(keepFirst));S.pm=[];return n};
+on('tick',()=>{if(!S||!run||S.phase!=='open'||!S.pm||!S.pm.length||typeof PR!=='undefined'&&PR)return;if(hr13()<13)return;
+ const n=in13();boxHide=1;visSpawn('box',.2);S.in13=S.day;
+ setTimeout(()=>say('tomato',`1시 입고. 상자 ${n}개 — 명세서부터 맞춰 볼게. 주문 들어온 책 먼저.`),5200)});
+/* 영업 중에도 문 앞 상자에 「검수!」(원래는 문 열기 전만 보였다) */
+on('draw',()=>{if(!S||S.phase!=='open'||!S.boxes||!S.boxes.length||boxHide)return;x.fillStyle=PAL.deep;x.font='600 14px "IBM Plex Sans KR", sans-serif';x.textAlign='center';x.fillText('검수!',50,FLOOR-56-S.boxes.length*6+Math.sin(performance.now()/200)*3)});
+{const cd=closeDay;closeDay=function(){try{in13()}catch(e){}return cd.apply(this,arguments)}}
+{const ai=autoIn;autoIn=function(){try{in13()}catch(e){}return ai.apply(this,arguments)}}
+W__.__IN13=()=>({pm:S.pm,boxes:S.boxes,in13:S.in13,hour:hr13()});W__.__T13={S:()=>S,ITEMS,in13,openDay:()=>{ov=null;openDay()},morning:()=>{ov=null;morning()},setT:h=>{run.t=OPEN_SEC*h},door:()=>{TO.tx=130;TO.goal=null},clr:()=>{ov=null;const o=document.getElementById('ov');o.classList.remove('show');o.innerHTML=''}};
+
+/* ================= 7-4: 문구 — 사입과 수수료(넘길것_유통구조 8 · 11 §2) ================= */
+/* 디자인 문구 두 가지(MD노트 · 마스킹테이프)를 수수료 거래처로 받을 수 있다: 받을 때 돈이 안 나가고, 팔린 만큼 다음 달 10일에 수수료 정산서.
+   우리 몫 32%(부가세 별도) → 정산서 금액 = 판 값 × 0.68. 수수료로 받은 개수(s.cn)만 정산에 들어간다(전에 사입한 것은 이미 치렀다). */
+const CONS=['md','tape'];
+const CSUP={id:'stD',nm:'디자인 문구 수수료(예시)',kind:'stat',rate:68,ship:0,free:0,lead:2,pay:0,sold:1,settle:10,fee:32,who:'',memo:'팔린 만큼 달마다 정산. 우리 몫 32% · 부가세 별도. 조건은 예시'};
+SUP0.push({...CSUP});
+const CSUPX=()=>{if(S&&S.sups&&!S.sups.some(x=>x.id==='stD'))S.sups.push({...CSUP})};
+{const ow=owe;owe=function(supId,id,n,c){if(supId==='stD'){const s=st(id),k=Math.min(s.cn||0,n);s.cn=(s.cn||0)-k;if(k<=0)return;return ow.call(this,supId,id,k,costOf(IT(id),SUP('stD')))}return ow.apply(this,arguments)}}
+const cnAdd=b=>{if(b&&b.sup==='stD')for(const l of b.lines){const s=st(l.id);s.cn=(s.cn||0)+Math.max(0,(l.real??l.n)-(l.dmg||0))}};
+{const fi=finishInspect;finishInspect=function(){const b=S.boxes[0];const r=fi.apply(this,arguments);try{cnAdd(b)}catch(e){}return r}}
+{const ai=autoIn;autoIn=function(){try{S.orders.filter(o=>o.sup==='stD').forEach(o=>cnAdd({sup:'stD',lines:o.lines}));S.boxes.filter(b=>b.sup==='stD').forEach(cnAdd)}catch(e){}return ai.apply(this,arguments)}}
+/* 주문: 수수료로 정했으면 디자인 문구 줄은 수수료 거래처로 따로 나간다(최소 주문 · 배송비 없음) */
+{const so=sendOrder;sendOrder=function(){try{if(S.consOn&&S.draft){CSUPX();const d=S.draft,L=CONS.filter(id=>d[id]>0).map(id=>({id,n:d[id]}));if(L.length){S.orders.push({sup:'stD',lines:L,at:S.day+CSUP.lead});for(const l of L)d[l.id]=0;setTimeout(()=>say('tomato',`디자인 문구 ${L.reduce((a,l)=>a+l.n,0)}개는 수수료로. 돈은 팔리고 나서.`,3),1800)}}}catch(e){}return so.apply(this,arguments)}}
+/* 수수료 정산서: 같은 종이, 이름과 한 줄만 다르다 */
+{const op=openPaper;openPaper=function(){const r=op.apply(this,arguments);try{const p=S.papers[0];if(p&&p.t==='settle'&&p.e&&p.e.sup==='stD'){const P=OV.querySelector('.paper');const h=P&&P.querySelector('h2'),m=P&&P.querySelector('.meta');if(h)h.textContent='수수료 정산서';if(m)m.innerHTML=`${esc(p.e.nm)} · 결제일 ${dstr(S.day)}<br>팔린 만큼만. 우리 몫 32%(부가세 별도), 나머지 68%를 보낸다. 이상한 줄을 찾으면 「이의」.`}}catch(e){}return r}}
+/* 장부: 수수료 줄의 재고 돈은 0(맡아 둔 것) */
+{const lg=ledger;ledger=function(){const L=lg.apply(this,arguments);try{const ss=statSup();for(const r of L){if(r.id==='stD'){r.inv=0;r.sold=r.owe;r.keep=CONS.reduce((a,id)=>a+(st(id).cn||0),0)}
+  else if(ss&&r.id===ss.id){for(const id of CONS){const s=st(id);if(s.cn>0)r.inv=Math.max(0,r.inv-Math.round(s.cn*(s.c||0)))}}}}catch(e){}return L}}
+W__.__LEDGER=()=>ledger();
+/* 둘의 생각 한 번(넷째 날 아침): 디자인 문구를 수수료로 받을까 */
+{const mo=morning;morning=function(){const r=mo.apply(this,arguments);try{CSUPX();if(live()&&daysIn()>=4&&!S.papers.some(p=>p.t==='s7')&&once('cons'))S.papers.push({t:'s7',k:'cons'})}catch(e){}return r}}
+/* 한 달 끝 무렵(24일 넘어 금요일 마감 뒤): 안 도는 사입 문구는 50% 바구니로 — 맨 아래 칸은 비운다 */
+function baskCands(){return ITEMS.filter(it=>it.kind==='stat'&&!CONS.includes(it.id)&&st(it.id).n>=3&&!((S.bask||{})[it.id]>0)&&S.inD&&S.inD[it.id]!=null&&S.day-((S.lastSold||{})[it.id]??S.inD[it.id])>=10).map(it=>({id:it.id,nm:it.nm,n:st(it.id).n,p:it.p}))}
+W__.__BASKC=baskCands;
+{const cd=closeDay;closeDay=function(){const B=S&&S.bask;let sold=0;
+ try{if(B&&S.area)for(const id in B){if(!(B[id]>0))continue;const it=IT(id),s=st(id),k=Math.min(B[id],s.n,2);if(k<=0){B[id]=0;continue}s.n-=k;B[id]-=k;const v=k*Math.round(it.p/2);S.cash+=v;sold+=v;const M=MS();M[it.sp]=(M[it.sp]||0)+v;M.it[id]=(M.it[id]||0)+k}if(B)S.baskSold=(S.baskSold||0)+sold}catch(e){}
+ const out=cd.apply(this,arguments);
+ try{if(live()&&dateOf(S.day).getDate()>=24&&DOWN(S.day)==='금요일'){const ym=YM(S.day);S.s7=S.s7||{};if(S.s7.baskM!==ym){const c=baskCands();if(c.length){S.s7.baskM=ym;S.papers.push({t:'s7',k:'bask',ids:c.map(x=>x.id)})}}}}catch(e){}return out}}
+{const sp7=s7Paper;s7Paper=function(p){
+ if(p.k==='cons'){paper(`<h2>디자인 문구 거래처</h2><div class="meta">전화 한 통 · 조건은 예시</div>${pG(null,[pR('물건','MD노트 · 마스킹테이프'),pR('사입(지금)','공급률 60% · 반품 안 됨 · 남으면 우리 짐'),pR('수수료','받을 때 0원 · 팔린 만큼만'),pR('정산','다음 달 10일 · 우리 몫 32%')],{max:4})}
+  <div class="duo2"><button class="opt" data-s7="cons:no"><small>나무사장</small>사입이 남아. 몫이 커</button><button class="opt" data-s7="cons:yes"><small>책팀장</small>안 팔리면 짐이야. 수수료로</button></div>`);return}
+ if(p.k==='bask'){const c=baskCands().filter(x=>p.ids.includes(x.id));if(!c.length){S.papers.shift();shut();return}
+  paper(`<h2>50% 바구니</h2><div class="meta">한 달 끝 무렵 · 안 도는 문구</div>${pG('책팀장이 고른 것',c.map(x=>pR(x.nm,`${x.n}개 · 반값 ${won(Math.round(x.p/2))}`,{num:1})),{max:5})}${pG(null,[pT('열흘 넘게 안 팔린 사입 문구. 반품이 안 되니 반값으로 돌린다. 진열대 맨 아래 칸은 비운다.','pnote')])}
+  <div class="duo2"><button class="opt" data-s7="bask:no"><small>나무사장</small>제값 받을 날 와</button><button class="opt" data-s7="bask:yes"><small>책팀장</small>바구니에 담고 작은 POP</button></div>`);return}
+ return sp7.apply(this,arguments)}}
+Object.assign(S7DEF,{cons:'cons:yes',bask:'bask:yes'});
+{const pk=s7Pick;s7Pick=function(code,quiet){const [k,v]=String(code).split(':'),p=S.papers[0];if(!p||p.t!=='s7'||(k!=='cons'&&k!=='bask'))return pk.apply(this,arguments);S.papers.shift();
+ if(k==='cons'){S.consOn=v==='yes'?1:0;S.s7.consPick=v;CSUPX();setTimeout(()=>v==='yes'?say('tomato','디자인 문구는 다음 주문부터 수수료로. 재고 돈이 안 들어.',3):say('tree','몫이 큰 게 남는 거야. 대신 잘 골라.',3),400)}
+ if(k==='bask'){const c=baskCands().filter(x=>p.ids.includes(x.id));if(v==='yes'&&c.length){S.bask=S.bask||{};for(const x of c)S.bask[x.id]=x.n;setTimeout(()=>say('tomato',`${c.length}종 바구니로. 맨 아래 칸은 비웠어.`,3),400)}else setTimeout(()=>say('tree','다음 달에 다시 보자.',3),400);S.s7.baskPick=v}
+ if(!quiet)shut()}}
+W__.sendOrderX=()=>{ov=null;sendOrder()};W__.finishX=()=>finishInspect();W__.closeX=()=>{const r=run;try{closeDay()}catch(e){}};W__.__CONS=()=>({consOn:S.consOn,cn:Object.fromEntries(CONS.map(id=>[id,st(id).cn||0])),bask:S.bask,ap:S.ap.filter(a=>a.sup==='stD'),sup:SUP('stD')&&{...SUP('stD')}});
+
+/* ================= 7-4: 현매 · 학원가 참고서(넘길것_유통구조 4 · 10, 11 §1 · §3) ================= */
+/* 현매: 거래 없는 작가가 사인본을 들고 온다. 그 자리 현금(70%), 반품 안 됨. 위탁을 청하면 「사인본은 반품이 안 돼서요」 */
+const CASHB='farewell',CASHN=5;
+/* 학원가: 12월 보름 넘어(겨울방학 · 예비 고1)와 2월, 학원가 동네(학생 비율 0.6 넘는 곳) 가게에 한 번씩. 동네 이름은 참부장 답을 기다린다(12/15 05:58). 작년 자료가 없으니 「첫 주 판 만큼의 두 배, 적어도 세 권」 */
+const STUDY=()=>ITEMS.filter(it=>it.sp==='study');
+function acadQty(){const H=(S.hist||[]).filter(h=>h.it).slice(0,7),o={};for(const it of STUDY()){const n=H.reduce((a,h)=>a+(h.it[it.id]||0),0);o[it.id]=Math.max(3,n*2)}return o}
+W__.__ACADQ=acadQty;
+{const mo=morning;morning=function(){const r=mo.apply(this,arguments);try{if(!live()||S.papers.some(p=>p.t==='s7'))return r;const n=daysIn(),t=dateOf(S.day),m=t.getMonth()+1,d=t.getDate(),ym=YM(S.day);S.s7=S.s7||{};
+  if(n>=9&&DOWN(S.day)==='수요일'&&once('cash'))S.papers.push({t:'s7',k:'cash'});
+  else if((AREAS.find(a=>a.id===S.area)||{}).stud>=.6&&n>=3&&((m===12&&d>=15)||m===2)&&S.s7.acadM!==ym){S.s7.acadM=ym;S.papers.push({t:'s7',k:'acad',m})}}catch(e){}return r}}
+{const sp7=s7Paper;s7Paper=function(p){
+ if(p.k==='cash'){const it=IT(CASHB),amt=Math.round(it.p*.7)*CASHN;paper(`<h2>작가가 들고 온 사인본</h2><div class="meta">거래 없는 손님 · 그 자리에서</div>${pG(null,[pR('책',`${it.nm} 사인본`),pR('조건',`${CASHN}권 · 정가의 70% · 반품 안 됨`),pR('지금 낼 돈',won(amt),{num:1}),pT('현매 — 거래처가 없으면 그 자리 현금.','pnote')],{max:4})}
+  <div class="duo2"><button class="opt" data-s7="cash:no"><small>나무사장</small>위탁으로 해 주세요</button><button class="opt" data-s7="cash:yes"><small>책팀장</small>사인본은 금방 나가. 현금으로</button></div>`);return}
+ if(p.k==='acad'){const q=acadQty(),L=STUDY();paper(`<h2>${p.m===2?'신학기 앞 참고서':'겨울방학 · 예비 고1'}</h2><div class="meta">학원가 · 고객이 학교와 학년을 말한다<br>원래는 작년 이맘때 판 만큼</div>${pG('책팀장이 적은 수',L.map(it=>pR(it.nm,`${q[it.id]}권`,{num:1})),{max:4})}${pG(null,[pT('작년이 없으니 첫 주 판 만큼의 두 배.','pnote')])}
+  <div class="duo2"><button class="opt" data-s7="acad:keep"><small>나무사장</small>팔린 만큼만</button><button class="opt" data-s7="acad:order"><small>책팀장</small>이 수대로 도매상에</button></div>`);return}
+ return sp7.apply(this,arguments)}}
+Object.assign(S7DEF,{cash:'cash:no',acad:'acad:order'});
+{const pk=s7Pick;s7Pick=function(code,quiet){const [k,v]=String(code).split(':'),p=S.papers[0];if(!p||p.t!=='s7'||(k!=='cash'&&k!=='acad'))return pk.apply(this,arguments);S.papers.shift();
+ if(k==='cash'){if(v==='yes'){const it=IT(CASHB),c=Math.round(it.p*.7),s=st(CASHB);S.cash-=c*CASHN;s.c=(s.c*Math.max(0,s.n)+c*CASHN)/Math.max(1,s.n+CASHN);s.n+=CASHN;S.firm=S.firm||{};S.firm[CASHB]=(S.firm[CASHB]||0)+CASHN;setTimeout(()=>say('tomato','사인본 다섯 권. 문 쪽 평대 맨 앞에.',3),400)}
+  else setTimeout(()=>say('tree','「사인본은 반품이 안 돼서요.」 — 그냥 가셨어.',3),400);S.s7.cashPick=v}
+ if(k==='acad'){if(v==='order'){const q=acadQty(),L=STUDY().map(it=>({id:it.id,n:q[it.id]}));S.orders.push({sup:'booxen',lines:L,at:S.day+1});setTimeout(()=>say('tomato',`참고서 ${L.reduce((a,l)=>a+l.n,0)}권 주문. 내일 1시에 와.`,3),400)}
+  else setTimeout(()=>say('tree','찾는 사람 오면 그때 주문하자.',3),400);S.s7.acadPick=v}
+ if(!quiet)shut()}}
+/* 한 달 끝 종이 「다음에 올 것」 한 줄: 12 · 1 · 2월에만 */
+{const me=monthEnd;monthEnd=function(){const r=me.apply(this,arguments);try{const P=OV&&OV.querySelector('.paper');const m=dateOf(S.day).getMonth()+1;if(P&&[12,1,2].includes(m)&&!P.querySelector('.pnext')){const sec=[...P.querySelectorAll('section.pg')].find(x=>/분야/.test(x.textContent));if(sec)sec.insertAdjacentHTML('beforeend','<p class="pwhy pnext">다음에 올 것 → 3월 신학기. 한 해 가장 큰 달(참고서 · 문구)</p>')}}catch(e){}return r}}
+W__.__S7X=()=>({ym:YM(S.day),s7:S.s7,firm:S.firm,orders:S.orders,papers:S.papers.map(p=>p.t+':'+(p.k||''))});
+}
+
+/* ================= 우리 가게 매뉴얼 한 권 (12/15 차례 7 · 넘길것_유통구조 5-0 · 5-1 · 5-4) =================
+   원본 game/manual.js (build_shop.py가 supply.js 다음에 넣는다).
+   겪고 고르고 결과가 돌아온 다음 날 저녁, 매뉴얼 칸에 한 줄이 써진다. 도서 · 문구 · 카페를 한 권에 묶는다.
+   칸 일곱: 구색 · 진열 · 재고 · 주문 · 반품 · 특징 · 거래처. 줄 끝에 작게 「진짜 가게에서는 …」 — 비율만, 금액 · 이름 없이.
+   줄 목록(ML)만 늘리면 새 줄이 붙는다(카페 줄은 참부장 자료가 더 오면 CAFEL에 더한다). */
+const MCOL=['구색','진열','재고','주문','반품','특징','거래처'];
+/* 도서 · 문구 줄: 언제 써지나(when) — 고른 다음 날 저녁부터 */
+const ML=[
+ {id:'ret',k:'도서',c:'반품',w:'책팀장',t:'2주 안 팔린 위탁 책은 금요일 반품서로.',tail:'6개월 · 미루면 돈이 묶인다',when:()=>S.ret&&S.ret.length||S.retKeep},
+ {id:'pub',k:'도서',c:'거래처',w:'책팀장',t:'직거래는 2부부터, 하루 늦게, 더 싸게.',tail:'출판사 판매분은 8일 정산',when:()=>S.s7&&S.s7.pubPick&&S.day>S.s7.pub},
+ {id:'firm',k:'도서',c:'주문',w:'책팀장',t:'매절은 싸지만 반품이 안 된다. 다 팔 수 있을 때만.',tail:'공급률 10%p 안팎 차이',when:()=>S.s7&&S.s7.firmPick&&S.day>S.s7.firm},
+ {id:'in13',k:'도서',c:'특징',w:'책팀장',t:'책은 1시에 온다. 오전은 응대 · 정리, 오후는 상자 · 명세서 · 진열.',tail:'입고는 심장',when:()=>S.in13&&S.day>S.in13},
+ {id:'to',k:'도서',c:'주문',w:'책팀장',t:'그날 판 만큼 다시. 많이 팔린 책은 두 배, 금 · 토 앞은 세 배.',tail:'주문 수는 사람이 먼저 적는다',when:()=>(S.hist||[]).filter(h=>h.d2==null).length>=3},
+ {id:'cash',k:'도서',c:'거래처',w:'책팀장',t:'거래 없는 곳 책은 현매 — 그 자리 현금, 반품 안 됨.',tail:'사인본은 반품이 안 된다',when:()=>S.s7&&S.s7.cashPick&&S.day>S.s7.cash},
+ {id:'acad',k:'도서',c:'주문',w:'책팀장',t:'참고서는 달력이다. 작년 같은 때만큼, 3월이 한 해 최대.',tail:'2월 주문은 작년의 70%',when:()=>S.s7&&S.s7.acadPick&&S.s7.acadM},
+ {id:'cons',k:'문구',c:'구색',w:'나무사장',t:'사입과 수수료를 섞는다. 수수료는 팔린 만큼.',tail:'우리 몫 30~35%',when:()=>S.s7&&S.s7.consPick&&S.day>S.s7.cons},
+ {id:'bask',k:'문구',c:'재고',w:'책팀장',t:'안 도는 펜은 50% 바구니로.',tail:'사입 문구는 반품이 안 된다',when:()=>S.s7&&S.s7.baskPick},
+ {id:'bot',k:'문구',c:'진열',w:'나무사장',t:'맨 아래 칸은 비운다.',tail:'악성 재고가 먼저 쌓이는 자리',when:()=>S.s7&&S.s7.baskPick==='yes'},
+ {id:'stret',k:'문구',c:'반품',w:'책팀장',t:'사입 문구는 반품이 안 된다. 들일 때 고른다.',tail:'총판 문구는 반품 불가',when:()=>(S.hist||[]).filter(h=>h.d2==null).length>=6},
+ {id:'stsea',k:'문구',c:'특징',w:'나무사장',t:'신학기(2월)가 가장 크다.',tail:'필기구 · 노트',when:()=>{const m=dateOf(S.day).getMonth()+1;return m===1||m===2}}];
+/* 카페 줄: 나무사장이 금요일 마감 뒤 한 줄씩(카페가 판 주에만). 근거는 참부장이 보낸 앱 · 시트 — 비율과 방법만 */
+const CAFEL=[
+ {c:'특징',t:'매출 = 건수 × 객단가. 무엇이 움직였나부터.',tail:'비교는 전주 같은 요일과'},
+ {c:'구색',t:'음료만 사는 고객이 셋에 하나 — 계산대 옆에 작은 빵.',tail:'31%'},
+ {c:'진열',t:'피크 한 시간 전에 진열을 끝낸다(평일 1시 · 주말 2시).'},
+ {c:'재고',t:'판매율(판매 ÷ 생산)은 85~95%. 50% 아래면 줄이고, 100%에 붙으면 품절을 본다.'},
+ {c:'주문',t:'음료 주문 때 빵을 한 번 권한다.'},
+ {c:'반품',t:'5시 뒤 남은 빵은 묶어서 판다. 그래도 남으면 다음 날로.'},
+ {c:'거래처',t:'원두는 주 1회 받고 한 주 치를 더 둔다. 원두 · 우유는 월말 정산.'},
+ {c:'구색',t:'원가율은 35%를 기준으로, 레시피마다 손실 10%를 얹어 셈한다.'},
+ {c:'재고',t:'원가율은 버린 빵까지 넣어서 본다.',tail:'많이 남는 메뉴는 레시피의 두 배를 넘는다'},
+ {c:'특징',t:'매출이 꺾이면 먼저 사람 수냐 객단가냐를 가른다. 겨울엔 오게 하는 일.'}];
+const MAN=()=>{S.man=S.man||{L:[],cafe:0};return S.man};
+const mOn=()=>S&&S.area&&!(typeof PR!=='undefined'&&PR)&&!W__.__PLOCK;
+function manWrite(){if(!mOn())return[];const M=MAN(),have=new Set(M.L.map(l=>l.id)),out=[];
+ for(const x of ML){if(have.has(x.id))continue;let ok=0;try{ok=!!x.when()}catch(e){}if(ok){const l={id:x.id,k:x.k,c:x.c,w:x.w,t:x.t,tail:x.tail||'',d:S.day};M.L.push(l);out.push(l)}}
+ const cafeN=((S.hist||[]).slice(-1)[0]||{}).cafeN||0;
+ if(DOWN(S.day)==='금요일'&&M.cafe<CAFEL.length&&cafeN>0&&M.cafeD!==S.day){const x=CAFEL[M.cafe++];M.cafeD=S.day;const l={id:'cafe'+M.cafe,k:'카페',c:x.c,w:'나무사장',t:x.t,tail:x.tail||'',d:S.day};M.L.push(l);out.push(l)}
+ return out}
+W__.__MANW=manWrite;W__.__MAN=()=>({L:MAN().L,cnt:manCount()});
+function manCount(){const L=MAN().L,o={all:L.length,도서:0,문구:0,카페:0,ok:0};for(const l of L){o[l.k]++;if(l.ok)o.ok++}return o}
+/* 저녁(마감 뒤): 새 줄이 써지면 한 마디 */
+{const cd=closeDay;closeDay=function(){const r=cd.apply(this,arguments);try{const n=manWrite();if(n.length){const l=n[0];setTimeout(()=>say(l.w==='나무사장'?'tree':'tomato',`매뉴얼에 한 줄 — ${l.c}. ${l.t}${n.length>1?` (외 ${n.length-1}줄)`:''}`,4),1600)}}catch(e){}return r}}
+/* 목록 「거래처」 맨 아래: 매뉴얼 한 권 — 칸마다 줄, 줄 앞에 쓴 사람과 표 */
+function manHTML(){const L=MAN().L,c=manCount();
+ const rows=MCOL.map(col=>{const ls=L.filter(l=>l.c===col);return `<tr><th colspan="2" style="text-align:left;padding-top:8px">${col}</th></tr>${ls.length?ls.map(l=>`<tr><td style="white-space:nowrap;vertical-align:top;color:var(--sub)">${l.k} · ${l.w}</td><td>${esc(l.t)}${l.ok?' ✓':''}${l.tail?`<br><small style="color:var(--sub)">진짜 가게에서는 ${esc(l.tail)}</small>`:''}</td></tr>`).join(''):'<tr><td colspan="2" style="color:var(--sub)">—</td></tr>'}`}).join('');
+ return `<h3>우리 가게 매뉴얼</h3><p class="note">겪고 고른 것이 한 줄씩 쌓인다. 줄 ${c.all} — 도서 ${c['도서']} · 문구 ${c['문구']} · 카페 ${c['카페']}</p><div class="card"><table class="man">${rows}</table></div>`}
+W__.__MANH=manHTML;
+{const vs=V.sup;V.sup=function(){return vs.apply(this,arguments)+manHTML()}}
+/* 한 달 끝 종이: 「매뉴얼」 · 「묶인 돈」 두 줄(다음에 올 것은 supply.js) */
+{const me=monthEnd;monthEnd=function(){const r=me.apply(this,arguments);try{const P=OV&&OV.querySelector('.paper');if(P&&!P.querySelector('.pman')){const c=manCount(),RC=W__.__RETC?W__.__RETC():[],amt=RC.reduce((a,x)=>a+x.amt,0);
+  const html=pG('배운 것',[pR('매뉴얼',`줄 ${c.all} — 도서 ${c['도서']} · 문구 ${c['문구']} · 카페 ${c['카페']}`),pR('묶인 돈',RC.length?`안 팔리고 남은 ${RC.length}종 · ${won(amt)}`:'없음',{num:RC.length?1:0})],{cls:'pman',max:3});
+  const mk=[...P.querySelectorAll('section.pg')].find(s=>/마감 맞히기/.test(s.textContent));if(mk)mk.insertAdjacentHTML('beforebegin',html);else P.insertAdjacentHTML('beforeend',html)}}catch(e){}return r}}
+
+/* ================= 놓친 칸 — 금요일 장부를 읽다가 안 적던 칸을 찾는다(넘길것_유통구조 5-0b) =================
+   금요일 마감 뒤(둘째 주부터) 이상한 숫자 하나 → 찾은 사람이 「이 칸을 안 적고 있었어」 → 칸을 만들면 다음 금요일부터 그 줄이 생긴다.
+   고르지 않으면 두 주인이 알아서 만든다. 안 만들면 아무 일도 안 일어난다 — 그 칸이 보여 줬을 것이 안 보일 뿐.
+   지금 게임 숫자로 잴 수 있는 넷만: 판매 0 · 잔고 있음 / 품절 시각 / 책 고객이 커피도 / 계절 하락.
+   버린 수 · 늘 남는 메뉴 · 카페 원가 빈칸 · 단가 바뀐 날은 게임에 그 숫자(굽는 양 · 폐기 · 단가 변동)가 생기면 COLS에 더한다. */
+const COLD=()=>{S.colD=S.colD||[];return S.colD};
+const colWk=()=>COLD().filter(x=>x.d>S.day-7);
+const COLS=[
+ {id:'zero',nm:'판매 0 · 잔고 있음',who:'책팀장',
+  val:()=>{const c=W__.__RETC?W__.__RETC():[];const z=ITEMS.filter(it=>it.kind!=='stat'&&st(it.id).n>0&&S.lastSold&&S.inD&&S.inD[it.id]!=null&&S.day-((S.lastSold||{})[it.id]??S.inD[it.id])>=7);return {n:z.length,amt:Math.round(z.reduce((a,it)=>a+st(it.id).n*(st(it.id).c||0),0))}},
+  odd:v=>v.n>=2?`이번 주 한 권도 안 팔린 책 ${v.n}종, 잔고는 그대로`:null,
+  row:v=>`${v.n}종 · ${won(v.amt)} 묶임`},
+ {id:'out',nm:'품절 시각',who:'책팀장',
+  val:()=>{const w=colWk().filter(x=>x.outH!=null);const last=w.slice(-1)[0];return {days:w.length,h:last&&last.outH,lost:w.reduce((a,x)=>a+(x.lostB||0),0)}},
+  odd:v=>v.lost>0?`오후에 빵 찾다 그냥 커피만 받은 고객 ${v.lost}명`:null,
+  row:v=>v.days?`${v.days}일 · 마지막 ${Math.floor(v.h)}:${String(Math.round(v.h%1*60)).padStart(2,'0')} · 못 받은 빵 ${v.lost}`:'이번 주 품절 없음'},
+ {id:'bc',nm:'책 고객이 커피도',who:'책팀장',
+  val:()=>{const w=colWk();const b=w.reduce((a,x)=>a+(x.bk||0),0),c=w.reduce((a,x)=>a+(x.bc||0),0);return {b,c,p:b?Math.round(c/b*100):0}},
+  odd:v=>v.b>=5?`「책 주문하면 아메리카노 20%」 카드를 뒀는데, 효과를 모른다`:null,
+  row:v=>`책 고객 ${v.b}명 중 카페까지 ${v.c}명(${v.p}%)`},
+ {id:'season',nm:'계절 하락',who:'둘이 같이',
+  val:()=>{const H=(S.hist||[]).filter(h=>h.d2==null);const a=H.find(h=>h.d===S.day),b=H.find(h=>h.d===S.day-7);if(!a||!b||!b.served||!a.served)return null;
+   const ua=a.sales/a.served,ub=b.sales/b.served;return {dn:Math.round((a.served/b.served-1)*100),du:Math.round((ua/ub-1)*100)}},
+  odd:v=>v&&v.dn<=-10?`지난주 같은 요일보다 걸어온 고객이 ${-v.dn}% 줄었다`:null,
+  row:v=>v?`고객 수 ${v.dn>0?'+':''}${v.dn}% · 객단가 ${v.du>0?'+':''}${v.du}% (지난주 같은 요일) — ${Math.abs(v.dn)>=Math.abs(v.du)?'사람 수가 움직였다':'한 사람이 덜/더 샀다'}`:'지난주 같은 요일 기록 없음'}];
+W__.__COLS=()=>({made:S.cols||{},vals:Object.fromEntries(COLS.map(c=>{let v=null;try{v=c.val()}catch(e){}return [c.id,{v,odd:v!=null?c.odd(v):null}]})),D:COLD()});
+/* 하루 기록: 품절 시각 · 빵 못 받은 주문 · 책 고객 · 책 고객 중 카페까지 */
+const hrN=()=>run?9+Math.min(run.t,OPEN_SEC)/OPEN_SEC*15:0;
+{const se=sell;sell=function(c,id){const r=se.apply(this,arguments);try{if(run&&c&&IT(id)&&IT(id).kind!=='stat'&&!c._bk){c._bk=1;run._bkN=(run._bkN||0)+1}}catch(e){}return r}}
+on('tick',()=>{if(!run||!S||S.phase!=='open')return;if(S.bread<2&&run._outH==null)run._outH=hrN();
+ for(const c of TR.queue){if(c._bk&&!c._bc){c._bc=1;run._bcN=(run._bcN||0)+1}if(c.order&&c.order.bread&&S.bread<c.order.bread&&!c._lb){c._lb=1;run._lostB=(run._lostB||0)+1}}});
+{const cd=closeDay;closeDay=function(){const r=run;const out=cd.apply(this,arguments);try{if(mOn()&&r){COLD().push({d:S.day,outH:r._outH??null,lostB:r._lostB||0,bk:r._bkN||0,bc:r._bcN||0});if(COLD().length>40)S.colD=COLD().slice(-40)}
+ colFri()}catch(e){}return out}}
+function colFri(){if(!(mOn()&&DOWN(S.day)==='금요일'&&(S.hist||[]).filter(h=>h.d2==null).length>=7&&S.colF!==S.day))return null;S.colF=S.day;S.cols=S.cols||{};
+  const ord=COLS.map((c,i)=>({c,k:Math.imul((S.seed||1)>>>0,(i+7)*2654435761>>>0)>>>0})).sort((a,b)=>a.k%97-b.k%97).map(x=>x.c);
+  let hit=null;for(const c of ord){if(S.cols[c.id])continue;let v=null;try{v=c.val()}catch(e){}const o=v!=null?c.odd(v):null;if(o){hit={id:c.id,odd:o};break}}
+  if(hit||Object.keys(S.cols).length){const p={t:'col',id:hit&&hit.id,odd:hit&&hit.odd};S.papers.push(p);return p}return null}
+W__.__COLFRI=colFri;
+/* 금요일 장부 종이: 재는 칸들의 이번 주 줄 + (있으면) 이상한 숫자 하나와 찾은 사람 */
+function colPaper(p){const made=COLS.filter(c=>S.cols&&S.cols[c.id]);const rows=made.map(c=>{let v=null;try{v=c.val()}catch(e){}return pR(c.nm,c.row(v))});const C=p.id&&COLS.find(c=>c.id===p.id);
+ paper(`<h2>금요일 장부</h2><div class="meta">한 주를 읽는다 · ${dstr(S.day)}</div>${rows.length?pG('재는 칸',rows,{max:8}):''}${C?pG('이상한 숫자',[pT(p.odd,'pnote'),pR(C.who,`「${C.nm}」 칸을 안 적고 있었어`)]):''}
+ ${C?`<div class="duo2"><button class="opt" data-col="skip"><small>${C.who==='책팀장'?'나무사장':'책팀장'}</small>바쁜데 넘어가자</button><button class="opt" data-col="make"><small>${C.who}</small>다음 주부터 적자</button></div>`:'<button class="big" data-col="ok">덮는다</button>'}`)}
+function colPick(v,quiet){const p=S.papers[0];if(!p||p.t!=='col')return;S.papers.shift();if(p.id&&v==='make'){S.cols=S.cols||{};S.cols[p.id]=S.day;const C=COLS.find(c=>c.id===p.id);if(!quiet)setTimeout(()=>say(C.who==='나무사장'?'tree':'tomato',`「${C.nm}」 — 다음 주 장부부터 한 줄.`,3),400)}if(!quiet)shut()}
+W__.__COLPICK=colPick;
+{const op=openPaper;openPaper=function(){const p=S.papers[0];if(p&&p.t==='col'&&!ov)return colPaper(p);return op.apply(this,arguments)}}
+OV.addEventListener('click',e=>{const b=e.target.closest('[data-col]');if(b){e.stopPropagation();colPick(b.dataset.col);return}
+ const x=e.target.closest('.pxc,[data-a="close"]');if(x&&S.papers[0]&&S.papers[0].t==='col'&&OV.querySelector('[data-col]')){e.stopPropagation();e.preventDefault();colPick('make')}},true);
+{const od=openDay;openDay=function(){try{let k=0;while(S&&S.papers&&S.papers.some(p=>p.t==='col')&&k++<5){const i=S.papers.findIndex(p=>p.t==='col');const p=S.papers.splice(i,1)[0];S.papers.unshift(p);colPick('make',1)}if(OV.querySelector('[data-col]')){ov=null;OV.classList.remove('show');OV.innerHTML=''}}catch(e){}return od.apply(this,arguments)}}
+/* 목록 장부 아래 「재는 칸」 · 한 달 끝 「새로 재기 시작한 칸」 */
+{const vs=V.sup;V.sup=function(){const h=vs.apply(this,arguments);const made=COLS.filter(c=>S.cols&&S.cols[c.id]);if(!made.length)return h;return h+`<h3>재는 칸</h3><div class="card"><table class="man">${made.map(c=>{let v=null;try{v=c.val()}catch(e){}return `<tr><td style="white-space:nowrap;color:var(--sub)">${c.nm}</td><td>${esc(c.row(v))}</td></tr>`}).join('')}</table></div>`}}
+{const me=monthEnd;monthEnd=function(){const r=me.apply(this,arguments);try{const g=OV&&OV.querySelector('.pman');const ym=YM(S.day);const nw=COLS.filter(c=>S.cols&&S.cols[c.id]&&YM(S.cols[c.id])===ym).map(c=>c.nm);
+  if(g&&!OV.querySelector('.pcols'))g.insertAdjacentHTML('beforeend',`<p class="pwhy pcols">새로 재기 시작한 칸 → ${nw.length?esc(nw.join(' · ')):'없음'}</p>`)}catch(e){}return r}}
+
+/* ================= 질문으로 배우기에 거래처 질문 다섯(넘길것_유통구조 5-3) =================
+   고객 대신 거래처 담당 · 기관 담당 · 옆 가게 사장이 묻는다. 같은 틀(맞히면 능력치, 틀리면 며칠 뒤 다시).
+   둘째 주부터 섞는다 — 첫날 · 첫 주 질문 순서는 그대로(첫날 매출이 바뀌지 않게). */
+const QZS=[
+ {id:'g1',k:'bk',lv:2,q:'도매상 담당이에요. 경제 · 자기계발 직거래 신간, 언제쯤 반품돼요?',a:['한 달 뒤','바로','1년 뒤'],why:'유행 분야는 빨리 돌아요. 다른 분야는 1년 안 팔리면.',src:''},
+ {id:'g2',k:'bk',lv:2,q:'총판 담당이에요. 신학기 참고서 주문, 작년의 몇 %쯤 넣으세요?',a:['70% 안팎','30%','150%'],why:'작년 이맘때 판 만큼에서 조금 덜. 교육과정 바뀐 학년은 더.',src:''},
+ {id:'g3',k:'bk',lv:2,q:'도서관 담당이에요. 견적은 정가에서 얼마까지 빼 주세요?',a:['10%까지','20%','마음대로'],why:'도서정가제 — 할인은 10%까지. 견적은 두 장.',src:''},
+ {id:'g4',k:'bk',lv:2,q:'옆 가게 사장이에요. 수수료 문구는 재고 돈이 들어요?',a:['안 들어요, 팔린 만큼 정산','사입처럼 들어요','반만 들어요'],why:'받을 때 0원. 달마다 팔린 만큼 정산서가 와요.',src:''},
+ {id:'g5',k:'bk',lv:2,q:'출판사 영업이에요. 신간 평대에 몇 권 받으세요?',a:['세 권, 한 권은 견본','열 권','한 권'],why:'보고 팔리면 더. 처음부터 많이 받으면 반품이 는다.',src:''}];
+const qzsAdd=()=>{try{if(typeof QZ==='undefined'||!S||!S.area||(typeof PR!=='undefined'&&PR))return;if((S.hist||[]).filter(h=>h.d2==null).length<7)return;for(const q of QZS)if(!QZ.some(x=>x.id===q.id))QZ.push(q)}catch(e){}};
+{const mo=morning;morning=function(){const r=mo.apply(this,arguments);qzsAdd();return r}}
+W__.__QZS=()=>QZS.map(q=>QZ.some(x=>x.id===q.id));
 
 /*}PLUS*/
 if(BR&&BR.market)BR.market().then(m=>{if(m&&m.date){const isNew=!S.mk||S.mk.date!==m.date;S.mk=m;if(isNew)say('tree',`${m.date} 시세 왔어. 원가 다시 계산했어.`);save();if(tab==='mk')render()}});
