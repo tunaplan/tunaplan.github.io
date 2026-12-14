@@ -8,7 +8,7 @@ s=src.read_text(encoding='utf-8')
 bad=re.findall(r'노원|연신내|불광|대지서적|더숲|아카데미하우스',s)
 assert not bad,'공개 전 점검 실패: '+', '.join(sorted(set(bad)))
 k='<meta charset="utf-8">';assert k in s
-s=s.replace(k,k+'\n<meta name="robots" content="noindex"><script src="/shop/shop-sb.js"></script>',1)
+s=s.replace(k,k+'\n<meta name="robots" content="noindex"><script src="shop-sb.js"></script>',1)
 # 12/15 시험 주소: 노래 사용 범위를 확인하기 전이라 소리를 끈 채로 시작한다(켜는 단추는 그대로, 한 번 켜면 그 기기는 켠 채로)
 s=s.replace(k,k+'\n<script>try{if(localStorage.getItem("tuna-snd")==null)localStorage.setItem("tuna-snd","0");if(localStorage.getItem("tuna-mus")==null)localStorage.setItem("tuna-mus","0")}catch(e){}</script>',1)
 out=root/'shop'/'index.html';old=out.read_text(encoding='utf-8') if out.exists() else None
