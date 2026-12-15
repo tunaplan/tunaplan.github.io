@@ -6211,7 +6211,7 @@ W__.__ACADQ=acadQty;
   if(n>=9&&DOWN(S.day)==='수요일'&&once('cash'))S.papers.push({t:'s7',k:'cash'});
   else if((AREAS.find(a=>a.id===S.area)||{}).stud>=.6&&n>=3&&((m===12&&d>=15)||m===2)&&S.s7.acadM!==ym){S.s7.acadM=ym;S.papers.push({t:'s7',k:'acad',m})}}catch(e){}return r}}
 {const sp7=s7Paper;s7Paper=function(p){
- if(p.k==='cash'){const it=IT(CASHB),amt=Math.round(it.p*.7)*CASHN;paper(`<h2>작가가 들고 온 사인본</h2><div class="meta">거래 없는 손님 · 그 자리에서</div>${pG(null,[pR('책',`${it.nm} 사인본`),pR('조건',`${CASHN}권 · 정가의 70% · 반품 안 됨`),pR('지금 낼 돈',won(amt),{num:1}),pT('현매 — 거래처가 없으면 그 자리 현금.','pnote')],{max:4})}
+ if(p.k==='cash'){const it=IT(CASHB),amt=Math.round(it.p*.7)*CASHN;paper(`<h2>작가가 들고 온 사인본</h2><div class="meta">거래 없는 작가 · 그 자리에서</div>${pG(null,[pR('책',`${it.nm} 사인본`),pR('조건',`${CASHN}권 · 정가의 70% · 반품 안 됨`),pR('지금 낼 돈',won(amt),{num:1}),pT('현매 — 거래처가 없으면 그 자리 현금.','pnote')],{max:4})}
   <div class="duo2"><button class="opt" data-s7="cash:no"><small>나무사장</small>위탁으로 해 주세요</button><button class="opt" data-s7="cash:yes"><small>책팀장</small>사인본은 금방 나가. 현금으로</button></div>`);return}
  if(p.k==='acad'){const q=acadQty(),L=STUDY();paper(`<h2>${p.m===2?'신학기 앞 참고서':'겨울방학 · 예비 고1'}</h2><div class="meta">학원가 · 고객이 학교와 학년을 말한다<br>원래는 작년 이맘때 판 만큼</div>${pG('책팀장이 적은 수',L.map(it=>pR(it.nm,`${q[it.id]}권`,{num:1})),{max:4})}${pG(null,[pT('작년이 없으니 첫 주 판 만큼의 두 배.','pnote')])}
   <div class="duo2"><button class="opt" data-s7="acad:keep"><small>나무사장</small>팔린 만큼만</button><button class="opt" data-s7="acad:order"><small>책팀장</small>이 수대로 도매상에</button></div>`);return}
