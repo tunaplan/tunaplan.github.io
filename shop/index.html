@@ -2420,7 +2420,7 @@ const GD=(()=>{let T=performance.now(),AW=null;const seen={};const M=()=>{try{re
   else if(inV(nb)&&nb.querySelector('canvas')&&nl&&!(nl.textContent||'').trim()){t='번호는 칸-단-번. 서가 그림에서 그 자리 책등을 눌러.';sk='sub.ntb'}
   else if(SP[P.id]){t=SP[P.id]}
   else if(bigs.some(b=>b.offsetParent!==null&&b.disabled)){/* 큰 단추가 잠겨 있고 고를 것이 있으면: 골라야 열린다 */if(opt.length>=2&&opt.length<=8&&!opt.some(SEL)){t='먼저 하나를 골라 눌러.';tg=opt}else t=''}
-  else if(cv.length){t='그림을 손가락으로 만져.'+(big.length===1?` 다 되면 「${nm(big[0])}」.`:'')}
+  else if(cv.some(inV)/* 화면에 들어와 있는 그림만(긴 종이 아래쪽 그림은 아직 아니다) */){t='그림을 손가락으로 만져.'+(big.length===1?` 다 되면 「${nm(big[0])}」.`:'')}
   else if(big.length===1&&opt.length>=2&&opt.length<=8&&!opt.some(SEL)&&opt.every(b=>b.parentNode!==big[0].parentNode)/* 큰 단추 옆에 나란히 놓인 작은 단추는 고를 것이 아니라 다른 길이다 */){t='먼저 하나를 골라 눌러.';tg=opt}
   else if(big.length===1){const n=nm(big[0]);t=(far(big[0])?'다 읽고 맨 아래 ':'')+`「${n}」${jo(n)} 눌러.`;tg=big}
   else if(big.length>1){t='하나를 골라 눌러.';tg=big}
@@ -4813,9 +4813,9 @@ W__.__FOLK=()=>({ppl:S.ppl,tasting:S.tasting,reg:S.reg});W__.__FKF=id=>fkFire(FK
  const k=c.state==='sit2'?1.08:1.13,Y=c.y;x.save();x.translate(c.x,Y);x.scale(k,k);x.translate(-c.x,-Y);
  try{pe(c)}finally{x.restore();if(mv)c.ph=ph0}
  if(c.folk&&typeof FOLK!=='undefined'){if(c._lb0==null)c._lb0=performance.now();const t=(performance.now()-c._lb0)/1000;
-  if(t<7&&c.state!=='out'){const p=FOLK.find(q=>q.id===c.folk),P=p&&S.ppl&&S.ppl[p.id];if(p){const s=P&&P.nm?`${p.nm} 님`:p.desc,a=t<.4?t/.4:t>6?7-t:1;
+  if(t<7&&c.state!=='out'&&!(W__.__IGC&&W__.__IGC())/* 찰칵 컷에는 이름표 없이 */){const p=FOLK.find(q=>q.id===c.folk),P=p&&S.ppl&&S.ppl[p.id];if(p){const s=P&&P.nm?`${p.nm} 님`:p.desc,a=t<.4?t/.4:t>6?7-t:1;
    x.save();x.globalAlpha=Math.max(0,a);x.font='600 11.5px "IBM Plex Sans KR"';const w=x.measureText(s).width+16,yy=Y-142;
-   x.fillStyle='rgba(255,253,244,.95)';x.beginPath();x.roundRect(c.x-w/2,yy-10,w,20,10);x.fill();x.strokeStyle=p.col||'#0B3A8C';x.lineWidth=1.5;x.stroke();
+   x.fillStyle='rgba(255,255,255,.96)';x.beginPath();x.roundRect(c.x-w/2,yy-10,w,20,10);x.fill();x.strokeStyle=p.col||'#0B3A8C';x.lineWidth=1.5;x.stroke();
    x.fillStyle='#1f2430';x.textAlign='center';x.textBaseline='middle';x.fillText(s,c.x,yy+.5);x.restore()}}}}}
 /* 주인은 아주 조금 작게(집기 비례는 그대로에 가깝게) */
 {const ow=owner;owner=function(k,c){const Y=FLOOR;x.save();x.translate(c.x,Y);x.scale(.95,.95);x.translate(-c.x,-Y);try{return ow(k,c)}finally{x.restore()}}}
@@ -13123,7 +13123,7 @@ const IT=[
      {nm:'무표백 냅킨, 한 번 접어서',p:5000,q:'천 장',f:2,ln:'냅킨을 접어서 책갈피로 끼워 갔어.'},
      {nm:'곽 티슈',p:4000,q:'여섯 곽',f:1,ln:'곽 티슈는 편하대. 근데 테이블마다 곽이 제일 커.'}]},
  {k:'coaster',nm:'잔 받침',see:'잔 밑에 물 자국.',tag:'받침을 잘라 쓰는 집',back:'받침 천 올 풀린 데를 만져 보더라.',
-  o:[{nm:'코르크 받침',p:8000,q:'열 장',f:1,ln:'코르크는 조용해. 근데 커피 자국이 안 빠져.'},
+  o:[{nm:'코르크 받침',p:13700,q:'열 장',f:1,ln:'코르크는 조용해. 근데 커피 자국이 안 빠져.'},
      {nm:'대리석 무늬 아크릴 받침',p:30000,q:'열 장',f:0,ln:'받침이 미끄러워서 잔을 손으로 잡고 마시더라.'},
      {nm:'리넨 한 마, 직접 잘라서',p:15000,q:'열두 장',f:2,ln:'받침 천, 어디서 샀냐고 물어봤어. 잘랐다고 했어.'}]},
  {k:'plate',nm:'접시',see:'샌드위치가 접시 밖으로 나와.',tag:'접시가 묵직한 집',back:'접시를 뒤집어서 굽을 보더라.',
@@ -14188,7 +14188,7 @@ const MK={fw:{lab:'플랫화이트',fact:'작은 잔 · 우유는 얇게',t:{tre
  small:{lab:'작은 것',fact:'',t:{tree:['작은 거 하나 바꿨어요. 알아보시려나…','화려하진 않은데, 손에 닿으면 알아요.'],tomato:['초록이가 또 뭘 바꿨다. 나는 모른다.','고객이 먼저 알아챘다. 나는 아직.']},hey:['그 스푼 어디 거예요?','이거 바뀌었죠? 전보다 좋아요.']}};
 const MOM=()=>{const G=IG();if(!G.mo||G.mo.d!==S.day)G.mo={d:S.day,L:[],seen:{}};return G.mo};let MIM={};
 /* 찰칵 순간엔 말풍선 없이(본부 「UI 없이 컷」) — 두어 장면 동안만 말풍선을 쉬게 */
-let IGCLEAN=0;if(typeof bubble==='function'){const b1=bubble;bubble=function(){if(IGCLEAN)return;return b1.apply(this,arguments)}}
+let IGCLEAN=0;W__.__IGC=()=>IGCLEAN;/* 게임 쪽(reco.js misCal 등)이 찰칵 동안 표지를 쉬게 묻는 고리 */if(typeof bubble==='function'){const b1=bubble;bubble=function(){if(IGCLEAN)return;return b1.apply(this,arguments)}}
 function moShot(cx){try{const c=[...document.querySelectorAll('canvas')].sort((a,b)=>b.width*b.height-a.width*a.height)[0];if(!c)return null;const k=c.width/(c.clientWidth||c.width)*((c.clientWidth||c.width)/Math.max(1,c.width/((x.getTransform&&x.getTransform().a)||1)));const sc=(x.getTransform&&x.getTransform().a)||1,ox=(x.getTransform&&x.getTransform().e)||0;const sz=Math.min(c.width,c.height*.8,270*sc),sh=sz*1.25,X=Math.max(0,Math.min(c.width-sz,cx*sc+ox-sz/2)),Y=Math.max(0,Math.min(c.height-sh,(FLOOR-235)*sc));const o=document.createElement('canvas');o.width=1080;o.height=1350;o.getContext('2d').drawImage(c,X,Y,sz,sh,0,0,1080,1350);return o}catch(_){return null}}
 function moment(k,o){try{if(igOff()||!(S.phase==='open'||S.phase==='closed'||S.phase==='morning'))return;o=o||{};const M=MOM(),key=k+(o.b||o.t||'');if(M.seen[key]||M.L.length>=6)return;M.seen[key]=1;const D=MK[k]||MK.small,who=o.w||(k==='book'?((typeof MYCH==='function'&&MYCH()==='tree')||M.L.filter(q=>q.k==='book').length%2===1?'tree':'tomato'):'tree');/* 책은 둘이 번갈아 — 초록이 눈으로 고른 책은 마실 것 · 먹을 것과 짝 */
  setTimeout(()=>{IGCLEAN=1},780);setTimeout(()=>{try{const im=moShot(o.x!=null?o.x:(who==='tree'?(TR.x||800):(TO.x||560)));const id=S.day+'-'+M.L.length;if(im)MIM[id]=im;const L=D.t[who]||D.t.tree,line=(o.t||L[hs(key)%L.length]).replace('{b}',o.b||'');M.L.push({id,k,who,line,lab:o.lab||(k==='book'?'『'+(o.b||'')+'』':D.lab),fact:o.fact||D.fact||(o.b?'오늘 한 권':''),b:o.b||''});flash('찰칵 · '+(o.lab||(k==='book'?'『'+(o.b||'')+'』':D.lab)))}catch(_){}IGCLEAN=0},900)}catch(_){}}
