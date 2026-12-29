@@ -13548,6 +13548,7 @@ on('tick',dt=>{try{/* 저울 12/29: 첫 주문은 손이 갈 때까지 시계가
  const ab=document.getElementById('act');if(CHO()&&!ov&&S.phase==='closed'&&ab&&ab.offsetParent!==null&&!ab.disabled){const n=(ab.textContent||'').trim();GD.line(el,'act.'+n,`아래 「${n}」 단추를 눌러.`);GD.pulse(ab,'act.'+n,true);if(!ab._gd){ab._gd=1;ab.addEventListener('click',()=>{try{if(S.phase==='closed')GD.ok('act.'+(ab.textContent||'').trim())}catch(_){}},true)}return}
  /* 저울 12/29: 아침에는 무엇이 먼저인지 한 줄. 익숙해지기 전에는 「준비」를 숨긴다 */
  const mo=CHO()&&!ov&&S.phase==='morning'&&!document.querySelector('#ov.show');document.body.classList.toggle('chmo',!!mo&&GD.lv('open')<2);el.classList.toggle('chup',!!mo);if(mo){const ob=document.getElementById('openb');GD.line(el,'open',ob&&!ob.hidden&&ob.offsetParent!==null?'파란 「영업 시작」을 눌러.':'아래 「영업 시작」을 눌러.');return}
+ /* 앱 12/30: 문 열고 첫 주문까지 누를 것도 한 줄도 없던 것 — 기계 누르기를 해 보기 전까지만 */if(CHO()&&!ov&&!HS.on&&S.phase==='open'&&!chipC&&GD.lv('h.take')===0&&!document.querySelector('#ov.show')){GD.line(el,'h.take','문 열었어. 주문이 오면 커피 기계에 고리가 떠.');return}
  GD.line(el,'h.take','')}catch(_){}},300)}
 W__.__CHOHOLD=c=>{try{if(!CHO()||S.phase!=='open'||!c||c._chok)return false;const now=performance.now(),d=Math.min(120,Math.max(0,now-(LT||now)));LT=now;c._che=(c._che||0)+d;
  /* 토마토 19:36 「이런 류의 게임처럼 동작해야 함」: 손을 안 대면 잔은 안 나간다(대신 내려 주지 않는다). 토마토는 부르기만 */
