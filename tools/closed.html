@@ -1,7 +1,10 @@
 <!-- 닫아 둠(12/12): 게임을 다 만들 때까지. 여는 법 = tools/build_public.py 의 CLOSED 를 False 로 하고 다시 만들기 -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&display=swap">
+<!-- 12/29: 주소 끝 #chorok 으로 온 사람에게만 종이를 붙이지 않는다(초록이 문) -->
+<script>if(location.hash==='#chorok')document.documentElement.classList.add('cho')</script>
 <style>
-html,body{overflow:hidden!important}
+html:not(.cho),html:not(.cho) body{overflow:hidden!important}
+html.cho #closed{display:none}
 #closed{position:fixed;inset:0;z-index:2147483000;background:#EEF1F6;display:flex;align-items:center;justify-content:center;padding:24px;font-family:'Gaegu','Gowun Batang',serif;color:#0B3A8C;-webkit-user-select:none;user-select:none}
 #closed .note{position:relative;width:min(300px,82vw);background:#fff;padding:44px 22px 30px;text-align:center;transform:rotate(-2deg);box-shadow:0 1px 0 #D5DAE3,0 14px 28px -18px rgba(11,58,140,.45);transform-origin:50% 0;animation:clsway 6s ease-in-out infinite}
 #closed .tape{position:absolute;left:50%;top:-13px;width:84px;height:26px;margin-left:-42px;background:#D9DEE7;opacity:.85;transform:rotate(3deg)}

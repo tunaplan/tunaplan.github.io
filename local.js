@@ -16,7 +16,8 @@
       get:async()=>snap(id,read(c)[id]),
       set:async(o,opt)=>{const all=read(c);all[id]=opt&&opt.merge?{...(all[id]||{}),...o}:o;write(c,all)},
       update:async o=>{const all=read(c);all[id]={...(all[id]||{}),...o};write(c,all)},
-      delete:async()=>{const all=read(c);delete all[id];write(c,all)}}}
+      delete:async()=>{const all=read(c);delete all[id];write(c,all)},
+      onSnapshot(cb){const f=k=>{if(k===c)cb(snap(id,read(c)[id]))};subs.add(f);setTimeout(()=>cb(snap(id,read(c)[id])),0);return()=>subs.delete(f)}}}
   };
   const assets={async upload(file){const id='a'+uid();const c=await caches.open('tuna-blobs');await c.put('/_blob/'+id,new Response(file,{headers:{'Content-Type':file.type||'application/octet-stream'}}));return {id,url:'/_blob/'+id}}};
   const downloads={async save({filename,data}){const u=URL.createObjectURL(data);const a=document.createElement('a');a.href=u;a.download=filename||'tuna';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}};
