@@ -4121,7 +4121,7 @@ const EQNOTE={case:'이 서가 좋다. 책등이 눈높이에 다 보인다.',fl
 const PREP={
  mkt:{nm:'시장조사',x:()=>34,w:0,act:'paper',ms:3200,done:()=>{const nb=NBK(),m=MKT.find(q=>!nb.mkt.includes(q));if(m)nb.mkt.push(m);return m||'동네 한 바퀴. 새로 본 건 없다.'}},
  eqlook:{nm:'집기 알아보기',x:()=>{const id=nextEq();return id?eqX(id):SPOT.trend.x},w:0,act:'tidy',ms:2600,ok:()=>!!nextEq(),done:()=>{const id=nextEq(),nb=NBK();if(!id)return '';const e=EQI(id),z=S.eqSz&&S.eqSz[id];nb.eq[id]={t:EQNOTE[id]||`${eqNm(e.nm)[0]} — 써 봤다. 이 크기면 된다.`,sz:z==null?1:z};return nb.eq[id].t}},
- site:{nm:'빈 자리 보기',x:()=>34,w:1,act:'paper',ms:3600,ok:()=>AREAS.some(a=>!NBK().site.includes(a.id)),done:()=>{const nb=NBK(),a=AREAS.find(q=>!nb.site.includes(q.id)&&q.id!==CH1AREA)||AREAS.find(q=>!nb.site.includes(q.id));if(!a)return '';nb.site.push(a.id);return `${a.nm} 빈 자리 — 월세 ${a.rent}만 · ${a.note}`}},
+ site:{nm:'빈 자리 보기',x:()=>34,w:1,act:'paper',ms:3600,ok:()=>AREAS.some(a=>!NBK().site.includes(a.id)),done:()=>{const nb=NBK(),a=AREAS.find(q=>!nb.site.includes(q.id)&&q.id!==CH1AREA)||AREAS.find(q=>!nb.site.includes(q.id));if(!a)return '';nb.site.push(a.id);return `${a.nm} 빈 자리 — 월세 ${a.rent}만 원 · ${a.note}`}},
  quote:{nm:'견적 받기',x:()=>SPOT.desk.x,w:2,act:'paper',ms:3000,ok:()=>!NBK().quote,done:()=>{NBK().quote=1;return '전기 · 배관 · 바닥 견적 받아 둠. 이제 공사 값을 안다.'}},
  tellsup:{nm:'거래처 알리기',x:()=>SPOT.counter.x,w:2,act:'paper',ms:2600,ok:()=>!NBK().sup,done:()=>{NBK().sup=1;return '거래처: 「자리 잡으면 연락 줘요. 조건 그대로 갈게요.」'}},
  tellreg:{nm:'단골 알리기',x:()=>SPOT.counter.x,w:3,act:'paper',ms:2600,ok:()=>!NBK().reg,done:()=>{NBK().reg=1;return '단골 몇 분이 「새 데 열면 꼭 갈게요」 했다.'}}};
@@ -4139,7 +4139,7 @@ function prepTask(){if(S.ch!==1)return null;const w=wk(),now=performance.now();c
 /* v51 종이의 꼴: 묶음 셋(써 본 집기 · 동네 · 자리 · 나갈 준비), 칸마다 최근 셋 — 나머지는 「더 보기」 */
 function nbPaper(){const nb=NBK(),eq=Object.keys(nb.eq),last=a=>a.slice().reverse();
  const g1=eq.length?last(eq).map(id=>pR(eqNm(EQI(id).nm)[0],nb.eq[id].t)):[pR(null,'아직 없음 — 「집기 알아보기」')];
- const g2=[...last(nb.site).map(id=>{const a=AREAS.find(q=>q.id===id);return pR(a.nm,`월세 ${a.rent}만 · ${a.note}`)}),...last(nb.mkt).map(t=>pR('동네',t))];
+ const g2=[...last(nb.site).map(id=>{const a=AREAS.find(q=>q.id===id);return pR(a.nm,`월세 ${a.rent}만 원 · ${a.note}`)}),...last(nb.mkt).map(t=>pR('동네',t))];
  if(!g2.length)g2.push(pR(null,`${wk()<1&&S.ch===1?'둘째 주부터':'아직 없음'} — 「시장조사」 · 「빈 자리 보기」`));
  const g3=[pR('공사 견적',nb.quote?'했음':'아직'),pR('거래처',nb.sup?'알렸음':'아직'),pR('단골',nb.reg?'알렸음':'아직')];
  paper(`<h2>내 가게 수첩</h2><div class="meta">써 본 것만 적힌다. 여기 없는 집기는 나가서 모르고 사야 한다.</div>
@@ -4164,7 +4164,7 @@ function ch2Begin(){const nb=NBK(),H=(S.hist||[]).slice(-CH1D);S.ch1={net:H.redu
  S.reg=Math.round(S.reg*(nb.reg?.7:.25)*(S.rep/60));if(!nb.sup)S.trust={};S.eq={};S.eqSz={};S.eqDone=0;S.lic=0;S.law={};S.proc={i:0,st:'todo',ans:{},done:0};S.stock={};S.boxes=[];S.orders=[];S.keeps=[];S.cups=0;S.bags=0;S.bean=0;S.bread=0;S.area=null;S.phase=null;S.papers=[];
  save();ov=null;OV.classList.remove('show');OV.innerHTML='';say('tree','열쇠 돌려줬다. 이제 진짜 우리 가게.',3);setTimeout(ch2Area,900)}
 function ch2Area(){render();act();const nb=NBK();paper(`<h2>우리 자리 고르기</h2><div class="meta">들고 나온 돈 ${won(S.cash)}. 모자라면 줄여서 연다. ${nb.site.length?'수첩에 적은 자리는 이미 가 본 곳.':'가 본 자리가 없다. 월세 말고는 모른다.'}</div>
- <div class="area">${AREAS.map(a=>{const seen=nb.site.includes(a.id);return `<button data-a="area" data-id="${a.id}"><b>${a.nm}${seen?' <small style="color:#0B3A8C">· 가 봄</small>':''}</b><small>${a.gu} · 보증금 ${a.dep.toLocaleString()}만 · 월세 ${a.rent}만<br>${seen?esc(a.note):'안 가 봄'}</small></button>`}).join('')}</div>`)}
+ <div class="area">${AREAS.map(a=>{const seen=nb.site.includes(a.id);return `<button data-a="area" data-id="${a.id}"><b>${a.nm}${seen?' <small style="color:#0B3A8C">· 가 봄</small>':''}</b><small>${a.gu} · 보증금 ${a.dep.toLocaleString()}만 원 · 월세 ${a.rent}만 원<br>${seen?esc(a.note):'안 가 봄'}</small></button>`}).join('')}</div>`)}
 /* 2장 구매: 수첩에 있는 것은 값을 알고, 없는 것은 더 든다 */
 {const pr=eqPrice;eqPrice=function(){pr();if(S.ch!==2)return;const nb=NBK();EQ.forEach(e=>{if(!eqKnown(e.id,nb))e.p=Math.round(e.p*1.15/1000)*1000})}}
 function eqKnown(id,nb){nb=nb||NBK();const e=EQI(id);return !!nb.eq[id]||(e.cat==='공사'&&nb.quote)||e.cat==='소모품'||e.cat==='비품'||e.cat==='그릇'}
@@ -5393,7 +5393,7 @@ function closeFmt(){const P=OV&&OV.querySelector('.paper');if(!P||!P.querySelect
  /* 12/29 회의(장부 → 줄자): 돈 칸은 넷, 이름은 진짜 장부와 같게 — 들어온 · 쓴 · 버린 · 남은 돈. 쓴 돈의 속(원가 · 수수료 · 월세)은 바로 아래 한 줄로 남긴다. 버린 돈 = 그날 버린 빵 재료 값(bake.js wcost, 원가 안에 든 것을 떼어 보임) */
  let wst=0;try{const BL=S.bk&&S.bk.log&&S.bk.log[S.bk.log.length-1];if(BL&&BL.d===S.day)wst=Math.min(h.cogs||0,Math.max(0,BL.wcost||0))}catch(_){}
  const money=[pR('들어온 돈',won(h.sales||0),{num:1}),pR('쓴 돈',mn(out-wst),{num:1}),pT(`책 · 재료 ${won(Math.max(0,(h.cogs||0)-wst))} · 카드 수수료 ${won(fee)} · ${S.alba?'월세 · 공과금 · 일당':'월세 · 공과금'} 하루치 ${won(fx)}`,'pnote'),pR('버린 돈',mn(wst),{num:1}),...(wst>0?(net<0?[pT('내일 하나만 덜 굽자.','pnote')]:[]):[pT('오늘은 버린 게 없어.','pnote')]),pR('남은 돈',won(net),{num:1,cls:'pbold'}),
-  pT(net>=0?`아메리카노 ${cups}잔 판 만큼 남음`:`손익분기까지 아메리카노 ${cups}잔, 또는 책 ${Math.ceil(-net/4500)}권`,'pnote'),...(net<0?[pT('한 잔에 3,800원, 책 한 권에 4,500원 남는다.','pnote')]:[])];
+  pT(net>=0?`아메리카노 ${cups}잔 판 만큼 남음`:`손익분기까지 아메리카노 ${cups}잔, 또는 책 ${Math.ceil(-net/4500)}권`,'pnote'),...(net<0?[pT('재료 값 · 책 들여온 값만 빼면 한 잔에 3,800원, 책 한 권에 4,500원이 남는다.','pnote')]:[])];
   /* 12/30 F&B · 장부(/장부/워크숍자료_한잔과한권.md): 가게 몫(월세 · 사람)까지 나누면 책 한 권은 커피 약 3.5잔이 받친다 — 정가 18,000원 · 공급률 70% 가정. 초록이 판, 책이 나가고 남긴 날에 한 번만 */
   try{if(S.cho&&net>=0&&(!S.bk35||S.bk35===S.day)){const bs=(h.cat&&h.cat.book)||0,nb=Math.max(1,Math.round(bs/16200));if(bs>0){S.bk35=S.day;const KN=['','한','두','세','네','다섯','여섯','일곱','여덟','아홉','열'],cn=Math.ceil(nb*3.5);money.push(pT(`오늘 책 ${nb<=10?KN[nb]+' 권':nb+'권'}은 커피 ${cn<=10?KN[cn]+' 잔':cn+'잔'}이 받쳤어.`,'pnote'))}}}catch(_){}
  /* 한 달만 빌린 값이 적자의 몇 할인지 한 줄 */try{const rn=W__.__RENTNOW?W__.__RENTNOW():0,base=(A().rent||0)*10000,ex=Math.round((rn-base)/30);if(net<0&&ex>5000)money.push(pT(`한 달만 빌린 값이라 월세가 하루 ${won(ex)} 더 나간다.`,'pnote'))}catch(_){}
