@@ -13512,6 +13512,9 @@ on('dayopen',()=>{try{if(CHO()){TR._er=null;TR.tx=772}}catch(_){}});
 on('dayclose',()=>{try{if(!CHO())return;const H=CH();if(H.n>0)setTimeout(()=>{try{say('tomato',H.late?`오늘 네 손으로 ${H.n}잔. 내가 ${H.late}잔.`:(H.good?`오늘 네 손으로 ${H.n}잔. 맞은 잔 ${H.good}.`:`오늘 ${H.n}잔, 다 네 손이야.`),3.2)}catch(_){}},2600)}catch(_){}});
 W__.__CHH=()=>{try{return Object.assign({q:(TR.queue||[]).length,ok:TR.queue&&TR.queue[0]?TR.queue[0]._chok||0:null,e:TR.queue&&TR.queue[0]?Math.round(TR.queue[0]._che||0):0,brew:+(TR.brew||0).toFixed(2),trx:Math.round(TR.x)},CH())}catch(e){return String(e)}};
 W__.__CHTAKE=()=>take();
+/* 12/29 토마토 「어디까지 하다가 다음 날 다시 들어오면 이어지나?」: 영업 도중에 끊기면 그날 아침으로 돌아가는데, 손으로 낸 잔 · 미션 · 처음 맞은 잔은 남긴다(통장 · 재고는 아침 그대로 — 하루를 다시 여니까) */
+setInterval(()=>{try{if(!CHO()||S.phase!=='open'||!S.chh||!S.chh.n)return;const k='tuna-seorim6',v=JSON.parse(localStorage.getItem(k)||'null');if(!v||v.day!==S.day||!v.cho)return;const j=JSON.stringify([S.chh,S.chz,S.mis]);if(j===W__.__CHKEPT)return;W__.__CHKEPT=j;v.chh=S.chh;v.chz=S.chz;v.mis=S.mis;localStorage.setItem(k,JSON.stringify(v))}catch(_){}},3000);
+on('dayopen',()=>{try{if(CHO()&&S.chh&&S.chh.d===S.day&&S.chh.n>0)setTimeout(()=>{try{say('tomato',`아까 네가 낸 ${S.chh.n}잔은 적어 뒀어. 이어서 하자.`,3.4)}catch(_){}},2600)}catch(_){}});
 /* 저울 2차 ①: 첫날 문 열기 전에는 무인 계산이 혼자 팔지 않는다(손 안 댔는데 통장이 오르던 것) */
 W__.__CHOQUIET=()=>{try{return CHO()&&S.phase==='morning'&&S.day===(S.ch1From||S.day)}catch(_){return false}};
 /* 저울 2차 ②: 책 물음은 토마토가 받는다(「책은 내가 볼게.」). 대답 칸이 뜨면 이 초 뒤 토마토가 답하고, 미션에는 안 센다. 카페 물음(cafeq)과 한가할 때 고르기는 초록이 것 그대로 */
