@@ -13515,18 +13515,18 @@ W__.__DOOR=()=>({want,cho:!!(S&&S.cho)});
    - 주사위를 쓰지 않는다. 날마다 차례대로. 다른 문으로 들어온 판 · 자동 판은 그대로다. */
 {
 TG.role.cafe={nm:'카페 고객',tmp:['다정','무뚝뚝','급함'],sits:[
- {k:'플랫',open:['플랫화이트가 라떼랑 뭐가 달라요?'],re:'아, 그래서 잔이 작구나.',
+ {k:'플랫',open:['메뉴판 보다가요. 하나 여쭤봐도 돼요?'],re:'플랫화이트가 라떼랑 뭐가 달라요?',ok:'아, 그래서 잔이 작구나.',
   O:['잔이 작아요. 우유가 적어서 커피가 앞에 나와요.','거품이 얇아요. 한 모금이 진해요.'],D:['비슷해요. 조금 작아요.'],X:['드셔 보시면 알아요.'],F:['같은 거예요. 이름만 달라요.']},
- {k:'우유',open:['우유를 못 마셔서요. 라떼, 다른 걸로 돼요?'],re:'그럼 귀리로 주세요.',
+ {k:'우유',open:['저, 우유를 못 마셔서요.'],re:'라떼, 다른 걸로 돼요?',ok:'그럼 귀리로 주세요.',
   O:['귀리로 돼요. 조금 고소해져요.','두유랑 귀리 있어요. 귀리가 커피를 덜 가려요.'],D:['네, 돼요.'],X:['우유가 제일 맛있는데요.'],F:['우유 조금은 괜찮을 거예요.']},
- {k:'잔',open:['여기서 마실 건데, 잔에 주실 수 있어요?'],re:'종이컵은 맛이 달라서요.',
+ {k:'잔',open:['여기서 마실 건데요.'],re:'잔에 주실 수 있어요? 종이컵은 맛이 달라서요.',ok:'고마워요. 잔이 좋아서요.',
   O:['그럼요. 잔에 드릴게요.','네. 앉아 계시면 잔으로 가져다 드릴게요.'],D:['네.'],X:['컵이 편하실 텐데요.'],F:['잔은 돈을 더 받아요.']},
- {k:'온도',open:['아이가 마실 건데, 덜 뜨겁게 돼요?'],re:'고마워요. 지난번엔 데었거든요.',
+ {k:'온도',open:['아이가 마실 건데요.'],re:'덜 뜨겁게 돼요? 지난번엔 데었거든요.',ok:'고마워요.',
   O:['돼요. 우유를 덜 데울게요.','네, 바로 마실 수 있게 드릴게요.'],D:['조금 식혀서 드세요.'],X:['원래 뜨겁게 나가요.'],F:['얼음을 넣어 드릴게요.']}]};
-const ORD=['플랫','우유','잔','온도'];
+const ORD=['플랫','우유','잔','온도'];/* 12/30: re는 고객이 이어서 하는 물음 자리다(대답 전에 「아, 그래서 잔이 작구나.」가 먼저 나오던 것). 맞는 대답 뒤 한마디는 ok */const OKE=v=>{try{const k=(v.weird.id||'').split('-').pop(),s=TG.role.cafe.sits.find(x=>x.k===k);if(s&&s.ok)v.weird.opts[0].fin.forEach(f=>{if(f.v==='O')f.end=s.ok})}catch(_){}return v};
 on('tick',()=>{try{if(!S||!S.cho||S.phase!=='open'||typeof run==='undefined'||!run)return;const C=S.cfq||(S.cfq={d:0,n:0,try:0});if(C.d===S.day)return;const f=run.t/OPEN_SEC;if(f<.2||f>.85)return;const now=performance.now();if(now<(C.try||0))return;C.try=now+3000;
- if(ov||chipC||(typeof PR!=='undefined'&&PR))return;const v=tgFire('cafe',ORD[C.n%ORD.length],null);if(v){C.d=S.day;C.n++;C.try=0;try{save()}catch(_){}/* 다른 고객 물음에 밀려 고르는 칸이 사라지면, 자리가 비는 대로 다시 묻는다 */const g=setInterval(()=>{try{if(S.phase!=='open'||!cust.includes(v)||WON!==v||v.wDone){clearInterval(g);return}if(!v.wStep&&!chipC&&!ov&&!(W__.__CHHON&&W__.__CHHON())&&performance.now()-(v._cq0||0)>2500){/* 첫 대답 칸이 주문 · 손 판에 밀려 사라지면 고객이 말없이 서 있었다 — 다시 띄운다 */v._cq0=performance.now();chips(v,v.weird.opts.map((o,i)=>({t:o.t,fn:()=>wPick(v,i)})))}else if(v.wStep===1&&!chipC&&!ov){const i=v.wI||0,o=v.weird.opts[i];askBox(v,o.fin.map((f,j)=>({t:f.t,v:f.v,j})),(cd,t,vv)=>wEnd2(v,i,cd?cd.j:0,t,vv))}}catch(_){clearInterval(g)}},1200)}}catch(e){console.error(e)}});
-W__.__CQGO=k=>{try{return !!tgFire('cafe',k||'플랫',null)}catch(e){return String(e)}};W__.__CQ=()=>Object.assign(JSON.parse(JSON.stringify(S.cfq||{})),{ov:!!ov,WON:typeof WON!=='undefined'&&!!WON,chipC:!!chipC,SITON:typeof SITON!=='undefined'&&!!SITON,f:typeof run!=='undefined'&&run?run.t/OPEN_SEC:-1,cho:S.cho,ft1:!!(W__.__FT1&&W__.__FT1())});
+ if(ov||chipC||(typeof PR!=='undefined'&&PR))return;const v=tgFire('cafe',ORD[C.n%ORD.length],null);if(v){OKE(v);C.d=S.day;C.n++;C.try=0;try{save()}catch(_){}/* 다른 고객 물음에 밀려 고르는 칸이 사라지면, 자리가 비는 대로 다시 묻는다 */const g=setInterval(()=>{try{if(S.phase!=='open'||!cust.includes(v)||WON!==v||v.wDone){clearInterval(g);return}if(!v.wStep&&!chipC&&!ov&&!(W__.__CHHON&&W__.__CHHON())&&performance.now()-(v._cq0||0)>2500){/* 첫 대답 칸이 주문 · 손 판에 밀려 사라지면 고객이 말없이 서 있었다 — 다시 띄운다 */v._cq0=performance.now();chips(v,v.weird.opts.map((o,i)=>({t:o.t,fn:()=>wPick(v,i)})))}else if(v.wStep===1&&!chipC&&!ov){const i=v.wI||0,o=v.weird.opts[i];askBox(v,o.fin.map((f,j)=>({t:f.t,v:f.v,j})),(cd,t,vv)=>wEnd2(v,i,cd?cd.j:0,t,vv))}}catch(_){clearInterval(g)}},1200)}}catch(e){console.error(e)}});
+W__.__CQGO=k=>{try{const v=tgFire('cafe',k||'플랫',null);if(v)OKE(v);return !!v}catch(e){return String(e)}};W__.__CQ=()=>Object.assign(JSON.parse(JSON.stringify(S.cfq||{})),{st:typeof WON!=='undefined'&&WON?{s:WON.wStep||0,d:WON.wDone||0,r:WON.role||'',x:Math.round(WON.x),tx:Math.round(WON.tx||0),in:cust.includes(WON)}:null,ov:!!ov,WON:typeof WON!=='undefined'&&!!WON,chipC:!!chipC,SITON:typeof SITON!=='undefined'&&!!SITON,f:typeof run!=='undefined'&&run?run.t/OPEN_SEC:-1,cho:S.cho,ft1:!!(W__.__FT1&&W__.__FT1())});
 }
 
 /* ================= 12/29 초록이 손 (토마토: 「초록이 게임으로 들어가니 그냥 자동인데」 「이런 게임이 어디 있어」) =================
