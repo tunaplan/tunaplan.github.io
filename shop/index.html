@@ -13543,7 +13543,23 @@ const midResume=()=>{const M=S._mid;delete S._mid;if(!M||M.d!==S.day||S.phase!==
  try{if(B()&&(location.hash==='#chorok'||(S&&S.cho))){keyOf();pull(1)}}catch(_){}
  setInterval(()=>{try{push(0)}catch(_){}},20000);on('dayclose',()=>setTimeout(()=>{try{push(0)}catch(_){}},1500));
  addEventListener('pagehide',()=>{try{push(1)}catch(_){}});document.addEventListener('visibilitychange',()=>{try{if(document.hidden)push(1);else if(CHO()&&S.phase!=='open')pull(0)}catch(_){}});
- W__.__CHCLOUD=()=>({k:K?K.length:0,v:V,ok:okc})}
+ W__.__CHCLOUD=()=>({k:K?K.length:0,v:V,ok:okc});
+ /* 12/29 토마토 「지문인식 로그인 기능도 되나」: 가게 열쇠(링크의 ?k)를 지문(패스키)에 맡긴다. 서버 검사는 없다 — 패스키가 돌려주는 것이 열쇠 그 자체.
+    맡기기: 이틀째 아침부터 한 장(서버에 닿을 때만). 꺼내기: 처음 온 기기의 문 앞 종이 「하던 가게 열기」. 패스키가 안 되는 창(카톡 안 창 등)에서는 단추가 안 보인다. */
+ const PKOK=()=>{try{return !!(B()&&window.PublicKeyCredential&&navigator.credentials&&isSecureContext)}catch(_){return false}},rnd32=()=>crypto.getRandomValues(new Uint8Array(32));
+ const pkPut=()=>{const k=keyOf();if(k.length>64)return Promise.resolve(false);return navigator.credentials.create({publicKey:{challenge:rnd32(),rp:{name:'튜나문고',id:location.hostname},user:{id:new TextEncoder().encode(k),name:'튜나문고 내 가게',displayName:'튜나문고 내 가게'},pubKeyCredParams:[{type:'public-key',alg:-7},{type:'public-key',alg:-257}],authenticatorSelection:{residentKey:'required',userVerification:'required'},timeout:60000}}).then(c=>!!c).catch(()=>false)};
+ const pkGet=()=>navigator.credentials.get({publicKey:{challenge:rnd32(),rpId:location.hostname,userVerification:'required',timeout:60000}}).then(c=>{const h=c&&c.response&&c.response.userHandle;if(!h)return '';const k=new TextDecoder().decode(h);return /^[A-Za-z0-9_-]{16,64}$/.test(k)?k:''}).catch(()=>'');
+ const keyIn=k=>{K=k;V=null;try{localStorage.setItem(LK,k)}catch(_){}try{const w=TOPW(),u=new URL(w.location.href);u.searchParams.set('k',k);w.history.replaceState(w.history.state,'',u.pathname+u.search+u.hash)}catch(_){}return B().saveGet(k).then(d=>!!(d&&typeof d==='object'&&adopt(d)))};
+ /* 문 앞 종이: 「하던 가게 열기」 */
+ if(/#chorok\b/.test(location.hash)){const iv=setInterval(()=>{try{const g=OV.querySelector('.cgp');if(S&&S.cho){clearInterval(iv);return}if(!g||g.querySelector('[data-cgk]')||!PKOK())return;g.insertAdjacentHTML('beforeend','<button class="cgk" data-cgk="in">하던 가게 열기</button><p class="cgm" hidden></p>')}catch(_){}},400);setTimeout(()=>clearInterval(iv),60000)}
+ OV.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-cgk]');if(!t)return;e.stopPropagation();e.preventDefault();const P=t.closest('.paper')||OV,m=P.querySelector('.cgm'),msg=x=>{if(m){m.hidden=false;m.textContent=x}};
+  if(t.dataset.cgk==='in'){t.disabled=true;pkGet().then(k=>k?keyIn(k):null).then(r=>{t.disabled=false;if(r===null)msg('이 손가락에 맡긴 가게가 없어.');else if(!r)msg('가게를 못 찾았어. 조금 뒤에 다시.')})}
+  else if(t.dataset.cgk==='put'){t.disabled=true;pkPut().then(ok=>{if(ok){S.pk=S.day;save();push(0);shut();setTimeout(()=>{try{say('tomato','됐어. 폰을 바꿔도 네 손가락이면 열려.',3.4)}catch(_){}},500)}else{t.disabled=false;msg('안 됐어. 다음에 다시 하자.')}})}
+  else if(t.dataset.cgk==='no'){shut()}},true);
+ setInterval(()=>{try{if(!CHO()||S.phase!=='morning'||ov||S.pk||!okc||!PKOK()||S.day<=(S.ch1From||S.day)||S.pkDay===S.day||(S.pkAsk||0)>=3||(S.pkDay&&S.day-S.pkDay<4))return;S.pkDay=S.day;S.pkAsk=(S.pkAsk||0)+1;save();
+   paper('<span class="tag">가게 열쇠</span><h2>열쇠는<br>지문에 맡겨 둬.</h2><p class="cgl"><i>토마토</i>폰을 바꿔도<br>네 손가락이면 열려.</p><button class="big" data-cgk="put">지문에 맡기기</button><button class="cgk" data-cgk="no">미루기</button><p class="cgm" hidden></p>','cgp2');OV.classList.remove('min')}catch(_){}},1500);
+ {const css=document.createElement('style');css.textContent='#ov .paper .cgk{display:block;margin:12px auto 0;border:0;background:transparent!important;box-shadow:none;color:#5f6360;font:500 14px "IBM Plex Sans KR",sans-serif;padding:10px 14px;min-height:44px}#ov .paper .cgm{margin:6px 0 0;text-align:center;font:400 14px/1.5 "Gowun Batang",serif;color:#161716}#ov .paper.cgp2 h2{font:400 26px/1.35 "Gowun Batang",serif;margin:10px 0 14px;color:#161716}#ov .paper.cgp2 .cgl{margin:0 0 18px;padding:12px 14px;background:#F4F5F7;border-radius:12px;font:400 16px/1.6 "Gowun Batang",serif;color:#161716}#ov .paper.cgp2 .cgl i{display:block;font:600 11.5px "IBM Plex Sans KR",sans-serif;font-style:normal;letter-spacing:.08em;color:#1F4FB8;margin-bottom:4px}#ov .paper.cgp2 button.big{background:#F2B90F;color:#161716}';document.head.appendChild(css)}
+ W__.__CHPK=()=>({ok:PKOK(),pk:S.pk||0,ask:S.pkAsk||0})}
 W__.__MID=()=>({mid:S._mid||null,ph:S.phase,t:run&&run.t,sales:run&&run.sales,cash:Math.round(S.cash)});
 /* 저울 2차 ①: 첫날 문 열기 전에는 무인 계산이 혼자 팔지 않는다(손 안 댔는데 통장이 오르던 것) */
 W__.__CHOQUIET=()=>{try{return CHO()&&S.phase==='morning'&&S.day===(S.ch1From||S.day)}catch(_){return false}};
