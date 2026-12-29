@@ -2404,7 +2404,8 @@ const GD=(()=>{let T=performance.now(),AW=null;const seen={};const M=()=>{try{re
  let CUR=null;const box=()=>{const f=document.body.classList.contains('fbon')&&document.querySelector('#fbv:not([hidden])');if(f&&f.offsetParent!==null&&f.querySelector('button'))return f;const r=document.getElementById('rdc');if(r&&r.offsetParent!==null&&!r.hidden&&r.clientHeight>40)return r;const P=document.querySelector('#ov.show .paper');return P||null};const SP={rdc:'책 그림을 꾹 누르고 있어. 누르는 동안 읽어.'};
  document.addEventListener('pointerdown',e=>{try{if(!CUR||!CUR.k)return;const t=e.target.closest&&e.target.closest('button,canvas,.peek');if(!t||t.classList.contains('pxc')||t.classList.contains('fbx')||!CUR.P.contains(t))return;/* 같은 장면은 하루에 한 번만 센다(여러 걸음짜리 종이가 한 판에 다 익어 버리지 않게) */const g=S.gd=S.gd||{},d=(S.day||0)+1;if(g['@'+CUR.k]===d)return;g['@'+CUR.k]=d;GD.ok(CUR.k)}catch(_){}},true);
  const clear=()=>{document.querySelectorAll('#ov .gdp,#fbv .gdp').forEach(b=>b.classList.remove('gdp'))};
- setInterval(()=>{try{if(typeof S==='undefined'||!S)return;const P=box();if(!P||document.body.classList.contains('pzon')){CUR=null;GD.line(W,'peek','');return}
+ /* 춤추는 동안 가게 시계(setInterval)는 선다 → 안내는 그림 박자(rAF) + 진짜 시계로 돈다(마감 춤 중에 종이를 펼쳐도 한 줄이 따라오게) */
+ const TICK=()=>{try{if(typeof S==='undefined'||!S)return;const P=box();if(!P||document.body.classList.contains('pzon')){CUR=null;GD.line(W,'peek','');return}
   const isP=P.classList.contains('paper');
   /* 접힌 종이(아래 알약 「… 펼치기」): 펼쳐야 다음이 보인다 */
   W.classList.toggle('gup',isP&&OV.classList.contains('min'));if(isP&&OV.classList.contains('min')){const pk=P.querySelector('.peek i');clear();CUR={P,k:'peek'};GD.line(W,'peek',pk?'종이가 접혀 있어. 「펼치기」를 눌러.':'');if(pk)GD.pulse(pk,'peek',true);return}
@@ -2412,17 +2413,22 @@ const GD=(()=>{let T=performance.now(),AW=null;const seen={};const M=()=>{try{re
   const h2=((P.querySelector('h2,.fbh b')||{}).textContent||'').trim(),tag=((P.querySelector('.tag,.fbh span')||{}).textContent||'').replace(/[0-9].*$/,'').replace(/\s+/g,'').slice(0,12),key='p.'+(P.id||'')+P.className.replace(/paper|show|on|\s+/g,'')+'.'+(tag||h2.replace(/[0-9\s]+/g,'').slice(0,8));
   const bigs=[...P.querySelectorAll('button.big,button.y')],big=bigs.filter(vis),cv=[...P.querySelectorAll('canvas')].filter(c=>c.offsetParent!==null&&!c.closest('.fwb')&&c.clientHeight>60&&getComputedStyle(c).pointerEvents!=='none'&&getComputedStyle(c).touchAction==='none'),
    opt=[...P.querySelectorAll('button:not(.big):not(.y):not(.pxc):not(.grab):not(.fbx)')].filter(b=>vis(b)&&(b.textContent||'').trim()&&!b.closest('.peek'));
-  let t='',tg=[];const nm=b=>((b.querySelector('b')||b).textContent||'').trim().replace(/\s+/g,' ').slice(0,16),far=b=>b.getBoundingClientRect().top>innerHeight-130;
-  if(SP[P.id]){t=SP[P.id]}
-  else if(bigs.some(b=>b.offsetParent!==null&&b.disabled)){t=''}
+  const SEL=b=>b.classList.contains('on')||b.classList.contains('sel')||b.getAttribute('aria-pressed')==='true';let t='',tg=[];const nm=b=>((b.querySelector('b')||b).textContent||'').trim().replace(/\s+/g,' ').slice(0,16),far=b=>b.getBoundingClientRect().top>document.documentElement.clientHeight-130;
+  /* 긴 종이 안의 작은 판(작은 것 고르기 · 밤 스캐너): 화면에 들어와 있고 아직 안 했으면 그 판의 한 줄이 먼저 */
+  const inV=e=>{if(!e)return false;const r=e.getBoundingClientRect();const H=document.documentElement.clientHeight,T=Math.max(0,P.getBoundingClientRect().top);/* 판의 가운데가 종이의 보이는 자리 안에 있을 때만 */const m=(r.top+r.bottom)/2;return r.height>30&&m>T+40&&m<H-110},sm=isP&&P.querySelector('.smb'),so=sm?[...sm.querySelectorAll('.smo button')].filter(vis):[],nb=isP&&P.querySelector('.ntb'),nl=nb&&nb.querySelector('.ntl');let sk='';
+  if(inV(sm)&&so.length>=2&&!so.some(SEL)){t='마음에 드는 것 하나를 골라 눌러.';tg=so;sk='sub.smb'}
+  else if(inV(nb)&&nb.querySelector('canvas')&&nl&&!(nl.textContent||'').trim()){t='번호는 칸-단-번. 서가 그림에서 그 자리 책등을 눌러.';sk='sub.ntb'}
+  else if(SP[P.id]){t=SP[P.id]}
+  else if(bigs.some(b=>b.offsetParent!==null&&b.disabled)){/* 큰 단추가 잠겨 있고 고를 것이 있으면: 골라야 열린다 */if(opt.length>=2&&opt.length<=8&&!opt.some(SEL)){t='먼저 하나를 골라 눌러.';tg=opt}else t=''}
   else if(cv.length){t='그림을 손가락으로 만져.'+(big.length===1?` 다 되면 「${nm(big[0])}」.`:'')}
-  else if(big.length===1&&opt.length>=2&&opt.length<=8&&!opt.some(b=>b.classList.contains('on')||b.classList.contains('sel')||b.getAttribute('aria-pressed')==='true')){t='먼저 하나를 골라 눌러.';tg=opt}
+  else if(big.length===1&&opt.length>=2&&opt.length<=8&&!opt.some(SEL)&&opt.every(b=>b.parentNode!==big[0].parentNode)/* 큰 단추 옆에 나란히 놓인 작은 단추는 고를 것이 아니라 다른 길이다 */){t='먼저 하나를 골라 눌러.';tg=opt}
   else if(big.length===1){const n=nm(big[0]);t=(far(big[0])?'다 읽고 맨 아래 ':'')+`「${n}」${jo(n)} 눌러.`;tg=big}
   else if(big.length>1){t='하나를 골라 눌러.';tg=big}
   else if(opt.length>=2&&opt.length<=8){t='하나를 골라 눌러.';tg=opt}
   else if(opt.length===1){const n=nm(opt[0]);t=`「${n}」${jo(n)} 눌러.`;tg=opt}
-  CUR={P,k:t?key:''};
-  GD.line(W,key,t);clear();if(t&&GD.lv(key)===0)tg.slice(0,8).forEach(b=>b.classList.add('gdp'))}catch(e){W__._gde=String(e&&e.stack||e).slice(0,300)}},400)}
+  const K=sk||key;CUR={P,k:t?K:''};
+  GD.line(W,K,t);clear();if(t&&GD.lv(K)===0)tg.slice(0,8).forEach(b=>b.classList.add('gdp'))}catch(e){W__._gde=String(e&&e.stack||e).slice(0,300)}};
+ {let LT=0;const RN=()=>{try{return TZF.real()}catch(_){return performance.now()}},loop=()=>{const r=RN();if(r-LT>=400){LT=r;TICK()}requestAnimationFrame(loop)};requestAnimationFrame(loop)}}
 W__.__GD=()=>({gd:JSON.parse(JSON.stringify(S.gd||{})),idle:GD.idle()});
 
 /* ================= v19: 뼈대 · 절차 · 판정 · 능력치 · 미팅 · 제안 · 추천 · 자료 =================
@@ -13985,7 +13991,7 @@ function pickM(){const h=S.hist||[],y=h.length?h[h.length-1]:null,ys=MISSG(h);le
  /* 12/29 초록이 문(S.cho): 「나갈 준비 · 집기 알아보기」를 초록이가 알아들을 말로(일은 그대로, 말만) */
  const choPrep=()=>{let k='';try{k=!S.mis.done&&typeof DK!=='undefined'&&DK.pp||''}catch(_){}
   return k==='eqlook'?'우리 가게에 둘 집기 하나 써 보기':k==='mkt'?'우리 가게 낼 동네 한 곳 보기':k==='site'?'우리 가게 될 빈 자리 보기':k&&typeof PREP!=='undefined'&&PREP[k]?'우리 가게 준비 · '+PREP[k].nm:'우리 가게 준비 하나 하기'};
- const txt=m=>m.k==='hand'?`네 손으로 ${m.goal}잔`:m.k==='warm'?`${m.wx==='snow'?'눈':'비'} 오는 날, 카페 ${won(m.goal)} 넘기기`:m.k==='prep'?(S.cho?choPrep():prepNm()?'나갈 준비'+prepNm():'나갈 준비 하나 하기'):m.k==='ask'?(m.ft?'첫 고객의 주문에 직접 답하기':`고객 물음에 ${m.goal}번 답하기`):m.k==='sales'?`오늘 매출 ${won(m.goal)} 넘기기`:'놓친 고객 한 명까지만';
+ const txt=m=>m.k==='hand'?`네 손으로 주문 ${m.goal}개`/* 샌드위치 · 빵도 세어지므로 「잔」이 아니다 */:m.k==='warm'?`${m.wx==='snow'?'눈':'비'} 오는 날, 카페 ${won(m.goal)} 넘기기`:m.k==='prep'?(S.cho?choPrep():prepNm()?'나갈 준비'+prepNm():'나갈 준비 하나 하기'):m.k==='ask'?(m.ft?'첫 고객의 주문에 직접 답하기':`고객 물음에 ${m.goal}번 답하기`):m.k==='sales'?`오늘 매출 ${won(m.goal)} 넘기기`:'놓친 고객 한 명까지만';
  const cafeN=()=>run&&run.sales?Math.round(run.sales.cafe||0):0;
  const num=m=>m.k==='hand'?`${Math.min(m.n,m.goal)}/${m.goal}`:m.k==='warm'?`${Math.min(999,Math.floor(cafeN()/m.goal*100))}%`:m.k==='prep'?'0/1':m.k==='ask'?`${Math.min(m.n,m.goal)}/${m.goal}`:m.k==='sales'?`${Math.min(999,Math.floor(tot()/m.goal*100))}%`:`지금 ${run?run.lost:m.n}명`;
  document.addEventListener('click',e=>{try{if(W__.__AUTOCLK)return;if(off()||S.phase!=='open')return;const b=e.target&&e.target.closest&&e.target.closest('#chips button');if(!b||b.classList.contains('g')||b.dataset.ci==='say'||b.dataset.ci==='x')return;const m=M();if(m.k==='ask')m.n++;else if(m.b&&m.b.k==='ask')m.b.n++}catch(_){}},true);
