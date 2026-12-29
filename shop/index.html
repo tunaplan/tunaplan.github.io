@@ -2366,6 +2366,27 @@ function popEnd(){x.restore()}
 /* W4 처음 10분: 첫 줄기가 도는 동안(열쇠 받은 날 ~ 첫날 마감) 다른 종이 · 꼬리표 · 묻기를 띄우지 않는다 */
 W__.__FT1=()=>{try{return !!(S&&S.ft&&(S.ft.on||S.ft.rt))}catch(_){return false}};
 
+/* ================= 12/29 안내 장치 — 모든 장면이 같이 쓴다 =================
+   토마토 12/29 21:58 「플랫화이트를 만들라는데 조작법이 없고 어떻게 해야하는지 안내도 없어」 「익숙해져야 없어지는거지」 「게임의 모든게 다 그런 문제야」.
+   ① 지금 할 것 한 줄 + 누를 곳 표시(천천히 숨 쉬는 파란 점 · 고리)  ② 동작마다 혼자 맞힌 횟수 S.gd[key]
+   ③ 0~1번: 한 줄 + 표시 / 2~3번: 한 줄만 / 4번부터: 없음  ④ 10초 손이 없으면 그 한 줄이 토마토 말로 다시 나온다  ⑤ 새 동작은 새 key로 처음부터.
+   쓰는 법: GD.lv(key) · GD.ok(key) · GD.line(el,key,글) · GD.ring(ctx,x,y,r,key) · GD.pulse(단추,key,켬) · GD.touch() */
+const GD=(()=>{let T=performance.now(),AW=null;const seen={};const M=()=>{try{return S.gd=S.gd||{}}catch(_){return {}}};
+ /* 익숙해지는 기준(저울 12/29 22:00, 토마토 「익숙해지는 기준은?」): 2번 맞히면 누를 곳 표시가 빠지고, 3번 맞히면 한 줄도 빠진다.
+    표시가 빠진 뒤 두 번 이어서 틀리면 한 줄이 다시 나온다. 사흘 넘게 안 들어왔으면 그날 그 동작 첫 번째에만 한 줄. 10초 손이 없으면 언제든 토마토 한마디 */
+ const away=()=>{if(AW===null){try{const t=M()._t||0;AW=!!t&&Date.now()-t>3*864e5}catch(_){AW=false}}return AW};
+ const lv=k=>{const m=M(),n=m[k]||0;let l=n<2?0:n<3?1:2;if(l===2&&((m['!'+k]||0)>=2||(away()&&!seen[k])))l=1;return l},idle=()=>performance.now()-T>10000,touch=()=>{T=performance.now()};
+ try{document.addEventListener('pointerdown',touch,true)}catch(_){}
+ const css=document.createElement('style');css.textContent='.gdl{margin:0 0 8px;font:500 14.5px/1.5 "IBM Plex Sans KR",sans-serif;color:#1F4FB8;display:flex;gap:8px;align-items:baseline}.gdl[hidden]{display:none}.gdl i{flex:none;width:8px;height:8px;border-radius:50%;background:#1F4FB8;animation:gdb 2.2s ease-in-out infinite;transform:translateY(-1px)}.gdl em{font-style:normal;font-weight:600;font-size:11.5px;letter-spacing:.06em;color:#5b6170;flex:none}.gdp{animation:gdp 2.2s ease-in-out infinite}@keyframes gdb{0%,100%{opacity:.35}50%{opacity:1}}@keyframes gdp{0%,100%{box-shadow:0 0 0 0 rgba(31,79,184,0)}50%{box-shadow:0 0 0 5px rgba(31,79,184,.28)}}#ov [hidden]{display:none!important}';document.head.appendChild(css);
+ const line=(el,k,t)=>{if(!el)return;const l=lv(k),id=idle(),show=!!t&&(l<2||id),key=show?`${l}|${id&&l>=1?1:0}|${t}`:'';if(el._k===key)return;el._k=key;el.hidden=!show;if(show)el.innerHTML=(l===0?'<i></i>':'')+(id&&l>=1?'<em>토마토</em>':'')+`<span>${esc(t)}</span>`};
+ /* 누를 곳: 숨 쉬는 고리 + 가운데 손끝 점(손가락 그림은 디자인 스레드 것이 오면 여기만 바꾼다) */
+ const ring=(g,x,y,r,k)=>{if(lv(k)>0)return;const p=.5+.5*Math.sin(performance.now()/350),a=.35+.45*p;g.save();g.strokeStyle=`rgba(31,79,184,${a})`;g.lineWidth=2.4;g.setLineDash([]);g.beginPath();g.arc(x,y,r*(.94+.06*p),0,7);g.stroke();g.fillStyle=`rgba(31,79,184,${.25+.3*p})`;g.beginPath();g.arc(x,y,5,0,7);g.fill();g.restore()};
+ const pulse=(b,k,on)=>{if(!b)return;const v=!!on&&lv(k)===0;if(b.classList.contains('gdp')!==v)b.classList.toggle('gdp',v)};
+ const ok=k=>{const m=M();m[k]=(m[k]||0)+1;delete m['!'+k];m._t=Date.now();seen[k]=1};
+ const miss=k=>{const m=M();m['!'+k]=(m['!'+k]||0)+1;m._t=Date.now();seen[k]=1};
+ return {lv,ok,miss,line,ring,pulse,idle,touch,n:k=>M()[k]||0}})();
+W__.__GD=()=>({gd:JSON.parse(JSON.stringify(S.gd||{})),idle:GD.idle()});
+
 /* ================= v19: 뼈대 · 절차 · 판정 · 능력치 · 미팅 · 제안 · 추천 · 자료 =================
    원본은 game/plus.js — tools/build_shop.py가 shop.html의 PLUS 표시 사이에 넣는다. shop.html 안에서 직접 고치지 않는다.
    자료(사건 · 자료 장 · 추천 대사)는 프로젝트 세션이 쓰는 game/ref/*.json에서 읽고, 없으면 아래 기본값. */
@@ -3889,8 +3910,8 @@ function dayK(){const n=(S&&S.hist&&S.hist.length)||0;return clamp(.55+n*.035,.9
 const COACH=[
  ['eq',()=>S.phase==='morning'&&!S.eqDone,'tomato','우선 집기부터 사자. 아래 「구매」를 눌러 봐. 꼭 필요한 건 「필수만 담기」로 한 번에.'],
  ['open',()=>S.phase==='morning'&&S.eqDone&&!(S.prep&&S.prep.on),'tomato','준비 끝. 「영업 시작」을 누르면 문을 연다.'],
- ['cust',()=>S.phase==='open'&&cust.some(c=>c.state!=='out'),'tomato','고객 오셨다. 고객을 누르면 내가 가서 말 걸게.'],
- ['card',()=>S.phase==='open'&&DK.L&&DK.L.length,'tree','짬 날 땐 오른쪽 위 할 일 카드. 파란 동그라미를 눌러도 돼.'],
+ ['cust',()=>S.phase==='open'&&!S.cho&&cust.some(c=>c.state!=='out'),'tomato','고객 오셨다. 고객을 누르면 내가 가서 말 걸게.'],
+ ['card',()=>S.phase==='open'&&!S.cho&&DK.L&&DK.L.length,'tree','짬 날 땐 오른쪽 위 할 일 카드. 파란 동그라미를 눌러도 돼.'],
  ['shut',()=>S.phase==='closed','tomato','하루 끝! 「발주서 쓰기」로 내일 책을 채우자.']];
 setInterval(()=>{if(isPr()||!S||!S.area||ov||GM)return;S.coach=S.coach||{};if((S.hist||[]).length>=2)return;/* 12/22 점검: 우리 가게(2막)에서는 1막에서 배운 누르는 법을 다시 말하지 않는다 */if(S.ch===2)return;for(const [id,f,who,l] of COACH){if(S.coach[id])continue;let ok=false;try{ok=f()}catch(e){}if(ok){S.coach[id]=1;say(who,l,5);break}}},2500);
 /* ---------- 6) 문 닫는 기준 ---------- */
@@ -6201,7 +6222,7 @@ function brSteps(c){const m=c.order,L=[],first=BRW.day!==S.day||!BRW.cur,easy=br
 function shotSec(day,n){const h=(((day*2654435761)^(n*40503+977))>>>0)%100;return h<10?BRWN.thin:h<20?BRWN.bitter:BRWN.lo+(h%(BRWN.hi-BRWN.lo+1))}
 const shotSay=s=>s<BRWN.lo?`${s}초 — 묽다`:s>BRWN.hi?`${s}초 — 쓰다`:`${s}초 · ${BRWN.yield}g — 좋다`;
 /* 지금 잔 · 지금 순서 */
-function brNow(){/* 12/26: 초록이가 바로 돌아오는 동안은 잔 · 샷 · 손 그림을 그리지 않는다(빈 바에서 혼자 만들어지던 것) */if(TR._er||TR._ry)return null;if(!NEWB()||!S||S.phase!=='open'||!TR.queue.length)return null;const c=TR.queue[0],m=c.order;if(!isEsp(m))return null;
+function brNow(){/* 12/26: 초록이가 바로 돌아오는 동안은 잔 · 샷 · 손 그림을 그리지 않는다(빈 바에서 혼자 만들어지던 것) */if((W__.__CHWAIT&&W__.__CHWAIT())||TR._er||TR._ry)return null;if(!NEWB()||!S||S.phase!=='open'||!TR.queue.length)return null;const c=TR.queue[0],m=c.order;if(!isEsp(m))return null;
  if(!BRW.cur||BRW.cur.c!==c){const first=BRW.day!==S.day;BRW.day=S.day;const n=run?run.cafeN||0:0;BRW.cur={c,steps:brSteps(c),sec:shotSec(S.day,n),close:first||BRW.focus===c,first,n,t0:performance.now()};BRW.lastStep=''}
  const B=BRW.cur;if(BRW.focus===c)B.close=true;const need=cafeNeed(m)||1,k=Math.max(0,Math.min(.999,TR.brew/need));const st=B.steps.find(s=>k>=s.a&&k<s.b)||B.steps[B.steps.length-1];
  return {B,st,u:(k-st.a)/Math.max(1e-6,st.b-st.a),k}}
@@ -8628,7 +8649,7 @@ function cuDraw(){g=CU.g;const t=performance.now()/1000;g.clearRect(0,0,CUW,CUH)
 const cnt=k=>{const s=S.cuN=S.cuN||{};return s[k]||0},bump=k=>{const s=S.cuN=S.cuN||{};if(CU.seen[k]!==S.day+':'+(CU.tok||0)){CU.seen[k]=S.day+':'+(CU.tok||0);s[k]=(s[k]||0)+1}};
 /* 지금 가까이 볼 일이 있나 */
 function cuPick(){/* W6: 고객이 답을 기다리는 동안은 가까이 보기가 그 말을 가리지 않는다 */if(typeof chipC!=='undefined'&&chipC&&!(W__.__FT1&&W__.__FT1()))return null;if(CU.force)return CU.force;if(!S||S.phase!=='open'||ov||W__.__PLOCK||(typeof PR!=='undefined'&&PR)||(typeof GM!=='undefined'&&GM)||W__.__CUOFF)return null;
- try{const b=W__.__BRW&&W__.__BRW();if(b&&b.on&&KMAP[b.step]){const first=!!b.close;return {kind:KMAP[b.step],u:b.u,nm:b.nm,who:(W__.__HERE&&!W__.__HERE('tree')?'tomato':'tree'),key:'cf',tok:b.steps+(run?run.cafeN||0:0),full:first,sec:b.sec,hot:/71/.test(b.nm||'')}}}catch(_){}
+ try{const b=W__.__BRW&&W__.__BRW();if(b&&b.on&&KMAP[b.step]&&!(W__.__CHWAIT&&W__.__CHWAIT())){const first=!!b.close;return {kind:KMAP[b.step],u:b.u,nm:b.nm,who:(W__.__HERE&&!W__.__HERE('tree')?'tomato':'tree'),key:'cf',tok:b.steps+(run?run.cafeN||0:0),full:first,sec:b.sec,hot:/71/.test(b.nm||'')}}}catch(_){}
  try{const c=TR.queue&&TR.queue[0];if(c&&c.order&&c.order.id==='egg'&&typeof cafeNeed==='function'){const k=Math.max(0,Math.min(.999,(TR.brew||0)/(cafeNeed(c.order)||1)));if(k>0)return {kind:'sand',u:k,nm:k<.62?'속을 차례로 쌓는다':'반으로 가른다',who:(W__.__HERE&&!W__.__HERE('tree')?'tomato':'tree'),key:'sw',tok:c.id,full:1}}}catch(_){}
  const a=TR._act;if(a&&a.k==='fill'){const u=Math.min(1,(performance.now()-a.t0)/(a.dur*1000));return {kind:'bread',u,nm:'빈 칸부터 채운다',who:(W__.__HERE&&!W__.__HERE('tree')?'tomato':'tree'),key:'br',tok:Math.round(a.t0),full:1}}
  const b2=TO._act;if(b2&&(b2.k==='shelve'||b2.k==='straighten')){const u=Math.min(1,(performance.now()-b2.t0)/(b2.dur*1000));return {kind:'book',u,nm:b2.k==='shelve'?'새로 온 책을 세운다':'쓰러진 책을 다시 세운다',who:'tomato',key:'bk',tok:Math.round(b2.t0),full:1}}
@@ -13147,14 +13168,14 @@ const CUPS=[{k:'mug',nm:'큰 머그',w:62,h:58,hd:1,cap:300},{k:'small',nm:'작�
 const hand=t=>t<40?'피처가 차다.':t<55?'손바닥이 따뜻하다.':t<60?'뜨겁다. 아직 쥘 수 있다.':t<=65?'손을 대고 셋을 못 센다.':t<72?'손을 못 댄다.':'우유 냄새가 달라졌다.';
 function feel(k){try{if(navigator.vibrate)navigator.vibrate(k?[8,30,8]:7)}catch(_){}}
 function hiss(on,air){try{if(typeof AC==='undefined'||!AC||AC.state!=='running'||typeof FXD!=='function')return null;if(!on)return null;const n=AC.createBufferSource(),b=AC.createBuffer(1,AC.sampleRate*.25,AC.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.sin(i*12.9898)*43758.5453%1)*.6;n.buffer=b;const f=AC.createBiquadFilter();f.type='highpass';f.frequency.value=air?3200:1400;const g=AC.createGain();g.gain.value=air?.03:.018;n.connect(f);f.connect(g);g.connect(FXD());n.start();return n}catch(_){return null}}
-function mount(host,cap,done){const cv=document.createElement('canvas'),H=200;cv.style.cssText='display:block;width:100%;height:'+H+'px;border-radius:10px;touch-action:none;cursor:pointer';host.appendChild(cv);
+function mount(host,cap,done,gd){gd=gd||(()=>{});const cv=document.createElement('canvas'),H=200;cv.style.cssText='display:block;width:100%;height:'+H+'px;border-radius:10px;touch-action:none;cursor:pointer';host.appendChild(cv);
  let st=0,cup=null,temp=5,foam=0,fill=.2,dn=false,mode=0,py=0,lastT=performance.now(),spill=0,hs=0;
  const fit=()=>{const W=Math.max(220,cv.clientWidth||host.clientWidth||320),d=Math.min(2,window.devicePixelRatio||1);if(cv._w!==W){cv._w=W;cv.width=Math.round(W*d);cv.height=Math.round(H*d)}const x=cv.getContext('2d');x.setTransform(d,0,0,d,0,0);x.lineJoin='round';x.lineCap='round';return {x,W}};
  const cupPos=W=>CUPS.map((c,i)=>({c,cx:W*(.2+i*.3),by:150}));
  const drawCup=(x,c,cx,by,sc,sel)=>{const w=c.w*sc,h=c.h*sc;x.fillStyle=c.k==='glass'?'rgba(255,255,255,.55)':'#fff';x.strokeStyle=INK;x.lineWidth=2.4;x.beginPath();x.moveTo(cx-w/2,by-h);x.lineTo(cx-w/2+w*.1,by);x.lineTo(cx+w/2-w*.1,by);x.lineTo(cx+w/2,by-h);x.closePath();x.fill();x.stroke();
   if(c.hd){x.beginPath();x.arc(cx+w/2+1,by-h*.52,h*.24,-1.2,1.2);x.stroke()}if(sel){x.fillStyle=BLU;x.fillRect(cx-w/2,by+9,w,3)}};
  const draw=()=>{const {x,W}=fit(),now=performance.now(),dt=Math.min(.12,(now-lastT)/1000);lastT=now;x.clearRect(0,0,W,H);x.fillStyle=BG;x.fillRect(0,0,W,H);
-  if(st===0){x.fillStyle=G2;x.fillRect(14,150,W-28,5);/* 토마토가 큰 머그를 앞으로 밀어 놓았다 */for(const p of cupPos(W))drawCup(x,p.c,p.cx,p.by+(p.c.k==='mug'?16:0),p.c.k==='mug'?1.14:1,0);return}
+  if(st===0){x.fillStyle=G2;x.fillRect(14,150,W-28,5);/* 토마토가 큰 머그를 앞으로 밀어 놓았다 */for(const p of cupPos(W))drawCup(x,p.c,p.cx,p.by+(p.c.k==='mug'?16:0),p.c.k==='mug'?1.14:1,0);{const p=cupPos(W)[1];GD.ring(x,p.cx,p.by-18,34,'fw.cup')}gd('fw.cup','작은 잔을 눌러.',0);return}
   if(st===1){if(dn){if(mode===1){foam=Math.min(2.2,foam+.3*dt);temp=Math.min(85,temp+5*dt)}else temp=Math.min(85,temp+9.5*dt);if(now-hs>240){hs=now;hiss(1,mode===1)}}
    const px=W*.42,pw=92,ph=118,top=40,by=top+ph,lv=.5+Math.min(.3,foam*.11);x.fillStyle='#fff';x.strokeStyle=INK;x.lineWidth=2.4;x.beginPath();x.moveTo(px-pw/2,top);x.lineTo(px-pw/2+8,by);x.lineTo(px+pw/2-8,by);x.lineTo(px+pw/2,top);x.stroke();x.beginPath();x.moveTo(px-pw/2,top);x.lineTo(px-pw/2-12,top-6);x.stroke();
    const my=by-ph*lv,fh=Math.min(ph*lv-6,foam*16);x.fillStyle='#E9E4DC';x.fillStyle='rgba(31,79,184,.10)';x.beginPath();x.moveTo(px-pw/2+3,my);x.lineTo(px-pw/2+9,by-2);x.lineTo(px+pw/2-9,by-2);x.lineTo(px+pw/2-3,my);x.closePath();x.fill();
@@ -13163,6 +13184,7 @@ function mount(host,cap,done){const cv=document.createElement('canvas'),H=200;cv
    if(dn){x.strokeStyle=BLU;x.lineWidth=1.6;x.globalAlpha=.6;const ph2=now/160;for(let i=0;i<3;i++){x.beginPath();x.ellipse(px,by-ph*lv*.45,14+i*9,5+i*3,0,ph2+i,ph2+i+3.6);x.stroke()}x.globalAlpha=1}
    /* 댄 손 */const hx=px+pw/2+4,hy=top+ph*.5,wm=Math.max(0,Math.min(1,(temp-30)/40));x.fillStyle=`rgba(226,58,58,${.08+wm*.5})`;x.strokeStyle=INK;x.lineWidth=2.2;x.beginPath();x.roundRect(hx+(temp>65?10:0),hy-22,26,46,10);x.fill();x.stroke();
    /* 누르는 곳 */x.fillStyle='rgba(22,23,22,.45)';x.font='500 10.5px "IBM Plex Sans KR",sans-serif';x.textAlign='left';x.fillText('위 · 공기',14,top+18);x.fillText('아래 · 데우기',14,by-8);
+   {const top2=40,ph3=118;if(foam<.35){GD.ring(x,px,top2+ph3*.25,26,'fw.steam');gd('fw.steam','피처 위쪽을 꾹 눌러. 공기를 넣는 거야.',0)}else if(temp<60){GD.ring(x,px,top2+ph3*.75,26,'fw.steam');gd('fw.steam','이제 아래쪽을 꾹 눌러. 데우는 거야.',0)}else gd('fw.steam',temp<=65?'지금이야. 「스팀을 끈다」를 눌러.':'늦었어. 「스팀을 끈다」를 눌러.',1)}
    cap(hand(temp));return}
   if(st>=2){const c=cup,sc=2.1,w=c.w*sc,h=c.h*sc,cx=W*.5,by=176;if(dn&&st===2){const rate=.3*(160/c.cap);fill+=rate*dt;if(fill>1.02){spill=Math.min(1,spill+dt*2);fill=1.02}if(now-hs>300){hs=now;feel()}}
    drawCup(x,c,cx,by,sc,0);const f=Math.min(1,fill),ly=by-h*f,wA=y=>{const k=(by-y)/h;return w*(.8+.2*k)/2-3};
@@ -13171,7 +13193,7 @@ function mount(host,cap,done){const cv=document.createElement('canvas'),H=200;cv
    const fpx=Math.min(h*f*.6,foam*10*sc*(f>.45?Math.min(1,(f-.45)/.4):0));if(fpx>.8){x.fillStyle='#fff';x.beginPath();x.moveTo(cx-wA(ly),ly);x.lineTo(cx-wA(ly+fpx),ly+fpx);x.lineTo(cx+wA(ly+fpx),ly+fpx);x.lineTo(cx+wA(ly),ly);x.closePath();x.fill();x.strokeStyle='rgba(22,23,22,.3)';x.lineWidth=1;x.stroke()}
    if(dn&&st===2){x.strokeStyle='#fff';x.lineWidth=5;x.beginPath();x.moveTo(cx-60,18);x.quadraticCurveTo(cx-18,30,cx-6,ly);x.stroke();x.strokeStyle=INK;x.lineWidth=1;x.stroke()}
    if(spill>0){x.fillStyle=COF;x.globalAlpha=.5;x.beginPath();x.ellipse(cx,by+5,w*.5+spill*26,4+spill*3,0,0,7);x.fill();x.globalAlpha=1}
-   x.fillStyle=G2;x.fillRect(cx-w*.7,by+1,w*1.4,4)}};
+   x.fillStyle=G2;x.fillRect(cx-w*.7,by+1,w*1.4,4);if(st===2){if(fill<.86){GD.ring(x,cx,by-h*.5,Math.max(34,w*.42),'fw.pour');gd('fw.pour','잔을 꾹 눌러 부어. 가장자리 바로 아래까지.',0)}else gd('fw.pour','됐어. 「잔을 낸다」를 눌러.',1)}else gd('',' ',0)}};
  const id=setInterval(()=>{if(!cv.isConnected){clearInterval(id);return}try{draw()}catch(e){console.error(e)}},50);draw();
  const P=e=>{const r=cv.getBoundingClientRect();return {x:e.clientX-r.left,y:e.clientY-r.top}};
  const down=(x,y)=>{const W=cv._w||320;if(st===0){let b=null,bd=1e9;for(const p of cupPos(W)){const d=Math.abs(x-p.cx);if(d<bd){bd=d;b=p}}if(b&&bd<60){cup=b.c;st=1;feel();done('cup')}return}
@@ -13184,14 +13206,14 @@ function judge(g){const R={cup:g.cup==='small',temp:g.temp>=60&&g.temp<=65,foam:
  let t;if(g.spill>0)t='받침이 먼저 마셨네.';else if(!R.cup)t=g.cup==='mug'?'이거 라떼 아니야?':'유리잔은 예쁜데, 손이 뜨거워.';else if(g.temp>65)t='우유가 안 달아. 데었어.';else if(g.temp<60)t='미지근해. 두 모금째에 식었어.';else if(g.foam>.7)t='위가 두꺼워. 카푸치노네.';else if(g.foam<.35)t='매끈하긴 한데, 그냥 우유 탄 커피야.';else if(g.fill<.86)t='반 잔이야.';else t='…한 잔 더.';
  const c=!R.cup?'작은 잔이 맞아. 커지면 라떼야.':n===4?'거품은 반 센티.':'';return {R,n,t,c}}
 function block(P,o){o=o||{};const F=FW();if(F.cur&&F.cur.d===S.day&&F.cur.done){return}F.cur={d:S.day,done:0};
- const el=document.createElement('div');el.className='fwb';el.innerHTML=`<p class="fwh"><span>${o.h||'마감 뒤 · 한 잔'}</span><em>${F.own?'플랫화이트 · 이 집 거':`플랫화이트${F.ok?` · 맞은 잔 ${F.ok}`:''}`}</em></p><p class="fws">${o.s||'「오늘 마지막 잔은 내가 내려.」<i>초록</i>'}</p><div class="fwc"></div><p class="fwq"></p><div class="fwo"><button type="button" data-fw="next" hidden></button></div><p class="fwr"></p>`;
+ const el=document.createElement('div');el.className='fwb';el.innerHTML=`<p class="fwh"><span>${o.h||'마감 뒤 · 한 잔'}</span><em>${F.own?'플랫화이트 · 이 집 거':`플랫화이트${F.ok?` · 맞은 잔 ${F.ok}`:''}`}</em></p><p class="fws">${o.s||'「오늘 마지막 잔은 내가 내려.」<i>초록</i>'}</p><p class="gdl" hidden></p><div class="fwc"></div><p class="fwq"></p><div class="fwo"><button type="button" data-fw="next" hidden></button></div><p class="fwr"></p>`;
  const a=P.querySelector('.smb')||P.querySelector('.prep')||P.querySelector('button.big[data-a="closeok"]');if(a)a.parentNode.insertBefore(el,a);else P.appendChild(el);
  const q=el.querySelector('.fwq'),bt=el.querySelector('[data-fw]');
- UI=mount(el.querySelector('.fwc'),t=>{if(q.textContent!==t)q.textContent=t},k=>{if(k==='cup'){S.cash-=708;bt.hidden=false;bt.innerHTML='<b>스팀을 끈다</b>';try{const ck=UI.get().cup,fs=el.querySelector('.fws');if(ck==='small'){fs.innerHTML='「작은 잔.」<i>초록</i>';if(!F.no){F.no=S.day;S.rep=clamp(S.rep+.3,0,100);try{repNote(.3,'큰 잔을 물렸다')}catch(_){}}}else if(ck==='mug')fs.innerHTML='「그렇지. 큰 게 좋지.」<i>토마토</i>'}catch(_){}}});
+ UI=mount(el.querySelector('.fwc'),t=>{if(q.textContent!==t)q.textContent=t},k=>{if(k==='cup'){S.cash-=708;bt.hidden=false;bt.innerHTML='<b>스팀을 끈다</b>';try{const ck=UI.get().cup,fs=el.querySelector('.fws');if(ck==='small'){fs.innerHTML='「작은 잔.」<i>초록</i>';if(!F.no){F.no=S.day;S.rep=clamp(S.rep+.3,0,100);try{repNote(.3,'큰 잔을 물렸다')}catch(_){}}}else if(ck==='mug')fs.innerHTML='「그렇지. 큰 게 좋지.」<i>토마토</i>'}catch(_){}}},(k,t,btn)=>{try{const gl=el.querySelector('.gdl');if(!k){GD.line(gl,'fw.cup','');GD.pulse(bt,'fw.cup',0);return}GD.line(gl,k,t);GD.pulse(bt,k,btn)}catch(_){}});
  q.textContent='토마토 「많이 주면 좋잖아.」';
  UI.el=el}
 function nextStep(){if(!UI)return;const g=UI.get(),el=UI.el,bt=el.querySelector('[data-fw]');if(g.st===1){UI.next();bt.innerHTML='<b>잔을 낸다</b>';el.querySelector('.fwq').textContent='';return}
- if(g.st===2){UI.next();const F=FW(),J=judge(UI.get());F.n++;F.cur.done=1;F.log.push({d:S.day,n:J.n});if(F.log.length>12)F.log.shift();bt.hidden=true;el.querySelector('.fwq').textContent='';
+ if(g.st===2){UI.next();const F=FW(),J=judge(UI.get());F.n++;F.cur.done=1;F.log.push({d:S.day,n:J.n});if(F.log.length>12)F.log.shift();bt.hidden=true;el.querySelector('.fwq').textContent='';try{J.R.cup?GD.ok('fw.cup'):GD.miss('fw.cup');(J.R.temp&&J.R.foam)?GD.ok('fw.steam'):GD.miss('fw.steam');J.R.fill?GD.ok('fw.pour'):GD.miss('fw.pour');GD.line(el.querySelector('.gdl'),'fw.cup','')}catch(_){}
   let own=0;if(J.n===4){F.ok++;if(F.ok>=3&&!F.own){F.own=S.day;own=1}}
   el.querySelector('.fwr').innerHTML=`<span><b>토마토</b>「${esc(J.t)}」</span>${J.c?`<span><b>초록</b>「${esc(J.c)}」</span>`:''}${own?'<span class="own">플랫화이트 · 이 집 거</span>':''}`;feel(J.n===4);try{save()}catch(_){}}}
 OV.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-fw]');if(!b)return;e.stopPropagation();e.preventDefault();try{nextStep()}catch(er){console.error(er)}},true);
@@ -13471,17 +13493,22 @@ W__.__CQGO=k=>{try{return !!tgFire('cafe',k||'플랫',null)}catch(e){return Stri
 const CHO=()=>{try{return !!(S&&S.cho&&S.area&&!(typeof CO!=='undefined'&&CO)&&!(typeof PR!=='undefined'&&PR)&&!(typeof GM!=='undefined'&&GM))}catch(_){return false}};
 const CH=()=>{const H=S.chh=S.chh||{d:0,n:0,late:0};if(H.d!==S.day){H.d=S.day;H.n=0;H.late=0}return H};
 let LT=0;
+const WAIT=()=>{try{if(!CHO()||S.phase!=='open'||ov||HS.on)return null;const c=TR.queue&&TR.queue[0];return c&&!c._chok?c:null}catch(_){return null}};W__.__CHWAIT=()=>!!WAIT();
+on('draw',()=>{try{if(WAIT()&&!chipC)GD.ring(x,838,FLOOR-177,44,'h.take')}catch(_){}});
+on('tick',dt=>{try{/* 저울 12/29: 첫 주문은 손이 갈 때까지 시계가 서 있다(기계 누르기를 두 번 해 보기 전까지만) */if(WAIT()&&GD.lv('h.take')===0&&run)run.t=Math.max(0,run.t-(dt||0))}catch(_){}});
+{const el=document.createElement('p');el.className='gdl';el.id='chg';el.hidden=true;document.body.appendChild(el);const css=document.createElement('style');css.textContent='#chg{position:fixed;left:12px;right:12px;bottom:calc(88px + env(safe-area-inset-bottom,0px));z-index:44;max-width:496px;margin:0 auto;background:#fff;border-radius:14px;padding:11px 14px;box-shadow:0 4px 18px rgba(10,20,50,.18)}';document.head.appendChild(css);setInterval(()=>{try{GD.line(el,'h.take',WAIT()&&!chipC?'주문이 왔어. 고리가 뜬 커피 기계를 눌러.':'')}catch(_){}},300)}
 W__.__CHOHOLD=c=>{try{if(!CHO()||S.phase!=='open'||!c||c._chok)return false;const now=performance.now(),d=Math.min(120,Math.max(0,now-(LT||now)));LT=now;c._che=(c._che||0)+d;
  /* 토마토 19:36 「이런 류의 게임처럼 동작해야 함」: 손을 안 대면 잔은 안 나간다(대신 내려 주지 않는다). 토마토는 부르기만 */
- if(c._che>(c._chs||0)*14000+9000){c._chs=(c._chs||0)+1;say('tomato',c._chs>1?'초록—. 기다리셔.':'초록, 주문.',2.2)}
+ if(GD.lv('h.take')<2&&!c._chg&&c._che>1200){c._chg=1;say('tomato',GD.lv('h.take')===0?'주문 왔어. 커피 기계를 눌러.':'주문. 기계를 눌러.',3.4)}
+ if(c._che>(c._chs||0)*14000+9000){c._chs=(c._chs||0)+1;say('tomato',GD.lv('h.take')<2?'커피 기계를 눌러.':c._chs>1?'초록—. 기다리셔.':'초록, 주문.',2.6)}
  return true}catch(_){return false}};
-function take(){const c=TR.queue&&TR.queue[0];if(!c||c._chok)return false;if(HS.on)return true;if(c.order&&c.order.r&&c.order.r.bean&&!W__.__CHNOHAND){TR.tx=786;TR._er=null;hand(c);return true}c._chok=1;CH().n++;TR.tx=786;TR._er=null;TR.wipeT=0;try{navigator.vibrate&&navigator.vibrate(12)}catch(_){}
+function take(){const c=TR.queue&&TR.queue[0];if(!c||c._chok)return false;if(HS.on)return true;try{GD.ok('h.take')}catch(_){}if(c.order&&c.order.r&&c.order.r.bean&&!W__.__CHNOHAND){TR.tx=786;TR._er=null;hand(c);return true}c._chok=1;CH().n++;TR.tx=786;TR._er=null;TR.wipeT=0;try{navigator.vibrate&&navigator.vibrate(12)}catch(_){}
  try{say('tree',(c.order&&c.order.nm?c.order.nm+' 하나.':'한 잔.'),1.8)}catch(_){}return true}
 /* ---------- 손으로 한 잔(커피 주문): 그라인더를 누르고 있어 저울 18.0g → 추출을 눌러 시작 · 다시 눌러 멈춤(25~35초) ----------
    F&B barista_hands ④ ⑦ — 첫날은 이 둘만 초록이 손. 숫자는 저울과 추출 시계만 보인다. 틀린 곳은 고객 한마디로 하나만. 시계는 줄여서 돈다(1초에 열 칸). 값 · 대사는 F&B 기준에 내가 맞춘 것 */
 const HS={on:null};
 {const css=document.createElement('style');css.textContent=`#chm{position:fixed;left:10px;right:10px;bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:45;background:#fff;border-radius:18px;box-shadow:0 6px 28px rgba(10,20,50,.22);padding:12px 14px 14px;display:none;touch-action:none;-webkit-user-select:none;user-select:none;max-width:520px;margin:0 auto}#chm.on{display:block}#chm .hd{display:flex;justify-content:space-between;align-items:baseline;font:500 12px "IBM Plex Sans KR",sans-serif;letter-spacing:.06em;color:#5b6170;margin:0 0 8px}#chm .hd b{font:400 17px "Gowun Batang",serif;letter-spacing:0;color:#161716}#chm .wt{display:block;margin:0 0 2px;border:0;border-radius:999px;background:#EEF0F2;color:#161716;font:500 14px "IBM Plex Sans KR",sans-serif;padding:0 16px;min-height:44px}#chm .wt[hidden]{display:none}#chm .ln{min-height:24px;margin:8px 0 0;font:400 16px/1.5 "Gowun Batang",serif;color:#161716}`;document.head.appendChild(css)}
-function hand(c){let el=document.getElementById('chm');if(!el){el=document.createElement('div');el.id='chm';el.innerHTML='<p class="hd"><b></b><span></span></p><button type="button" class="wt" hidden></button><p class="ln"></p>';document.body.appendChild(el);
+function hand(c){let el=document.getElementById('chm');if(!el){el=document.createElement('div');el.id='chm';el.innerHTML='<p class="hd"><b></b><span></span></p><p class="gdl" hidden></p><button type="button" class="wt" hidden></button><p class="ln"></p>';document.body.appendChild(el);
   const dn=e=>{const h=HS.on;if(!h)return;e.preventDefault();e.stopPropagation();if(h.st>=2)return;/* F&B orders(12/29): 아메리카노는 물을 먼저 붓고 그 위에 추출 — 물 단추를 안 누르고 뽑으면 「색이 흐려요.」 */if(h.am&&h.st===1&&!h.run&&h.t===0&&!h.w&&e.target&&e.target.closest&&e.target.closest('.wt')){h.w=1;line(h.ice?'「얼음 먼저.」':'「물 먼저.」','초록');try{navigator.vibrate&&navigator.vibrate(8)}catch(_){}return}if(h.st===0){h.down=1}else if(!h.run){h.run=1}else{h.run=0;finish(h)}};el.addEventListener('pointerdown',dn);
   const up=e=>{const h=HS.on;if(!h||h.st!==0||!h.down)return;h.down=0;if(h.g<3)return;if(h.g>20.5){h.g=0;line('「안 끼워져.」','초록');try{navigator.vibrate&&navigator.vibrate([20,40,20])}catch(_){}return}h.st=1;line('','')};
   el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);el.addEventListener('pointerleave',up);HS.dn=dn;HS.up=up}
@@ -13489,7 +13516,7 @@ function hand(c){let el=document.getElementById('chm');if(!el){el=document.creat
  const h=HS.on={c,st:0,g:0,t:0,down:0,run:0,last:performance.now(),el,am:/아메리카노/.test(c.order.nm||''),ice:/아이스/.test(c.order.nm||''),w:0};el.querySelector('.hd b').textContent=c.order.nm;line('','');el.classList.add('on');requestAnimationFrame(loop)}
 function line(t,who){const el=document.getElementById('chm');if(!el)return;el.querySelector('.ln').innerHTML=t?esc(t)+(who?` <span style="font:500 11.5px 'IBM Plex Sans KR',sans-serif;color:#5b6170">${esc(who)}</span>`:''):''}
 function judgeH(g,t){if(g<17.5)return [0,'물 같아요.'];if(g>18.5)return [0,'텁텁해요.'];if(t<25)return [0,'시어요.'];if(t>35)return [0,'써요.'];return [1,'…한 잔 더요.']}
-function finish(h){h.st=2;let [ok,t]=judgeH(h.g,h.t);if(ok&&h.am&&!h.w){ok=0;t='색이 흐려요.'}const H=CH();H.n++;if(ok)H.good=(H.good||0)+1;if(ok)try{W__.__CHFIRST(h)}catch(_){}h.ok=ok;line('「'+t+'」','고객');try{custSay(h.c,t,3)}catch(_){}
+function finish(h){h.st=2;try{(h.g>=17.5&&h.g<=18.5)?GD.ok('h.grind'):GD.miss('h.grind');(h.t>=25&&h.t<=35)?GD.ok('h.shot'):GD.miss('h.shot');if(h.am)h.w?GD.ok('h.water'):GD.miss('h.water')}catch(_){}let [ok,t]=judgeH(h.g,h.t);if(ok&&h.am&&!h.w){ok=0;t='색이 흐려요.'}const H=CH();H.n++;if(ok)H.good=(H.good||0)+1;if(ok)try{W__.__CHFIRST(h)}catch(_){}h.ok=ok;line('「'+t+'」','고객');try{custSay(h.c,t,3)}catch(_){}
  try{S.rep=clamp(S.rep+(ok?.06:-.04),0,100)}catch(_){}try{navigator.vibrate&&navigator.vibrate(ok?[8,30,8]:30)}catch(_){}
  setTimeout(()=>{try{h.c._chok=1;if(TR.queue&&TR.queue[0]===h.c)TR.brew=99;closeH()}catch(_){}},1300)}
 function closeH(){HS.on=null;try{W__.__CU(null)}catch(_){}const el=document.getElementById('chm');if(el)el.classList.remove('on')}
@@ -13497,7 +13524,7 @@ function loop(){const h=HS.on;if(!h)return;const now=performance.now(),dt=Math.m
  try{if(!CHO()||S.phase!=='open'||!TR.queue||TR.queue[0]!==h.c){closeH();return}
   h.el.style.visibility=ov?'hidden':'visible';
   if(h.st===0&&h.down)h.g=Math.min(23,h.g+(h.g<13?9:2.6)*dt);if(h.st===1&&h.run){h.t+=10*dt;if(h.t>=48){h.run=0;finish(h)}}
-  {const w=h.el.querySelector('.wt'),sh=!!(h.am&&h.st===1&&!h.run&&h.t===0&&!h.w);if(w.hidden===sh){w.hidden=!sh;w.textContent=h.ice?'얼음 · 찬물':'뜨거운 물'}}h.el.querySelector('.hd span').textContent=h.st===0?'그라인더 · 누르는 동안':h.st===1?(h.run?'추출 · 눌러서 끊기':'추출 · 눌러서 시작'):'';drawH(h)}catch(e){console.error(e)}
+  {const w=h.el.querySelector('.wt'),sh=!!(h.am&&h.st===1&&!h.run&&h.t===0&&!h.w);if(w.hidden===sh){w.hidden=!sh;w.textContent=h.ice?'얼음 · 찬물':'뜨거운 물'}}{const gl=h.el.querySelector('.gdl'),wt=h.el.querySelector('.wt');if(h.st===0)GD.line(gl,'h.grind',h.g<17.5?'여기를 꾹 누르고 있어. 저울이 18에 오면 손을 떼.':'지금. 손을 떼.');else if(h.st===1&&!h.run&&h.t===0&&h.am&&!h.w){GD.line(gl,'h.water',h.ice?'먼저 「얼음 · 찬물」을 눌러.':'먼저 「뜨거운 물」을 눌러.');GD.pulse(wt,'h.water',1)}else if(h.st===1)GD.line(gl,'h.shot',!h.run?'한 번 눌러 추출 시작.':h.t<25?'시계가 25와 35 사이일 때 다시 눌러 끊어.':'지금. 눌러서 끊어.');else GD.line(gl,'h.shot','')}h.el.querySelector('.hd span').textContent=h.st===0?'그라인더 · 누르는 동안':h.st===1?(h.run?'추출 · 눌러서 끊기':'추출 · 눌러서 시작'):'';drawH(h)}catch(e){console.error(e)}
  requestAnimationFrame(loop)}
 function drawH(h){/* 그림은 가까이 보는 종이(closeup.js)가 그린다 — 저울 · 시계 숫자는 손이 만든 값 그대로 */
  try{if(h.st===0)W__.__CU('grind',Math.min(.9,h.g/19),'',{gv:h.g,full:1});else W__.__CU('shot',h.st===1&&!h.run&&h.t===0?.02:Math.min(.97,.08+h.t/40*.84),'',{sv:Math.min(59,h.t),full:1})}catch(_){}}
@@ -13508,7 +13535,9 @@ W__.__CHHS=()=>{const h=HS.on;return h?{st:h.st,g:+h.g.toFixed(1),t:+h.t.toFixed
   if(S.phase==='open'&&c&&!c._chok&&((g&&g.t==='cafe')||X>716||X>=VIEW.x1-64||(Math.abs(X-c.x)<34&&Y>FLOOR-170))){take();return}
   if(!g){TR._er=null;TR.tx=clamp(X,20,940);return}}}catch(_){}return tp.apply(this,arguments)}}
 {const at=arwTarget;arwTarget=function(){try{if(CHO()&&S.phase==='open'&&!ov&&!chipC){const c=TR.queue&&TR.queue[0];if(c&&!c._chok&&!HS.on)return {X:768,Y:FLOOR-200,id:null,nm:c.order&&c.order.nm||''}}}catch(_){}return at.apply(this,arguments)}}
-on('dayopen',()=>{try{if(CHO()){TR._er=null;TR.tx=772}}catch(_){}});
+on('dayopen',()=>{try{if(CHO()){TR._er=null;TR.tx=772;GD.ok('open')}}catch(_){}});
+/* 아침: 「영업 시작」을 누를 줄 모르고 서 있으면(안내 장치) 단추가 숨 쉬고, 10초 뒤 토마토 한마디 */
+{let said=0;setInterval(()=>{try{const b=document.getElementById('act');if(!b)return;const m=CHO()&&S.phase==='morning'&&!ov;GD.pulse(b,'open',m);const ob=document.getElementById('openb');GD.pulse(ob,'open',m);if(!m){said=0;return}if(GD.lv('open')<2&&GD.idle()&&performance.now()-said>14000){said=performance.now();say('tomato',(document.getElementById('openb')||{hidden:true}).hidden?'아래 「영업 시작」을 눌러.':'파란 「영업 시작」을 눌러.',3.4)}}catch(_){}},800)}
 on('dayclose',()=>{try{if(!CHO())return;const H=CH();if(H.n>0)setTimeout(()=>{try{say('tomato',H.late?`오늘 네 손으로 ${H.n}잔. 내가 ${H.late}잔.`:(H.good?`오늘 네 손으로 ${H.n}잔. 맞은 잔 ${H.good}.`:`오늘 ${H.n}잔, 다 네 손이야.`),3.2)}catch(_){}},2600)}catch(_){}});
 W__.__CHH=()=>{try{return Object.assign({q:(TR.queue||[]).length,ok:TR.queue&&TR.queue[0]?TR.queue[0]._chok||0:null,e:TR.queue&&TR.queue[0]?Math.round(TR.queue[0]._che||0):0,brew:+(TR.brew||0).toFixed(2),trx:Math.round(TR.x)},CH())}catch(e){return String(e)}};
 W__.__CHTAKE=()=>take();
@@ -13551,14 +13580,14 @@ const midResume=()=>{const M=S._mid;delete S._mid;if(!M||M.d!==S.day||S.phase!==
  const pkGet=()=>navigator.credentials.get({publicKey:{challenge:rnd32(),rpId:location.hostname,userVerification:'required',timeout:60000}}).then(c=>{const h=c&&c.response&&c.response.userHandle;if(!h)return '';const k=new TextDecoder().decode(h);return /^[A-Za-z0-9_-]{16,64}$/.test(k)?k:''}).catch(()=>'');
  const keyIn=k=>{K=k;V=null;try{localStorage.setItem(LK,k)}catch(_){}try{const w=TOPW(),u=new URL(w.location.href);u.searchParams.set('k',k);w.history.replaceState(w.history.state,'',u.pathname+u.search+u.hash)}catch(_){}return B().saveGet(k).then(d=>!!(d&&typeof d==='object'&&adopt(d)))};
  /* 문 앞 종이: 「하던 가게 열기」 */
- if(/#chorok\b/.test(location.hash)){const iv=setInterval(()=>{try{const g=OV.querySelector('.cgp');if(S&&S.cho){clearInterval(iv);return}if(!g||g.querySelector('[data-cgk]')||!PKOK())return;g.insertAdjacentHTML('beforeend','<button class="cgk" data-cgk="in">하던 가게 열기</button><p class="cgm" hidden></p>')}catch(_){}},400);setTimeout(()=>clearInterval(iv),60000)}
+ if(/#chorok\b/.test(location.hash)){const iv=setInterval(()=>{try{const g=OV.querySelector('.cgp');if(S&&S.cho){clearInterval(iv);return}if(!g||g.querySelector('[data-cgk]')||!PKOK())return;g.insertAdjacentHTML('beforeend','<button class="cgk" data-cgk="in">지문으로 하던 가게 열기</button><p class="cgm" hidden></p>')}catch(_){}},400);setTimeout(()=>clearInterval(iv),60000)}
  OV.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-cgk]');if(!t)return;e.stopPropagation();e.preventDefault();const P=t.closest('.paper')||OV,m=P.querySelector('.cgm'),msg=x=>{if(m){m.hidden=false;m.textContent=x}};
   if(t.dataset.cgk==='in'){t.disabled=true;pkGet().then(k=>k?keyIn(k):null).then(r=>{t.disabled=false;if(r===null)msg('이 손가락에 맡긴 가게가 없어.');else if(!r)msg('가게를 못 찾았어. 조금 뒤에 다시.')})}
   else if(t.dataset.cgk==='put'){t.disabled=true;pkPut().then(ok=>{if(ok){S.pk=S.day;save();push(0);shut();setTimeout(()=>{try{say('tomato','됐어. 폰을 바꿔도 네 손가락이면 열려.',3.4)}catch(_){}},500)}else{t.disabled=false;msg('안 됐어. 다음에 다시 하자.')}})}
   else if(t.dataset.cgk==='no'){shut()}},true);
  setInterval(()=>{try{if(!CHO()||S.phase!=='morning'||ov||S.pk||!okc||!PKOK()||S.day<=(S.ch1From||S.day)||S.pkDay===S.day||(S.pkAsk||0)>=3||(S.pkDay&&S.day-S.pkDay<4))return;S.pkDay=S.day;S.pkAsk=(S.pkAsk||0)+1;save();
    paper('<span class="tag">가게 열쇠</span><h2>열쇠는<br>지문에 맡겨 둬.</h2><p class="cgl"><i>토마토</i>폰을 바꿔도<br>네 손가락이면 열려.</p><button class="big" data-cgk="put">지문에 맡기기</button><button class="cgk" data-cgk="no">미루기</button><p class="cgm" hidden></p>','cgp2');OV.classList.remove('min')}catch(_){}},1500);
- {const css=document.createElement('style');css.textContent='#ov .paper .cgk{display:block;margin:12px auto 0;border:0;background:transparent!important;box-shadow:none;color:#5f6360;font:500 14px "IBM Plex Sans KR",sans-serif;padding:10px 14px;min-height:44px}#ov .paper .cgm{margin:6px 0 0;text-align:center;font:400 14px/1.5 "Gowun Batang",serif;color:#161716}#ov .paper.cgp2 h2{font:400 26px/1.35 "Gowun Batang",serif;margin:10px 0 14px;color:#161716}#ov .paper.cgp2 .cgl{margin:0 0 18px;padding:12px 14px;background:#F4F5F7;border-radius:12px;font:400 16px/1.6 "Gowun Batang",serif;color:#161716}#ov .paper.cgp2 .cgl i{display:block;font:600 11.5px "IBM Plex Sans KR",sans-serif;font-style:normal;letter-spacing:.08em;color:#1F4FB8;margin-bottom:4px}#ov .paper.cgp2 button.big{background:#F2B90F;color:#161716}';document.head.appendChild(css)}
+ {const css=document.createElement('style');css.textContent='#ov .paper .cgk{display:block;width:100%;margin:10px 0 0;border:0;border-radius:14px;background:#EEF0F2!important;box-shadow:none;color:#161716;font:500 15px "IBM Plex Sans KR",sans-serif;padding:0 14px;min-height:48px}#ov .paper:has(.cgp) .pxc,#ov .paper.chfp .pxc,#ov .paper.cgp2 .pxc,#ov .paper.bcp .pxc{display:none!important}#ov .paper .cgm{margin:6px 0 0;text-align:center;font:400 14px/1.5 "Gowun Batang",serif;color:#161716}#ov .paper.cgp2 h2{font:400 26px/1.35 "Gowun Batang",serif;margin:10px 0 14px;color:#161716}#ov .paper.cgp2 .cgl{margin:0 0 18px;padding:12px 14px;background:#F4F5F7;border-radius:12px;font:400 16px/1.6 "Gowun Batang",serif;color:#161716}#ov .paper.cgp2 .cgl i{display:block;font:600 11.5px "IBM Plex Sans KR",sans-serif;font-style:normal;letter-spacing:.08em;color:#1F4FB8;margin-bottom:4px}#ov .paper.cgp2 button.big{background:#F2B90F;color:#161716}';document.head.appendChild(css)}
  W__.__CHPK=()=>({ok:PKOK(),pk:S.pk||0,ask:S.pkAsk||0})}
 W__.__MID=()=>({mid:S._mid||null,ph:S.phase,t:run&&run.t,sales:run&&run.sales,cash:Math.round(S.cash)});
 /* 저울 2차 ①: 첫날 문 열기 전에는 무인 계산이 혼자 팔지 않는다(손 안 댔는데 통장이 오르던 것) */
@@ -13570,17 +13599,57 @@ W__.__CHOQUIET=()=>{try{return CHO()&&S.phase==='morning'&&S.day===(S.ch1From||S
  const V=el._vh===el.innerHTML?el._v:null,ci=[...el.querySelectorAll('[data-ci]')].filter(x=>/^\d+$/.test(x.dataset.ci));let b=null;if(V&&ci.length){const k=V.indexOf('O')>=0?V.indexOf('O'):V.indexOf('△');b=k>=0?el.querySelector(`[data-ci="${k}"]`):null}if(!b)b=ci[0];
  if(b){W__.__AUTOCLK=1;W__.__CHOTOM=1;try{b.click()}finally{W__.__AUTOCLK=0;W__.__CHOTOM=0}}}catch(_){W__.__CHOTOM=0;W__.__AUTOCLK=0}},400)}
 /* 첫날은 화면 위를 덜어 둔다: 인스타 줄 · 나갈 준비 카드는 손으로 석 잔 낸 뒤(미션 해냄)부터 — 없애는 것이 아니라 뒤로 미룸 */
-{const css=document.createElement('style');css.textContent='body.cho1 #igm,body.cho1 #deck{display:none!important}';document.head.appendChild(css);
+{const css=document.createElement('style');css.textContent='body.cho1 #igm,body.cho1 #deck,body.cho1 #mtog{display:none!important}body:has(#ov.show .cgp) #bar #mtog,body:has(#ov.show .cgp) #bar #act,body:has(#ov.show .chfp) #bar #act,body:has(#ov.show .chfp) #bar #mtog{display:none!important}';document.head.appendChild(css);
  setInterval(()=>{try{/* 문을 연 날 아침에 먼저 뽑힌 옛 미션은 손 미션으로 다시 뽑게 */if(CHO()&&S.mis&&S.mis.d===S.day&&S.mis.k!=='hand'&&!S.mis.done&&!S.mis.n&&S.day-(S.ch1From||S.day)<3&&S.phase!=='closed')S.mis=null;const on=CHO()&&S.day===(S.ch1From||S.day)&&S.phase!=='closed'&&!(S.mis&&S.mis.d===S.day&&S.mis.done);document.body.classList.toggle('cho1',!!on)}catch(_){}},500)}
 /* 저울 2차 ③: 처음 맞은 잔 = 「해냈다」 한 장면, 그리고 내일 올 이유(그 고객이 내일 또 온다) */
 W__.__CHFIRST=h=>{try{const Z=S.chz=S.chz||{good:0};Z.good++;if(Z.good===1){Z.d=S.day;S.rep=clamp(S.rep+.4,0,100);try{repNote(.4,'손으로 맞춘 첫 잔')}catch(_){}setTimeout(()=>{try{say('tomato','방금 그분, 내일 또 온대.',3.4)}catch(_){}},1900);try{W__.__IGMOMENT&&W__.__IGMOMENT('cup',{t:h&&h.c&&h.c.order?h.c.order.nm:''})}catch(_){}}}catch(_){}};
 on('tick',()=>{try{const Z=S.chz;if(!CHO()||!Z||Z.d==null||Z.back||S.phase!=='open'||S.day!==Z.d+1||run.t<OPEN_SEC*.12)return;Z.back=S.day;say('tomato','어제 그분 왔어. 「같은 걸로요.」',3.6);S.rep=clamp(S.rep+.3,0,100);try{repNote(.3,'어제 그 잔을 다시 찾은 고객')}catch(_){}}catch(_){}});
 /* 첫 잔: 문을 열고 들어온 첫 아침, 가게 문 열기 전에 초록이 손으로 플랫화이트 한 잔(cup.js 그림 그대로 — 잔 고르기 · 스팀 · 붓기). 손을 대야 넘어간다(저울 검사 ②: 「손으로 만지는 첫 일이 없다」) */
 setInterval(()=>{try{if(!CHO()||S.chf||S.phase!=='morning'||!W__.__FWBLOCK)return;if(ov)return;
- S.chf=S.day;paper(`<span class="tag">문 열기 전</span><h2>첫 잔은<br>네가 내려.</h2><button class="big" data-chf="ok" hidden>가게로</button>`,'chfp');OV.classList.remove('min');
+ S.chf=S.day;W__._chc0=S.cash;paper(`<span class="tag">문 열기 전</span><h2>첫 잔은<br>네가 내려.</h2><button class="big" data-chf="ok" hidden>가게로</button>`,'chfp');OV.classList.remove('min');
  const P=OV.querySelector('.paper');W__.__FWBLOCK(P,{h:'문 열기 전 · 첫 잔',s:'「마셔 볼 사람은 나야.」<i>토마토</i>'});const f=P.querySelector('.fwb'),b=P.querySelector('[data-chf]');if(f&&b)P.insertBefore(f,b);const iv=setInterval(()=>{try{if(!document.body.contains(b)){clearInterval(iv);return}const F=S.fwp;if(F&&F.cur&&F.cur.done){b.hidden=false;clearInterval(iv)}}catch(_){}},300);try{save()}catch(_){}}catch(e){console.error(e)}},700);
-OV.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-chf]');if(!b)return;e.stopPropagation();e.preventDefault();try{shut()}catch(_){}},true);
+OV.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-chf]');if(!b)return;e.stopPropagation();e.preventDefault();try{shut();const d=Math.round((W__._chc0||0)-S.cash);if(d>0)setTimeout(()=>{try{say('tomato',`방금 그 잔 재료 값 ${d.toLocaleString('ko-KR')}원. 통장에서 나갔어.`,3.6)}catch(_){}},700)}catch(_){}},true);
 {const css=document.createElement('style');css.textContent='#ov .paper.chfp h2{font:400 26px/1.35 "Gowun Batang",serif;margin:10px 0 6px;color:#161716}';document.head.appendChild(css)}
+}
+
+/* ================= 12/29 빵 숫자 카드 — 「오늘은, 이만큼만 구웠어요.」 =================
+   연필 POP(/tuna-book48/POP_빵숫자카드/, 18:00) → 게임: 아침에 문을 열 때 카드에 구운 수를 손가락으로 쓴다(한 동작).
+   - 쓴 글씨는 그대로 카드에 남아 받는 곳 옆 상판에 선다(고쳐 그리지 않는다 — 초록이 글씨가 가게에 남는 것이 보상).
+   - 나간 것 · 남은 것은 토마토가 고쳐 쓴다(작은 숫자). 다 나가면 카드가 뒤집히고 「다 나가면, 오늘은 끝.」
+   - 숫자를 맞혔는지는 따지지 않는다. 초록이 혼자 하는 판의 이틀째부터(첫날은 손 석 잔만). 값(평판 +.2)은 내 예시 */
+{
+const BK=['scone','cookie','madel','pie','bkn'],BN={scone:'스콘',cookie:'쿠키',madel:'마들렌',pie:'파이',bkn:'오늘의 빵'},NUM=['영','하나','둘','셋','넷','다섯','여섯','일곱','여덟','아홉','열','열하나','열둘'];
+const ON=()=>{try{return !!(S&&S.cho&&!CO&&!(typeof PR!=='undefined'&&PR)&&!(typeof GM!=='undefined'&&GM))}catch(_){return false}};
+const left=()=>BK.reduce((a,k)=>a+(typeof S[k]==='number'?Math.max(0,Math.round(S[k])):0),0);
+const C=()=>S.bc&&S.bc.d===S.day?S.bc:null;
+const soldN=()=>{const c=C();if(!c)return 0;const sc=S.soldC||{};return BK.reduce((a,k)=>a+Math.max(0,(sc[k]||0)-((c.s0||{})[k]||0)),0)};
+/* 굽기 계획(bake.js)이 아직 없는 날: 쇼케이스 그림대로 스콘 · 쿠키 · 마들렌 여섯씩만 있는 것으로 센다(계획이 없으면 빵이 끝없이 나가던 것을, 초록이 판에서는 구운 만큼만). 마감 때 되돌린다 */
+const planned=()=>!!(S.bk&&S.bk.day&&S.bk.day.d===S.day);
+function stock(){if(planned())return;for(const k of ['scone','cookie','madel'])if(typeof S[k]!=='number')S[k]=6;S.bcOwn=S.day}
+function ask(){if(!planned()&&S.bcOwn!==S.day)stock();const n=left();if(!n)return;const L=BK.filter(k=>S[k]>0).map(k=>`${BN[k]} ${NUM[Math.round(S[k])]||Math.round(S[k])}`).join(', ');
+ paper(`<span class="tag">오늘의 빵</span><h2>오늘은,<br>이만큼만 구웠어요.</h2><p class="bcl"><i>토마토</i>${esc(L)}.<br>세어서 써 줘.</p><p class="gdl" hidden></p><div class="bcr"><span>구운 것</span><canvas width="440" height="240"></canvas><b>개</b></div><button class="big" data-bcd="ok" hidden>카드 세우기</button>`,'bcp');OV.classList.remove('min');
+ const cv=OV.querySelector('.bcp canvas'),g=cv.getContext('2d'),K=[];let cur=null,len=0;g.lineCap='round';g.lineJoin='round';g.lineWidth=9;g.strokeStyle='#1F4FB8';
+ const P=e=>{const r=cv.getBoundingClientRect();return [clamp((e.clientX-r.left)/r.width,0,1),clamp((e.clientY-r.top)/r.height,0,1)]};
+ cv.addEventListener('pointerdown',e=>{e.preventDefault();try{cv.setPointerCapture(e.pointerId)}catch(_){}if(K.length>=8)return;cur=[P(e)];K.push(cur)});
+ cv.addEventListener('pointermove',e=>{if(!cur)return;e.preventDefault();const p=P(e),q=cur[cur.length-1],d=Math.hypot(p[0]-q[0],p[1]-q[1]);if(d<.012||cur.length>=60)return;g.beginPath();g.moveTo(q[0]*440,q[1]*240);g.lineTo(p[0]*440,p[1]*240);g.stroke();cur.push(p);len+=d;if(len>.35)OV.querySelector('[data-bcd]').hidden=false});
+ {const gl=OV.querySelector('.bcp .gdl'),bt=OV.querySelector('[data-bcd]');const iv=setInterval(()=>{if(!gl.isConnected){clearInterval(iv);return}GD.line(gl,'bc.write',bt.hidden?'회색 칸에 손가락으로 숫자를 써.':'「카드 세우기」를 눌러.');GD.pulse(bt,'bc.write',!bt.hidden)},300)}
+ const up=()=>{cur=null};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+ OV.querySelector('.bcp')._bc=()=>({k:K.map(s=>s.map(p=>[Math.round(p[0]*100)/100,Math.round(p[1]*100)/100])),n})}
+OV.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-bcd]');if(!b)return;e.stopPropagation();e.preventDefault();try{const P=OV.querySelector('.bcp'),d=P._bc();S.bc={d:S.day,k:d.k,n:d.n,s0:{...(S.soldC||{})}};GD.ok('bc.write');shut();save();setTimeout(()=>{try{say('tomato','나간 건 내가 고쳐 쓸게.',3)}catch(_){}},600)}catch(er){console.error(er)}},true);
+on('dayopen',()=>{try{if(!ON()||S.day<=(S.ch1From||S.day)||C())return;let n=0;const iv=setInterval(()=>{try{if(++n>20||S.phase!=='open'||C()){clearInterval(iv);return}if(!ov&&!(typeof chipC!=='undefined'&&chipC)&&!(W__.__CHHON&&W__.__CHHON())){clearInterval(iv);ask()}}catch(_){clearInterval(iv)}},700)}catch(_){}});
+/* 상판 위 카드(받는 곳 왼쪽). 글씨는 쓴 그대로 */
+on('draw',()=>{try{const c=C();if(!c||!ON()||S.phase==='morning')return;const X=676,Y=337,w=34,h=26,L=left(),out=c.n>0&&L===0;x.save();
+ x.fillStyle='rgba(10,20,50,.12)';x.fillRect(X-w/2+1.5,Y+h/2,w,1.6);x.fillStyle=out?'#1F4FB8':'#fff';x.beginPath();x.roundRect(X-w/2,Y-h/2,w,h,1.6);x.fill();
+ if(out){x.fillStyle='#fff';x.font='400 4.6px "Gowun Batang",serif';x.textAlign='center';x.fillText('다 나가면,',X,Y-1.5);x.fillText('오늘은 끝.',X,Y+5)}
+ else{x.strokeStyle='#1F4FB8';x.lineWidth=1.1;x.lineCap='round';x.lineJoin='round';const bw=w-8,bh=h-11,bx=X-bw/2,by=Y-h/2+2;for(const s of c.k||[]){if(s.length<2)continue;x.beginPath();x.moveTo(bx+s[0][0]*bw,by+s[0][1]*bh);for(let i=1;i<s.length;i++)x.lineTo(bx+s[i][0]*bw,by+s[i][1]*bh);x.stroke()}
+  x.fillStyle='#5b6170';x.font='500 3.4px "IBM Plex Sans KR",sans-serif';x.textAlign='center';x.fillText(`나간 ${soldN()} · 남은 ${L}`,X,Y+h/2-2.4)}
+ x.restore()}catch(_){}});
+on('tick',()=>{try{const c=C();if(!c||!ON()||S.phase!=='open'||S.bcOwn!==S.day||planned())return;const sc=S.soldC||{};c.s1=c.s1||{...c.s0};for(const k of ['scone','cookie','madel']){const n=(sc[k]||0)-(c.s1[k]||0);if(n>0){c.s1[k]=sc[k];if(typeof S[k]==='number')S[k]=Math.max(0,S[k]-n)}}
+ for(const q of TR.queue){const m=q.order;if(m&&m.bag&&typeof S[m.id]==='number'&&S[m.id]<=0&&!q._bc){q._bc=1;if(c.lostD!==S.day){c.lostD=S.day;custSay(q,'벌써 다 나갔어요?',2.6)}const alt=CAFE.find(z=>z.id==='ame');if(alt)q.order=alt}}}catch(_){}});
+on('tick',()=>{try{const c=C();if(!c||c.out||!ON()||S.phase!=='open'||!c.n||left()>0)return;c.out=1;S.rep=clamp(S.rep+.2,0,100);try{repNote(.2,'빵이 다 나간 날')}catch(_){}say('tomato','빵 다 나갔어. 카드 뒤집는다.',3.2);try{W__.__IGMOMENT&&W__.__IGMOMENT('bread',{t:'다 나가면, 오늘은 끝.'})}catch(_){}}catch(_){}});
+on('dayclose',()=>{try{const c=C();if(c&&ON()){c.sold=soldN();c.left=left()}if(S.bcOwn===S.day&&!planned()){for(const k of ['scone','cookie','madel'])delete S[k]}delete S.bcOwn}catch(_){}});
+{const css=document.createElement('style');css.textContent='#ov .paper.bcp h2{font:400 26px/1.35 "Gowun Batang",serif;margin:10px 0 14px;color:#161716}#ov .paper.bcp .bcl{margin:0 0 14px;padding:12px 14px;background:#F4F5F7;border-radius:12px;font:400 16px/1.6 "Gowun Batang",serif;color:#161716}#ov .paper.bcp .bcl i{display:block;font:600 11.5px "IBM Plex Sans KR",sans-serif;font-style:normal;letter-spacing:.08em;color:#1F4FB8;margin-bottom:4px}#ov .paper.bcp .bcr{display:flex;align-items:flex-end;gap:10px;margin:0 0 18px}#ov .paper.bcp .bcr span{font:500 13px "IBM Plex Sans KR",sans-serif;color:#5b6170;padding-bottom:10px;white-space:nowrap}#ov .paper.bcp .bcr b{font:400 20px "Gowun Batang",serif;padding-bottom:8px}#ov .paper.bcp canvas{flex:1;min-width:0;height:120px;background:#EEF0F2;border-radius:12px;touch-action:none}#ov .paper.bcp button.big{background:#F2B90F;color:#161716}';document.head.appendChild(css)}
+W__.__BCARD=()=>({c:C(),left:left(),sold:soldN()});W__.__BCASK=()=>ask();
 }
 
 /* ================= 12/22 책 추천 한 장 — 평대에 놓은 세 권을 인스타 한 장으로 (참부장 「책 추천 설계 더 감각 있게 · 인스타에 바이럴」) =================
