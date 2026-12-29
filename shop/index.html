@@ -13480,16 +13480,16 @@ function take(){const c=TR.queue&&TR.queue[0];if(!c||c._chok)return false;if(HS.
 /* ---------- 손으로 한 잔(커피 주문): 그라인더를 누르고 있어 저울 18.0g → 추출을 눌러 시작 · 다시 눌러 멈춤(25~35초) ----------
    F&B barista_hands ④ ⑦ — 첫날은 이 둘만 초록이 손. 숫자는 저울과 추출 시계만 보인다. 틀린 곳은 고객 한마디로 하나만. 시계는 줄여서 돈다(1초에 열 칸). 값 · 대사는 F&B 기준에 내가 맞춘 것 */
 const HS={on:null};
-{const css=document.createElement('style');css.textContent=`#chm{position:fixed;left:10px;right:10px;bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:45;background:#fff;border-radius:18px;box-shadow:0 6px 28px rgba(10,20,50,.22);padding:12px 14px 14px;display:none;touch-action:none;-webkit-user-select:none;user-select:none;max-width:520px;margin:0 auto}#chm.on{display:block}#chm .hd{display:flex;justify-content:space-between;align-items:baseline;font:500 12px "IBM Plex Sans KR",sans-serif;letter-spacing:.06em;color:#5b6170;margin:0 0 8px}#chm .hd b{font:400 17px "Gowun Batang",serif;letter-spacing:0;color:#161716}#chm .ln{min-height:24px;margin:8px 0 0;font:400 16px/1.5 "Gowun Batang",serif;color:#161716}`;document.head.appendChild(css)}
-function hand(c){let el=document.getElementById('chm');if(!el){el=document.createElement('div');el.id='chm';el.innerHTML='<p class="hd"><b></b><span></span></p><p class="ln"></p>';document.body.appendChild(el);
-  const dn=e=>{const h=HS.on;if(!h)return;e.preventDefault();e.stopPropagation();if(h.st>=2)return;if(h.st===0){h.down=1}else if(!h.run){h.run=1}else{h.run=0;finish(h)}};el.addEventListener('pointerdown',dn);
+{const css=document.createElement('style');css.textContent=`#chm{position:fixed;left:10px;right:10px;bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:45;background:#fff;border-radius:18px;box-shadow:0 6px 28px rgba(10,20,50,.22);padding:12px 14px 14px;display:none;touch-action:none;-webkit-user-select:none;user-select:none;max-width:520px;margin:0 auto}#chm.on{display:block}#chm .hd{display:flex;justify-content:space-between;align-items:baseline;font:500 12px "IBM Plex Sans KR",sans-serif;letter-spacing:.06em;color:#5b6170;margin:0 0 8px}#chm .hd b{font:400 17px "Gowun Batang",serif;letter-spacing:0;color:#161716}#chm .wt{display:block;margin:0 0 2px;border:0;border-radius:999px;background:#EEF0F2;color:#161716;font:500 14px "IBM Plex Sans KR",sans-serif;padding:0 16px;min-height:44px}#chm .wt[hidden]{display:none}#chm .ln{min-height:24px;margin:8px 0 0;font:400 16px/1.5 "Gowun Batang",serif;color:#161716}`;document.head.appendChild(css)}
+function hand(c){let el=document.getElementById('chm');if(!el){el=document.createElement('div');el.id='chm';el.innerHTML='<p class="hd"><b></b><span></span></p><button type="button" class="wt" hidden></button><p class="ln"></p>';document.body.appendChild(el);
+  const dn=e=>{const h=HS.on;if(!h)return;e.preventDefault();e.stopPropagation();if(h.st>=2)return;/* F&B orders(12/29): 아메리카노는 물을 먼저 붓고 그 위에 추출 — 물 단추를 안 누르고 뽑으면 「색이 흐려요.」 */if(h.am&&h.st===1&&!h.run&&h.t===0&&!h.w&&e.target&&e.target.closest&&e.target.closest('.wt')){h.w=1;line(h.ice?'「얼음 먼저.」':'「물 먼저.」','초록');try{navigator.vibrate&&navigator.vibrate(8)}catch(_){}return}if(h.st===0){h.down=1}else if(!h.run){h.run=1}else{h.run=0;finish(h)}};el.addEventListener('pointerdown',dn);
   const up=e=>{const h=HS.on;if(!h||h.st!==0||!h.down)return;h.down=0;if(h.g<3)return;if(h.g>20.5){h.g=0;line('「안 끼워져.」','초록');try{navigator.vibrate&&navigator.vibrate([20,40,20])}catch(_){}return}h.st=1;line('','')};
   el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);el.addEventListener('pointerleave',up);HS.dn=dn;HS.up=up}
  try{W__.__CU('grind',0,'',{gv:0,full:1});const cu=document.getElementById('cu');if(cu&&!cu._chb){cu._chb=1;cu.style.touchAction='none';cu.addEventListener('pointerdown',e=>HS.dn&&HS.dn(e));['pointerup','pointercancel','pointerleave'].forEach(k=>cu.addEventListener(k,e=>HS.up&&HS.up(e)))}}catch(_){}
- const h=HS.on={c,st:0,g:0,t:0,down:0,run:0,last:performance.now(),el};el.querySelector('.hd b').textContent=c.order.nm;line('','');el.classList.add('on');requestAnimationFrame(loop)}
+ const h=HS.on={c,st:0,g:0,t:0,down:0,run:0,last:performance.now(),el,am:/아메리카노/.test(c.order.nm||''),ice:/아이스/.test(c.order.nm||''),w:0};el.querySelector('.hd b').textContent=c.order.nm;line('','');el.classList.add('on');requestAnimationFrame(loop)}
 function line(t,who){const el=document.getElementById('chm');if(!el)return;el.querySelector('.ln').innerHTML=t?esc(t)+(who?` <span style="font:500 11.5px 'IBM Plex Sans KR',sans-serif;color:#5b6170">${esc(who)}</span>`:''):''}
 function judgeH(g,t){if(g<17.5)return [0,'물 같아요.'];if(g>18.5)return [0,'텁텁해요.'];if(t<25)return [0,'시어요.'];if(t>35)return [0,'써요.'];return [1,'…한 잔 더요.']}
-function finish(h){h.st=2;const [ok,t]=judgeH(h.g,h.t),H=CH();H.n++;if(ok)H.good=(H.good||0)+1;if(ok)try{W__.__CHFIRST(h)}catch(_){}h.ok=ok;line('「'+t+'」','고객');try{custSay(h.c,t,3)}catch(_){}
+function finish(h){h.st=2;let [ok,t]=judgeH(h.g,h.t);if(ok&&h.am&&!h.w){ok=0;t='색이 흐려요.'}const H=CH();H.n++;if(ok)H.good=(H.good||0)+1;if(ok)try{W__.__CHFIRST(h)}catch(_){}h.ok=ok;line('「'+t+'」','고객');try{custSay(h.c,t,3)}catch(_){}
  try{S.rep=clamp(S.rep+(ok?.06:-.04),0,100)}catch(_){}try{navigator.vibrate&&navigator.vibrate(ok?[8,30,8]:30)}catch(_){}
  setTimeout(()=>{try{h.c._chok=1;if(TR.queue&&TR.queue[0]===h.c)TR.brew=99;closeH()}catch(_){}},1300)}
 function closeH(){HS.on=null;try{W__.__CU(null)}catch(_){}const el=document.getElementById('chm');if(el)el.classList.remove('on')}
@@ -13497,12 +13497,12 @@ function loop(){const h=HS.on;if(!h)return;const now=performance.now(),dt=Math.m
  try{if(!CHO()||S.phase!=='open'||!TR.queue||TR.queue[0]!==h.c){closeH();return}
   h.el.style.visibility=ov?'hidden':'visible';
   if(h.st===0&&h.down)h.g=Math.min(23,h.g+(h.g<13?9:2.6)*dt);if(h.st===1&&h.run){h.t+=10*dt;if(h.t>=48){h.run=0;finish(h)}}
-  h.el.querySelector('.hd span').textContent=h.st===0?'그라인더 · 누르는 동안':h.st===1?(h.run?'추출 · 눌러서 끊기':'추출 · 눌러서 시작'):'';drawH(h)}catch(e){console.error(e)}
+  {const w=h.el.querySelector('.wt'),sh=!!(h.am&&h.st===1&&!h.run&&h.t===0&&!h.w);if(w.hidden===sh){w.hidden=!sh;w.textContent=h.ice?'얼음 · 찬물':'뜨거운 물'}}h.el.querySelector('.hd span').textContent=h.st===0?'그라인더 · 누르는 동안':h.st===1?(h.run?'추출 · 눌러서 끊기':'추출 · 눌러서 시작'):'';drawH(h)}catch(e){console.error(e)}
  requestAnimationFrame(loop)}
 function drawH(h){/* 그림은 가까이 보는 종이(closeup.js)가 그린다 — 저울 · 시계 숫자는 손이 만든 값 그대로 */
  try{if(h.st===0)W__.__CU('grind',Math.min(.9,h.g/19),'',{gv:h.g,full:1});else W__.__CU('shot',h.st===1&&!h.run&&h.t===0?.02:Math.min(.97,.08+h.t/40*.84),'',{sv:Math.min(59,h.t),full:1})}catch(_){}}
-W__.__CHHON=()=>!!HS.on;
-W__.__CHHAND=(g,t)=>{try{const h=HS.on;if(!h)return 'no';h.g=g;h.t=t;h.st=1;finish(h);return JSON.stringify({ok:h.ok})}catch(e){return String(e)}};
+W__.__CHHON=()=>!!HS.on;W__.__CHAM=()=>{const h=HS.on;if(h)h.am=1;return !!h};
+W__.__CHHAND=(g,t)=>{try{const h=HS.on;if(!h)return 'no';h.g=g;h.t=t;h.st=1;h.w=1;finish(h);return JSON.stringify({ok:h.ok})}catch(e){return String(e)}};
 W__.__CHHS=()=>{const h=HS.on;return h?{st:h.st,g:+h.g.toFixed(1),t:+h.t.toFixed(1),run:h.run,down:h.down}:null};
 {const tp=tap;tap=function(X,Y){try{if(CHO()&&!ov){const g=targetAt(X,Y),c=TR.queue&&TR.queue[0];
   if(S.phase==='open'&&c&&!c._chok&&((g&&g.t==='cafe')||X>716||X>=VIEW.x1-64||(Math.abs(X-c.x)<34&&Y>FLOOR-170))){take();return}
@@ -13574,7 +13574,7 @@ W__.__CHOQUIET=()=>{try{return CHO()&&S.phase==='morning'&&S.day===(S.ch1From||S
  setInterval(()=>{try{/* 문을 연 날 아침에 먼저 뽑힌 옛 미션은 손 미션으로 다시 뽑게 */if(CHO()&&S.mis&&S.mis.d===S.day&&S.mis.k!=='hand'&&!S.mis.done&&!S.mis.n&&S.day-(S.ch1From||S.day)<3&&S.phase!=='closed')S.mis=null;const on=CHO()&&S.day===(S.ch1From||S.day)&&S.phase!=='closed'&&!(S.mis&&S.mis.d===S.day&&S.mis.done);document.body.classList.toggle('cho1',!!on)}catch(_){}},500)}
 /* 저울 2차 ③: 처음 맞은 잔 = 「해냈다」 한 장면, 그리고 내일 올 이유(그 고객이 내일 또 온다) */
 W__.__CHFIRST=h=>{try{const Z=S.chz=S.chz||{good:0};Z.good++;if(Z.good===1){Z.d=S.day;S.rep=clamp(S.rep+.4,0,100);try{repNote(.4,'손으로 맞춘 첫 잔')}catch(_){}setTimeout(()=>{try{say('tomato','방금 그분, 내일 또 온대.',3.4)}catch(_){}},1900);try{W__.__IGMOMENT&&W__.__IGMOMENT('cup',{t:h&&h.c&&h.c.order?h.c.order.nm:''})}catch(_){}}}catch(_){}};
-on('tick',()=>{try{const Z=S.chz;if(!CHO()||!Z||!Z.d||Z.back||S.phase!=='open'||S.day!==Z.d+1||run.t<OPEN_SEC*.12)return;Z.back=S.day;say('tomato','어제 그분 왔어. 「같은 걸로요.」',3.6);S.rep=clamp(S.rep+.3,0,100);try{repNote(.3,'어제 그 잔을 다시 찾은 고객')}catch(_){}}catch(_){}});
+on('tick',()=>{try{const Z=S.chz;if(!CHO()||!Z||Z.d==null||Z.back||S.phase!=='open'||S.day!==Z.d+1||run.t<OPEN_SEC*.12)return;Z.back=S.day;say('tomato','어제 그분 왔어. 「같은 걸로요.」',3.6);S.rep=clamp(S.rep+.3,0,100);try{repNote(.3,'어제 그 잔을 다시 찾은 고객')}catch(_){}}catch(_){}});
 /* 첫 잔: 문을 열고 들어온 첫 아침, 가게 문 열기 전에 초록이 손으로 플랫화이트 한 잔(cup.js 그림 그대로 — 잔 고르기 · 스팀 · 붓기). 손을 대야 넘어간다(저울 검사 ②: 「손으로 만지는 첫 일이 없다」) */
 setInterval(()=>{try{if(!CHO()||S.chf||S.phase!=='morning'||!W__.__FWBLOCK)return;if(ov)return;
  S.chf=S.day;paper(`<span class="tag">문 열기 전</span><h2>첫 잔은<br>네가 내려.</h2><button class="big" data-chf="ok" hidden>가게로</button>`,'chfp');OV.classList.remove('min');
