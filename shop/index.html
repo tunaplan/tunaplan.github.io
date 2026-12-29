@@ -13512,9 +13512,39 @@ on('dayopen',()=>{try{if(CHO()){TR._er=null;TR.tx=772}}catch(_){}});
 on('dayclose',()=>{try{if(!CHO())return;const H=CH();if(H.n>0)setTimeout(()=>{try{say('tomato',H.late?`오늘 네 손으로 ${H.n}잔. 내가 ${H.late}잔.`:(H.good?`오늘 네 손으로 ${H.n}잔. 맞은 잔 ${H.good}.`:`오늘 ${H.n}잔, 다 네 손이야.`),3.2)}catch(_){}},2600)}catch(_){}});
 W__.__CHH=()=>{try{return Object.assign({q:(TR.queue||[]).length,ok:TR.queue&&TR.queue[0]?TR.queue[0]._chok||0:null,e:TR.queue&&TR.queue[0]?Math.round(TR.queue[0]._che||0):0,brew:+(TR.brew||0).toFixed(2),trx:Math.round(TR.x)},CH())}catch(e){return String(e)}};
 W__.__CHTAKE=()=>take();
-/* 12/29 토마토 「어디까지 하다가 다음 날 다시 들어오면 이어지나?」: 영업 도중에 끊기면 그날 아침으로 돌아가는데, 손으로 낸 잔 · 미션 · 처음 맞은 잔은 남긴다(통장 · 재고는 아침 그대로 — 하루를 다시 여니까) */
-setInterval(()=>{try{if(!CHO()||S.phase!=='open'||!S.chh||!S.chh.n)return;const k='tuna-seorim6',v=JSON.parse(localStorage.getItem(k)||'null');if(!v||v.day!==S.day||!v.cho)return;const j=JSON.stringify([S.chh,S.chz,S.mis]);if(j===W__.__CHKEPT)return;W__.__CHKEPT=j;v.chh=S.chh;v.chz=S.chz;v.mis=S.mis;localStorage.setItem(k,JSON.stringify(v))}catch(_){}},3000);
-on('dayopen',()=>{try{if(CHO()&&S.chh&&S.chh.d===S.day&&S.chh.n>0)setTimeout(()=>{try{say('tomato',`아까 네가 낸 ${S.chh.n}잔은 적어 뒀어. 이어서 하자.`,3.4)}catch(_){}},2600)}catch(_){}});
+/* 12/29 토마토 「어디까지 하다가 다음 날 다시 들어오면 이어지나?」「엉망인 시스템이네」「게임같이 하라고」:
+   혼자 하는 판은 영업 도중에도 4초마다 그 자리를 적는다(통장 · 재고 · 시각 · 그날 판 것). 다시 들어오면 아침이 아니라 그 시각에서 문이 열린 채 이어진다.
+   가게 안에 있던 고객은 다시 들어오지 않는다(나간 것으로). 적는 꼴: phase는 'morning'으로 두고 _mid에 그날 것을 — 옛 판이 읽어도 깨지지 않게. */
+const MIDOK=()=>!CO&&!(typeof PR!=='undefined'&&PR)&&!(typeof GM!=='undefined'&&GM);
+const midPack=()=>({d:S.day,t:run.t,sales:run.sales,cogs:run.cogs,missed:run.missed,served:run.served,lost:run.lost,cafeN:run.cafeN,mugs:run.mugs,npcN:run.npcN,progN:run.progN});
+{const o=save;save=function(){try{if(MIDOK()&&S.phase==='open'&&run&&run.t>0){const c=JSON.parse(JSON.stringify(S));c.phase='morning';c._mid=midPack();localStorage.setItem('tuna-seorim6',JSON.stringify(c));return}}catch(_){}if(S&&S._mid&&S.phase!=='morning')delete S._mid;return o.apply(this,arguments)}}
+setInterval(()=>{try{if(MIDOK()&&S.phase==='open'&&!W__.__NOMID)save()}catch(_){}},4000);
+addEventListener('pagehide',()=>{try{if(MIDOK()&&S.phase==='open')save()}catch(_){}});document.addEventListener('visibilitychange',()=>{try{if(document.hidden&&MIDOK()&&S.phase==='open')save()}catch(_){}});
+const midResume=()=>{const M=S._mid;delete S._mid;if(!M||M.d!==S.day||S.phase!=='morning'||!MIDOK())return false;seedDay();for(let i=0;i<(M.t|0)%97;i++)rand();S.phase='open';
+ run={t:M.t,acc:0,sales:M.sales||{book:0,stat:0,cafe:0},cogs:M.cogs||0,missed:M.missed||{},served:M.served||0,lost:M.lost||0,cafeN:M.cafeN||0,mugs:M.mugs||[],npcN:M.npcN||0,progN:M.progN||0,pickups:S.keeps.filter(k=>k.ready).map(k=>({id:k.id,at:rnd(M.t+5,Math.max(M.t+6,OPEN_SEC*.9))}))};
+ try{if(CHO())TR.tx=772}catch(_){}const h=9+M.t/OPEN_SEC*13,hh=Math.floor(h),mm=Math.floor((h-hh)*6)*10;
+ setTimeout(()=>{try{say('tomato',CHO()&&S.chh&&S.chh.d===S.day&&S.chh.n>0?`${hh}시 ${mm?mm+'분':''}이야. 네가 낸 ${S.chh.n}잔까지 적어 뒀어. 이어서 하자.`:`${hh}시 ${mm?mm+'분':''}이야. 하던 데서 이어 가자.`,3.6)}catch(_){}},900);act();return true};
+{const o=openDay;openDay=function(){if(S&&S._mid&&S.phase==='morning'&&!ov&&MIDOK()&&S._mid.d===S.day){if(midResume())return}else if(S&&S._mid&&S._mid.d!==S.day)delete S._mid;return o.apply(this,arguments)}}
+/* 들어오자마자: 가린 종이가 없으면 바로 그 시각으로 */
+{let n=0;const iv=setInterval(()=>{try{if(++n>12||!S||!S._mid){clearInterval(iv);return}if(S.phase==='morning'&&!ov&&MIDOK()&&S._mid.d===S.day){clearInterval(iv);midResume()}}catch(_){clearInterval(iv)}},500)}
+/* 12/29 토마토 「게임같이 하라고」: 초록이 판을 서버에도 둔다 → 다른 폰 · 다른 브라우저(카톡 안 창 ↔ 크롬)에서도 같은 링크면 이어진다.
+   열쇠는 주소의 ?k=(초록이만의 링크). 열쇠 · 서버 주소는 이 파일에 없다 — 공개 판 다리(TUNA_SHOP_BRIDGE.saveGet · savePut)가 있을 때만 돈다. 없거나 서버 칸이 아직 없으면 조용히 이 기기에만. */
+{const B=()=>{try{const b=window.TUNA_SHOP_BRIDGE;return b&&b.saveGet&&b.savePut?b:null}catch(_){return null}},TOPW=()=>{try{return top.location.host===location.host?top:window}catch(_){return window}},LK='tuna-cho-key',SK='tuna-seorim6';
+ let K='',V=null,last='',busy=0,okc=0;
+ const keyOf=()=>{if(K)return K;let k='';try{k=new URLSearchParams(TOPW().location.search).get('k')||new URLSearchParams(location.search).get('k')||''}catch(_){}if(!/^[A-Za-z0-9_-]{16,128}$/.test(k)){try{k=localStorage.getItem(LK)||''}catch(_){}}
+  if(!/^[A-Za-z0-9_-]{16,128}$/.test(k)){const a=new Uint8Array(18);crypto.getRandomValues(a);k=[...a].map(x=>'abcdefghijkmnpqrstuvwxyz23456789'[x%32]).join('')+'tuna'}try{localStorage.setItem(LK,k)}catch(_){}
+  try{const w=TOPW(),u=new URL(w.location.href);if(u.searchParams.get('k')!==k){u.searchParams.set('k',k);w.history.replaceState(w.history.state,'',u.pathname+u.search+u.hash)}}catch(_){}return K=k};
+ const mine=()=>{try{return localStorage.getItem(SK)||''}catch(_){return ''}};
+ const adopt=d=>{try{const c=Object.assign({},d);V=c._v;delete c._v;delete c._at;if(!c||c.v!==6||!c.cho)return false;localStorage.setItem(SK,JSON.stringify(c));sessionStorage.setItem('tuna-cho-adopt',String(c._sat||1));location.reload();return true}catch(_){return false}};
+ const pull=first=>{const b=B();if(!b)return Promise.resolve();return b.saveGet(keyOf()).then(d=>{if(!d||typeof d!=='object')return;okc=1;V=d._v;let L=null;try{L=JSON.parse(mine()||'null')}catch(_){}const ls=L&&L._sat||0,ss=d._sat||0;
+   if(ss>ls&&sessionStorage.getItem('tuna-cho-adopt')!==String(ss)&&(first||S.phase!=='open'))adopt(d)}).catch(()=>{})};
+ const push=keep=>{const b=B();if(!b||busy||!CHO())return;try{if(S.phase==='open')save()}catch(_){}let c=null;try{c=JSON.parse(mine()||'null')}catch(_){}if(!c||!c.cho)return;const body=JSON.stringify(Object.assign({},c,{_sat:0}));if(body===last)return;
+  c._sat=Date.now();S._sat=c._sat;try{localStorage.setItem(SK,JSON.stringify(c))}catch(_){}busy=1;b.savePut(keyOf(),c,V,keep).then(r=>{busy=0;if(typeof r!=='number')return;if(r>0){V=r;last=body;okc=1}else if(r===-1){V=null;b.saveGet(keyOf()).then(d=>{if(d&&typeof d==='object'){V=d._v;if((d._sat||0)>c._sat&&S.phase!=='open')adopt(d)}})}}).catch(()=>{busy=0})};
+ try{if(B()&&(location.hash==='#chorok'||(S&&S.cho))){keyOf();pull(1)}}catch(_){}
+ setInterval(()=>{try{push(0)}catch(_){}},20000);on('dayclose',()=>setTimeout(()=>{try{push(0)}catch(_){}},1500));
+ addEventListener('pagehide',()=>{try{push(1)}catch(_){}});document.addEventListener('visibilitychange',()=>{try{if(document.hidden)push(1);else if(CHO()&&S.phase!=='open')pull(0)}catch(_){}});
+ W__.__CHCLOUD=()=>({k:K?K.length:0,v:V,ok:okc})}
+W__.__MID=()=>({mid:S._mid||null,ph:S.phase,t:run&&run.t,sales:run&&run.sales,cash:Math.round(S.cash)});
 /* 저울 2차 ①: 첫날 문 열기 전에는 무인 계산이 혼자 팔지 않는다(손 안 댔는데 통장이 오르던 것) */
 W__.__CHOQUIET=()=>{try{return CHO()&&S.phase==='morning'&&S.day===(S.ch1From||S.day)}catch(_){return false}};
 /* 저울 2차 ②: 책 물음은 토마토가 받는다(「책은 내가 볼게.」). 대답 칸이 뜨면 이 초 뒤 토마토가 답하고, 미션에는 안 센다. 카페 물음(cafeq)과 한가할 때 고르기는 초록이 것 그대로 */

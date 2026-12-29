@@ -27,7 +27,9 @@
   return {doc:doc}})}
  var SR=window.SpeechRecognition||window.webkitSpeechRecognition,rec=null;
  window.TUNA_PUBLIC=true;
- window.TUNA_SHOP_BRIDGE={room:room,dbns:dbns,uid:function(){return who.then(function(){return uid})},isOwner:function(){return who.then(function(r){return r==='tomato'})},
+ /* 12/29 초록이 판 저장 칸(tools: tuna-src supabase-chorok-save.sql) — 링크 끝 열쇠로만 읽고 쓴다. 로그인 없음. 칸이 아직 없으면 null */
+ function rpc(fn,body,keep){return fetch(SB+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:PK,'Content-Type':'application/json'},body:JSON.stringify(body),keepalive:!!keep}).then(function(r){return r.ok?r.json():null}).catch(function(){return null})}
+ window.TUNA_SHOP_BRIDGE={saveGet:function(k){return rpc('tuna_save_get',{k:k})},savePut:function(k,d,v,keep){return rpc('tuna_save_put',{k:k,d:d,v:v==null?null:v},keep)},room:room,dbns:dbns,uid:function(){return who.then(function(){return uid})},isOwner:function(){return who.then(function(r){return r==='tomato'})},
   has:function(){return {ai:false,mic:!!SR}},
   listen:function(){if(!SR)return false;try{rec=new SR();rec.lang='ko-KR';rec.onresult=function(e){var t=Array.prototype.map.call(e.results,function(x){return x[0].transcript}).join(' ');try{window.__shopHear&&window.__shopHear(t)}catch(_){}};rec.onstart=function(){try{window.__shopState&&window.__shopState('listening')}catch(_){}};rec.onend=function(){try{window.__shopState&&window.__shopState('idle')}catch(_){}};rec.start();return true}catch(e){return false}},
   stop:function(){try{rec&&rec.stop()}catch(_){}},
