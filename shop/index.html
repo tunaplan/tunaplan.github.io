@@ -3921,7 +3921,7 @@ setInterval(()=>{if(ov&&!isPr())return;if(NT.hug)return;if(typeof FEUD!=='undefi
  // 몸짓: 둘 다 쉬고 가까우면 가끔(주먹 · 어깨 툭 · 끄덕임)
  const ok=isPr()?PR.mode!=='both'&&!['judge','end','order','bluff','weird','grind'].includes(PR.step):(S&&S.area&&['morning','open','closed'].includes(S.phase));
  if(ok&&now>NT.next&&Math.abs(d)<260&&idle(TO)&&idle(TR)&&!chipC&&TR.x<700&&(TR.y||FLOOR)>FLOOR-30){if(rand()<.5){hugGo(gesPick());return}NT.next=now+8000}
- if(ok&&!isPr()&&now>NT.next&&TR.x>=700&&idle(TO)&&idle(TR)&&!chipC&&!(TR.queue&&TR.queue.length)&&TO.x<700&&TO.x>380){if(rand()<.5){NT.out=1;TR.tx=640;setTimeout(()=>{if(idle(TO)&&!NT.hug){hugGo(gesPick());setTimeout(()=>{if(TR.x<700&&!(TR.work))TR.tx=790;NT.out=0},4600)}else{TR.tx=790;NT.out=0}},2600);NT.next=now+30000;return}NT.next=now+8000}
+ if(ok&&!isPr()&&now>NT.next&&TR.x>=700&&idle(TO)&&idle(TR)&&!chipC&&!(TR.queue&&TR.queue.length)&&TO.x<700&&TO.x>380&&!(S&&S.cho&&W__.__CHWAIT&&W__.__CHWAIT())){if(rand()<.5){NT.out=1;TR.tx=640;setTimeout(()=>{if(idle(TO)&&!NT.hug){hugGo(gesPick());setTimeout(()=>{if(TR.x<700&&!(TR.work))TR.tx=790;NT.out=0},4600)}else{TR.tx=790;NT.out=0}},2600);NT.next=now+30000;return}NT.next=now+8000}
  // 겹치면 비켜서기: 일하는 쪽 · 내 캐릭터는 그대로, 다른 쪽이 옆으로
  if(Math.abs(d)<40&&idle(TO)&&idle(TR)&&Math.abs((TR.y||FLOOR)-FLOOR)<30){const me=isPr()?PR.mode:MYCH(),mv=me==='tree'?TO:TR,o=mv===TO?TR:TO,dir=mv.x<o.x?-1:1;let nx=o.x+dir*58;if(nx<30||nx>(mv===TR?940:690))nx=o.x-dir*58;mv.tx=clamp(nx,30,940);if(mv===TO)TO.goal=null}},250);
 on('draw',function(){/* 주먹 그림은 sig.js 끝의 새 몸짓으로 옮김 */if(1)return;const t=(performance.now()-NT.hug-1400)/1000;if(t<=0||t>1.2)return;const mx=(TO.x+TR.x)/2,y=FLOOR-74;x.save();
@@ -14406,7 +14406,7 @@ W__.__CHHS=()=>{const h=HS.on;return h?{cw:h.cw,cwu:h.cwu||0,fl:h.fl,flu:h.flu||
   if(S.phase==='open'&&c&&!c._chok&&((g&&g.t==='cafe')||X>716||X>=VIEW.x1-64||(Math.abs(X-c.x)<34&&Y>FLOOR-170))){take();return}
   if(!g){TR._er=null;TR.tx=clamp(X,20,940);return}}}catch(_){}return tp.apply(this,arguments)}}
 {const at=arwTarget;arwTarget=function(){try{if(CHO()&&S.phase==='open'&&!ov&&!chipC){const c=TR.queue&&TR.queue[0];if(c&&!c._chok&&!HS.on)return {X:838,Y:FLOOR-236,id:null,nm:c.order&&c.order.nm||''}}}catch(_){}return at.apply(this,arguments)}}
-on('dayopen',()=>{try{if(CHO()){TR._er=null;TR.tx=772;GD.ok('open')}}catch(_){}});
+on('dayopen',()=>{try{if(CHO()){TR._er=null;TR.tx=794;GD.ok('open')}}catch(_){}});
 on('dayopen',()=>{try{const o=S.day-(S.ch1From||S.day);if(CHO()&&o===5&&!S.chNew8){S.chNew8=1;setTimeout(()=>{try{say('tomato','오늘부터 하나 더. 잔부터 데워.',4)}catch(_){}},2600)}if(CHO()&&o===6&&!S.chNew9){S.chNew9=1;setTimeout(()=>{try{say('tomato','오늘부터 하나 더. 갈기 전에 물을 흘려.',4)}catch(_){}},2600)}}catch(_){}});
 on('dayopen',()=>{try{if(CHO()&&S.day-(S.ch1From||S.day)===3&&!S.chNew7){S.chNew7=1;setTimeout(()=>{try{say('tomato','오늘부터 하나 더. 다지기. 세게 말고. 평평하게.',4)}catch(_){}},2600)}}catch(_){}});
 on('dayopen',()=>{try{if(CHO()&&S.day-(S.ch1From||S.day)===4&&!S.chNew6){S.chNew6=1;setTimeout(()=>{try{say('tomato','오늘부터 하나 더. 공기 넣는 초가 메뉴마다 달라.',4)}catch(_){}},2600)}}catch(_){}});
@@ -14427,7 +14427,7 @@ setInterval(()=>{try{if(MIDOK()&&S.phase==='open'&&!W__.__NOMID)save()}catch(_){
 addEventListener('pagehide',()=>{try{if(MIDOK()&&S.phase==='open')save()}catch(_){}});document.addEventListener('visibilitychange',()=>{try{if(document.hidden&&MIDOK()&&S.phase==='open')save()}catch(_){}});
 const midResume=()=>{const M=S._mid;delete S._mid;if(!M||M.d!==S.day||S.phase!=='morning'||!MIDOK())return false;seedDay();for(let i=0;i<(M.t|0)%97;i++)rand();S.phase='open';
  run={t:M.t,acc:0,sales:M.sales||{book:0,stat:0,cafe:0},cogs:M.cogs||0,missed:M.missed||{},served:M.served||0,lost:M.lost||0,cafeN:M.cafeN||0,mugs:M.mugs||[],npcN:M.npcN||0,progN:M.progN||0,pickups:S.keeps.filter(k=>k.ready).map(k=>({id:k.id,at:rnd(M.t+5,Math.max(M.t+6,OPEN_SEC*.9))}))};
- try{if(CHO())TR.tx=772}catch(_){}const h=9+M.t/OPEN_SEC*13,hh=Math.floor(h),mm=Math.floor((h-hh)*6)*10;
+ try{if(CHO())TR.tx=794}catch(_){}const h=9+M.t/OPEN_SEC*13,hh=Math.floor(h),mm=Math.floor((h-hh)*6)*10;
  setTimeout(()=>{try{say('tomato',CHO()&&S.chh&&S.chh.d===S.day&&S.chh.n>0?`${hh}시 ${mm?mm+'분':''}이야. 네가 낸 ${S.chh.n}잔까지 적어 뒀어. 이어서 하자.`:`${hh}시 ${mm?mm+'분':''}이야. 하던 데서 이어 가자.`,3.6)}catch(_){}},900);act();return true};
 {const o=openDay;openDay=function(){if(S&&S._mid&&S.phase==='morning'&&!ov&&MIDOK()&&S._mid.d===S.day){if(midResume())return}else if(S&&S._mid&&S._mid.d!==S.day)delete S._mid;return o.apply(this,arguments)}}
 /* 들어오자마자: 가린 종이가 없으면 바로 그 시각으로 */
