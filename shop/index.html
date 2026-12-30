@@ -13179,6 +13179,7 @@ W__.__PZ=()=>({S:JSON.parse(JSON.stringify(PZ())),cur:cur?Object.assign({},cur):
    - 값: 딸기 1kg 20,032(헤럴드경제 2026-12-18) · 원당 500g 1,195(G마켓 2457177954) · 레몬 1개 800(est) = 22,027원 → 1,100g, 20g 400원.
      순서: 섞어 1시간 → 센 불 15분 → 레몬즙 → 찬 접시. 실패 둘: 물처럼 흐름(덜 졸임) · 딱딱(너무 졸임, 물 한 숟갈). (fnb.json reserve.jam_scone)
    - 시험하는 동안은 냄비를 불에서 내린다(NCHFP 「Testing Jelly without Added Pectin」: 접시 시험 동안 나머지는 불에서 내림, 12/30 읽음). 기울여 본 뒤 다시 올린다.
+   - 두 번째부터(지난번 결과 S.jmk.last): 첫 말이 지난번을 받는다. 지난번에 맞게 끈 사람은 시계가 가려진다(「이번엔 시계 안 봐.」) — 접시만으로.
    - 열흘마다(10 · 20 · 30일) 문 연 동안, 계산대에 고객이 없을 때. 끈 시각으로 잼이 갈린다: 12분 전 흐름 · 12~18분 맞음 · 18분 넘으면 딱딱.
    - 맞으면 다음 날 아침 한 줄과 평판 +0.3. 주사위(rand)를 쓰지 않는다. */
 {
@@ -13190,9 +13191,9 @@ const state=m=>m<12?'run':m<=18?'set':'hard';
 const SAY={run:['초록','아직 물이야.'],near:['초록','거의.'],set:['초록','멈췄어.'],hard:['초록','…사탕이네.']};
 const slide=m=>m<12?Math.max(0,(15-m)/15):m<=18?0:0; /* 방울이 기울기에 따라 흘러내리는 정도 */
 function jpaper(h){paper(`<div class="vb jmk">${h}</div>`,'vbp');OV.classList.remove('min');const P=document.querySelector('#ov .paper');if(P)P.style.animation='none'}
-function jinvite(){jpaper(`<span class="tag">부엌 · 초록</span><h2>딸기가 무르기 전에.</h2><p class="vbi">접시 하나는 냉동실에 넣어 뒀어.</p><button class="big" data-jmk="go">불 켠다</button><button type="button" class="vbx" data-jmk="skip">오늘은 넘어간다</button>`)}
+function jinvite(){jpaper(`<span class="tag">부엌 · 초록</span>${(()=>{const l=(S.jmk||{}).last;if(!l)return '<h2>딸기가 무르기 전에.</h2><p class="vbi">접시 하나는 냉동실에 넣어 뒀어.</p>';return l.st==='set'?'<h2>이번엔 시계 안 봐.</h2><p class="vbi">접시만 볼 거야.</p>':l.st==='run'?'<h2>시럽 말고 잼.</h2><p class="vbi">이번엔 접시 두 장 넣어 뒀어.</p>':'<h2>물 한 숟갈, 옆에 뒀어.</h2><p class="vbi">이번엔 일찍 볼게.</p>'})()}<button class="big" data-jmk="go">불 켠다</button><button type="button" class="vbx" data-jmk="skip">오늘은 넘어간다</button>`)}
 function jdraw(){const m=jc.m|0,d=jc.drop;
- const pot=`<div class="jmp"><div class="jmpot ${jc.off||jc.pause?'off':''}"><i></i><i></i><i></i><b>${m}분</b></div>${jc.pause&&!jc.off?'<small class="jmps">불에서 내려 둠</small>':''}</div>`;
+ const pot=`<div class="jmp"><div class="jmpot ${jc.off||jc.pause?'off':''}"><i></i><i></i><i></i><b>${jc.nc&&!jc.off?'··':m+'분'}</b></div>${jc.pause&&!jc.off?'<small class="jmps">불에서 내려 둠</small>':''}</div>`;
  const plate=d?`<div class="jmpl" data-jz="1"><div class="jmplate" style="transform:rotateX(${jc.tilt*1.1}deg)"><span class="jmd ${d.st}" style="transform:translate(-50%,calc(-50% + ${Math.min(48,Math.round(jc.tilt*d.sl*1.8))}px)) scaleY(${1+jc.tilt*d.sl/25})"></span>${d.st==='set'&&jc.tilt>8?'<span class="jmw"></span>':''}</div><em>${jc.tilt>8?'':'아래로 끌어 기울인다'}</em></div>`:'';
  const said=d&&d.said?`<div class="vbf ${d.st==='set'?'ok':'no'} lbsay"><small>${SAY[d.said][0]}</small>${SAY[d.said][1]}</div>`:'';
  jpaper(`<span class="tag">부엌 · 딸기 1kg · 원당 500g</span>${pot}${plate}${said}<div class="vbo two"><button type="button" data-jmk="drop" ${jc.off?'disabled':''}><b>한 방울 떨군다</b><small>찬 접시</small></button><button type="button" data-jmk="off" ${jc.off?'disabled':''}><b>불 끈다</b><small>레몬즙</small></button></div>`)}
@@ -13204,7 +13205,7 @@ OV.addEventListener('pointermove',e=>{if(jy==null||!jc||!jc.drop)return;const t=
  if(t>=24&&!jc.drop.said){const st=jc.drop.st;jc.drop.said=st==='run'&&jc.drop.m>=9?'near':st;jc.tests=(jc.tests||0)+1}});
 const jup=()=>{if(jy==null)return;jy=null;if(jc&&jc.drop){if(jc.drop.said)jc.pause=0;jdraw();setTimeout(()=>{if(jc&&jc.drop&&!jc.off){jc.tilt=0;}},50)}};
 ['pointerup','pointercancel'].forEach(t=>OV.addEventListener(t,jup));
-function jtick(){if(!jc||jc.off||jc.pause)return;if(!document.querySelector('#ov.show .jmk')){jc=null;clearInterval(jt);jt=null;return} /* 냄비 보는 중에 종이를 닫으면 불도 끈 걸로(값 안 나감) */jc.m=Math.min(30,(jc.m||0)+1);const B=document.querySelector('#ov .jmpot b');if(B)B.textContent=jc.m+'분';if(jc.m>=30)joff()}
+function jtick(){if(!jc||jc.off||jc.pause)return;if(!document.querySelector('#ov.show .jmk')){jc=null;clearInterval(jt);jt=null;return} /* 냄비 보는 중에 종이를 닫으면 불도 끈 걸로(값 안 나감) */jc.m=Math.min(30,(jc.m||0)+1);const B=document.querySelector('#ov .jmpot b');if(B&&!jc.nc)B.textContent=jc.m+'분';if(jc.m>=30)joff()}
 function jdrop(){const m=jc.m|0;jc.drop={m,st:state(m),sl:slide(m),said:null};jc.tilt=0;jc.pause=1;jdraw()}
 function joff(){if(!jc||jc.off)return;jc.off=1;clearInterval(jt);jt=null;const m=jc.m|0,st=state(m),B=JM();S.cash-=COST;B.last={d:S.day,st,m,tests:jc.tests||0};B.d[S.day]=st;try{save()}catch(_){}
  const end=st==='set'?`<h2>병 셋.</h2><p class="vbi">20g에 400원.</p><div class="vbf ok"><small>초록</small>잼이 스콘보다 비싸.</div>`
@@ -13212,7 +13213,7 @@ function joff(){if(!jc||jc.off)return;jc.off=1;clearInterval(jt);jt=null;const m
   :`<h2>${m}분.</h2><p class="vbi">숟가락이 안 들어간다.</p><div class="vbf no"><small>토마토</small>물 한 숟갈 넣으면 돼. …다음엔.</div>`;
  jpaper(`<span class="tag">딸기잼 · ${jw(COST)}원</span>${end}<button class="big" data-jmk="end">계산대로</button>`)}
 OV.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-jmk]');if(!b)return;e.stopPropagation();e.preventDefault();try{const k=b.dataset.jmk;
- if(k==='go'){jc={m:0,tilt:0,drop:null};jdraw();clearInterval(jt);jt=setInterval(jtick,1000);return}
+ if(k==='go'){jc={m:0,tilt:0,drop:null,nc:!!((S.jmk||{}).last&&S.jmk.last.st==='set')};jdraw();clearInterval(jt);jt=setInterval(jtick,1000);return}
  if(k==='skip'||k==='end'){jc=null;clearInterval(jt);jt=null;shut();return}
  if(!jc)return;if(k==='drop'&&!jc.off)jdrop();else if(k==='off')joff()}catch(er){console.error(er)}},true);
 /* 다음 날 아침 한 줄 */
@@ -13241,7 +13242,7 @@ const SL=()=>{S.slt=S.slt||{d:{},last:null};return S.slt};
 const BATCH=3227;
 let sc=null;
 function spaper(h){paper(`<div class="vb slt">${h}</div>`,'vbp');OV.classList.remove('min');const P=document.querySelector('#ov .paper');if(P)P.style.animation='none'}
-function sinvite(){spaper(`<span class="tag">작업대 · 초록</span><h2>막대가 녹기 전에.</h2><p class="vbi">냉동실에서 방금 꺼냈어.</p><button class="big" data-slt="go">반죽 편다</button><button type="button" class="vbx" data-slt="skip">오늘은 넘어간다</button>`)}
+function sinvite(){spaper(`<span class="tag">작업대 · 초록</span>${(()=>{const l=(S.slt||{}).last;if(!l)return '<h2>막대가 녹기 전에.</h2><p class="vbi">냉동실에서 방금 꺼냈어.</p>';return l.res==='full'?'<h2>지난번엔 꾹 눌렀지.</h2><p class="vbi">토마토가 손등에 손을 얹는다.</p>':l.res==='leak'?'<h2>바닥 바삭한 거, 또.</h2><p class="vbi">이번엔 일부러 천천히.</p>':'<h2>구멍, 또 낼 거야.</h2><p class="vbi">막대는 어제보다 차가워.</p>'})()}<button class="big" data-slt="go">반죽 편다</button><button type="button" class="vbx" data-slt="skip">오늘은 넘어간다</button>`)}
 const dough=n=>{const h=[150,96,48,0][n];return `<div class="sld" data-sr="1"><div class="slt3" style="height:${h}px;opacity:${h?1:0}"></div><div class="slroll r${n}"><i class="stick ${sc&&sc.soft?'soft':''}"></i>${'<b></b>'.repeat(n)}</div><em>${n<3?'위로 쓸어 만다':''}</em></div>`};
 function sdraw(){const n=sc.turns.length,last=sc.turns[n-1];
  spaper(`<span class="tag">작업대 · 막대 13g</span>${dough(n)}<p class="vbn slq">${sc.msg||(n?'':'\u00a0')}</p>${n>=3?'<button class="big" data-slt="bake">굽는다 · 190도 25분</button>':''}`)}
@@ -13287,19 +13288,20 @@ W__.__SL=()=>({cash:S.cash,rep:S.rep,S:JSON.parse(JSON.stringify(SL())),cur:sc?J
    - 손 = 긁기. 흙우엉을 칼등으로 좌우로 긁는다. 향은 껍질 바로 밑 — 필러로 벗기면 하얘지고 향이 간다(fnb.json trap).
      긁은 횟수로 갈린다: 4~9번 = 흙만 빠짐, 10번 넘게 = 하얗게(벗긴 것과 같음).
    - 다음: 채 썬 우엉이 도마 위에서 갈색으로 변해 간다. 식초 물 그릇을 눌러 넣는다. 3초 안 = 그대로, 6초 넘으면 까맣게(fail 첫 줄).
+   - 두 번째부터: 첫 말이 지난번을 받고, 긁는 법 안내를 안 띄운다. 지난번에 필러를 썼으면 필러가 숨겨져 있다.
    - 16 · 26일 문 연 동안, 계산대에 고객이 없을 때. 돈은 안 나간다(밑손질). 주사위(rand)를 쓰지 않는다.
    - 다음 날 한 줄: 맞게 하면 fnb.json cust 「이거 김밥 우엉이죠?」 — 「응. 근데 빵이야.」 + 평판 +0.3. */
 {
 const UB=()=>{S.ubk=S.ubk||{d:{},last:null};return S.ubk};
 let uc=null,ut=null;
 function upaper(h){paper(`<div class="vb ubk">${h}</div>`,'vbp');OV.classList.remove('min');const P=document.querySelector('#ov .paper');if(P)P.style.animation='none'}
-function uinvite(){upaper(`<span class="tag">작업대 · 초록</span><h2>흙 묻은 거 샀어.</h2><p class="vbi">깐 건 하얘서 싫어.</p><button class="big" data-ubk="go">도마에 올린다</button><button type="button" class="vbx" data-ubk="skip">오늘은 넘어간다</button>`)}
+function uinvite(){upaper(`<span class="tag">작업대 · 초록</span>${(()=>{const l=(S.ubk||{}).last;if(!l)return '<h2>흙 묻은 거 샀어.</h2><p class="vbi">깐 건 하얘서 싫어.</p>';return l.sk==='peel'?'<h2>필러, 숨겨 놨어.</h2><p class="vbi">칼등만 있어.</p>':l.col==='black'?'<h2>식초 물부터 받아 놨어.</h2><p class="vbi">이번엔 그릇이 먼저.</p>':'<h2>또 흙 묻은 거.</h2><p class="vbi">이번엔 알려 주지 마.</p>'})()}<button class="big" data-ubk="go">도마에 올린다</button><button type="button" class="vbx" data-ubk="skip">오늘은 넘어간다</button>`)}
 const skin=n=>Math.max(0,1-n/12); /* 흙 · 껍질 남은 정도 */
 function root(){const n=uc.n,s=uc.peel?0:skin(n),dirt=Math.max(0,1-n/5);
- return `<div class="ubr" data-uz="1"><div class="ubroot" style="background:linear-gradient(90deg,rgba(88,62,38,${(.55*s+.08).toFixed(2)}),rgba(120,88,56,${(.5*s+.05).toFixed(2)})),#efe6d2"><i class="ubdirt" style="opacity:${uc.peel?0:dirt.toFixed(2)}"></i></div>${uc.peel||n>=4?'':'<em>칼등으로 좌우로 긁는다</em>'}</div>`}
+ return `<div class="ubr" data-uz="1"><div class="ubroot" style="background:linear-gradient(90deg,rgba(88,62,38,${(.55*s+.08).toFixed(2)}),rgba(120,88,56,${(.5*s+.05).toFixed(2)})),#efe6d2"><i class="ubdirt" style="opacity:${uc.peel?0:dirt.toFixed(2)}"></i></div>${uc.peel||n>=4||uc.again?'':'<em>칼등으로 좌우로 긁는다</em>'}</div>`}
 function udraw(){if(uc.ph==='cut'){ucut();return}const n=uc.n;
  const said=uc.early&&!uc.peel&&n<4?'<div class="vbf no"><small>초록</small>흙부터.</div>':uc.peel?'<div class="vbf no"><small>초록</small>향이 껍질에 있었는데.</div>':n>=10?'<div class="vbf no"><small>초록</small>…벗긴 거랑 똑같잖아.</div>':n>=4?'<div class="vbf ok"><small>초록</small>흙만 빠졌어.</div>':'';
- upaper(`<span class="tag">도마 · 흙우엉</span>${root()}${said}<div class="vbo two"><button type="button" data-ubk="peel" ${uc.peel||n?'disabled':''}><b>필러로 벗긴다</b><small>깨끗하게</small></button><button type="button" data-ubk="cut"><b>채 썬다</b><small>성냥개비 굵기</small></button></div>`)}
+ upaper(`<span class="tag">도마 · 흙우엉</span>${root()}${said}<div class="vbo two">${uc.nopeel?'<button type="button" data-ubk="x" disabled><b>필러</b><small>숨겨 둠</small></button>':`<button type="button" data-ubk="peel" ${uc.peel||n?'disabled':''}><b>필러로 벗긴다</b><small>깨끗하게</small></button>`}<button type="button" data-ubk="cut"><b>채 썬다</b><small>성냥개비 굵기</small></button></div>`)}
 /* 긁기: 누른 채 좌우로 — 방향이 바뀔 때마다 한 번 */
 let ux=null,udir=0,uacc=0;
 OV.addEventListener('pointerdown',e=>{const el=e.target.closest&&e.target.closest('[data-uz]');if(!el||!uc||uc.ph!=='scr'||uc.peel)return;e.preventDefault();ux=e.clientX;udir=0;uacc=0});
@@ -13317,9 +13319,9 @@ function udone(){clearInterval(ut);const sec=uc.sec||0,sk=uc.peel?'peel':uc.n>=1
  const f=good?'<div class="vbf ok"><small>초록</small>뿌리는 천천히.</div>':col==='black'?'<div class="vbf no"><small>토마토</small>공기가 먼저 먹었네.</div>':'<div class="vbf no"><small>토마토</small>깨끗하긴 해.</div>';
  upaper(`<span class="tag">우엉 · 식초 물 5분</span><h2>${h}</h2>${f}<button class="big" data-ubk="end">계산대로</button>`)}
 OV.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-ubk]');if(!b)return;e.stopPropagation();e.preventDefault();try{const k=b.dataset.ubk;
- if(k==='go'){uc={ph:'scr',n:0,peel:0};udraw();return}
+ if(k==='go'){const l=(S.ubk||{}).last;uc={ph:'scr',n:0,peel:0,again:!!l,nopeel:!!(l&&l.sk==='peel')};udraw();return}
  if(k==='skip'||k==='end'){uc=null;clearInterval(ut);shut();return}
- if(!uc)return;if(k==='peel'&&!uc.n){uc.peel=1;udraw()}else if(k==='cut'){if(uc.peel||uc.n>=4)ustart();else{uc.early=1;udraw()}}else if(k==='vin'&&uc.ph==='cut')udone()}catch(er){console.error(er)}},true);
+ if(!uc)return;if(k==='peel'&&!uc.n&&!uc.nopeel){uc.peel=1;udraw()}else if(k==='cut'){if(uc.peel||uc.n>=4)ustart();else{uc.early=1;udraw()}}else if(k==='vin'&&uc.ph==='cut')udone()}catch(er){console.error(er)}},true);
 setInterval(()=>{if(uc&&uc.ph==='scr'&&!document.querySelector('#ov.show .ubk'))uc=null},1000);
 on('dayopen',()=>{try{const B=S.ubk;if(!B||!B.last||B.last.said||B.last.d>=S.day)return;B.last.said=1;const g=B.d[B.last.d]==='good';
  if(g){S.rep=clamp(S.rep+.3,0,100);try{repNote(.3,'우엉 토스트')}catch(_){}}
@@ -13347,7 +13349,7 @@ const MQ=()=>{S.mqk=S.mqk||{d:{},last:null};return S.mqk};
 const L={j:{nm:'딸기 졸임',c:'#b8202e',h:26},f:{nm:'냉동 딸기',c:'#d9707a',h:26},c:{nm:'코코넛 크림',c:'#ece1c6',h:30},m:{nm:'부순 머랭',c:'#fffdf7',h:30}};
 let mc=null;
 function mpaper(h){paper(`<div class="vb mqk">${h}</div>`,'vbp');OV.classList.remove('min');const P=document.querySelector('#ov .paper');if(P)P.style.animation='none'}
-function minvite(){mpaper(`<span class="tag">계산대 · 고객</span><h2>그 깨진 거요. 하나.</h2><p class="vbi">유리잔 하나를 내린다.</p><button class="big" data-mqk="go">잔을 꺼낸다</button><button type="button" class="vbx" data-mqk="skip">다른 걸 권한다</button>`)}
+function minvite(){mpaper(`<span class="tag">계산대 · 고객</span>${(()=>{const l=(S.mqk||{}).last;if(!l)return '<h2>그 깨진 거요. 하나.</h2><p class="vbi">유리잔 하나를 내린다.</p>';return l.res==='ok'?'<h2>지난번 그 층 있는 거요.</h2><p class="vbi">사진을 내민다. 잔 옆이다.</p>':'<h2>그 깨진 거요. 이번엔 바삭하게.</h2><p class="vbi">유리잔 하나를 내린다.</p>'})()}<button class="big" data-mqk="go">잔을 꺼낸다</button><button type="button" class="vbx" data-mqk="skip">다른 걸 권한다</button>`)}
 const layer=(k,i)=>k==='m'?`<span class="mql m" style="height:${L.m.h}px">${'<b></b>'.repeat(7)}</span>`:k==='f'?`<span class="mql f" style="height:${L.f.h}px">${'<b></b>'.repeat(5)}</span>`:`<span class="mql ${k}" style="height:${L[k].h}px;background:${L[k].c}"></span>`;
 function mdraw(){const s=mc.st,full=s.length>=3;
  mpaper(`<span class="tag">피카디 잔 · 세 층</span><div class="mqw"><div class="mqg">${s.map(layer).join('')}</div></div><div class="mqb">${Object.keys(L).map(k=>`<button type="button" class="mqj ${k}" data-mqk="add" data-v="${k}" ${full||s.includes(k)||(k==='f'&&s.includes('j'))||(k==='j'&&s.includes('f'))?'disabled':''}><i style="background:${L[k].c}"></i><small>${L[k].nm}</small></button>`).join('')}</div>${s.length?'<button type="button" class="vbx" data-mqk="undo">한 층 덜어 낸다</button>':''}${full?'<button class="big" data-mqk="give">건넨다</button>':''}`)}
@@ -13385,7 +13387,7 @@ W__.__MQ=()=>({S:JSON.parse(JSON.stringify(MQ())),cur:mc?JSON.parse(JSON.stringi
 const BF=()=>{S.bfk=S.bfk||{d:{},last:null};return S.bfk};
 let bc=null;
 function bpaper(h){paper(`<div class="vb bfk">${h}</div>`,'vbp');OV.classList.remove('min');const P=document.querySelector('#ov .paper');if(P)P.style.animation='none'}
-function binvite(){bpaper(`<span class="tag">계산대 · 고객</span><h2>아침 한 접시요. 달걀 빼고.</h2><p class="vbi">원래 없어.</p><button class="big" data-bfk="go">팬을 올린다</button><button type="button" class="vbx" data-bfk="skip">다른 걸 권한다</button>`)}
+function binvite(){bpaper(`<span class="tag">계산대 · 고객</span>${(()=>{const l=(S.bfk||{}).last;if(!l)return '<h2>아침 한 접시요. 달걀 빼고.</h2><p class="vbi">원래 없어.</p>';return l.smell==='egg'&&l.tex==='ok'?'<h2>「달걀 아닌 거」 하나요.</h2><p class="vbi">그 말로 주문이 들어온다.</p>':'<h2>아침 한 접시요.</h2><p class="vbi">블랙솔트 통이 불에서 먼 데 있다.</p>'})()}<button class="big" data-bfk="go">팬을 올린다</button><button type="button" class="vbx" data-bfk="skip">다른 걸 권한다</button>`)}
 const pos=i=>{const a=i*2.39996,r=13*Math.sqrt(i);return [Math.round(Math.cos(a)*r),Math.round(Math.sin(a)*r*.72)]};
 function pan(){const P=bc.p,mush=P.length>22,y=bc.ty?1:0;
  return `<div class="bfp ${bc.heat?'on':''}"><div class="bfpan">${P.map((s,i)=>{const [x,yy]=pos(i),w=Math.round(8+s*2.1),h=Math.round(w*.8);return `<i class="bft ${mush?'mush':''}" data-bfk="${bc.ph==='crumb'?'hit':''}" data-v="${i}" style="width:${w}px;height:${h}px;transform:translate(calc(-50% + ${x}px),calc(-50% + ${yy}px))${y?';background:#f1cf55':''}"></i>`}).join('')}</div>${bc.ph==='crumb'?`<em>${P.length===1?'손가락으로 누른다':P.length+'조각'}</em>`:''}</div>`}
@@ -13436,7 +13438,7 @@ const SEED=[[[30,22],[50,40],[24,52]],[[44,20],[28,44],[56,50],[40,62]],[[34,30]
 const PULP=[[[42,28],[18,38]],[[20,30],[52,32]],[[22,46],[44,58],[60,28]],[[56,24],[22,46]]];
 let yc=null;
 function ypaper(h){paper(`<div class="vb yzk">${h}</div>`,'vbp');OV.classList.remove('min');const P=document.querySelector('#ov .paper');if(P)P.style.animation='none'}
-function yinvite(){ypaper(`<span class="tag">작업대 · 초록</span><h2>유자 열 개 왔어.</h2><p class="vbi">파는 청은 반이 설탕이래.</p><button class="big" data-yzk="go">반 가른다</button><button type="button" class="vbx" data-yzk="skip">오늘은 넘어간다</button>`)}
+function yinvite(){ypaper(`<span class="tag">작업대 · 초록</span>${(()=>{const l=(S.yzk||{}).last;if(!l)return '<h2>유자 열 개 왔어.</h2><p class="vbi">파는 청은 반이 설탕이래.</p>';return l.res==='clean'?'<h2>지난 병, 바닥 보여.</h2><p class="vbi">말려 둔 씨가 창가에 있다.</p>':'<h2>유자 열 개 또 왔어.</h2><p class="vbi">이번엔 살은 두고.</p>'})()}<button class="big" data-yzk="go">반 가른다</button><button type="button" class="vbx" data-yzk="skip">오늘은 넘어간다</button>`)}
 const left=()=>SEED.reduce((a,s,i)=>a+s.filter((_,j)=>!yc.got[i+'-'+j]).length,0);
 function ydraw(){const L=left(),tot=SEED.reduce((a,s)=>a+s.length,0);
  ypaper(`<span class="tag">도마 · 유자 반쪽 넷</span><div class="yzb">${SEED.map((s,i)=>`<div class="yzh">${PULP[i].map(([x,y],j)=>`<span class="yzp ${yc.cut[i+'-'+j]?'gone':''}" data-yzk="${yc.cut[i+'-'+j]?'':'pulp'}" data-v="${i}-${j}" style="left:${x}px;top:${y}px"></span>`).join('')}${s.map(([x,y],j)=>yc.got[i+'-'+j]?'':`<i class="yzs" data-yzk="seed" data-v="${i}-${j}" style="left:${x}px;top:${y}px"></i>`).join('')}</div>`).join('')}</div>
@@ -13468,6 +13470,58 @@ let yq=0;setInterval(()=>{try{if(yc||!ydue()){yq=0;return}if(ov||document.body.c
 .yzk .yzq{min-height:18px;text-align:center}.yzk .yzj{display:flex;justify-content:center;gap:14px;margin:10px 0 12px}.yzk .yzj i{display:block;width:54px;height:70px;border-radius:8px 8px 12px 12px;background:linear-gradient(#f3d44d 0 70%,#f7e9a8 70%);box-shadow:inset 0 0 0 2px rgba(255,255,255,.6),0 2px 0 rgba(0,0,0,.08);position:relative}.yzk .yzj i::before{content:"";position:absolute;left:8px;right:8px;top:-8px;height:9px;border-radius:3px;background:#161716}`;document.head.appendChild(st)}
 W__.__YZGO=o=>{try{if(o==='go'){yc={got:{},cut:{},msg:''};ydraw();return 1}yinvite();return 1}catch(e){return String(e)}};
 W__.__YZ=()=>({S:JSON.parse(JSON.stringify(YZ())),cur:yc?JSON.parse(JSON.stringify(yc)):null,rep:S.rep});
+}
+
+/* ================= 12/30 겨울 곡물 볼 — 바닥부터 간 (F&B 줄자, fnb.json reserve.grain_bowl) =================
+   「숟가락으로 먹는 샌드위치야.」 깊은 볼이 주인공(초록이 좋아하는 것 「그릇 · 건강」).
+   - 손 = 그릇 고르기 + 층 사이에 간. 넓은 접시냐 깊은 볼이냐(인소일 블루밍 스프볼 지름 13.5 · 높이 7, 컬리 25,650원).
+     통귀리 → 고구마 · 병아리콩 → 루꼴라 → 후무스 순서로 한 층씩 올리는데, 소금 · 레몬을 언제 치느냐가 갈린다.
+     귀리만 있을 때 치면 바닥부터 간(fail 셋째 줄 「맛이 흐리다 — 귀리에 안 함」), 늦게 치면 위만 짜다.
+   - 한 그릇 원가 2,752원 · 8,500원(32%). 돈은 안 뺀다(주문 한 그릇의 손).
+   - 18 · 28일 문 연 동안, 계산대에 고객이 없을 때. 주사위(rand)를 쓰지 않는다. */
+{
+const BW=()=>{S.bwk=S.bwk||{d:{},last:null};return S.bwk};
+const LY=[{nm:'통귀리',c:'#d9c49a'},{nm:'고구마 · 병아리콩',c:'#e39a4f'},{nm:'루꼴라',c:'#6f9a4a'},{nm:'후무스',c:'#e8d3a8'}];
+let wc=null;
+function wpaper(h){paper(`<div class="vb bwk">${h}</div>`,'vbp');OV.classList.remove('min');const P=document.querySelector('#ov .paper');if(P)P.style.animation='none'}
+function winvite(){wpaper(`<span class="tag">계산대 · 고객</span>${(()=>{const l=(S.bwk||{}).last;if(!l)return '<h2>곡물 볼 하나요. 따뜻한 걸로.</h2><p class="vbi">찬장 문을 연다.</p>';return l.res==='ok'?'<h2>그 깊은 그릇에요.</h2><p class="vbi">고객이 그릇부터 말한다.</p>':'<h2>곡물 볼 하나요.</h2><p class="vbi">찬장 맨 앞에 깊은 볼이 나와 있다.</p>'})()}<button class="big" data-bwk="go">그릇을 고른다</button><button type="button" class="vbx" data-bwk="skip">다른 걸 권한다</button>`)}
+const dish=(k,big)=>k==='deep'?`<div class="bwd deep ${big?'big':''}"><i></i></div>`:`<div class="bwd flat ${big?'big':''}"><i></i></div>`;
+function wdraw(){
+ if(!wc.bowl){wpaper(`<span class="tag">찬장</span><div class="bwpick"><button type="button" class="bwc" data-bwk="bowl" data-v="flat">${dish('flat')}<small>넓은 접시</small></button><button type="button" class="bwc" data-bwk="bowl" data-v="deep">${dish('deep')}<small>깊은 볼</small></button></div>`);return}
+ const n=wc.n,deep=wc.bowl==='deep';
+ const layers=LY.slice(0,n).map((l,i)=>`<span class="bwl l${i}" style="background:${l.c}"></span>`).join('');
+ const salt=wc.salt!=null?`<span class="bws" style="bottom:${8+wc.salt*14}px"></span>`:'';
+ wpaper(`<span class="tag">${deep?'깊은 볼':'넓은 접시'} · ${n?LY[n-1].nm:'빈 그릇'}</span><div class="bwstage"><div class="bwbowl ${wc.bowl}">${layers}${salt}</div></div>${wc.salt!=null&&wc.salt===n-1&&n===1?'<p class="vbn bwq">귀리에 먼저.</p>':'<p class="vbn bwq">\u00a0</p>'}
+ ${n<4?`<div class="vbo two"><button type="button" data-bwk="salt" ${wc.salt!=null||n===0?'disabled':''}><b>소금 · 레몬</b><small>지금 층에</small></button><button type="button" data-bwk="next"><b>${LY[n].nm}</b><small>올린다</small></button></div>`:`<button class="big" data-bwk="give">숟가락 꽂아 건넨다</button>`}`)}
+function wgive(){const full=`<div class="bwbowl ${wc.bowl}">${LY.map((l,i)=>`<span class="bwl l${i}" style="background:${l.c}"></span>`).join('')}</div>`;const deep=wc.bowl==='deep',early=wc.salt===0,none=wc.salt==null,B=BW(),res=!deep?'flat':none?'bland':early?'ok':'top';B.last={d:S.day,res,salt:wc.salt,bowl:wc.bowl};B.d[S.day]=res;try{save()}catch(_){}wc=null;
+ const end=res==='ok'?`<div class="vbf ok"><small>고객</small>…마지막 숟가락이 제일 맛있네.</div><div class="vbf ok"><small>초록</small>숟가락으로 먹는 샌드위치야.</div>`
+  :res==='flat'?`<div class="vbf no"><small>토마토</small>후무스가 접시 끝으로 도망갔어.</div>`
+  :res==='top'?`<div class="vbf no"><small>고객</small>위는 짜고 밑은 심심하네요.</div>`
+  :`<div class="vbf no"><small>초록</small>…간을 안 했어. 말 안 하셨어.</div>`;
+ wpaper(`<span class="tag">겨울 곡물 볼 · 8,500원</span><div class="bwstage">${full}</div>${end}<button class="big" data-bwk="end">계산대로</button>`)}
+OV.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-bwk]');if(!b)return;const k=b.dataset.bwk;if(!k)return;e.stopPropagation();e.preventDefault();try{
+ if(k==='go'){wc={bowl:null,n:0,salt:null};wdraw();return}
+ if(k==='skip'||k==='end'){wc=null;shut();return}
+ if(!wc)return;
+ if(k==='bowl'&&!wc.bowl){wc.bowl=b.dataset.v;wc.n=1;wdraw()}
+ else if(k==='salt'&&wc.salt==null&&wc.n>0){wc.salt=wc.n-1;wdraw()}
+ else if(k==='next'&&wc.n<4){wc.n++;wdraw()}
+ else if(k==='give'&&wc.n>=4)wgive()}catch(er){console.error(er)}},true);
+setInterval(()=>{if(wc&&!document.querySelector('#ov.show .bwk'))wc=null},1000);
+on('dayopen',()=>{try{const B=S.bwk;if(!B||!B.last||B.last.said||B.last.d>=S.day)return;B.last.said=1;const r=B.last.res;
+ if(r==='ok'){S.rep=clamp(S.rep+.3,0,100);try{repNote(.3,'곡물 볼')}catch(_){}}
+ const line=r==='ok'?['tomato','「이 그릇 어디 거예요?」 …초록이가 「비밀.」이래.']:r==='flat'?['tree','곡물 볼은 깊은 그릇에만 낼게. 정했어.']:['tree','귀리 삶을 때 소금 넣었어. 오늘부터.'];
+ try{save()}catch(_){}setTimeout(()=>{try{say(line[0],line[1],5)}catch(_){}},OPEN_SEC*250)}catch(_){}});
+const wdue=()=>{try{const B=BW();return !!(S&&S.area&&S.phase==='open'&&S.day>=18&&S.day%10===8&&!B.d[S.day]&&B.seen!==S.day&&run&&run.t>OPEN_SEC*.3&&!(typeof PR!=='undefined'&&PR)&&!GM&&!(CO&&MYCH()!=='tree')&&!cust.some(c=>c.state==='counter'))}catch(_){return false}};
+let wq=0;setInterval(()=>{try{if(wc||!wdue()){wq=0;return}if(ov||document.body.classList.contains('fbon')||(W__.__OUTS&&W__.__OUTS().on)||document.body.classList.contains('focon')||document.body.classList.contains('jbgo')){wq=0;return}if(++wq<6)return;wq=0;BW().seen=S.day;try{save()}catch(_){}winvite()}catch(_){}},300);
+{const st=document.createElement('style');st.textContent=`.bwk .bwpick{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0}.bwk .bwc{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:10px;height:170px;padding:14px 6px!important;border-radius:12px;background:#F4F5F7!important;border:0!important;box-shadow:none!important;cursor:pointer}.bwk .bwc small{font:500 12px "IBM Plex Sans KR";color:#3a3a36}
+.bwk .bwd{position:relative}.bwk .bwd.flat{width:130px;height:26px;border-radius:0 0 65px 65px/0 0 22px 22px;background:#f7f5ef;box-shadow:inset 0 -3px 0 #e6e1d3,0 3px 0 rgba(0,0,0,.06)}.bwk .bwd.deep{width:96px;height:62px;border-radius:0 0 48px 48px/0 0 46px 46px;background:#3e5b6b;box-shadow:inset 0 -5px 0 rgba(0,0,0,.18),0 3px 0 rgba(0,0,0,.08)}.bwk .bwd.deep i{position:absolute;left:8px;right:8px;top:6px;height:10px;border-radius:50%;background:rgba(255,255,255,.12)}.bwk .bwd.big{transform:scale(1.25);margin:16px auto 18px}
+.bwk .bwstage{display:flex;justify-content:center;align-items:flex-end;height:170px;background:#F4F5F7;border-radius:12px;margin:8px 0 4px;padding-bottom:22px;box-sizing:border-box}
+.bwk .bwbowl{position:relative;display:flex;flex-direction:column-reverse;align-items:center;overflow:hidden}.bwk .bwbowl.deep{width:150px;height:96px;border-radius:0 0 75px 75px/0 0 70px 70px;background:#3e5b6b;padding:0 10px 10px;box-sizing:border-box}.bwk .bwbowl.flat{width:210px;height:44px;border-radius:0 0 105px 105px/0 0 36px 36px;background:#f7f5ef;box-shadow:inset 0 -3px 0 #e6e1d3;padding:0 18px 6px;box-sizing:border-box}
+.bwk .bwl{display:block;flex:none;width:100%;height:19px;border-radius:40% 40% 10px 10px/60% 60% 10px 10px;margin-top:-3px}.bwk .bwbowl.flat .bwl{height:7px}.bwk .bwl.l2{width:80%;height:12px;background-image:radial-gradient(circle at 20% 50%,#8fbf5a 0 4px,transparent 5px),radial-gradient(circle at 60% 40%,#5d8a3a 0 5px,transparent 6px)!important}.bwk .bwl.l3{width:34%;height:12px;border-radius:50%}
+.bwk .bws{position:absolute;left:50%;width:44px;margin-left:-22px;height:4px;background:repeating-linear-gradient(90deg,#fff 0 2px,transparent 2px 6px);opacity:.9}.bwk .bwq{min-height:18px;text-align:center}`;document.head.appendChild(st)}
+W__.__BWGO=o=>{try{if(o==='go'){wc={bowl:null,n:0,salt:null};wdraw();return 1}winvite();return 1}catch(e){return String(e)}};
+W__.__BW=()=>({S:JSON.parse(JSON.stringify(BW())),cur:wc?JSON.parse(JSON.stringify(wc)):null,rep:S.rep});
 }
 
 /* ================= 12/28 올리브유 포카치아 — 둘째 신메뉴 · 손으로 굽는다 =================
@@ -13924,7 +13978,7 @@ on('dayclose',()=>{try{if(el)el.hidden=true;const J=JN(),ids=Object.keys(J.own);
 function nameRow(P){const J=JN(),id=Object.keys(J.own).find(k=>J.own[k].back&&!J.own[k].nm&&J.own[k].skip!==S.day);if(!id||!S.cho)return;const R=P.querySelector('.jnr');if(!R||R.querySelector('.jnn'))return;
  const w=WHO[J.own[id].who%WHO.length].w;R.insertAdjacentHTML('beforeend',`<div class="jnn"><p>${esc(w)}, 뭐라고 부를까</p><div><input type="text" maxlength="10" enterkeyhint="done" aria-label="부를 이름"><button type="button" data-jnn="${id}">이름 적기</button></div></div>`)}
 OV.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-jnn]');if(!b)return;e.stopPropagation();e.preventDefault();try{const J=JN(),o=J.own[b.dataset.jnn],box=b.closest('.jnn'),v=(box.querySelector('input').value||'').replace(/[<>「」]/g,'').trim().slice(0,10);if(!o||!v)return;o.nm=v;o.nd=S.day;const n=[...v].length;box.innerHTML=`<p>「${esc(v)}」</p><p class="jt"><b>토마토</b>${n<=2?'짧네. 주문 받다 부르기 좋아.':n>=7?'길어. 부르다 커피 식겠어. …그래도 그게 맞는 것 같아.':'…그 사람 맞네. 나는 생각도 못 했어.'}</p>`;try{if(navigator.vibrate)navigator.vibrate(8)}catch(_){}try{save()}catch(_){}}catch(er){console.error(er)}},true);
-on('dayopen',()=>{try{if(!S.cho)return;const J=JN(),id=Object.keys(J.own).find(k=>J.own[k].nm&&J.own[k].nd===S.day-1);if(!id)return;const nm=J.own[id].nm;setTimeout(()=>{try{const c=nm.charCodeAt(nm.length-1),jong=c>=44032&&c<=55203&&(c-44032)%28;say('tomato',`「${nm}」${jong?'은':'는'} 오늘도 올까. …그냥.`,3.6)}catch(_){}},5200)}catch(_){}});
+on('dayopen',()=>{try{if(!S.cho)return;const J=JN(),id=Object.keys(J.own).find(k=>J.own[k].nm&&J.own[k].nd===S.day-1);if(!id)return;const nm=J.own[id].nm;setTimeout(()=>{try{const c=nm.charCodeAt(nm.length-1),jong=c>=44032&&c<=55203&&(c-44032)%28;say('tomato',`「${nm}」${jong?'은':'는'} 오늘도 올까. …그냥.`,3.6);W__.__JNSAID=nm}catch(_){}},5200)}catch(_){}});
 
 const css=document.createElement('style');css.textContent=`.jnn{margin:10px 0 2px;background:#F4F5F7;border-radius:12px;padding:12px}.jnn p{margin:0 0 8px;font:400 15px/1.5 "Gowun Batang",serif;color:#161716;word-break:keep-all}.jnn p.jt{margin:0;font-size:14px}.jnn p.jt b{font:500 11.5px "IBM Plex Sans KR",sans-serif;color:#5b6170;margin-right:7px}.jnn>div{display:flex;gap:8px}#ov .paper .jnn input{outline:0!important;border:0!important;box-shadow:none!important;flex:1;min-width:0;min-height:42px;border:0;border-radius:10px;background:#fff;padding:0 12px;font:400 16px "Gowun Batang",serif;color:#161716}#ov .paper .jnn button{min-height:42px;border:0!important;border-radius:10px;background:#1F4FB8!important;color:#fff!important;opacity:1!important;padding:0 14px;font:500 14px "IBM Plex Sans KR",sans-serif;white-space:nowrap}#jnc{position:absolute;left:10px;right:10px;bottom:54px;z-index:4;background:#fff;border-radius:14px;padding:12px;box-shadow:0 4px 18px rgba(22,23,22,.18);max-width:380px}#jnc[hidden]{display:none}body.focon #jnc,body.outon #jnc{display:none}#jnc .jq{margin:0 0 8px;font:400 15px/1.5 "Gowun Batang",serif;color:#161716;word-break:keep-all}#jnc .jq b{font:500 11.5px "IBM Plex Sans KR",sans-serif;color:#5b6170;margin-right:7px}#jnc .jh{margin:0 0 7px;font:500 12px "IBM Plex Sans KR",sans-serif;color:#5b6170;letter-spacing:.04em}#jnc .jo{display:grid;gap:6px}#jnc .jo button{min-height:42px;background:#F4F5F7;border:0;border-radius:11px;padding:9px 12px;text-align:left;font:500 14px "IBM Plex Sans KR",sans-serif;color:#161716;cursor:pointer}@media(min-width:900px){#jnc{left:auto;right:14px;bottom:14px;width:340px}}`;document.head.appendChild(css);
 W__.__JN=()=>({S:JSON.parse(JSON.stringify(JN())),free:free(),on:!!(el&&!el.hidden)});
