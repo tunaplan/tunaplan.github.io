@@ -14561,11 +14561,11 @@ W__.__CHHS=()=>{const h=HS.on;return h?{cw:h.cw,cwu:h.cwu||0,fl:h.fl,flu:h.flu||
   if(!g){TR._er=null;TR.tx=clamp(X,20,940);return}}}catch(_){}return tp.apply(this,arguments)}}
 {const at=arwTarget;arwTarget=function(){try{if(CHO()&&S.phase==='open'&&!ov&&!chipC){const c=TR.queue&&TR.queue[0];if(c&&!c._chok&&!HS.on)return {X:838,Y:FLOOR-236,id:null,nm:c.order&&c.order.nm||''}}}catch(_){}return at.apply(this,arguments)}}
 on('dayopen',()=>{try{if(CHO()){TR._er=null;TR.tx=794;GD.ok('open')}}catch(_){}});
-on('dayopen',()=>{try{const o=S.day-(S.ch1From||S.day);if(CHO()&&o===5&&!S.chNew8){S.chNew8=1;setTimeout(()=>{try{say('tomato','오늘부터 하나 더. 잔부터 데워.',4)}catch(_){}},2600)}if(CHO()&&o===6&&!S.chNew9){S.chNew9=1;setTimeout(()=>{try{say('tomato','오늘부터 하나 더. 갈기 전에 물을 흘려.',4)}catch(_){}},2600)}}catch(_){}});
-on('dayopen',()=>{try{if(CHO()&&S.day-(S.ch1From||S.day)===3&&!S.chNew7){S.chNew7=1;setTimeout(()=>{try{say('tomato','오늘부터 하나 더. 다지기. 세게 말고. 평평하게.',4)}catch(_){}},2600)}}catch(_){}});
-on('dayopen',()=>{try{if(CHO()&&S.day-(S.ch1From||S.day)===4&&!S.chNew6){S.chNew6=1;setTimeout(()=>{try{say('tomato','오늘부터 하나 더. 공기 넣는 초가 메뉴마다 달라.',4)}catch(_){}},2600)}}catch(_){}});
-on('dayopen',()=>{try{if(CHO()&&S.day-(S.ch1From||S.day)===2&&!S.chNew3){S.chNew3=1;setTimeout(()=>{try{say('tomato','오늘부터 하나 더. 우유는 네가 데워.',4)}catch(_){}},2600)}}catch(_){}});
-on('dayopen',()=>{try{if(CHO()&&S.day-(S.ch1From||S.day)===1&&!S.chNew2){S.chNew2=1;setTimeout(()=>{try{say('tomato','오늘부터 하나 더. 아메리카노는 물이 먼저야.',4)}catch(_){}},2600)}}catch(_){}});
+on('dayopen',()=>{try{const o=S.day-(S.ch1From||S.day);if(CHO()&&o===5&&!S.chNew8){S.chNew8=1;setTimeout(()=>{try{say('tomato','잔이 차. …내 손도 차고.',4)}catch(_){}},2600)}if(CHO()&&o===6&&!S.chNew9){S.chNew9=1;setTimeout(()=>{try{say('tomato','기계가 먼저 한 모금 마셔. 그다음이 커피야.',4)}catch(_){}},2600)}}catch(_){}});
+on('dayopen',()=>{try{if(CHO()&&S.day-(S.ch1From||S.day)===3&&!S.chNew7){S.chNew7=1;setTimeout(()=>{try{say('tomato','세게 누르지 마. 커피는 죄가 없어.',4)}catch(_){}},2600)}}catch(_){}});
+on('dayopen',()=>{try{if(CHO()&&S.day-(S.ch1From||S.day)===4&&!S.chNew6){S.chNew6=1;setTimeout(()=>{try{say('tomato','어제 내 카푸치노, 라떼던데.',4)}catch(_){}},2600)}}catch(_){}});
+on('dayopen',()=>{try{if(CHO()&&S.day-(S.ch1From||S.day)===2&&!S.chNew3){S.chNew3=1;setTimeout(()=>{try{say('tomato','우유 꺼내 놨어. 난 안 데워.',4)}catch(_){}},2600)}}catch(_){}});
+on('dayopen',()=>{try{if(CHO()&&S.day-(S.ch1From||S.day)===1&&!S.chNew2){S.chNew2=1;setTimeout(()=>{try{say('tomato','내 아메리카노는 물부터. …다른 분 것도.',4)}catch(_){}},2600)}}catch(_){}});
 /* 아침: 「영업 시작」을 누를 줄 모르고 서 있으면(안내 장치) 단추가 숨 쉬고, 10초 뒤 토마토 한마디 */
 {let said=0;setInterval(()=>{try{const b=document.getElementById('act');if(!b)return;const m=CHO()&&S.phase==='morning'&&!ov&&!document.querySelector('#ov.show');if(S.phase!=='closed'||ov)GD.pulse(b,'open',m);const ob=document.getElementById('openb');GD.pulse(ob,'open',m);if(!m){said=0;return}if(GD.lv('open')<2&&GD.idle()&&performance.now()-said>14000){said=performance.now();say('tomato',(document.getElementById('openb')||{hidden:true}).hidden?'아래 「영업 시작」을 눌러.':'파란 「영업 시작」을 눌러.',3.4)}}catch(_){}},800)}
 on('dayclose',()=>{try{if(!CHO())return;const H=CH();if(H.n>0)setTimeout(()=>{try{say('tomato',H.late?`오늘 네 손으로 ${H.n}잔. 내가 ${H.late}잔.`:(H.good?`오늘 네 손으로 ${H.n}잔. 맞은 잔 ${H.good}.`:`오늘 ${H.n}잔, 다 네 손이야.`),3.2)}catch(_){}},2600)}catch(_){}});
