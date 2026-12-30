@@ -14567,7 +14567,7 @@ setInterval(()=>{try{if(!CHO())return;const P=document.querySelector('#ov.show .
 setInterval(()=>{try{const on=CHO()&&!!document.querySelector('#ov.show .paper:not(.peek) button.big');document.body.classList.toggle('chpb',on)}catch(_){}},250)}
 /* 고른 접시가 쓰인다: 작은 것에서 접시를 골랐으면, 커피 아닌 주문을 낼 때 계산대 위에 그 접시에 담겨 잠깐 놓인다(말 없음) */
 {const PX=716,PY=()=>FLOOR-102;let PL=null;
-on('tick',()=>{try{if(!CHO()||!S.sm||!S.sm.pick)return;const K=S.sm.pick;for(const c of cust){if(c._chok&&!c._plt){c._plt=1;if(!c.order)continue;const bean=c.order.r&&c.order.r.bean;if(!bean&&K.plate)PL={t:performance.now(),i:K.plate.i};else if(bean&&K.coaster)PL={t:performance.now(),i:K.coaster.i,cup:1}}}}catch(_){}});
+on('tick',()=>{try{if(!CHO())return;const K=(S.sm&&S.sm.pick)||{};for(const c of cust){if(c._chok&&!c._plt){c._plt=1;/* 낸 잔과 고객 얼굴이 먼저 보이게: 낸 뒤 3초는 화면이 커피 자리에 남는다 */try{if(Date.now()>(W__.__KOT||0)){VPAN=800;VHOLD=performance.now()+3000}}catch(_){}if(!c.order)continue;const bean=c.order.r&&c.order.r.bean;if(!bean&&K.plate)PL={t:performance.now(),i:K.plate.i};else if(bean&&K.coaster)PL={t:performance.now(),i:K.coaster.i,cup:1}}}}catch(_){}});
 on('drawTop',()=>{try{if(!PL)return;const a=(performance.now()-PL.t)/1000;if(a>2.8){PL=null;return}const Y=PY(),k=a<.18?a/.18:1,al=a>2.3?Math.max(0,(2.8-a)/.5):1;x.save();x.globalAlpha=al;x.translate(PX,Y-(1-k)*10);x.scale(1.3,1.3);
  if(PL.cup){if(PL.i===0){x.fillStyle='#A8794E';x.beginPath();x.ellipse(0,-1,13,3,0,0,7);x.fill()}
   else if(PL.i===1){x.fillStyle='#D5D9E0';x.beginPath();x.ellipse(0,-1,13,3,0,0,7);x.fill();x.strokeStyle='#7E8794';x.lineWidth=.8;x.beginPath();x.moveTo(-8,-2);x.lineTo(-2,0);x.lineTo(5,-2.4);x.stroke()}
@@ -14592,6 +14592,8 @@ on('drawTop',()=>{try{if(!(CHO()||W__.__SNAP)||!S||!S.sm||!S.sm.pick||!S.sm.pick
  else if(i===1){x.fillStyle='#DCE6F5';x.beginPath();x.moveTo(-6.5,-13);x.lineTo(6.5,-13);x.lineTo(6,0);x.lineTo(-6,0);x.closePath();x.fill();x.fillStyle='#FFFFFF';for(const q of[[-4.5,-4.6],[.4,-4.6],[-2,-9],[2.6,-9]])x.fillRect(q[0],q[1],4,4);x.fillStyle='#2B2F36';x.fillRect(-7,-15.5,14,3)}
  else{x.fillStyle='#C98A2B';x.beginPath();x.moveTo(-5,-14);x.lineTo(5,-14);x.lineTo(6,0);x.lineTo(-6,0);x.closePath();x.fill();x.fillStyle='#2B2F36';x.fillRect(-2.5,-18,5,4);x.fillRect(-1,-23,2,5);x.fillRect(-1,-23,8,2)}
  x.restore()}catch(_){}});
+/* 초록이 판 영업 중 화면은 초록이 자리에: 토마토가 가까이 오갈 때마다 화면이 둘 사이로 쓸려 가던 것(낸 잔 · 고객 얼굴이 밀려남) — 끌어서 둘러본 뒤 · 고함 장면은 그대로 두고, 그 밖엔 커피 자리(초록이가 걸어 나가면 초록이)를 본다 */
+setInterval(()=>{try{if(!CHO()||!S||S.phase!=='open'||W__.__SNAP)return;const n=performance.now();if(VHOLD-n>400)return;VPAN=(TR.x>730&&TR.x<870)?800:TR.x;VHOLD=n+700}catch(_){}},300);
 }
 
 /* ================= 12/29 빵 숫자 카드 — 「오늘은, 이만큼만 구웠어요.」 =================
