@@ -548,6 +548,8 @@ html #igm{max-width:calc(100% - 236px)}
 
 /* 12/30 돋보기 56: 고르는 판 뒤에 앞 종이(거래처 통화)가 비치던 것 — 종이가 떠 있으면 판 바탕을 막는다 */
 body:has(#ov.show .paper) #fbv{background:#F7F8FA!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+/* 돋보기 58: 종이가 떠 있는 동안 「자리 비운 동안」 쪽지는 안내 줄 위에 겹치지 않게 숨긴다 */
+body:has(#ov.show .paper) #away{display:none!important}
 /*}PLUSCSS*/
 </style>
 <script>(function(){const r=document.documentElement.style;try{const p=parent!==window&&getComputedStyle(parent.document.documentElement);const d=p&&p.getPropertyValue('--deep').trim(),y=p&&p.getPropertyValue('--sig').trim();if(d){r.setProperty('--deep',d);if(y)r.setProperty('--sig',y);return}}catch(e){}try{const t=new Date(),k=t.getFullYear()*400+t.getMonth()*31+t.getDate();r.setProperty('--deep',['#0B3A8C','#0A2F72','#103F96','#0C3580','#0E3A82'][k%5]);r.setProperty('--sig',['#F5C518','#F2B90F','#F7CF3A','#F0C21E'][(k*7)%4])}catch(e){}})();</script>
@@ -2419,7 +2421,9 @@ const GD=(()=>{let T=performance.now(),AW=null;const seen={};const M=()=>{try{re
   const SEL=b=>b.classList.contains('on')||b.classList.contains('sel')||b.getAttribute('aria-pressed')==='true';let t='',tg=[];const nm=b=>((b.querySelector('b')||b).textContent||'').trim().replace(/\s+/g,' ').slice(0,16),far=b=>b.getBoundingClientRect().top>document.documentElement.clientHeight-130;
   /* 긴 종이 안의 작은 판(작은 것 고르기 · 밤 스캐너): 화면에 들어와 있고 아직 안 했으면 그 판의 한 줄이 먼저 */
   const inV=e=>{if(!e)return false;const r=e.getBoundingClientRect();const H=document.documentElement.clientHeight,T=Math.max(0,P.getBoundingClientRect().top);/* 판의 가운데가 종이의 보이는 자리 안에 있을 때만 */const m=(r.top+r.bottom)/2;return r.height>30&&m>T+40&&m<H-110},sm=isP&&P.querySelector('.smb'),so=sm?[...sm.querySelectorAll('.smo button')].filter(vis):[],nb=isP&&P.querySelector('.ntb'),nl=nb&&nb.querySelector('.ntl');let sk='';
-  if(inV(sm)&&so.length>=2&&!so.some(SEL)){t='마음에 드는 것 하나를 골라 눌러.';tg=so;sk='sub.smb'}
+  /* 돋보기 59: 말없는 한 시간 그림이 화면에 들어와 있고 아직 안 했으면 그 그림의 한 줄이 먼저 */const hq=isP&&P.querySelector('.hsh canvas'),hr=isP&&P.querySelector('.hsh .hsr');
+  if(inV(hq)&&hr&&!(hr.textContent||'').trim()){t=hq.dataset.act||'불빛을 꾹 누르고 있어. 떼면 끝나.';sk='sub.hsh'}
+  else if(inV(sm)&&so.length>=2&&!so.some(SEL)){t='마음에 드는 것 하나를 골라 눌러.';tg=so;sk='sub.smb'}
   else if(inV(nb)&&nb.querySelector('canvas')&&nl&&!(nl.textContent||'').trim()){t='번호는 칸-단-번. 서가 그림에서 그 자리 책등을 눌러.';sk='sub.ntb'}
   else if(SP[P.id]){t=P.id==='rdc'&&!P.querySelector('canvas')?'읽을 책 하나를 골라 눌러.':SP[P.id]}
   else if(so.length>=2&&!so.some(SEL)){t=(far(so[0])?'아래 ':'')+'「작은 것 하나」에서 마음에 드는 것을 골라 눌러.';tg=so;sk='sub.smb'}
@@ -13653,6 +13657,8 @@ on('drawTop',()=>{try{bp=null;if(!S||!S.qh)return;const q=S.qh;
 /* 책갈피를 누른 손가락이 가게 그림까지 누르지 않게(화면이 토마토 쪽으로 당겨졌다) */['pointerup','click','touchstart','touchend','mousedown','mouseup'].forEach(k=>addEventListener(k,e=>{try{if(W__.__BMEAT&&Date.now()-W__.__BMEAT<600){e.stopPropagation();if(k!=='touchstart'&&k!=='touchend')e.preventDefault()}}catch(_){}},true));
 addEventListener('pointerdown',e=>{try{if(!bp||!left()||document.querySelector('#ov.show')||(typeof HS!=='undefined'&&HS&&HS.on)||Math.hypot(e.clientX-bp.x,e.clientY-bp.y)>26)return;e.stopPropagation();e.preventDefault();W__.__BMEAT=Date.now();const q=S.qh;q.bd=S.day;q.bm=(q.bm||0)+1;try{sndPaper()}catch(_){}try{if(navigator.vibrate)navigator.vibrate(8)}catch(_){}try{save()}catch(_){}
  setTimeout(()=>{try{say('tomato',['찾으러 오겠지. …안 오면 네 거.','어젯밤 그 자리. 따뜻하더라, 아직.','책은 가져가고 그것만 두고 갔네.'][q.bm%3],3.4)}catch(_){}},900)}catch(_){}},true)}
+/* 돋보기: 사흘째 마감에 못 봄 — 마감 직후 한 번만 넣으면 종이가 아직 없거나 펼칠 때 다시 그려져 빠질 수 있다. 마감 종이가 떠 있는 동안 계속 본다 */
+setInterval(()=>{try{if(S&&S.phase==='closed'&&due())put(false)}catch(_){}},400);
 }
 
 /* ================= 12/28 올리브유 포카치아 — 둘째 신메뉴 · 손으로 굽는다 =================
@@ -14539,7 +14545,7 @@ setInterval(()=>{try{if(!CHO())return;if(S.phase!=='closed'){const e=document.ge
   if(N.t!==S.day){N.t=S.day;e.stopPropagation();say('tomato',N.c>0?'다음 사람 거야. 줄 선 분 있을 때 눌러.':'비었어. 누가 넣는지는 나도 몰라.',3.2)}}catch(_){}},true)}
 /* 12/30: 초록이 판은 화면이 카페 쪽이라 토마토가 화면 밖일 때가 많다 → 토마토 한마디(「방금 그분, 내일 또 온대.」 같은 것)가 통째로 안 보였다.
    토마토가 화면 밖이면 토마토 쪽 가장자리에 같은 말풍선을 붙인다(앞에 이름) */
-on('draw',()=>{try{W__.__TOS={s:TO.say,t:TO.sayT,x:Math.round(TO.x),lo:Math.round(VIEW.x0),hi:Math.round(VIEW.x1)};if(!CHO()||!(TO.sayT>0)||!TO.say||TO.lie)return;const lo=VIEW.x0,hi=VIEW.x1,inV=TO.x>=lo+10&&TO.x<=hi-10;/* 돋보기 54줄: 화면 안이어도 고객 말이 먼저라 토마토 말이 「…」로 밀리면 말 종이로 */if(inV&&W__.__BTOP===TO.say)return;const left=TO.x<(lo+hi)/2,t=String(TO.say),L=[];{let l='';for(const wd of t.split(' ')){if([...(l+' '+wd)].length>13&&l){L.push(l);l=wd}else l=l?l+' '+wd:wd}if(l)L.push(l);if(L.length>1&&[...L[L.length-1]].length<=2){const z=L.pop();L[L.length-1]+=' '+z}}
+on('draw',()=>{try{W__.__TOS={s:TO.say,t:TO.sayT,x:Math.round(TO.x),lo:Math.round(VIEW.x0),hi:Math.round(VIEW.x1)};if(!CHO()||!(TO.sayT>0)||!TO.say||TO.lie)return;const lo=VIEW.x0,hi=VIEW.x1,inV=TO.x>=lo+10&&TO.x<=hi-10;/* 돋보기 54줄: 화면 안이어도 고객 말이 먼저라 토마토 말이 「…」로 밀리면 말 종이로 */if(inV&&W__.__BTOP===TO.say)return;/* 돋보기 58: 영업 끝엔 초록이 말풍선이 뜬 동안 토마토 말 종이를 겹쳐 띄우지 않는다(한 번에 하나) */if(S.phase!=='open'&&TR.sayT>0&&TR.say)return;const left=TO.x<(lo+hi)/2,t=String(TO.say),L=[];{let l='';for(const wd of t.split(' ')){if([...(l+' '+wd)].length>13&&l){L.push(l);l=wd}else l=l?l+' '+wd:wd}if(l)L.push(l);if(L.length>1&&[...L[L.length-1]].length<=2){const z=L.pop();L[L.length-1]+=' '+z}}
  x.save();x.globalAlpha=Math.min(1,TO.sayT*2);x.font='14px "Gowun Batang", serif';let w=0;for(const l of L)w=Math.max(w,x.measureText(l).width);x.font='500 10.5px "IBM Plex Sans KR", sans-serif';w=Math.max(w,x.measureText('토마토').width)+22;const h=L.length*19+30,bx=left?lo+8:hi-8-w,by=FLOOR-352;
  x.shadowColor='rgba(22,23,22,.18)';x.shadowBlur=10;x.shadowOffsetY=2;x.fillStyle='#fff';x.beginPath();if(x.roundRect)x.roundRect(bx,by,w,h,12);else x.rect(bx,by,w,h);x.fill();x.shadowColor='transparent';
  x.textAlign='left';x.textBaseline='alphabetic';x.fillStyle='#c8312b';x.beginPath();x.arc(bx+13,by+14,3,0,7);x.fill();x.fillStyle='#5b6170';x.fillText('토마토',bx+21,by+18);x.fillStyle='#161716';x.font='14px "Gowun Batang", serif';L.forEach((l,i)=>x.fillText(l,bx+11,by+38+i*19));x.restore()}catch(_){}});
