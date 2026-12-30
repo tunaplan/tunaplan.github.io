@@ -2063,7 +2063,7 @@ const MNK='tuna-menu';
 const MN0={shop:'',items:[{n:'올리브유 포카치아',p:2000,c:490,m:12},{n:'두유 식빵',p:4900,c:1720,m:6},{n:'플랫화이트',p:5000,c:708,m:0},{n:'아메리카노',p:4500,c:396,m:0},{n:'귀리 라떼',p:5500,c:1483,m:0},{n:'유자차',p:5000,c:168,m:0}]};
 /* 게임이 카페 메뉴를 tuna-game-menu {d:날짜 번호,items:[{n,p,c:쌓인 판 수}]}로 남기면(게임 4d5ab8e) — c는 원가가 아니라 판 수라 하루 평균 m=c/d로 옮김. 앱 메뉴판을 처음 열 때 그걸로 시작(앱에 적은 게 있으면 앱 것 그대로) */
 function mnGame(){try{const j=JSON.parse(localStorage.getItem('tuna-game-menu')||'null'),A=j&&Array.isArray(j.items)?j.items.filter(i=>(i.n||'').trim()&&+i.p>0).sort((a,b)=>(+b.c||0)-(+a.c||0)).slice(0,8).map(i=>({n:String(i.n).trim().slice(0,24),p:+i.p,c:'',m:+j.d>0&&+i.c>0?Math.max(1,Math.round(i.c/j.d)):''})):[];return A.length?{shop:'',items:A}:null}catch(_){return null}}
-function mnGet(){try{const j=JSON.parse(bls().getItem(MNK)||'null');if(j&&Array.isArray(j.items))return j}catch(_){}return mnGame()||JSON.parse(JSON.stringify(MN0))}
+function mnGet(){try{const j=JSON.parse(bls().getItem(MNK)||'null');if(j&&Array.isArray(j.items))return j}catch(_){}return mnGame()||(()=>{const M=JSON.parse(JSON.stringify(MN0)),m=new Date().getMonth();/* 본보기는 철을 탄다: 12~2월엔 말차 귀리 라떼(F&B drinks_winter 원가 1,342), 때가 지나면 빠짐 */if(m===11||m<2)M.items.splice(5,0,{n:'말차 귀리 라떼',p:6500,c:1342,m:0});return M})()}
 function mnSet(M){lsPut(MNK,JSON.stringify(M))}
 function mnQty(p,c,m){if(!(p>0&&m>0))return 0;const cr=Math.max(0,Math.min(.99,(p-(c||0))/p));let q=0,t=Math.exp(-m),F=t;while(F<cr&&q<m*4){q++;t*=m/q;F+=t}return q}
 const KN=n=>{const a=['','하나','둘','셋','넷','다섯','여섯','일곱','여덟','아홉'],t=['','열','스물','서른','마흔','쉰','예순','일흔','여든','아흔'];if(n<1||n>99)return String(n);return t[Math.floor(n/10)]+(n%10?a[n%10]:'')};
