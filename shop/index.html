@@ -3620,7 +3620,7 @@ function npDraw(){let el=document.getElementById('np');const st=stEl();if(!st)re
 function songPick(onDone){const st=stEl();if(!st){if(onDone)onDone('x');return}let el=document.getElementById('mpick');if(el){el.remove();if(songPick.pend){const f=songPick.pend;songPick.pend=null;f('x')}}clearInterval(songPick.iv);songPick.pend=onDone||null;const t0=performance.now();
  songPick.iv=setInterval(()=>{const e=document.getElementById('mpick');let ph='open';try{ph=(typeof PR!=='undefined'&&PR)?'open':S.phase}catch(_){}if(!e){clearInterval(songPick.iv);return}if(performance.now()-t0>20000||(ph!=='open'&&ph!=='morning')){clearInterval(songPick.iv);e.remove();if(songPick.pend){const f=songPick.pend;songPick.pend=null;f('x')}}},1000);
  el=document.createElement('div');el.id='mpick';
- el.innerHTML=`<p>노래</p><button type="button" data-m="stop" class="${MU.cur==null?'on':''}"><b>잔잔한 가게 소리</b><span>기본</span></button>${MUSIC.map((m,i)=>`<button type="button" data-m="${i}" class="${MU.cur===i?'on':''}"><b>${esc(m.t)}</b><span>${esc(m.cr)}${m.rec&&typeof S!=='undefined'&&S&&S.vin&&S.vin[m.t]?' · 도장 ●'+(S.vind&&S.vind[m.t]?' '+dstr(S.vind[m.t]).replace(/\(.*/,''):''):''}</span></button>`).join('')}<button type="button" data-m="off" class="st">그만 듣기</button><button type="button" data-m="x" class="x" aria-label="닫기">×</button>`;
+ el.innerHTML=`<p>노래</p><button type="button" data-m="stop" class="${MU.cur==null?'on':''}"><b>잔잔한 가게 소리</b><span>기본</span></button>${MUSIC.map((m,i)=>`<button type="button" data-m="${i}" class="${MU.cur===i?'on':''}"><b>${esc(m.t)}</b><span>${esc(m.cr)}${m.rec&&typeof S!=='undefined'&&S&&S.vin&&S.vin[m.t]?' · 도장 ●'+(S.vind&&S.vind[m.t]?' <i style="font:400 15px \'Nanum Pen Script\',\'Gowun Batang\',serif;font-style:normal;color:#1F4FB8">'+dstr(S.vind[m.t]).replace(/\(.*/,'')+' 튼 판</i>':''):''}</span></button>`).join('')}<button type="button" data-m="off" class="st">그만 듣기</button><button type="button" data-m="x" class="x" aria-label="닫기">×</button>`;
  st.appendChild(el);el.addEventListener('pointerdown',e=>e.stopPropagation());el.addEventListener('click',e=>{e.stopPropagation();const b=e.target.closest('button');if(!b)return;const k=b.dataset.m;
   if(k==='stop'){musOn=true;try{localStorage.setItem('tuna-mus','1')}catch(_){}songStop()}else if(k==='off'){songStop();musOn=false;try{localStorage.setItem('tuna-mus','0')}catch(_){}bgmStop();sndDraw()}else if(k!=='x')songPlay(+k);el.remove();clearInterval(songPick.iv);songPick.pend=null;if(onDone)onDone(k)})}
 /* 소리 단추: 누르면 효과음 · 노래를 따로 켜고 끈다 */
@@ -13529,6 +13529,8 @@ W__.__BW=()=>({S:JSON.parse(JSON.stringify(BW())),cur:wc?JSON.parse(JSON.stringi
    「다 모양이 달라. 그날 엄지가 달라서.」 반죽은 듀럼 세몰라와 물뿐 — 원래 달걀이 없는 파스타(America's Test Kitchen).
    - 손 = 두 번. ① 반죽 조각 위를 칼로 옆으로 끈다. 끈 길이가 두께다: 짧으면(70px 아래) 두꺼워 납작, 길면(200px 넘게) 얇아 찢어짐.
      ② 생긴 타원을 엄지로 꾹 눌렀다 뗀다(0.15초 넘게) → 뒤집혀 귀가 된다. 귀 모양은 끈 길이 · 누른 시간에서 나와 매번 다르다.
+   - 숨은 손(안내 없음): 빚어 둔 귀를 위로 휙 쓸면 작업대 벽에 붙는다. 붙은 건 여섯 개 셈에서 빠진다. 토마토 한마디는 하루 한 번.
+     (토마토 12/30 10:54 「스트레스 확 풀리게, 던지는 것」. 삶은 면을 벽에 던지는 속설은 사실로 쓰지 않고 장난으로만.)
    - 여섯 개를 빚으면 「삶는다」. 결과 셋: 귀(ok) · 동전(flat, 납작 셋 이상) · 찢어진 귀(torn, 찢어짐 둘 이상) — 실패가 아니라 다른 끝.
    - 값: 네 접시 8,304원(세몰라 1,826 · 브로콜리 두 송이 4,498 — 반죽이 싸고 채소가 비쌈). 종이를 닫으면 값 안 나감.
    - 24 · 34일(day%10===4, 1월) 문 연 동안, 계산대에 고객이 없을 때. 하루 하나 규칙(S.fnbq). 주사위(rand)를 쓰지 않는다. */
@@ -13540,21 +13542,23 @@ function epaper(h){paper(`<div class="vb ear">${h}</div>`,'vbp');OV.classList.re
 function einvite(){epaper(`<span class="tag">작업대 · 초록</span>${(()=>{const l=(S.ear||{}).last;if(!l)return '<h2>달걀은 원래 없어.</h2><p class="vbi">세몰라 한 봉, 물 반 컵. 반죽은 아침에 쉬어 뒀어.</p>';return l.res==='flat'?'<h2>지난번엔 동전이었지.</h2><p class="vbi">칼을 조금 더 길게.</p>':l.res==='torn'?'<h2>찢어진 거 찾는 분이 또 오셨어.</h2><p class="vbi">토마토가 칼을 건넨다. 말은 없다.</p>':'<h2>엄지, 오늘은 어때.</h2><p class="vbi">반죽이 어제보다 조금 말랐어.</p>'})()}<button class="big" data-ear="go">반죽 자른다</button><button type="button" class="vbx" data-ear="skip">오늘은 넘어간다</button>`)}
 const eshape=e=>{const w=26+(e.L%13),h=Math.round(w*.78),r=(e.h%50)-25;return `width:${w}px;height:${h}px;transform:rotate(${r}deg)`};
 function edraw(){const n=ec.ears.length;
- const work=ec.cur?`<div class="erz" data-et="1"><span class="eov ${ec.cur.t}" style="width:${Math.min(90,40+ec.cur.L/5)}px"></span><em>엄지로 꾹 눌렀다 뗀다</em></div>`
-  :`<div class="erz" data-ek="1"><span class="elog"></span><i class="eknife" style="width:0"></i><em>${n<6?'칼을 옆으로 끈다':''}</em></div>`;
- epaper(`<span class="tag">작업대 · ${n}/6</span>${work}<div class="etray">${ec.ears.map(e=>`<b class="${e.t}" style="${eshape(e)}"></b>`).join('')}${'<span class="eslot"></span>'.repeat(6-n)}</div><p class="vbn erq">${ec.msg||'\u00a0'}</p>${n>=6?'<button class="big" data-ear="boil">삶는다 · 3분</button>':''}`)}
-let ex=null,et=0;
-OV.addEventListener('pointerdown',e=>{if(!ec||ec.ears.length>=6)return;const k=e.target.closest&&e.target.closest('[data-ek]'),t=e.target.closest&&e.target.closest('[data-et]');
+ const wall=(ec.wall||[]).map((w,i)=>`<b class="ewl${i===ec.wall.length-1&&ec.fresh?' new':''}" style="left:${w.x}%;${eshape(w)}"></b>`).join('');
+ const work=ec.cur?`<div class="erz" data-et="1">${wall}<span class="eov ${ec.cur.t}" style="width:${Math.min(90,40+ec.cur.L/5)}px"></span><em>엄지로 꾹 눌렀다 뗀다</em></div>`
+  :`<div class="erz" data-ek="1">${wall}<span class="elog"></span><i class="eknife" style="width:0"></i><em>${n<6?'칼을 옆으로 끈다':''}</em></div>`;
+ epaper(`<span class="tag">작업대 · ${n}/6</span>${work}<div class="etray">${ec.ears.map((e,i)=>`<b class="${e.t}" data-ei="${i}" style="${eshape(e)}"></b>`).join('')}${'<span class="eslot"></span>'.repeat(6-n)}</div><p class="vbn erq">${ec.msg||'\u00a0'}</p>${n>=6?'<button class="big" data-ear="boil">삶는다 · 3분</button>':''}`)}
+let ex=null,et=0,ew=null;
+OV.addEventListener('pointerdown',e=>{if(!ec)return;const w=e.target.closest&&e.target.closest('.etray [data-ei]');if(w){e.preventDefault();ew={i:+w.dataset.ei,y:e.clientY,t:performance.now()};return}if(ec.ears.length>=6)return;const k=e.target.closest&&e.target.closest('[data-ek]'),t=e.target.closest&&e.target.closest('[data-et]');
  if(k&&!ec.cur){e.preventDefault();ex={x:e.clientX,el:k.querySelector('.eknife')};return}
  if(t&&ec.cur){e.preventDefault();et=performance.now()}});
 OV.addEventListener('pointermove',e=>{if(!ex||!ex.el)return;ex.el.style.width=Math.min(280,Math.abs(e.clientX-ex.x))+'px'});
 OV.addEventListener('pointerup',e=>{if(!ec)return;
+ if(ew){const dy=ew.y-e.clientY,v=dy/Math.max(1,performance.now()-ew.t),i=ew.i;ew=null;if(dy>60&&v>.8&&ec.ears[i]){const g=ec.ears.splice(i,1)[0];ec.wall=ec.wall||[];ec.wall.push({L:g.L,h:g.h,t:g.t,x:12+((g.L*7+g.h)%70)});ec.fresh=1;ec.msg='';const B=ER();if(B.th!==S.day){B.th=S.day;try{save()}catch(_){}setTimeout(()=>{try{say('tomato','…저 벽, 원래 하얬어.',3.2)}catch(_){}},700)}edraw();ec.fresh=0}return}
  if(ex){const L=Math.round(Math.abs(e.clientX-ex.x));ex=null;if(L<30){ec.msg='칼을 끌어.';edraw();return}
   ec.cur={L,t:L<70?'flat':L>200?'torn':'ok'};ec.msg=L<70?'두꺼워.':L>200?'얇아.':'';edraw();return}
  if(et&&ec.cur){const h=Math.round(performance.now()-et);et=0;if(h<150){ec.msg='꾹.';edraw();return}
   ec.ears.push({L:ec.cur.L,h,t:ec.cur.t});ec.cur=null;const n=ec.ears.length;ec.msg=n>=6?'':['','하나.','','반.','',''][n]||'';edraw()}});
-OV.addEventListener('pointercancel',()=>{ex=null;et=0});
-function eboil(){const f=ec.ears.filter(x=>x.t==='flat').length,tr=ec.ears.filter(x=>x.t==='torn').length,res=tr>=2?'torn':f>=3?'flat':'ok',B=ER();S.cash-=BATCH;B.last={d:S.day,res,f,tr};B.d[S.day]=res;try{save()}catch(_){}const ears=ec.ears;ec=null;
+OV.addEventListener('pointercancel',()=>{ex=null;et=0;ew=null});
+function eboil(){const f=ec.ears.filter(x=>x.t==='flat').length,tr=ec.ears.filter(x=>x.t==='torn').length,res=tr>=2?'torn':f>=3?'flat':'ok',B=ER();S.cash-=BATCH;B.last={d:S.day,res,f,tr};B.d[S.day]=res;/* 올리기 책상: 처음 삶은 날 한 장(12/30 회의록 올리기 책상 바람) */if(!B.ig){B.ig=1;try{W__.__IGMOMENT&&W__.__IGMOMENT('small',{lab:'파스타',fact:'달걀 없는 반죽 · 엄지 자국'})}catch(_){}}try{save()}catch(_){}const ears=ec.ears;ec=null;
  const plate=`<div class="eplate">${ears.map(e=>`<b class="${e.t}" style="${eshape(e)}"></b>`).join('')}<i></i><i></i><i></i></div>`;
  const end=res==='ok'?`<h2>여섯 개.</h2>${plate}<div class="vbf ok"><small>초록</small>다 모양이 달라. 그날 엄지가 달라서.</div>`
   :res==='torn'?`<h2>귀가 찢어졌어.</h2>${plate}<div class="vbf ok"><small>초록</small>찢어진 데로 기름이 들어가.</div>`
@@ -13583,6 +13587,9 @@ let eq=0;setInterval(()=>{try{if(ec||!edue()){eq=0;return}if(ov||document.body.c
 .ear .etray b.torn,.ear .eplate b.torn{clip-path:polygon(0 0,100% 0,100% 100%,62% 100%,55% 55%,46% 100%,0 100%)}
 .ear .etray .eslot{display:inline-block;width:24px;height:18px;border-radius:50%;border:1.5px dashed #b9bdc3;box-sizing:border-box}
 .ear .erq{min-height:18px;text-align:center}
+.ear .etray{touch-action:none}.ear .etray b{cursor:grab}
+.ear .erz .ewl{position:absolute;top:8px;z-index:1;border-radius:50%;background:radial-gradient(ellipse at 50% 34%,#b89336 0 22%,#d8bb5f 30% 52%,#f1e2a4 62% 100%);box-shadow:0 2px 0 #cdb15a}.ear .erz .ewl.flat{background:#e9d48a}.ear .erz .ewl.torn{clip-path:polygon(0 0,100% 0,100% 100%,62% 100%,55% 55%,46% 100%,0 100%)}
+.ear .erz .ewl.new{animation:ewfly .28s cubic-bezier(.2,.9,.3,1.3)}@keyframes ewfly{from{transform:translateY(150px) scale(.8)}to{}}
 .ear .eplate{position:relative;width:200px;height:120px;margin:10px auto 12px;border-radius:50%;background:#f7f7f4;box-shadow:inset 0 0 0 9px #ecece6;display:flex;flex-wrap:wrap;gap:6px;align-content:center;justify-content:center;padding:22px 30px;box-sizing:border-box}
 .ear .eplate i{position:absolute;width:12px;height:10px;border-radius:40% 60% 50% 50%;background:#4f7a3a}.ear .eplate i:nth-of-type(1){left:44px;top:30px}.ear .eplate i:nth-of-type(2){right:48px;top:44px}.ear .eplate i:nth-of-type(3){left:96px;bottom:26px}`;document.head.appendChild(st)}
 W__.__EARGO=o=>{try{if(o==='go'){ec={ears:[],cur:null,msg:''};edraw();return 1}einvite();return 1}catch(e){return String(e)}};
@@ -14477,6 +14484,16 @@ on('draw',()=>{try{W__.__TOS={s:TO.say,t:TO.sayT,x:Math.round(TO.x),lo:Math.roun
  x.save();x.globalAlpha=Math.min(1,TO.sayT*2);x.font='14px "Gowun Batang", serif';let w=0;for(const l of L)w=Math.max(w,x.measureText(l).width);x.font='500 10.5px "IBM Plex Sans KR", sans-serif';w=Math.max(w,x.measureText('토마토').width)+22;const h=L.length*19+30,bx=left?lo+8:hi-8-w,by=FLOOR-352;
  x.shadowColor='rgba(22,23,22,.18)';x.shadowBlur=10;x.shadowOffsetY=2;x.fillStyle='#fff';x.beginPath();if(x.roundRect)x.roundRect(bx,by,w,h,12);else x.rect(bx,by,w,h);x.fill();x.shadowColor='transparent';
  x.textAlign='left';x.textBaseline='alphabetic';x.fillStyle='#c8312b';x.beginPath();x.arc(bx+13,by+14,3,0,7);x.fill();x.fillStyle='#5b6170';x.fillText('토마토',bx+21,by+18);x.fillStyle='#161716';x.font='14px "Gowun Batang", serif';L.forEach((l,i)=>x.fillText(l,bx+11,by+38+i*19));x.restore()}catch(_){}});
+/* 토마토 12/30 10:54 「초록이 스트레스 확 풀리게. 게임에서라도… 악~~~~~ 이렇게 고함지르는 것도」: 주문이 없을 때 초록이를 1초 꾹 누르면 고함 한 번.
+   가게 안 사람들이 움찔하고, 토마토가 한마디(하루 세 번까지 · 그 뒤는 고함만). 안내 없음 — 스스로 찾는 것. 말은 내 예시 */
+{let sp=null,hold=0,cd=0;
+ on('draw',()=>{try{if(!CHO())return;const cv=x.canvas,rc=cv.getBoundingClientRect(),q=new DOMPoint(TR.x,(TR.y||FLOOR)-95).matrixTransform(x.getTransform()),nx=rc.left+q.x*rc.width/cv.width,ny=rc.top+q.y*rc.height/cv.height;if(nx>-40&&nx<document.documentElement.clientWidth+40)sp={x:nx,y:ny};W__.__TRS=sp&&{x:Math.round(sp.x),y:Math.round(sp.y)}}catch(_){}});
+ addEventListener('pointerdown',e=>{try{clearTimeout(hold);if(!sp||!CHO()||S.phase!=='open'||document.querySelector('#ov.show')||HS.on||WAIT()||chipC||Date.now()<cd||Math.hypot(e.clientX-sp.x,e.clientY-sp.y)>34)return;
+  hold=setTimeout(()=>{try{if(WAIT()||HS.on||document.querySelector('#ov.show'))return;cd=Date.now()+12000;say('tree','악——————!',1.9);TR.hop=.5;try{fSnd('pop')}catch(_){}try{if(navigator.vibrate)navigator.vibrate([30,40,60])}catch(_){}
+   const inS=cust.filter(c=>c.state!=='out');inS.forEach((c,i)=>{try{c.hop=.45;if(i===0&&!(c.sayT>0))custSay(c,'…!',1.4)}catch(_){}});
+   const A=S.chak=S.chak||{d:0,n:0,all:0};if(A.d!==S.day){A.d=S.day;A.n=0}A.n++;A.all++;W__.__CHAK=A.all;
+   if(A.n<=3)setTimeout(()=>{try{say('tomato',inS.length?['…고객 계셔.','방금 그분, 책 떨어뜨렸어.','…괜찮아. 다들 속으로는 하고 싶었대.'][A.n-1]:['시원해?','…한 번 더 해도 돼.','나도 해도 돼?'][A.n-1],3.2)}catch(_){}},1500);try{save()}catch(_){}}catch(_){}},1000)}catch(_){}},true);
+ for(const ev of['pointerup','pointercancel','pointermove'])addEventListener(ev,e=>{if(ev!=='pointermove'||(sp&&Math.hypot(e.clientX-sp.x,e.clientY-sp.y)>40))clearTimeout(hold)},true)}
 }
 
 /* ================= 12/29 빵 숫자 카드 — 「오늘은, 이만큼만 구웠어요.」 =================
