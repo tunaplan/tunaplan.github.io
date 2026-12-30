@@ -5398,15 +5398,15 @@ function closeFmt(){const P=OV&&OV.querySelector('.paper');if(!P||!P.querySelect
  const tb=P.querySelector('table');[...P.querySelectorAll(':scope>p')].forEach(p=>{if(/없어서 못 판 것/.test(p.textContent))p.remove()});
  /* ① 오늘의 세 줄 */
  const b=PBEST,mk=Object.entries(miss).sort((x,y)=>y[1]-x[1])[0];
- const lost=[mk?`${IT(mk[0])?IT(mk[0]).nm:mk[0]} 없음`:'',h.lost?`고객 ${knum(h.lost)}`:''].filter(Boolean).join(' · ');
+ const lost=[mk?`${IT(mk[0])?IT(mk[0]).nm:mk[0]} 없음`:'',h.lost?`고객 ${knum(h.lost)}${/\d$/.test(String(knum(h.lost)))?'명':''}`:''].filter(Boolean).join(' · ');
  const WHYN={look:'줄 보고 돌아섬',order:'오늘 필요해서',find:'찾다 그냥',pay:'계산 기다리다',line:'커피 줄',tag:'값이 안 붙어서',cafe:'카페에 없어서'},why=Object.entries(h.why||(typeof run!=='undefined'&&run&&run.why)||{}).sort((x,y)=>y[1]-x[1]).slice(0,2).map(([k,n])=>`${WHYN[k]||k} ${n}명`).join(' · ');
  const lost2=why?`${lost}, ${why}`:lost;
  const L=duoPaperList(),d=typeof DUO==='function'?DUO():null,fd=d&&d.feud;
  const fl=fd?(fd.first?DUOD.feudLine.first.replace('{이름}',nmOf(fd.first)):DUOD.feudLine.auto):'';
- const rows=[pR('잘 나간 것',b?`${b.nm} ${b.n}${b.unit}`:'없음'),pR('놓친 것',lost2||'없음')];if(S.dlLog&&S.dlLog.d===S.day)rows.push(pR('가져다드린 책',`${S.dlLog.n}권, 다녀온 품 ${won(3000*S.dlLog.n)}`));
+ const rows=[pR('잘 나간 것',b?`${b.nm} ${b.n}${b.unit}`:'없음'),pR('놓친 것',lost||(why?'':'없음')),...(why?[pT(why,'pnote')]:[])];if(S.dlLog&&S.dlLog.d===S.day)rows.push(pR('가져다드린 책',`${S.dlLog.n}권, 다녀온 품 ${won(3000*S.dlLog.n)}`));
  let det='';
  if(L.length){const q=DUOQ.find(x=>x.id===L[0].k)||{},w=L[0].w;const first=`${q.lab||q.nm} — ${w==='X'?q.X.opt:nmOf(w)+' 안'}`;
-  rows.push(pR('둘의 생각',L.length>1?`${first} 외 ${L.length-1}`:first,{end:'<button type="button" class="px" data-px="duo" aria-expanded="false">▸</button>'}));
+  rows.push(pR('둘의 생각',L.length>1?`${first} 외 ${L.length-1}`:first,{end:'<button type="button" class="px" data-px="duo" aria-expanded="false">펼치기 ▸</button>'}));
   const ent=L.map(duoEntry),vis=ent.slice(0,2),rest=ent.slice(2);
   det=`<div class="pd" data-pd="duo" hidden>${vis.join('')}${rest.length?`<details class="pmore"><summary>더 보기 ${rest.length}</summary>${rest.join('')}</details>`:''}${fl?`<div class="pe"><div class="pl">${esc(DUOD.feudLab)}</div>${pT(fl)}</div>`:''}</div>`}
  else if(fl)rows.push(pR(DUOD.feudLab,fl));
