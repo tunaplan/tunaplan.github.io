@@ -14503,6 +14503,9 @@ setInterval(()=>{try{if(!CHO())return;const e=document.getElementById('chg');if(
 /* 12/30 첫날 걷기: 첫날 마감 종이가 폰 네 장 — 「오늘의 세 줄」 밑 풀이 줄(손익분기 · 고정비 · 월세 · 입금 예정)은 첫 사흘 동안 「숫자 더 보기」 뒤에 둔다(뺀 것 없음, 사흘은 내 예시) */
 {const st=document.createElement('style');st.textContent='#ov .paper.chfew .pt.pnote,#ov .paper.chfew .pr.pgap{display:none}';document.head.appendChild(st);
 setInterval(()=>{try{if(!CHO())return;const P=document.querySelector('#ov.show .paper');if(!P||P._few||!P.querySelector('.pr.pgap'))return;P._few=1;if(S.day-(S.ch1From||S.day)>2)return;const tb=P.querySelector('button.px.pxt');if(!tb)return;P.classList.add('chfew');const b=document.createElement('button');b.type='button';b.className=tb.className;b.textContent='숫자 더 보기 ▸';b.addEventListener('click',e=>{e.stopPropagation();P.classList.remove('chfew');b.remove()});tb.parentNode.insertBefore(b,tb)}catch(_){}},300)}
+/* 12/30 첫날 걷기: 마감 종이 끝 「마감 도장 · 발주서 쓰기」와 아래 띠 노란 「발주서 쓰기」가 한 화면에 둘 — 종이에 큰 단추가 있는 동안 띠 단추는 숨긴다(주 단추 하나) */
+{const st=document.createElement('style');st.textContent='body.chpb #act{visibility:hidden}';document.head.appendChild(st);
+setInterval(()=>{try{const on=CHO()&&!!document.querySelector('#ov.show .paper:not(.peek) button.big');document.body.classList.toggle('chpb',on)}catch(_){}},250)}
 }
 
 /* ================= 12/29 빵 숫자 카드 — 「오늘은, 이만큼만 구웠어요.」 =================
