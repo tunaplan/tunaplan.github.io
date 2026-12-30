@@ -2425,7 +2425,7 @@ const GD=(()=>{let T=performance.now(),AW=null;const seen={};const M=()=>{try{re
   else if(big.length===1&&opt.length>=2&&opt.length<=8&&!opt.some(SEL)&&opt.every(b=>b.parentNode!==big[0].parentNode)/* 큰 단추 옆에 나란히 놓인 작은 단추는 고를 것이 아니라 다른 길이다 */){t=far(opt[0])?'아래에서 하나를 골라 눌러.':'먼저 하나를 골라 눌러.';tg=opt}
   else if(big.length===1){const n=nm(big[0]);t=(far(big[0])?'아래 ':'')+`「${n}」${jo(n)} 눌러.`;tg=big;/* 돋보기 12/30: 말한 단추가 종이 아래 숨어 있고 8초 손이 없으면 그 단추까지 한 번 굴린다 */try{if(isP){if(!P._gb0)P._gb0=Date.now();if(!P._gsb&&far(big[0])&&Date.now()-P._gb0>8000){P._gsb=1;const r=big[0].getBoundingClientRect(),pr=P.getBoundingClientRect();P.scrollTo({top:P.scrollTop+(r.bottom-pr.bottom)+24,behavior:'smooth'})}}}catch(_){}}
   else if(big.length>1){t='하나를 골라 눌러.';tg=big}
-  else if(opt.length>=2&&opt.length<=8){t='하나를 골라 눌러.';tg=opt}
+  else if(opt.length>=2&&opt.length<=8){/* 12/30 돋보기 56: 끝 단추가 따로 있으면 그것까지 말한다 */const fin=[...P.querySelectorAll('button')].find(b=>b.offsetParent!==null&&!opt.includes(b)&&/^이걸로/.test((b.textContent||'').trim()));t=fin?'한 줄을 고르고 「이걸로」를 눌러.':'하나를 골라 눌러.';tg=opt}
   else if(opt.length===1){const n=nm(opt[0]);t=`「${n}」${jo(n)} 눌러.`;tg=opt}
   /* 앱 시험 손 12/30: 고를 칸이 화면 밖인데 8초 손이 없으면 종이를 그 칸까지 한 번 천천히 굴린다 */try{if(sk==='sub.smb'&&so.length&&isP){if(!P._gs0)P._gs0=Date.now();if(!P._gsc&&far(so[0])&&Date.now()-P._gs0>8000){P._gsc=1;const r=sm.getBoundingClientRect(),pr=P.getBoundingClientRect();P.scrollTo({top:P.scrollTop+(r.top-pr.top)-60,behavior:'smooth'})}}}catch(_){}
   const K=sk||key;CUR={P,k:t?K:''};
@@ -14494,6 +14494,8 @@ on('draw',()=>{try{W__.__TOS={s:TO.say,t:TO.sayT,x:Math.round(TO.x),lo:Math.roun
    const A=S.chak=S.chak||{d:0,n:0,all:0};if(A.d!==S.day){A.d=S.day;A.n=0}A.n++;A.all++;W__.__CHAK=A.all;
    if(A.n<=3)setTimeout(()=>{try{say('tomato',inS.length?['…고객 계셔.','방금 그분, 책 떨어뜨렸어.','…괜찮아. 다들 속으로는 하고 싶었대.'][A.n-1]:['시원해?','…한 번 더 해도 돼.','나도 해도 돼?'][A.n-1],3.2)}catch(_){}},1500);try{save()}catch(_){}}catch(_){}},1000)}catch(_){}},true);
  for(const ev of['pointerup','pointercancel','pointermove'])addEventListener(ev,e=>{if(ev!=='pointermove'||(sp&&Math.hypot(e.clientX-sp.x,e.clientY-sp.y)>40))clearTimeout(hold)},true)}
+/* 12/30 돋보기 55: 주문 고리가 떠 있거나 손 판이 열린 동안 주인들 잡담은 미룬다(글이 넷 겹침) */
+try{const cr0=chatRun;chatRun=function(L,c){try{if(S&&S.cho&&((W__.__CHWAIT&&W__.__CHWAIT())||(typeof HS!=='undefined'&&HS&&HS.on)))return Promise.resolve()}catch(_){}return cr0.apply(this,arguments)}}catch(_){}
 }
 
 /* ================= 12/29 빵 숫자 카드 — 「오늘은, 이만큼만 구웠어요.」 =================
