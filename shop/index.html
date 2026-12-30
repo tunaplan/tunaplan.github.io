@@ -6138,7 +6138,7 @@ W__.__MNSTART=mnStart;W__.__MN=MN;
 /* ---------- 메뉴판: 잠긴 두 줄은 흐리게 「준비 중」, 열리면 사장이 붙인 이름 + 밑에 작은 원래 이름 ---------- */
 W__.__MBROW=(r,i,ctx)=>{const m=CAFE.find(q=>q.id===r);if(!m)return null;const {row,c1,c1r,Y,P,txt,FNT,soldOut}=ctx;
  if(m.lock&&!mnOpen(m.id)){x.font=`9.5px ${FNT}`;x.fillStyle='#6f6a62';txt(m.nm,c1,Y);x.font=`7.5px ${FNT}`;x.fillStyle='#8f897d';txt('준비 중',c1r,Y,null,'right');return 0}
- if(m.lock){row(mnName(m),P(m),c1,c1r,Y,{off:soldOut(m)});/* 돋보기 12/30: 붙인 이름이 원래 이름과 같으면 밑줄을 또 찍지 않는다(한 줄 밀려 아래가 겹침) */if(String(mnName(m)).trim()===m.nm)return 0;x.font=`7px ${FNT}`;x.fillStyle='#a9a49a';txt(m.nm,c1+2,Y+7.2);return 7.5}
+ if(m.lock){row(mnName(m),P(m),c1,c1r,Y,{off:soldOut(m)});/* 돋보기 12/30: 붙인 이름이 원래 이름과 같으면 밑줄을 또 찍지 않는다(한 줄 밀려 아래가 겹침) */if(String(mnName(m)).trim()===m.nm)return 0;/* 돋보기 52줄: 밑에 한 줄 더 찍으면 아래가 밀려 겹친다 → 작은 원래 이름은 같은 줄, 붙인 이름 바로 옆에 */x.font=`9.5px ${FNT}`;const nw=x.measureText(String(mnName(m))).width;x.font=`6.5px ${FNT}`;x.fillStyle='#a9a49a';if(c1+nw+4+x.measureText(m.nm).width<c1r-22)txt(m.nm,c1+nw+4,Y);return 0}
  row(m.nm,P(m),c1,c1r,Y,{off:soldOut(m)});return 0};
 
 /* ---------- 초록이 손: 지금 만드는 것에 따라 ---------- */
@@ -13525,6 +13525,70 @@ W__.__BWGO=o=>{try{if(o==='go'){wc={bowl:null,n:0,salt:null};wdraw();return 1}wi
 W__.__BW=()=>({S:JSON.parse(JSON.stringify(BW())),cur:wc?JSON.parse(JSON.stringify(wc)):null,rep:S.rep});
 }
 
+/* ================= 12/30 오레키에테 — 칼로 끌고 엄지로 뒤집기 (F&B 줄자, fnb.json reserve.orecchiette) =================
+   「다 모양이 달라. 그날 엄지가 달라서.」 반죽은 듀럼 세몰라와 물뿐 — 원래 달걀이 없는 파스타(America's Test Kitchen).
+   - 손 = 두 번. ① 반죽 조각 위를 칼로 옆으로 끈다. 끈 길이가 두께다: 짧으면(70px 아래) 두꺼워 납작, 길면(200px 넘게) 얇아 찢어짐.
+     ② 생긴 타원을 엄지로 꾹 눌렀다 뗀다(0.15초 넘게) → 뒤집혀 귀가 된다. 귀 모양은 끈 길이 · 누른 시간에서 나와 매번 다르다.
+   - 여섯 개를 빚으면 「삶는다」. 결과 셋: 귀(ok) · 동전(flat, 납작 셋 이상) · 찢어진 귀(torn, 찢어짐 둘 이상) — 실패가 아니라 다른 끝.
+   - 값: 네 접시 8,304원(세몰라 1,826 · 브로콜리 두 송이 4,498 — 반죽이 싸고 채소가 비쌈). 종이를 닫으면 값 안 나감.
+   - 24 · 34일(day%10===4, 1월) 문 연 동안, 계산대에 고객이 없을 때. 하루 하나 규칙(S.fnbq). 주사위(rand)를 쓰지 않는다. */
+{
+const ER=()=>{S.ear=S.ear||{d:{},last:null};return S.ear};
+const BATCH=8304;
+let ec=null;
+function epaper(h){paper(`<div class="vb ear">${h}</div>`,'vbp');OV.classList.remove('min');const P=document.querySelector('#ov .paper');if(P)P.style.animation='none'}
+function einvite(){epaper(`<span class="tag">작업대 · 초록</span>${(()=>{const l=(S.ear||{}).last;if(!l)return '<h2>달걀은 원래 없어.</h2><p class="vbi">세몰라 한 봉, 물 반 컵. 반죽은 아침에 쉬어 뒀어.</p>';return l.res==='flat'?'<h2>지난번엔 동전이었지.</h2><p class="vbi">칼을 조금 더 길게.</p>':l.res==='torn'?'<h2>찢어진 거 찾는 분이 또 오셨어.</h2><p class="vbi">토마토가 칼을 건넨다. 말은 없다.</p>':'<h2>엄지, 오늘은 어때.</h2><p class="vbi">반죽이 어제보다 조금 말랐어.</p>'})()}<button class="big" data-ear="go">반죽 자른다</button><button type="button" class="vbx" data-ear="skip">오늘은 넘어간다</button>`)}
+const eshape=e=>{const w=26+(e.L%13),h=Math.round(w*.78),r=(e.h%50)-25;return `width:${w}px;height:${h}px;transform:rotate(${r}deg)`};
+function edraw(){const n=ec.ears.length;
+ const work=ec.cur?`<div class="erz" data-et="1"><span class="eov ${ec.cur.t}" style="width:${Math.min(90,40+ec.cur.L/5)}px"></span><em>엄지로 꾹 눌렀다 뗀다</em></div>`
+  :`<div class="erz" data-ek="1"><span class="elog"></span><i class="eknife" style="width:0"></i><em>${n<6?'칼을 옆으로 끈다':''}</em></div>`;
+ epaper(`<span class="tag">작업대 · ${n}/6</span>${work}<div class="etray">${ec.ears.map(e=>`<b class="${e.t}" style="${eshape(e)}"></b>`).join('')}${'<span class="eslot"></span>'.repeat(6-n)}</div><p class="vbn erq">${ec.msg||'\u00a0'}</p>${n>=6?'<button class="big" data-ear="boil">삶는다 · 3분</button>':''}`)}
+let ex=null,et=0;
+OV.addEventListener('pointerdown',e=>{if(!ec||ec.ears.length>=6)return;const k=e.target.closest&&e.target.closest('[data-ek]'),t=e.target.closest&&e.target.closest('[data-et]');
+ if(k&&!ec.cur){e.preventDefault();ex={x:e.clientX,el:k.querySelector('.eknife')};return}
+ if(t&&ec.cur){e.preventDefault();et=performance.now()}});
+OV.addEventListener('pointermove',e=>{if(!ex||!ex.el)return;ex.el.style.width=Math.min(280,Math.abs(e.clientX-ex.x))+'px'});
+OV.addEventListener('pointerup',e=>{if(!ec)return;
+ if(ex){const L=Math.round(Math.abs(e.clientX-ex.x));ex=null;if(L<30){ec.msg='칼을 끌어.';edraw();return}
+  ec.cur={L,t:L<70?'flat':L>200?'torn':'ok'};ec.msg=L<70?'두꺼워.':L>200?'얇아.':'';edraw();return}
+ if(et&&ec.cur){const h=Math.round(performance.now()-et);et=0;if(h<150){ec.msg='꾹.';edraw();return}
+  ec.ears.push({L:ec.cur.L,h,t:ec.cur.t});ec.cur=null;const n=ec.ears.length;ec.msg=n>=6?'':['','하나.','','반.','',''][n]||'';edraw()}});
+OV.addEventListener('pointercancel',()=>{ex=null;et=0});
+function eboil(){const f=ec.ears.filter(x=>x.t==='flat').length,tr=ec.ears.filter(x=>x.t==='torn').length,res=tr>=2?'torn':f>=3?'flat':'ok',B=ER();S.cash-=BATCH;B.last={d:S.day,res,f,tr};B.d[S.day]=res;try{save()}catch(_){}const ears=ec.ears;ec=null;
+ const plate=`<div class="eplate">${ears.map(e=>`<b class="${e.t}" style="${eshape(e)}"></b>`).join('')}<i></i><i></i><i></i></div>`;
+ const end=res==='ok'?`<h2>여섯 개.</h2>${plate}<div class="vbf ok"><small>초록</small>다 모양이 달라. 그날 엄지가 달라서.</div>`
+  :res==='torn'?`<h2>귀가 찢어졌어.</h2>${plate}<div class="vbf ok"><small>초록</small>찢어진 데로 기름이 들어가.</div>`
+  :`<h2>동전 같아.</h2>${plate}<div class="vbf no"><small>토마토</small>…씹는 맛은 있네.</div>`;
+ epaper(`<span class="tag">오레키에테 · 네 접시 ${BATCH.toLocaleString('ko-KR')}원</span>${end}<button class="big" data-ear="end">계산대로</button>`)}
+OV.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-ear]');if(!b)return;e.stopPropagation();e.preventDefault();try{const k=b.dataset.ear;
+ if(k==='go'){ec={ears:[],cur:null,msg:''};edraw();return}
+ if(k==='skip'||k==='end'){(k==='skip'?((S.fnbq=S.fnbq||{n:0,until:0,day:0}).n++,S.fnbq.n>=2&&(S.fnbq.until=S.day+3,S.fnbq.n=0)):(S.fnbq&&(S.fnbq.n=0)));ec=null;shut();return}
+ if(k==='boil'&&ec&&ec.ears.length>=6)eboil()}catch(er){console.error(er)}},true);
+setInterval(()=>{if(ec&&!document.querySelector('#ov.show .ear'))ec=null},1000);
+on('dayopen',()=>{try{const B=S.ear;if(!B||!B.last||B.last.said||B.last.d>=S.day)return;B.last.said=1;const r=B.last.res;
+ if(r!=='flat'){S.rep=clamp(S.rep+.3,0,100);try{repNote(.3,'오레키에테')}catch(_){}}
+ const line=r==='ok'?['tomato','귀 안에 고인 기름, 빵으로 닦아 드시더라.']:r==='torn'?['tomato','찢어진 걸로 달라는 분이 있었어. 이유는 안 물었어.']:['tree','납작한 거, 오늘은 수프에 넣었어.'];
+ try{save()}catch(_){}setTimeout(()=>{try{say(line[0],line[1],5)}catch(_){}},OPEN_SEC*250)}catch(_){}});
+const edue=()=>{try{const B=ER();return !!(!(S.fnbq&&(S.day<(S.fnbq.until||0)||S.fnbq.day===S.day))&&S&&S.area&&S.phase==='open'&&S.day>=24&&S.day%10===4&&!B.d[S.day]&&B.seen!==S.day&&run&&run.t>OPEN_SEC*.3&&!(typeof PR!=='undefined'&&PR)&&!GM&&!(CO&&MYCH()!=='tree')&&!cust.some(c=>c.state==='counter'))}catch(_){return false}};
+let eq=0;setInterval(()=>{try{if(ec||!edue()){eq=0;return}if(ov||document.body.classList.contains('fbon')||(W__.__OUTS&&W__.__OUTS().on)||document.body.classList.contains('focon')||document.body.classList.contains('jbgo')){eq=0;return}if(++eq<6)return;eq=0;ER().seen=S.day;(S.fnbq=S.fnbq||{n:0,until:0,day:0}).day=S.day;try{save()}catch(_){}einvite()}catch(_){}},300);
+{const st=document.createElement('style');st.textContent=`.ear .erz{position:relative;height:150px;background:#F4F5F7;border-radius:12px;margin:8px 0 6px;display:flex;align-items:center;justify-content:center;touch-action:none;user-select:none;-webkit-user-select:none}
+.ear .erz[data-ek]{cursor:ew-resize}.ear .erz[data-et]{cursor:pointer}
+.ear .elog{width:150px;height:30px;border-radius:15px;background:#ecd98f;box-shadow:inset 0 -3px 0 rgba(150,120,40,.18)}
+.ear .eknife{position:absolute;left:20px;top:44px;height:3px;border-radius:2px;background:#9aa1a8;max-width:calc(100% - 40px)}
+.ear .eov{display:block;height:34px;border-radius:50%;background:#ecd98f;box-shadow:inset 0 -2px 0 rgba(150,120,40,.2)}.ear .eov.flat{height:30px;background:#e6cf7c}.ear .eov.torn{height:30px;background:#f1e3a8;clip-path:polygon(0 0,100% 0,100% 100%,62% 100%,55% 60%,46% 100%,0 100%)}
+.ear .erz em{position:absolute;bottom:10px;left:0;right:0;text-align:center;font:500 11.5px "IBM Plex Sans KR";font-style:normal;color:#5b6066}
+.ear .etray{display:flex;gap:10px;justify-content:center;align-items:center;min-height:40px;margin:6px 0 2px}
+.ear .etray b,.ear .eplate b{display:inline-block;border-radius:50%;background:radial-gradient(ellipse at 50% 34%,#b89336 0 22%,#d8bb5f 30% 52%,#f1e2a4 62% 100%);box-shadow:0 2px 0 #cdb15a,inset 0 -3px 0 rgba(255,255,255,.35)}
+.ear .etray b.flat,.ear .eplate b.flat{background:#e9d48a;border-radius:46%;box-shadow:0 1px 0 #cdb15a;transform:none!important}
+.ear .etray b.torn,.ear .eplate b.torn{clip-path:polygon(0 0,100% 0,100% 100%,62% 100%,55% 55%,46% 100%,0 100%)}
+.ear .etray .eslot{display:inline-block;width:24px;height:18px;border-radius:50%;border:1.5px dashed #b9bdc3;box-sizing:border-box}
+.ear .erq{min-height:18px;text-align:center}
+.ear .eplate{position:relative;width:200px;height:120px;margin:10px auto 12px;border-radius:50%;background:#f7f7f4;box-shadow:inset 0 0 0 9px #ecece6;display:flex;flex-wrap:wrap;gap:6px;align-content:center;justify-content:center;padding:22px 30px;box-sizing:border-box}
+.ear .eplate i{position:absolute;width:12px;height:10px;border-radius:40% 60% 50% 50%;background:#4f7a3a}.ear .eplate i:nth-of-type(1){left:44px;top:30px}.ear .eplate i:nth-of-type(2){right:48px;top:44px}.ear .eplate i:nth-of-type(3){left:96px;bottom:26px}`;document.head.appendChild(st)}
+W__.__EARGO=o=>{try{if(o==='go'){ec={ears:[],cur:null,msg:''};edraw();return 1}einvite();return 1}catch(e){return String(e)}};
+W__.__EAR=()=>({cash:S.cash,rep:S.rep,S:JSON.parse(JSON.stringify(ER())),cur:ec?JSON.parse(JSON.stringify(ec)):null});
+}
+
 /* ================= 12/28 올리브유 포카치아 — 둘째 신메뉴 · 손으로 굽는다 =================
    참부장 12/28 21:21~22 「포카치아도. 그리고 서촌 근처 가게들 실제로 나오게 하기」 「이런 것들을 게임처럼 재미있게 하려면」
    - 문제를 고르는 실습이 아니다. 아침에 섞어 두면 반죽이 하루 영업 위에서 익는다: 영업 중에 「접을 때」가 네 번 오고(놓치면 지나간다),
@@ -14409,7 +14473,7 @@ setInterval(()=>{try{if(!CHO())return;if(S.phase!=='closed'){const e=document.ge
   if(N.t!==S.day){N.t=S.day;e.stopPropagation();say('tomato',N.c>0?'다음 사람 거야. 줄 선 분 있을 때 눌러.':'비었어. 누가 넣는지는 나도 몰라.',3.2)}}catch(_){}},true)}
 /* 12/30: 초록이 판은 화면이 카페 쪽이라 토마토가 화면 밖일 때가 많다 → 토마토 한마디(「방금 그분, 내일 또 온대.」 같은 것)가 통째로 안 보였다.
    토마토가 화면 밖이면 토마토 쪽 가장자리에 같은 말풍선을 붙인다(앞에 이름) */
-on('draw',()=>{try{W__.__TOS={s:TO.say,t:TO.sayT,x:Math.round(TO.x),lo:Math.round(VIEW.x0),hi:Math.round(VIEW.x1)};if(!CHO()||!(TO.sayT>0)||!TO.say||TO.lie)return;const lo=VIEW.x0,hi=VIEW.x1;if(TO.x>=lo+10&&TO.x<=hi-10)return;const left=TO.x<lo+10,t=String(TO.say),L=[];{let l='';for(const wd of t.split(' ')){if([...(l+' '+wd)].length>13&&l){L.push(l);l=wd}else l=l?l+' '+wd:wd}if(l)L.push(l);if(L.length>1&&[...L[L.length-1]].length<=2){const z=L.pop();L[L.length-1]+=' '+z}}
+on('draw',()=>{try{W__.__TOS={s:TO.say,t:TO.sayT,x:Math.round(TO.x),lo:Math.round(VIEW.x0),hi:Math.round(VIEW.x1)};if(!CHO()||!(TO.sayT>0)||!TO.say||TO.lie)return;const lo=VIEW.x0,hi=VIEW.x1,inV=TO.x>=lo+10&&TO.x<=hi-10;/* 돋보기 54줄: 화면 안이어도 고객 말이 먼저라 토마토 말이 「…」로 밀리면 말 종이로 */if(inV&&W__.__BTOP===TO.say)return;const left=TO.x<(lo+hi)/2,t=String(TO.say),L=[];{let l='';for(const wd of t.split(' ')){if([...(l+' '+wd)].length>13&&l){L.push(l);l=wd}else l=l?l+' '+wd:wd}if(l)L.push(l);if(L.length>1&&[...L[L.length-1]].length<=2){const z=L.pop();L[L.length-1]+=' '+z}}
  x.save();x.globalAlpha=Math.min(1,TO.sayT*2);x.font='14px "Gowun Batang", serif';let w=0;for(const l of L)w=Math.max(w,x.measureText(l).width);x.font='500 10.5px "IBM Plex Sans KR", sans-serif';w=Math.max(w,x.measureText('토마토').width)+22;const h=L.length*19+30,bx=left?lo+8:hi-8-w,by=FLOOR-352;
  x.shadowColor='rgba(22,23,22,.18)';x.shadowBlur=10;x.shadowOffsetY=2;x.fillStyle='#fff';x.beginPath();if(x.roundRect)x.roundRect(bx,by,w,h,12);else x.rect(bx,by,w,h);x.fill();x.shadowColor='transparent';
  x.textAlign='left';x.textBaseline='alphabetic';x.fillStyle='#c8312b';x.beginPath();x.arc(bx+13,by+14,3,0,7);x.fill();x.fillStyle='#5b6170';x.fillText('토마토',bx+21,by+18);x.fillStyle='#161716';x.font='14px "Gowun Batang", serif';L.forEach((l,i)=>x.fillText(l,bx+11,by+38+i*19));x.restore()}catch(_){}});
