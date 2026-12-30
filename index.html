@@ -2112,7 +2112,7 @@ function mnOpen(){let pl=document.getElementById('mnplan');
   const file=async(big)=>{const c=document.createElement('canvas');c.width=big?2480:1080;c.height=big?3508:1350;mnDraw(c,M());const t=((M().shop||'메뉴').replace(/[^\p{L}\p{N}]/gu,'')||'메뉴').slice(0,20);return new Promise(r=>c.toBlob(b=>r(new File([b],`메뉴판_${t}${big?'_A4':''}.png`,{type:'image/png'})),'image/png'))};
   $('#mnshare').onclick=async()=>{logE('menu',{a:'share'});const f=await file(false);if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]})}catch(_){}}else save(f,f.name)};
   $('#mnsave').onclick=async()=>{logE('menu',{a:'a4'});const f=await file(true);save(f,f.name)};
-  $('#mnclose').onclick=()=>{pl.hidden=true;document.documentElement.style.overflow=''};
+  $('#mnclose').onclick=()=>{/* 이름을 비운 줄 = 지운 줄: 닫을 때 치움(다음에 열면 없음) */{const m=M(),k=m.items.filter(i=>(i.n||'').trim());if(k.length&&k.length<m.items.length){m.items=k;mnSet(m)}}pl.hidden=true;document.documentElement.style.overflow=''};
  }
  pl.paint();pl.hidden=false;document.documentElement.style.overflow='hidden';logE('menu',{a:'open'});{const r=document.querySelector('#mnl .mnr'),p=r&&r.querySelector('[data-k=p]');if(p&&hntOn(r,'ring','menu',`left:${p.offsetLeft+p.offsetWidth-24}px;top:${p.offsetTop+p.offsetHeight/2}px`))document.getElementById('mnl').addEventListener('input',()=>hntDone('menu',document.querySelector('#mnl .mnr')),{once:true})}}
 function mnMini(){const cv=document.getElementById('mnmini');if(cv)mnDraw(cv,mnGet())}
