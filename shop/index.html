@@ -13292,6 +13292,63 @@ W__.__SLGO=o=>{try{if(o==='go'){sc={turns:[],t0:performance.now(),soft:0,msg:''}
 W__.__SL=()=>({cash:S.cash,rep:S.rep,S:JSON.parse(JSON.stringify(SL())),cur:sc?JSON.parse(JSON.stringify(sc)):null});
 }
 
+
+/* ================= 12/31 두부 브라우니 — 식힌 뒤 긋기 (줄자 게임, fnb.json recipes.tofu_brownie) =================
+   fnb.json fail 「따뜻할 때 자름 → 무너짐」 · leftover 「부숴 귀리 라떼 토핑」 · yield 16 · 한 판 7,015원.
+   - 손 = 긋기. 팬 위를 손가락으로 세로 세 번 · 가로 세 번 그으면 열여섯 조각.
+     김이 오르는 동안(아홉 초쯤 — 내 예시) 그으면 무너진다. 실패가 아니라 토핑의 몫. 답은 글로 안 쓰고 김으로만 보인다.
+   - 그은 자리가 그대로 조각 크기가 된다(고르지 않아도 됨 — 큰 조각부터 나간다).
+   - 5 · 14 · 27일 문 연 동안, 계산대에 고객이 없을 때(다른 부엌 장면 날을 피함). 말 · 날 · 초는 내 예시. 주사위를 쓰지 않는다. */
+{
+const BR=()=>{S.brw=S.brw||{d:{},last:null};return S.brw};
+const PAN=7015,COOL=9000;
+let bc=null;
+function bpaper(h){paper(`<div class="vb brw">${h}</div>`,'vbp');OV.classList.remove('min');const P=document.querySelector('#ov .paper');if(P)P.style.animation='none'}
+function binvite(){const l=(S.brw||{}).last;bpaper(`<span class="tag">작업대 · 초록</span>${!l?'<h2>오븐에서 방금 나왔어.</h2><p class="vbi">두부 브라우니 한 판. 팬이 뜨거워.</p>':l.res==='crumb'?'<h2>토핑은 아직 남았어.</h2><p class="vbi">이번 판은 조각으로.</p>':'<h2>모서리 조각, 또 찾더라.</h2><p class="vbi">한 판 더 나왔어.</p>'}<button class="big" data-brw="go">팬을 꺼낸다</button><button type="button" class="vbx" data-brw="skip">오늘은 넘어간다</button>`)}
+const lines=()=>bc.v.map(p=>`<i class="cv${bc.warm?' w':''}" style="left:${p}%"></i>`).join('')+bc.h.map(p=>`<i class="ch${bc.warm?' w':''}" style="top:${p}%"></i>`).join('');
+function bdraw(){const done=bc.v.length>=3&&bc.h.length>=3;
+ bpaper(`<span class="tag">작업대 · 20cm 사각 팬</span><div class="brpan" data-bp="1" data-act="팬 위를 손가락으로 그어. 세로 세 번, 가로 세 번."><div class="brst"><b></b><b></b><b></b></div><div class="brin${bc.warm?' w':''}">${lines()}</div><em>${done?'':'손가락으로 긋는다 · 세로 '+bc.v.length+'/3 · 가로 '+bc.h.length+'/3'}</em></div><p class="vbn brq">${bc.msg||'\u00a0'}</p>${done?'<button class="big" data-brw="out">판에서 꺼낸다</button>':''}`);bsteam()}
+function bsteam(){try{const e=document.querySelector('#ov .brst');if(!e||!bc)return;const k=Math.max(0,1-(Date.now()-bc.t0)/COOL);e.style.opacity=String(k)}catch(_){}}
+setInterval(()=>{if(bc)bsteam()},250);
+let p0=null;
+OV.addEventListener('pointerdown',e=>{const el=e.target.closest&&e.target.closest('[data-bp]');if(!el||!bc)return;e.preventDefault();p0={x:e.clientX,y:e.clientY}},true);
+OV.addEventListener('pointerup',e=>{if(!p0||!bc)return;const a=p0;p0=null;const el=document.querySelector('#ov .brin');if(!el)return;const r=el.getBoundingClientRect(),dx=e.clientX-a.x,dy=e.clientY-a.y;
+ if(Math.hypot(dx,dy)<50){bc.msg='더 길게.';bdraw();return}
+ const vert=Math.abs(dy)>Math.abs(dx),arr=vert?bc.v:bc.h;if(arr.length>=3){bc.msg=vert?'세로는 다 그었어.':'가로는 다 그었어.';bdraw();return}
+ const pos=vert?((a.x+e.clientX)/2-r.left)/r.width*100:((a.y+e.clientY)/2-r.top)/r.height*100;if(pos<8||pos>92){bc.msg='팬 안쪽을.';bdraw();return}
+ if(!bc.v.length&&!bc.h.length&&Date.now()-bc.t0<COOL)bc.warm=1;
+ arr.push(Math.round(pos));bc.msg=bc.warm&&arr===bc.v&&bc.v.length===1&&!bc.h.length?'칼에 묻어 나와.':'';try{navigator.vibrate&&navigator.vibrate(8)}catch(_){}bdraw()},true);
+OV.addEventListener('pointercancel',()=>{p0=null});
+const uneven=()=>{const g=a=>{const s=[0,...a.slice().sort((x,y)=>x-y),100],d=s.slice(1).map((x,i)=>x-s[i]);return Math.max(...d)-Math.min(...d)};return Math.max(g(bc.v),g(bc.h))>22};
+function bout(){const res=bc.warm?'crumb':uneven()?'odd':'even',B=BR(),pic=`<div class="brpan fin"><div class="brin${bc.warm?' w':''}">${lines()}</div></div>`;S.cash-=PAN;B.last={d:S.day,res};B.d[S.day]=res;try{save()}catch(_){}bc=null;
+ const end=res==='crumb'?`<h2>조각이 안 서.</h2>${pic}<div class="vbf ok"><small>초록</small>…토핑이야, 이건. 귀리 라떼에 올릴래.</div>`
+  :res==='odd'?`<h2>열여섯 조각. 크기는 제각각.</h2>${pic}<div class="vbf ok"><small>토마토</small>큰 거 내 거.</div>`
+  :`<h2>열여섯 조각.</h2>${pic}<div class="vbf ok"><small>초록</small>모서리가 넷, 가운데가 넷.</div>`;
+ bpaper(`<span class="tag">두부 브라우니 · 한 판 ${PAN.toLocaleString('ko-KR')}원</span>${end}<button class="big" data-brw="end">계산대로</button>`)}
+OV.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-brw]');if(!b)return;e.stopPropagation();e.preventDefault();try{const k=b.dataset.brw;
+ if(k==='go'){bc={v:[],h:[],t0:Date.now(),warm:0,msg:''};bdraw();return}
+ if(k==='skip'||k==='end'){(k==='skip'?((S.fnbq=S.fnbq||{n:0,until:0,day:0}).n++,S.fnbq.n>=2&&(S.fnbq.until=S.day+3,S.fnbq.n=0)):(S.fnbq&&(S.fnbq.n=0)));bc=null;shut();return}
+ if(k==='out'&&bc&&bc.v.length>=3&&bc.h.length>=3)bout()}catch(er){console.error(er)}},true);
+setInterval(()=>{if(bc&&!document.querySelector('#ov.show .brw'))bc=null},1000);
+on('dayopen',()=>{try{const B=S.brw;if(!B||!B.last||B.last.said||B.last.d>=S.day)return;B.last.said=1;const r=B.last.res;
+ S.rep=clamp(S.rep+.3,0,100);try{repNote(.3,'브라우니')}catch(_){}
+ const line=r==='crumb'?['tree','부서진 거, 귀리 라떼 위에 올렸어. …그게 먼저 나갔어.']:r==='odd'?['tomato','큰 조각부터 나갔어. 작은 건 내가.']:['tomato','모서리만 달라는 분이 있었어. 넷뿐인데.'];
+ try{save()}catch(_){}setTimeout(()=>{try{say(line[0],line[1],5)}catch(_){}},OPEN_SEC*250)}catch(_){}});
+const bdue=()=>{try{const B=BR();return !!(!(S.fnbq&&(S.day<(S.fnbq.until||0)||S.fnbq.day===S.day))&&S&&S.area&&S.phase==='open'&&(S.day===5||S.day===14||S.day===27)&&!B.d[S.day]&&B.seen!==S.day&&run&&run.t>OPEN_SEC*.3&&!(typeof PR!=='undefined'&&PR)&&!GM&&!(CO&&MYCH()!=='tree')&&!cust.some(c=>c.state==='counter')&&!(W__.__CHWAIT&&W__.__CHWAIT()))}catch(_){return false}};
+let bq=0;setInterval(()=>{try{if(bc||!bdue()){bq=0;return}if(ov||document.body.classList.contains('fbon')||(W__.__OUTS&&W__.__OUTS().on)||document.body.classList.contains('focon')||document.body.classList.contains('jbgo')){bq=0;return}if(++bq<6)return;bq=0;BR().seen=S.day;(S.fnbq=S.fnbq||{n:0,until:0,day:0}).day=S.day;try{save()}catch(_){}binvite()}catch(_){}},300);
+{const st=document.createElement('style');st.textContent=`.brw .brpan{position:relative;width:236px;height:262px;margin:8px auto 6px;background:#F4F5F7;border-radius:12px;touch-action:none;cursor:crosshair;box-sizing:border-box;padding:18px 18px 44px}
+.brw .brpan.fin{height:216px;padding:8px;width:216px;background:transparent}
+.brw .brin{position:relative;width:200px;height:200px;border-radius:6px;background:#4A2E22;box-shadow:0 0 0 6px #9AA3B0,inset 0 0 0 3px #3A231A;overflow:hidden}
+.brw .brin:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 30% 26%,rgba(255,255,255,.07) 0 18%,transparent 19%),radial-gradient(circle at 68% 60%,rgba(0,0,0,.14) 0 14%,transparent 15%),radial-gradient(circle at 44% 80%,rgba(255,255,255,.05) 0 10%,transparent 11%)}
+.brw .brin i{position:absolute;background:#2A1811;border-radius:2px}.brw .brin i.cv{top:0;bottom:0;width:3px;margin-left:-1.5px}.brw .brin i.ch{left:0;right:0;height:3px;margin-top:-1.5px}
+.brw .brin i.w{background:#6B4A3A;box-shadow:0 0 0 3px rgba(107,74,58,.55),6px 3px 0 -1px #6B4A3A,-5px -4px 0 -1px #6B4A3A}.brw .brin i.cv.w{width:7px;margin-left:-3.5px;border-radius:5px 3px 6px 2px}.brw .brin i.ch.w{height:7px;margin-top:-3.5px;border-radius:3px 6px 2px 5px}
+.brw .brst{position:absolute;left:0;right:0;top:0;height:110px;pointer-events:none;z-index:2;transition:opacity .25s linear}.brw .brst b{position:absolute;bottom:0;width:10px;height:60px;border-radius:50%;border-left:3px solid rgba(120,130,140,.55);animation:brs 2.2s ease-in-out infinite}.brw .brst b:nth-child(1){left:32%}.brw .brst b:nth-child(2){left:50%;animation-delay:.7s}.brw .brst b:nth-child(3){left:68%;animation-delay:1.3s}
+@keyframes brs{0%{transform:translateY(46px) scaleY(.6);opacity:0}40%{opacity:1}100%{transform:translateY(-6px) scaleY(1.1);opacity:0}}
+.brw .brpan em{position:absolute;bottom:12px;left:0;right:0;text-align:center;font:500 11.5px "IBM Plex Sans KR";font-style:normal;color:#5b6066}.brw .brq{min-height:18px;text-align:center}`;document.head.appendChild(st)}
+W__.__BRGO=o=>{try{if(o==='go'){bc={v:[],h:[],t0:Date.now(),warm:0,msg:''};bdraw();return 1}binvite();return 1}catch(e){return String(e)}};
+W__.__BR=()=>({cash:S.cash,rep:S.rep,S:JSON.parse(JSON.stringify(BR())),cur:bc?JSON.parse(JSON.stringify(bc)):null});
+}
+
 /* ================= 12/30 우엉 — 칼등으로 긁기 (F&B 줄자, fnb.json reserve.burdock_toast) =================
    우엉 조림 두부 토스트(「겨울 뿌리는 단맛이 아래로 내려가.」)의 밑손질.
    - 손 = 긁기. 흙우엉을 칼등으로 좌우로 긁는다. 향은 껍질 바로 밑 — 필러로 벗기면 하얘지고 향이 간다(fnb.json trap).
