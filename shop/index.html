@@ -14565,6 +14565,17 @@ setInterval(()=>{try{if(!CHO())return;const P=document.querySelector('#ov.show .
 /* 12/30 첫날 걷기: 마감 종이 끝 「마감 도장 · 발주서 쓰기」와 아래 띠 노란 「발주서 쓰기」가 한 화면에 둘 — 종이에 큰 단추가 있는 동안 띠 단추는 숨긴다(주 단추 하나) */
 {const st=document.createElement('style');st.textContent='body.chpb #act{visibility:hidden}';document.head.appendChild(st);
 setInterval(()=>{try{const on=CHO()&&!!document.querySelector('#ov.show .paper:not(.peek) button.big');document.body.classList.toggle('chpb',on)}catch(_){}},250)}
+/* 고른 접시가 쓰인다: 작은 것에서 접시를 골랐으면, 커피 아닌 주문을 낼 때 계산대 위에 그 접시에 담겨 잠깐 놓인다(말 없음) */
+{const PX=716,PY=()=>FLOOR-102;let PL=null;
+on('tick',()=>{try{if(!CHO()||!S.sm||!S.sm.pick||!S.sm.pick.plate)return;for(const c of cust){if(c._chok&&!c._plt){c._plt=1;if(c.order&&!(c.order.r&&c.order.r.bean))PL={t:performance.now(),i:S.sm.pick.plate.i}}}}catch(_){}});
+on('drawTop',()=>{try{if(!PL)return;const a=(performance.now()-PL.t)/1000;if(a>2.8){PL=null;return}const Y=PY(),k=a<.18?a/.18:1,al=a>2.3?Math.max(0,(2.8-a)/.5):1;x.save();x.globalAlpha=al;x.translate(PX,Y-(1-k)*10);
+ if(PL.i===0){x.fillStyle='#2B2F36';x.beginPath();x.moveTo(-21,-4);x.lineTo(20,-5);x.lineTo(22,0);x.lineTo(-22,1);x.closePath();x.fill()}
+ else if(PL.i===1){x.fillStyle='#C9CED6';x.fillRect(-7,-2,14,3);x.fillStyle='#FFFFFF';x.beginPath();x.ellipse(0,-4,21,4,0,0,7);x.fill();x.fillStyle='#E4E7EC';x.beginPath();x.ellipse(0,-4,14,2.4,0,0,7);x.fill()}
+ else{x.fillStyle='#9A6B43';x.beginPath();x.moveTo(-23,-4);x.lineTo(19,-5);x.lineTo(21,0);x.lineTo(-22,1);x.closePath();x.fill();x.fillStyle='#FFFFFF';x.beginPath();x.moveTo(-15,-6);x.lineTo(14,-7);x.lineTo(16,-3);x.lineTo(-16,-2);x.closePath();x.fill()}
+ x.fillStyle='#C98A4B';x.beginPath();x.ellipse(0,-11,11,6.5,-.06,0,7);x.fill();x.fillStyle='#E3B27A';x.beginPath();x.ellipse(-2,-13,6,2.6,-.2,0,7);x.fill();
+ x.restore()}catch(_){}});
+W__.__PLATE=i=>{PL={t:performance.now(),i}};
+}
 }
 
 /* ================= 12/29 빵 숫자 카드 — 「오늘은, 이만큼만 구웠어요.」 =================
