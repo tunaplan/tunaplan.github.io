@@ -2072,8 +2072,8 @@ function hntDone(key,host){const i=host&&host.querySelector('.hnt');if(!i)return
 /* 12/30 「책 한 권은 커피 네 잔이 받쳐」(게임 마감 종이 3d555936 · 장부 워크숍자료_한잔과한권 · fnb.json one_cup와 같은 셈): 한 개가 남기는 것 = 값 − 원가 − 카드 0.4% − 부가세(값÷11) − 월세 15% − 사람 27.5% − 그 밖 10%. 책 한 권(정가 18,000 · 공급률 70%)은 같은 셈으로 −4,122. 가장 많이 남기는 줄로 몇 개가 메우나 */
 function mnBook(m){let b=null;for(const it of m.items){const p=+it.p,c=+it.c;if(!(p>0&&c>0)||!it.n)continue;const l=p-c-p*.004-p/11-p*(.15+.275+.10);if(l>0&&(!b||l>b.l))b={n:it.n,l}}if(!b)return '';const k=Math.ceil(4122/b.l);return k>0&&k<100?`\n책 한 권은 ${b.n} ${KN(k)}${KN(k).endsWith('나')?'가':'이'} 받쳐.`:''}
 /* 12/30 토마토 「자기 식으로 낼 때 의견 분석 · 의견 교환, 컨설트처럼」: 메뉴판 줄마다 고객이 넣은 숫자를 읽고 한마디(좋은 점 · 될 수 있는 것). 막지 않는다 */
-function mnTalk(it){const p=+it.p,c=+it.c,m=+it.m,n=(it.n||'').trim();if(!(p>0))return '';if(!n)return '이름이 비었어. 고객은 값보다 이름으로 기억해.';if(!(c>0)){/* F&B fnb.json reserve(12/30) 한 개 원가 — 「우리 셈으론」으로만 */const R=[[/피콜로|코르타도/,552],[/유자\s*아메리카노/,690],[/소금빵/,403],[/스콘/,707],[/머랭/,1299],[/플랫/,396]],f=R.find(([r])=>r.test(n));return f?`원가 칸이 비었어. 우리 셈으론 ${won(f[1])}쯤. 넣으면 남는 걸 같이 볼게.`:''}const l=p-c-p*.004-p/11-p*.525,cr=c/p;
- if(l<=0){const need=Math.ceil(c/(1-.004-1/11-.525)/100)*100;return `한 개 팔 때마다 ${won(Math.round(-l/10)*10)} 모자라. ${won(need)}부터 남아. 아니면 이건 사람을 부르는 메뉴로 두고, 옆 줄이 메워.`}
+function mnTalk(it){const p=+it.p,c=+it.c,m=+it.m,n=(it.n||'').trim();if(!(p>0))return '';if(!n)return '이름이 비었어. 고객은 값보다 이름으로 기억해.';if(!(c>0)){/* F&B fnb.json reserve(12/30) 한 개 원가 — 「우리 셈으론」으로만 */const R=[[/피콜로|코르타도/,552],[/유자\s*아메리카노/,690],[/소금빵/,403],[/스콘/,707],[/머랭/,1299],[/플랫/,396]],f=R.find(([r])=>r.test(n));return f?`우리 셈으론 원가 ${won(f[1])}쯤. 원가를 넣으면 남는 걸 같이 볼게.`:''}const l=p-c-p*.004-p/11-p*.525,cr=c/p;
+ if(l<=0){const need=Math.ceil(c/(1-.004-1/11-.525)/100)*100;let k=0;try{const L=(mnGet()||{items:[]}).items.filter(j=>{const P=+j.p,C=+j.c;return P>0&&C>0&&(j.n||'').trim()&&P-C-P*.004-P/11-P*.525<=0});k=L.findIndex(j=>(j.n||'').trim()===n)}catch(_){}return k<=0?`한 개 팔 때마다 ${won(Math.round(-l/10)*10)} 모자라. ${won(need)}부터 남아. 아니면 이건 사람을 부르는 메뉴로 두고, 옆 줄이 메워.`:`여기도 ${won(Math.round(-l/10)*10)} 모자라. ${won(need)}부터.`}
  if(cr>=.4)return `원가가 높아. 대신 고객이 값어치를 알아봐. 덜 남는 만큼 ${m>0?`하루 ${KN(Math.ceil(m*1.3))}`:'더 많이'} 나가면 돼.`;
  if(cr<=.15){/* 같은 말 되풀이 금지: 많이 남는 줄이 여럿이면 첫 줄만 길게 */let k=0;try{const L=(mnGet()||{items:[]}).items.filter(j=>+j.p>0&&+j.c>0&&+j.c/+j.p<=.15&&(j.n||'').trim());k=L.findIndex(j=>(j.n||'').trim()===n)}catch(_){}return k<=0?`많이 남는 줄. 싸 보이지 않게, 값은 잔과 그릇으로.`:k===1?'여기도 많이 남아. 하나만 앞에 세우고 나머지는 조용히.':''}
  if(m>0&&m<3)return `하루 ${KN(m)}${KN(m).endsWith('나')?'면':'이면'} 매일 만들 메뉴는 아니야. 요일을 정하면 기다리는 사람이 생겨.`;
@@ -2113,11 +2113,11 @@ function mnMini(){const cv=document.getElementById('mnmini');if(cv)mnDraw(cv,mnG
 function bkTalk(B){const q=(B.q||'').trim(),ul=(B.ul||'').trim(),body=(B.body||'').trim(),t=(B.t||'').trim();
  if(!q&&!ul&&!body)return '';
  if(/추천|강추|필독|꼭 읽|최고의|인생 ?책/.test(body+q))return '「추천」은 빼도 돼. 어디서 멈췄는지만 있으면 고객이 알아서 찾아 와.';
- if(ul&&!t)return '제목이 비었어. 밑줄이 좋아도 고객은 책 이름으로 찾아.';
+ if(ul&&!t)return '책 이름이 없어. 밑줄이 좋아도 고객은 책 이름으로 찾아.';
  if(q.length>32)return '물음이 길어. 반으로 줄이면 첫 장에서 손이 멈춰.';
  if(q&&!/[?？]$/.test(q))return '물음표 없이 끝났어. 그대로면 혼잣말이라 좋고, 「?」를 붙이면 댓글이 달려.';
  if(ul.length>80)return '밑줄이 길어. 한 문장만 남기면 사진으로 찍혀 돌아다녀.';
- if(ul&&!(B.pg||'').trim())return '쪽이 비었어. 숫자 하나면 서점에서 그 쪽을 펼쳐 봐.';
+ if(ul&&!(B.pg||'').trim())return '쪽 숫자 하나면 서점에서 그 쪽을 펼쳐 봐.';
  if(ul&&!body)return '밑줄만으로도 돼. 다만 왜 멈췄는지 한 줄이면 남의 책이 아니라 내 책이 돼.';
  if(ul&&/[「“"]/.test(ul))return '밑줄이 대사야. 소설은 담아 두는 책이라, 물음보다 이 대사로 첫 장을 열면 장면이 먼저 보여.';
  if(ul&&/(해야|하라|습관|방법|돈|시간을|법이다|이 중요)/.test(ul))return '쓸모가 있는 밑줄이야. 이런 책은 밑줄 긋는 책이라, 밑줄을 첫 장으로 당기면 저장이 늘어.';
