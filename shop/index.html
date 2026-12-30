@@ -13117,8 +13117,8 @@ function done(k){const B=SB(),m=cur.m,c=k==='fresh'?cup(RT[m]):cup(FROZ);B.pick[
 OV.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-sbx]');if(!b)return;e.stopPropagation();e.preventDefault();try{const k=b.dataset.sbx;
  if(k==='end'){shut();const B=SB(),p=B.pick[MO()];if(p&&p.k==='fresh'){setTimeout(()=>{try{say('tree','…생딸기네. 말 안 해도 아는구나.',4.5)}catch(_){}},OPEN_SEC*120);S.rep=clamp(S.rep+.3,0,100);try{repNote(.3,'생딸기')}catch(_){}}return}
  if(!cur)return;if(k==='flip'&&cur.i<2){cur.i++;draw()}else if(k==='fresh'&&RT[cur.m]){done('fresh')}else if(k==='froz'){done('froz')}}catch(er){console.error(er)}},true);
-function go(){const B=SB(),m=MO();B.m[m]=S.day;try{save()}catch(_){}cur={m,i:0};draw()}
-const due=()=>{try{const B=SB();return !!(S&&S.area&&S.phase==='open'&&S.day>=9&&!B.m[MO()]&&run&&run.t>OPEN_SEC*.4&&!(typeof PR!=='undefined'&&PR)&&!GM&&!(CO&&MYCH()!=='tree')&&!cust.some(c=>c.state==='counter'))}catch(_){return false}};
+function go(){const B=SB(),m=MO();B.m[m]=S.day;(S.fnbq=S.fnbq||{n:0,until:0,day:0}).day=S.day;try{save()}catch(_){}cur={m,i:0};draw()}
+const due=()=>{try{const B=SB();return !!(S&&S.area&&S.phase==='open'&&S.day>=9&&!(S.fnbq&&S.fnbq.day===S.day)&&!B.m[MO()]&&run&&run.t>OPEN_SEC*.4&&!(typeof PR!=='undefined'&&PR)&&!GM&&!(CO&&MYCH()!=='tree')&&!cust.some(c=>c.state==='counter'))}catch(_){return false}};
 let q=0;setInterval(()=>{try{if(cur||!due()){q=0;return}if(ov||document.body.classList.contains('fbon')||(W__.__OUTS&&W__.__OUTS().on)||document.body.classList.contains('focon')){q=0;return}if(++q<6)return;q=0;go()}catch(_){}},300);
 const css=document.createElement('style');css.textContent=`.sbx .sbs{position:relative;height:170px;margin:8px 0 6px}.sbx .sbt{position:absolute;left:50%;top:0;transform:translateX(-50%) rotate(-2deg);width:190px;height:140px;background:#fff;border-radius:6px;box-shadow:0 2px 0 rgba(0,0,0,.08),0 6px 14px rgba(0,0,0,.06);display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;-webkit-user-select:none;user-select:none}
 .sbx .sbt.under{transform:translateX(-46%) rotate(3deg);background:#EEF0F2;cursor:default}.sbx .sbt small{font:500 12px "IBM Plex Sans KR";color:#5b6066}.sbx .sbt b{font:600 34px "IBM Plex Mono",monospace;color:#c8452e;margin-top:6px;min-height:40px}.sbx .sbt em{position:absolute;bottom:8px;font:500 11px "IBM Plex Sans KR";font-style:normal;color:#9aa0a6}
@@ -13179,6 +13179,7 @@ W__.__PZ=()=>({S:JSON.parse(JSON.stringify(PZ())),cur:cur?Object.assign({},cur):
    - 값: 딸기 1kg 20,032(헤럴드경제 2026-12-18) · 원당 500g 1,195(G마켓 2457177954) · 레몬 1개 800(est) = 22,027원 → 1,100g, 20g 400원.
      순서: 섞어 1시간 → 센 불 15분 → 레몬즙 → 찬 접시. 실패 둘: 물처럼 흐름(덜 졸임) · 딱딱(너무 졸임, 물 한 숟갈). (fnb.json reserve.jam_scone)
    - 시험하는 동안은 냄비를 불에서 내린다(NCHFP 「Testing Jelly without Added Pectin」: 접시 시험 동안 나머지는 불에서 내림, 12/30 읽음). 기울여 본 뒤 다시 올린다.
+   - F&B 영업 장면 공통(S.fnbq, 12/30 15:20): 하루 하나만(딸기 값표 포함). 「넘어간다」는 늘 손해 없음, 두 번 잇달아 넘기면 사흘 쉼.
    - 두 번째부터(지난번 결과 S.jmk.last): 첫 말이 지난번을 받는다. 지난번에 맞게 끈 사람은 시계가 가려진다(「이번엔 시계 안 봐.」) — 접시만으로.
    - 열흘마다(10 · 20 · 30일) 문 연 동안, 계산대에 고객이 없을 때. 끈 시각으로 잼이 갈린다: 12분 전 흐름 · 12~18분 맞음 · 18분 넘으면 딱딱.
    - 맞으면 다음 날 아침 한 줄과 평판 +0.3. 주사위(rand)를 쓰지 않는다. */
@@ -13214,15 +13215,15 @@ function joff(){if(!jc||jc.off)return;jc.off=1;clearInterval(jt);jt=null;const m
  jpaper(`<span class="tag">딸기잼 · ${jw(COST)}원</span>${end}<button class="big" data-jmk="end">계산대로</button>`)}
 OV.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-jmk]');if(!b)return;e.stopPropagation();e.preventDefault();try{const k=b.dataset.jmk;
  if(k==='go'){jc={m:0,tilt:0,drop:null,nc:!!((S.jmk||{}).last&&S.jmk.last.st==='set')};jdraw();clearInterval(jt);jt=setInterval(jtick,1000);return}
- if(k==='skip'||k==='end'){jc=null;clearInterval(jt);jt=null;shut();return}
+ if(k==='skip'||k==='end'){(k==='skip'?((S.fnbq=S.fnbq||{n:0,until:0,day:0}).n++,S.fnbq.n>=2&&(S.fnbq.until=S.day+3,S.fnbq.n=0)):(S.fnbq&&(S.fnbq.n=0)));jc=null;clearInterval(jt);jt=null;shut();return}
  if(!jc)return;if(k==='drop'&&!jc.off)jdrop();else if(k==='off')joff()}catch(er){console.error(er)}},true);
 /* 다음 날 아침 한 줄 */
 on('dayopen',()=>{try{const B=S.jmk;if(!B||!B.last||B.last.said||B.last.d>=S.day)return;B.last.said=1;const st=B.last.st;
  if(st==='set'){S.rep=clamp(S.rep+.3,0,100);try{repNote(.3,'딸기잼')}catch(_){}}
  const line=st==='set'?['tomato','스콘 반 가르고 잼 얹었더니, 잼 더 달래.']:st==='run'?['tree','잼이 스콘에 다 스며들었어. …그것도 맛있대.']:['tree','물 한 숟갈 넣고 다시 데웠어. 말 안 했어.'];
  try{save()}catch(_){}setTimeout(()=>{try{say(line[0],line[1],5)}catch(_){}},OPEN_SEC*250)}catch(_){}});
-const jdue=()=>{try{const B=JM();return !!(S&&S.area&&S.phase==='open'&&S.day>=10&&S.day%10===0&&!B.d[S.day]&&B.seen!==S.day&&run&&run.t>OPEN_SEC*.25&&!(typeof PR!=='undefined'&&PR)&&!GM&&!(CO&&MYCH()!=='tree')&&!cust.some(c=>c.state==='counter'))}catch(_){return false}};
-let jq=0;setInterval(()=>{try{if(jc||!jdue()){jq=0;return}if(ov||document.body.classList.contains('fbon')||(W__.__OUTS&&W__.__OUTS().on)||document.body.classList.contains('focon')||document.body.classList.contains('jbgo')){jq=0;return}if(++jq<6)return;jq=0;JM().seen=S.day;try{save()}catch(_){}jinvite()}catch(_){}},300);
+const jdue=()=>{try{const B=JM();return !!(!(S.fnbq&&(S.day<(S.fnbq.until||0)||S.fnbq.day===S.day))&&S&&S.area&&S.phase==='open'&&S.day>=10&&S.day%10===0&&!B.d[S.day]&&B.seen!==S.day&&run&&run.t>OPEN_SEC*.25&&!(typeof PR!=='undefined'&&PR)&&!GM&&!(CO&&MYCH()!=='tree')&&!cust.some(c=>c.state==='counter'))}catch(_){return false}};
+let jq=0;setInterval(()=>{try{if(jc||!jdue()){jq=0;return}if(ov||document.body.classList.contains('fbon')||(W__.__OUTS&&W__.__OUTS().on)||document.body.classList.contains('focon')||document.body.classList.contains('jbgo')){jq=0;return}if(++jq<6)return;jq=0;JM().seen=S.day;(S.fnbq=S.fnbq||{n:0,until:0,day:0}).day=S.day;try{save()}catch(_){}jinvite()}catch(_){}},300);
 {const st=document.createElement('style');st.textContent=`.jmk .jmp{display:flex;justify-content:center;margin:6px 0 4px}.jmk .jmpot{position:relative;width:150px;height:84px;border-radius:0 0 40px 40px;background:#2b2b29;display:flex;align-items:center;justify-content:center;overflow:hidden}.jmk .jmpot::before{content:"";position:absolute;left:8px;right:8px;top:8px;height:22px;border-radius:50%;background:#b8202e}.jmk .jmpot i{position:absolute;top:12px;width:10px;height:10px;border-radius:50%;background:#d8394a;animation:jmb 1.1s infinite ease-in-out}.jmk .jmpot i:nth-child(1){left:40px}.jmk .jmpot i:nth-child(2){left:72px;animation-delay:.4s}.jmk .jmpot i:nth-child(3){left:100px;animation-delay:.75s}.jmk .jmpot.off i{animation:none;opacity:0}.jmk .jmp{flex-direction:column;align-items:center}.jmk .jmps{font:500 11px "IBM Plex Sans KR";color:#5b6066;margin-top:4px}.jmk .jmpot b{position:relative;margin-top:30px;font:500 18px "IBM Plex Mono",monospace;color:#f4efe6}
 @keyframes jmb{0%,100%{transform:scale(.4);opacity:.2}50%{transform:scale(1);opacity:1}}
 .jmk .jmpl{position:relative;height:170px;display:flex;align-items:center;justify-content:center;perspective:500px;touch-action:none;cursor:grab;background:#F4F5F7;border-radius:12px;margin:8px 0}.jmk .jmplate{position:relative;width:150px;height:150px;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 10px #f1f2f4,0 3px 0 rgba(0,0,0,.08);transform-origin:50% 0}.jmk .jmd{position:absolute;left:50%;top:40%;width:30px;height:24px;border-radius:50% 50% 46% 46%;background:#b8202e;transform-origin:50% 0}.jmk .jmd.hard{background:#7c1420;border-radius:30%}.jmk .jmw{position:absolute;left:50%;top:40%;width:22px;height:8px;margin:-2px 0 0 -11px;border-top:1.5px solid rgba(255,255,255,.55);border-radius:50%}.jmk .jmpl em{position:absolute;bottom:8px;left:0;right:0;text-align:center;font:500 11.5px "IBM Plex Sans KR";font-style:normal;color:#5b6066}`;document.head.appendChild(st)}
@@ -13262,7 +13263,7 @@ function sbake(){const tg=sc.turns.filter(x=>x==='t').length,res=tg>=2?'full':sc
  spaper(`<span class="tag">소금빵 · 한 판 ${BATCH.toLocaleString('ko-KR')}원</span>${end}<button class="big" data-slt="end">계산대로</button>`)}
 OV.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-slt]');if(!b)return;e.stopPropagation();e.preventDefault();try{const k=b.dataset.slt;
  if(k==='go'){sc={turns:[],t0:performance.now(),soft:0,msg:''};sdraw();return}
- if(k==='skip'||k==='end'){sc=null;shut();return}
+ if(k==='skip'||k==='end'){(k==='skip'?((S.fnbq=S.fnbq||{n:0,until:0,day:0}).n++,S.fnbq.n>=2&&(S.fnbq.until=S.day+3,S.fnbq.n=0)):(S.fnbq&&(S.fnbq.n=0)));sc=null;shut();return}
  if(k==='bake'&&sc&&sc.turns.length>=3)sbake()}catch(er){console.error(er)}},true);
 /* 종이를 닫으면 반죽도 접는다(값 안 나감) */
 setInterval(()=>{if(sc&&!document.querySelector('#ov.show .slt'))sc=null},1000);
@@ -13270,8 +13271,8 @@ on('dayopen',()=>{try{const B=S.slt;if(!B||!B.last||B.last.said||B.last.d>=S.day
  if(r!=='full'){S.rep=clamp(S.rep+.3,0,100);try{repNote(.3,'소금빵')}catch(_){}}
  const line=r==='hole'?['tomato','소금빵 반 갈라 보시더니 사진 찍으셨어. 구멍.']:r==='leak'?['tree','바닥 바삭한 거 어떻게 했냐고. …안 닦았다고 했어.']:['tree','속 꽉 찬 거, 러스크로 잘랐어. 그것도 팔려.'];
  try{save()}catch(_){}setTimeout(()=>{try{say(line[0],line[1],5)}catch(_){}},OPEN_SEC*250)}catch(_){}});
-const sdue=()=>{try{const B=SL();return !!(S&&S.area&&S.phase==='open'&&S.day>=13&&S.day%10===3&&!B.d[S.day]&&B.seen!==S.day&&run&&run.t>OPEN_SEC*.3&&!(typeof PR!=='undefined'&&PR)&&!GM&&!(CO&&MYCH()!=='tree')&&!cust.some(c=>c.state==='counter'))}catch(_){return false}};
-let sq=0;setInterval(()=>{try{if(sc||!sdue()){sq=0;return}if(ov||document.body.classList.contains('fbon')||(W__.__OUTS&&W__.__OUTS().on)||document.body.classList.contains('focon')||document.body.classList.contains('jbgo')){sq=0;return}if(++sq<6)return;sq=0;SL().seen=S.day;try{save()}catch(_){}sinvite()}catch(_){}},300);
+const sdue=()=>{try{const B=SL();return !!(!(S.fnbq&&(S.day<(S.fnbq.until||0)||S.fnbq.day===S.day))&&S&&S.area&&S.phase==='open'&&S.day>=13&&S.day%10===3&&!B.d[S.day]&&B.seen!==S.day&&run&&run.t>OPEN_SEC*.3&&!(typeof PR!=='undefined'&&PR)&&!GM&&!(CO&&MYCH()!=='tree')&&!cust.some(c=>c.state==='counter'))}catch(_){return false}};
+let sq=0;setInterval(()=>{try{if(sc||!sdue()){sq=0;return}if(ov||document.body.classList.contains('fbon')||(W__.__OUTS&&W__.__OUTS().on)||document.body.classList.contains('focon')||document.body.classList.contains('jbgo')){sq=0;return}if(++sq<6)return;sq=0;SL().seen=S.day;(S.fnbq=S.fnbq||{n:0,until:0,day:0}).day=S.day;try{save()}catch(_){}sinvite()}catch(_){}},300);
 {const st=document.createElement('style');st.textContent=`.slt .sld{position:relative;height:230px;background:#F4F5F7;border-radius:12px;margin:8px 0 6px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:34px;box-sizing:border-box;touch-action:none;cursor:ns-resize}
 .slt .slt3{width:120px;background:#ead9b8;clip-path:polygon(50% 0,100% 100%,0 100%);transition:height .35s ease}
 .slt .slroll{position:relative;height:26px;border-radius:13px;background:#e2cba0;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 0 rgba(0,0,0,.08);transition:all .35s ease}.slt .slroll.r0{width:126px;background:transparent;box-shadow:none}.slt .slroll.r1{width:118px;height:30px;border-radius:15px}.slt .slroll.r2{width:110px;height:36px;border-radius:18px}.slt .slroll.r3{width:100px;height:44px;border-radius:22px;background:#d9b57c}
@@ -13320,15 +13321,15 @@ function udone(){clearInterval(ut);const sec=uc.sec||0,sk=uc.peel?'peel':uc.n>=1
  upaper(`<span class="tag">우엉 · 식초 물 5분</span><h2>${h}</h2>${f}<button class="big" data-ubk="end">계산대로</button>`)}
 OV.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-ubk]');if(!b)return;e.stopPropagation();e.preventDefault();try{const k=b.dataset.ubk;
  if(k==='go'){const l=(S.ubk||{}).last;uc={ph:'scr',n:0,peel:0,again:!!l,nopeel:!!(l&&l.sk==='peel')};udraw();return}
- if(k==='skip'||k==='end'){uc=null;clearInterval(ut);shut();return}
+ if(k==='skip'||k==='end'){(k==='skip'?((S.fnbq=S.fnbq||{n:0,until:0,day:0}).n++,S.fnbq.n>=2&&(S.fnbq.until=S.day+3,S.fnbq.n=0)):(S.fnbq&&(S.fnbq.n=0)));uc=null;clearInterval(ut);shut();return}
  if(!uc)return;if(k==='peel'&&!uc.n&&!uc.nopeel){uc.peel=1;udraw()}else if(k==='cut'){if(uc.peel||uc.n>=4)ustart();else{uc.early=1;udraw()}}else if(k==='vin'&&uc.ph==='cut')udone()}catch(er){console.error(er)}},true);
 setInterval(()=>{if(uc&&uc.ph==='scr'&&!document.querySelector('#ov.show .ubk'))uc=null},1000);
 on('dayopen',()=>{try{const B=S.ubk;if(!B||!B.last||B.last.said||B.last.d>=S.day)return;B.last.said=1;const g=B.d[B.last.d]==='good';
  if(g){S.rep=clamp(S.rep+.3,0,100);try{repNote(.3,'우엉 토스트')}catch(_){}}
  const line=g?['tree','「이거 김밥 우엉이죠?」 …응. 근데 빵이야.']:B.last.col==='black'?['tomato','우엉 조림, 오늘은 간장 색이 좀 진해.']:['tomato','「우엉 맛이 약하네요.」 …그렇대.'];
  try{save()}catch(_){}setTimeout(()=>{try{say(line[0],line[1],5)}catch(_){}},OPEN_SEC*250)}catch(_){}});
-const udue=()=>{try{const B=UB();return !!(S&&S.area&&S.phase==='open'&&S.day>=16&&S.day%10===6&&!B.d[S.day]&&B.seen!==S.day&&run&&run.t>OPEN_SEC*.3&&!(typeof PR!=='undefined'&&PR)&&!GM&&!(CO&&MYCH()!=='tree')&&!cust.some(c=>c.state==='counter'))}catch(_){return false}};
-let uq=0;setInterval(()=>{try{if(uc||!udue()){uq=0;return}if(ov||document.body.classList.contains('fbon')||(W__.__OUTS&&W__.__OUTS().on)||document.body.classList.contains('focon')||document.body.classList.contains('jbgo')){uq=0;return}if(++uq<6)return;uq=0;UB().seen=S.day;try{save()}catch(_){}uinvite()}catch(_){}},300);
+const udue=()=>{try{const B=UB();return !!(!(S.fnbq&&(S.day<(S.fnbq.until||0)||S.fnbq.day===S.day))&&S&&S.area&&S.phase==='open'&&S.day>=16&&S.day%10===6&&!B.d[S.day]&&B.seen!==S.day&&run&&run.t>OPEN_SEC*.3&&!(typeof PR!=='undefined'&&PR)&&!GM&&!(CO&&MYCH()!=='tree')&&!cust.some(c=>c.state==='counter'))}catch(_){return false}};
+let uq=0;setInterval(()=>{try{if(uc||!udue()){uq=0;return}if(ov||document.body.classList.contains('fbon')||(W__.__OUTS&&W__.__OUTS().on)||document.body.classList.contains('focon')||document.body.classList.contains('jbgo')){uq=0;return}if(++uq<6)return;uq=0;UB().seen=S.day;(S.fnbq=S.fnbq||{n:0,until:0,day:0}).day=S.day;try{save()}catch(_){}uinvite()}catch(_){}},300);
 {const st=document.createElement('style');st.textContent=`.ubk .ubr{position:relative;height:170px;background:#e9dcc3;border-radius:12px;margin:8px 0 6px;display:flex;align-items:center;justify-content:center;touch-action:none;cursor:ew-resize}
 .ubk .ubroot{position:relative;width:250px;height:26px;border-radius:13px 6px 6px 13px;box-shadow:0 2px 0 rgba(0,0,0,.1);overflow:hidden}.ubk .ubdirt{position:absolute;inset:0;background:repeating-linear-gradient(100deg,rgba(60,45,30,.55) 0 6px,transparent 6px 15px);transition:opacity .2s}
 .ubk .ubr em{position:absolute;bottom:10px;left:0;right:0;text-align:center;font:500 11.5px "IBM Plex Sans KR";font-style:normal;color:#5b6066}
@@ -13343,7 +13344,7 @@ W__.__UB=()=>({S:JSON.parse(JSON.stringify(UB())),cur:uc?JSON.parse(JSON.stringi
      머랭은 맨 위 · 마지막(fail 첫 줄: 크림이 머랭을 녹인다). 냉동 딸기를 그대로 넣으면 물이 흥건(fail 둘째 줄).
    - 값: 한 잔 원가 1,299원(머랭 여섯 개 170 · 코코넛 휘핑 60g 853 · 냉동 딸기 40g 졸임 276), 5,500원. 아쿠아파바 머랭 ATK 레시피.
    - 머랭롤 흐름(연합뉴스 2026-12-25 검색 추이)을 따라 하지 않는다: 롤은 안 말고, 갈라진 걸 잔에 담는다(why_not_roll).
-   - 19 · 29일 문 연 동안, 계산대에 고객이 없을 때. 주사위(rand)를 쓰지 않는다. */
+   - 21 · 31일 문 연 동안(12/30 15:20 바꿈: 19일은 딸기 값표 날과 겹쳐서), 계산대에 고객이 없을 때. 주사위(rand)를 쓰지 않는다. */
 {
 const MQ=()=>{S.mqk=S.mqk||{d:{},last:null};return S.mqk};
 const L={j:{nm:'딸기 졸임',c:'#b8202e',h:26},f:{nm:'냉동 딸기',c:'#d9707a',h:26},c:{nm:'코코넛 크림',c:'#ece1c6',h:30},m:{nm:'부순 머랭',c:'#fffdf7',h:30}};
@@ -13360,15 +13361,15 @@ function mgive(){const s=mc.st,top=s[2]==='m',raw=s.includes('f'),B=MQ(),res=!to
  mpaper(`<span class="tag">부서진 머랭 컵 · 원가 1,299원</span>${end}<button class="big" data-mqk="end">계산대로</button>`)}
 OV.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-mqk]');if(!b)return;e.stopPropagation();e.preventDefault();try{const k=b.dataset.mqk;
  if(k==='go'){mc={st:[]};mdraw();return}
- if(k==='skip'||k==='end'){mc=null;shut();return}
+ if(k==='skip'||k==='end'){(k==='skip'?((S.fnbq=S.fnbq||{n:0,until:0,day:0}).n++,S.fnbq.n>=2&&(S.fnbq.until=S.day+3,S.fnbq.n=0)):(S.fnbq&&(S.fnbq.n=0)));mc=null;shut();return}
  if(!mc)return;if(k==='add'&&mc.st.length<3&&!mc.st.includes(b.dataset.v)){mc.st.push(b.dataset.v);mdraw()}else if(k==='undo'){mc.st.pop();mdraw()}else if(k==='give'&&mc.st.length>=3)mgive()}catch(er){console.error(er)}},true);
 setInterval(()=>{if(mc&&!document.querySelector('#ov.show .mqk'))mc=null},1000);
 on('dayopen',()=>{try{const B=S.mqk;if(!B||!B.last||B.last.said||B.last.d>=S.day)return;B.last.said=1;const r=B.last.res;
  if(r==='ok'){S.rep=clamp(S.rep+.3,0,100);try{repNote(.3,'머랭 컵')}catch(_){}}
  const line=r==='ok'?['tree','어제 그분, 잔 옆을 찍어 가셨어. 층.']:r==='soak'?['tomato','머랭이 눅었다고 한 숟갈 남기셨어.']:['tree','딸기는 졸여 둘게. 오늘은.'];
  try{save()}catch(_){}setTimeout(()=>{try{say(line[0],line[1],5)}catch(_){}},OPEN_SEC*250)}catch(_){}});
-const mdue=()=>{try{const B=MQ();return !!(S&&S.area&&S.phase==='open'&&S.day>=19&&S.day%10===9&&!B.d[S.day]&&B.seen!==S.day&&run&&run.t>OPEN_SEC*.3&&!(typeof PR!=='undefined'&&PR)&&!GM&&!(CO&&MYCH()!=='tree')&&!cust.some(c=>c.state==='counter'))}catch(_){return false}};
-let mq=0;setInterval(()=>{try{if(mc||!mdue()){mq=0;return}if(ov||document.body.classList.contains('fbon')||(W__.__OUTS&&W__.__OUTS().on)||document.body.classList.contains('focon')||document.body.classList.contains('jbgo')){mq=0;return}if(++mq<6)return;mq=0;MQ().seen=S.day;try{save()}catch(_){}minvite()}catch(_){}},300);
+const mdue=()=>{try{const B=MQ();return !!(!(S.fnbq&&(S.day<(S.fnbq.until||0)||S.fnbq.day===S.day))&&S&&S.area&&S.phase==='open'&&S.day>=21&&S.day%10===1&&!B.d[S.day]&&B.seen!==S.day&&run&&run.t>OPEN_SEC*.3&&!(typeof PR!=='undefined'&&PR)&&!GM&&!(CO&&MYCH()!=='tree')&&!cust.some(c=>c.state==='counter'))}catch(_){return false}};
+let mq=0;setInterval(()=>{try{if(mc||!mdue()){mq=0;return}if(ov||document.body.classList.contains('fbon')||(W__.__OUTS&&W__.__OUTS().on)||document.body.classList.contains('focon')||document.body.classList.contains('jbgo')){mq=0;return}if(++mq<6)return;mq=0;MQ().seen=S.day;(S.fnbq=S.fnbq||{n:0,until:0,day:0}).day=S.day;try{save()}catch(_){}minvite()}catch(_){}},300);
 {const st=document.createElement('style');st.textContent=`.mqk .mqw{display:flex;justify-content:center;background:#F4F5F7;border-radius:12px;padding:16px 0 14px;margin:8px 0}
 .mqk .mqg{width:92px;height:118px;border:2.5px solid rgba(80,90,100,.35);border-top:0;border-radius:0 0 14px 14px;display:flex;flex-direction:column-reverse;overflow:hidden;background:rgba(196,204,212,.28);box-shadow:inset 6px 0 0 rgba(255,255,255,.55)}
 .mqk .mql{display:block;width:100%;position:relative;flex:none}.mqk .mql.m{background:#fffaf0}.mqk .mql.m b{position:absolute;width:14px;height:10px;border-radius:40% 55% 45% 50%;background:#fff;box-shadow:0 1px 0 #e9e1cf}.mqk .mql.m b:nth-child(1){left:6px;top:4px}.mqk .mql.m b:nth-child(2){left:26px;top:12px}.mqk .mql.m b:nth-child(3){left:44px;top:3px}.mqk .mql.m b:nth-child(4){left:62px;top:14px}.mqk .mql.m b:nth-child(5){left:14px;top:16px}.mqk .mql.m b:nth-child(6){left:52px;top:9px}.mqk .mql.m b:nth-child(7){left:72px;top:2px}
@@ -13401,7 +13402,7 @@ function bplate(){const n=bc.p.length,tex=n>22?'mush':n<8?'slab':'ok',smell=bc.s
  bpaper(`<span class="tag">아침 한 접시 · 9,000원</span><div class="bfd"><i class="toast"></i><i class="toast t2"></i><i class="scr ${tex}"></i></div>${said}<button class="big" data-bfk="end">계산대로</button>`)}
 OV.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-bfk]');if(!b)return;const k=b.dataset.bfk;if(!k)return;e.stopPropagation();e.preventDefault();try{
  if(k==='go'){bc={ph:'crumb',p:[32],heat:0,salt:0,saltHot:0};bdraw();return}
- if(k==='skip'||k==='end'){bc=null;shut();return}
+ if(k==='skip'||k==='end'){(k==='skip'?((S.fnbq=S.fnbq||{n:0,until:0,day:0}).n++,S.fnbq.n>=2&&(S.fnbq.until=S.day+3,S.fnbq.n=0)):(S.fnbq&&(S.fnbq.n=0)));bc=null;shut();return}
  if(!bc)return;
  if(k==='hit'&&bc.ph==='crumb'){const i=+b.dataset.v,s=bc.p[i];if(s>=2){const a=Math.ceil(s/2);bc.p.splice(i,1,a,s-a)}else{bc.p.push(1)}bdraw()}
  else if(k==='fry'&&bc.ph==='crumb'&&bc.p.length>=8){bc.ph='fry';bc.heat=1;bc.ty=1;bdraw()}
@@ -13413,8 +13414,8 @@ on('dayopen',()=>{try{const B=S.bfk;if(!B||!B.last||B.last.said||B.last.d>=S.day
  if(g){S.rep=clamp(S.rep+.3,0,100);try{repNote(.3,'아침 한 접시')}catch(_){}}
  const line=g?['tomato','어제 그분, 오늘은 둘이 왔어. 「달걀 아닌 거」 두 개.']:B.last.smell==='gone'?['tree','블랙솔트 통, 불 옆에서 치웠어.']:['tree','두부는 엄지로 네 번이면 돼. 세어 봤어.'];
  try{save()}catch(_){}setTimeout(()=>{try{say(line[0],line[1],5)}catch(_){}},OPEN_SEC*250)}catch(_){}});
-const bdue=()=>{try{const B=BF();return !!(S&&S.area&&S.phase==='open'&&S.day>=12&&S.day%10===2&&!B.d[S.day]&&B.seen!==S.day&&run&&run.t>OPEN_SEC*.15&&run.t<OPEN_SEC*.6&&!(typeof PR!=='undefined'&&PR)&&!GM&&!(CO&&MYCH()!=='tree')&&!cust.some(c=>c.state==='counter'))}catch(_){return false}};
-let bq=0;setInterval(()=>{try{if(bc||!bdue()){bq=0;return}if(ov||document.body.classList.contains('fbon')||(W__.__OUTS&&W__.__OUTS().on)||document.body.classList.contains('focon')||document.body.classList.contains('jbgo')){bq=0;return}if(++bq<6)return;bq=0;BF().seen=S.day;try{save()}catch(_){}binvite()}catch(_){}},300);
+const bdue=()=>{try{const B=BF();return !!(!(S.fnbq&&(S.day<(S.fnbq.until||0)||S.fnbq.day===S.day))&&S&&S.area&&S.phase==='open'&&S.day>=12&&S.day%10===2&&!B.d[S.day]&&B.seen!==S.day&&run&&run.t>OPEN_SEC*.15&&run.t<OPEN_SEC*.6&&!(typeof PR!=='undefined'&&PR)&&!GM&&!(CO&&MYCH()!=='tree')&&!cust.some(c=>c.state==='counter'))}catch(_){return false}};
+let bq=0;setInterval(()=>{try{if(bc||!bdue()){bq=0;return}if(ov||document.body.classList.contains('fbon')||(W__.__OUTS&&W__.__OUTS().on)||document.body.classList.contains('focon')||document.body.classList.contains('jbgo')){bq=0;return}if(++bq<6)return;bq=0;BF().seen=S.day;(S.fnbq=S.fnbq||{n:0,until:0,day:0}).day=S.day;try{save()}catch(_){}binvite()}catch(_){}},300);
 {const st=document.createElement('style');st.textContent=`.bfk .bfp{position:relative;height:216px;background:#F4F5F7;border-radius:12px;margin:8px 0 6px;display:flex;align-items:flex-start;justify-content:center;padding-top:8px;box-sizing:border-box}
 .bfk .bfpan{position:relative;width:176px;height:176px;border-radius:50%;background:#2f2f2d;box-shadow:inset 0 0 0 8px #3d3d3a,0 3px 0 rgba(0,0,0,.12)}.bfk .bfp.on .bfpan{box-shadow:inset 0 0 0 8px #3d3d3a,0 0 0 4px rgba(232,120,40,.35),0 3px 0 rgba(0,0,0,.12)}
 .bfk .bft{position:absolute;left:50%;top:50%;display:block;background:#f6f1e4;border-radius:22%;box-shadow:inset -2px -2px 0 rgba(0,0,0,.08);cursor:pointer;transition:transform .18s ease}.bfk .bft.mush{border-radius:50%;opacity:.85}
@@ -13450,7 +13451,7 @@ function ydone(){const L=left(),cut=Object.keys(yc.cut).length,B=YZ(),res=L===0&
  ypaper(`<span class="tag">유자청 · 유자 1 : 설탕 1</span><div class="yzj"><i></i><i></i></div>${end}<button class="big" data-yzk="end">계산대로</button>`)}
 OV.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-yzk]');if(!b)return;const k=b.dataset.yzk;if(!k)return;e.stopPropagation();e.preventDefault();try{
  if(k==='go'){yc={got:{},cut:{},msg:''};ydraw();return}
- if(k==='skip'||k==='end'){yc=null;shut();return}
+ if(k==='skip'||k==='end'){(k==='skip'?((S.fnbq=S.fnbq||{n:0,until:0,day:0}).n++,S.fnbq.n>=2&&(S.fnbq.until=S.day+3,S.fnbq.n=0)):(S.fnbq&&(S.fnbq.n=0)));yc=null;shut();return}
  if(!yc)return;
  if(k==='seed'){yc.got[b.dataset.v]=1;yc.msg=left()?'\u00a0':'다 뺐어.';ydraw()}
  else if(k==='pulp'){yc.cut[b.dataset.v]=1;yc.msg='그건 살이야.';ydraw()}
@@ -13460,8 +13461,8 @@ on('dayopen',()=>{try{const B=S.yzk;if(!B||!B.last||B.last.said||S.day<B.last.d+
  if(r!=='bitter'){S.rep=clamp(S.rep+.3,0,100);try{repNote(.3,'유자청')}catch(_){}}
  const line=r==='clean'?['tomato','「이거 직접 담근 거예요?」 …초록이가 고개만 끄덕였어.']:r==='torn'?['tree','유자 아메리카노, 오늘 거 살이 적어. 대신 진해.']:['tomato','유자 아메리카노 끝맛이 써. 씨 탓이래.'];
  try{save()}catch(_){}setTimeout(()=>{try{say(line[0],line[1],5)}catch(_){}},OPEN_SEC*250)}catch(_){}});
-const ydue=()=>{try{const B=YZ();return !!(S&&S.area&&S.phase==='open'&&S.day>=15&&S.day%10===5&&!B.d[S.day]&&B.seen!==S.day&&run&&run.t>OPEN_SEC*.3&&!(typeof PR!=='undefined'&&PR)&&!GM&&!(CO&&MYCH()!=='tree')&&!cust.some(c=>c.state==='counter'))}catch(_){return false}};
-let yq=0;setInterval(()=>{try{if(yc||!ydue()){yq=0;return}if(ov||document.body.classList.contains('fbon')||(W__.__OUTS&&W__.__OUTS().on)||document.body.classList.contains('focon')||document.body.classList.contains('jbgo')){yq=0;return}if(++yq<6)return;yq=0;YZ().seen=S.day;try{save()}catch(_){}yinvite()}catch(_){}},300);
+const ydue=()=>{try{const B=YZ();return !!(!(S.fnbq&&(S.day<(S.fnbq.until||0)||S.fnbq.day===S.day))&&S&&S.area&&S.phase==='open'&&S.day>=15&&S.day%10===5&&!B.d[S.day]&&B.seen!==S.day&&run&&run.t>OPEN_SEC*.3&&!(typeof PR!=='undefined'&&PR)&&!GM&&!(CO&&MYCH()!=='tree')&&!cust.some(c=>c.state==='counter'))}catch(_){return false}};
+let yq=0;setInterval(()=>{try{if(yc||!ydue()){yq=0;return}if(ov||document.body.classList.contains('fbon')||(W__.__OUTS&&W__.__OUTS().on)||document.body.classList.contains('focon')||document.body.classList.contains('jbgo')){yq=0;return}if(++yq<6)return;yq=0;YZ().seen=S.day;(S.fnbq=S.fnbq||{n:0,until:0,day:0}).day=S.day;try{save()}catch(_){}yinvite()}catch(_){}},300);
 {const st=document.createElement('style');st.textContent=`.yzk .yzb{display:grid;grid-template-columns:1fr 1fr;gap:10px;background:#efe7d6;border-radius:12px;padding:12px;margin:8px 0 6px}
 .yzk .yzh{position:relative;width:84px;height:84px;margin:0 auto;border-radius:50%;background:radial-gradient(circle at 50% 50%,#f7e27a 0 30px,#f3d44d 31px 36px,#e9c235 37px 40px,transparent 41px);}
 .yzk .yzp{position:absolute;width:14px;height:10px;margin:-5px 0 0 -7px;border-radius:50% 50% 40% 60%;background:#fbe98f;box-shadow:inset 0 0 0 1px rgba(200,160,30,.25);cursor:pointer}.yzk .yzp.gone{background:transparent;box-shadow:inset 0 0 0 1px rgba(200,160,30,.15);cursor:default}
@@ -13501,7 +13502,7 @@ function wgive(){const full=`<div class="bwbowl ${wc.bowl}">${LY.map((l,i)=>`<sp
  wpaper(`<span class="tag">겨울 곡물 볼 · 8,500원</span><div class="bwstage">${full}</div>${end}<button class="big" data-bwk="end">계산대로</button>`)}
 OV.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-bwk]');if(!b)return;const k=b.dataset.bwk;if(!k)return;e.stopPropagation();e.preventDefault();try{
  if(k==='go'){wc={bowl:null,n:0,salt:null};wdraw();return}
- if(k==='skip'||k==='end'){wc=null;shut();return}
+ if(k==='skip'||k==='end'){(k==='skip'?((S.fnbq=S.fnbq||{n:0,until:0,day:0}).n++,S.fnbq.n>=2&&(S.fnbq.until=S.day+3,S.fnbq.n=0)):(S.fnbq&&(S.fnbq.n=0)));wc=null;shut();return}
  if(!wc)return;
  if(k==='bowl'&&!wc.bowl){wc.bowl=b.dataset.v;wc.n=1;wdraw()}
  else if(k==='salt'&&wc.salt==null&&wc.n>0){wc.salt=wc.n-1;wdraw()}
@@ -13512,8 +13513,8 @@ on('dayopen',()=>{try{const B=S.bwk;if(!B||!B.last||B.last.said||B.last.d>=S.day
  if(r==='ok'){S.rep=clamp(S.rep+.3,0,100);try{repNote(.3,'곡물 볼')}catch(_){}}
  const line=r==='ok'?['tomato','「이 그릇 어디 거예요?」 …초록이가 「비밀.」이래.']:r==='flat'?['tree','곡물 볼은 깊은 그릇에만 낼게. 정했어.']:['tree','귀리 삶을 때 소금 넣었어. 오늘부터.'];
  try{save()}catch(_){}setTimeout(()=>{try{say(line[0],line[1],5)}catch(_){}},OPEN_SEC*250)}catch(_){}});
-const wdue=()=>{try{const B=BW();return !!(S&&S.area&&S.phase==='open'&&S.day>=18&&S.day%10===8&&!B.d[S.day]&&B.seen!==S.day&&run&&run.t>OPEN_SEC*.3&&!(typeof PR!=='undefined'&&PR)&&!GM&&!(CO&&MYCH()!=='tree')&&!cust.some(c=>c.state==='counter'))}catch(_){return false}};
-let wq=0;setInterval(()=>{try{if(wc||!wdue()){wq=0;return}if(ov||document.body.classList.contains('fbon')||(W__.__OUTS&&W__.__OUTS().on)||document.body.classList.contains('focon')||document.body.classList.contains('jbgo')){wq=0;return}if(++wq<6)return;wq=0;BW().seen=S.day;try{save()}catch(_){}winvite()}catch(_){}},300);
+const wdue=()=>{try{const B=BW();return !!(!(S.fnbq&&(S.day<(S.fnbq.until||0)||S.fnbq.day===S.day))&&S&&S.area&&S.phase==='open'&&S.day>=18&&S.day%10===8&&!B.d[S.day]&&B.seen!==S.day&&run&&run.t>OPEN_SEC*.3&&!(typeof PR!=='undefined'&&PR)&&!GM&&!(CO&&MYCH()!=='tree')&&!cust.some(c=>c.state==='counter'))}catch(_){return false}};
+let wq=0;setInterval(()=>{try{if(wc||!wdue()){wq=0;return}if(ov||document.body.classList.contains('fbon')||(W__.__OUTS&&W__.__OUTS().on)||document.body.classList.contains('focon')||document.body.classList.contains('jbgo')){wq=0;return}if(++wq<6)return;wq=0;BW().seen=S.day;(S.fnbq=S.fnbq||{n:0,until:0,day:0}).day=S.day;try{save()}catch(_){}winvite()}catch(_){}},300);
 {const st=document.createElement('style');st.textContent=`.bwk .bwpick{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0}.bwk .bwc{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:10px;height:170px;padding:14px 6px!important;border-radius:12px;background:#F4F5F7!important;border:0!important;box-shadow:none!important;cursor:pointer}.bwk .bwc small{font:500 12px "IBM Plex Sans KR";color:#3a3a36}
 .bwk .bwd{position:relative}.bwk .bwd.flat{width:130px;height:26px;border-radius:0 0 65px 65px/0 0 22px 22px;background:#f7f5ef;box-shadow:inset 0 -3px 0 #e6e1d3,0 3px 0 rgba(0,0,0,.06)}.bwk .bwd.deep{width:96px;height:62px;border-radius:0 0 48px 48px/0 0 46px 46px;background:#3e5b6b;box-shadow:inset 0 -5px 0 rgba(0,0,0,.18),0 3px 0 rgba(0,0,0,.08)}.bwk .bwd.deep i{position:absolute;left:8px;right:8px;top:6px;height:10px;border-radius:50%;background:rgba(255,255,255,.12)}.bwk .bwd.big{transform:scale(1.25);margin:16px auto 18px}
 .bwk .bwstage{display:flex;justify-content:center;align-items:flex-end;height:170px;background:#F4F5F7;border-radius:12px;margin:8px 0 4px;padding-bottom:22px;box-sizing:border-box}
@@ -14225,7 +14226,7 @@ const CH=()=>{const H=S.chh=S.chh||{d:0,n:0,late:0};if(H.d!==S.day){H.d=S.day;H.
 let LT=0;
 const WAIT=()=>{try{if(!CHO()||S.phase!=='open'||ov||HS.on)return null;const c=TR.queue&&TR.queue[0];return c&&!c._chok?c:null}catch(_){return null}};W__.__CHWAIT=()=>!!WAIT();
 on('draw',()=>{try{if(WAIT()&&!chipC)GD.ring(x,838,FLOOR-177,44,'h.take')}catch(_){}});
-/* 돋보기 12/30: 첫 주문 때 고객 말풍선이 기계 고리를 덮는다 → 기계 누르기가 익기 전에는 주문 말을 1.8초만 보이고 걷는다(주문 이름은 기계 위 꼬리표에 남아 있다) */{let wq=null,wt=0;setInterval(()=>{try{const q=WAIT();if(!q||chipC||GD.lv('h.take')>=2){wq=null;return}if(q!==wq){wq=q;wt=Date.now();return}if(Date.now()-wt>1800&&q.sayT>0)q.sayT=0}catch(_){}},200)}
+/* 돋보기 12/30: 첫 주문 때 고객 말풍선이 기계 고리를 덮는다 → 기계 누르기가 익기 전에는 주문 말을 1.8초만 보이고 걷는다(주문 이름은 기계 위 꼬리표에 남아 있다) */{let wq=null,wt=0;setInterval(()=>{try{const q=WAIT();if(!q||chipC||GD.lv('h.take')>=2){wq=null;return}if(q!==wq){wq=q;wt=Date.now();return}if(Date.now()-wt>1800&&q.sayT>0&&!q._nx)q.sayT=0}catch(_){}},200)}
 /* 앱 12/30: 첫날 미션 「네 손으로 주문 3개」가 2/3에서 문이 닫혔다(하루가 4분). 첫날만, 셋을 채우기 전에는 저녁 무렵에 시계가 기다리고 카페 고객이 한 명씩 더 온다(가장 길게 90초) */{let HT=0,SP=0,SAID=0;on('tick',dt=>{try{const m=S.mis;if(!CHO()||S.phase!=='open'||!run||S.day!==(S.ch1From||S.day)||!m||m.k!=='hand'||m.done||m.n>=m.goal||run.t<OPEN_SEC*.86||HT>90)return;run.t=Math.max(OPEN_SEC*.86,run.t-(dt||0));HT+=dt||0;SP+=dt||0;if(!SAID){SAID=1;try{say('tomato','한 잔만 더 내고 닫자.',3.4)}catch(_){}}if(SP>6&&!WAIT()&&!HS.on&&!(TR.queue&&TR.queue.length)&&cust.filter(q=>!q.hide).length<5){SP=0;spawn('cafe')}}catch(_){}})}
 on('tick',dt=>{try{/* 저울 12/29: 첫 주문은 손이 갈 때까지 시계가 서 있다(기계 누르기를 두 번 해 보기 전까지만) */if(WAIT()&&GD.lv('h.take')===0&&run)run.t=Math.max(0,run.t-(dt||0))}catch(_){}});
 {const el=document.createElement('p');el.className='gdl';el.id='chg';el.hidden=true;document.body.appendChild(el);const css=document.createElement('style');css.textContent='body.pzon #chg{display:none}body.chmo #prepb{display:none!important}#chg.chup{bottom:calc(176px + env(safe-area-inset-bottom,0px))}body.chh #chips{visibility:hidden}body.chh #knchip,body.chw #knchip{display:none!important}#chg{position:fixed;left:12px;right:12px;bottom:calc(88px + env(safe-area-inset-bottom,0px));z-index:44;max-width:496px;margin:0 auto;background:#fff;border-radius:14px;padding:11px 14px;box-shadow:0 4px 18px rgba(10,20,50,.18)}';document.head.appendChild(css);setInterval(()=>{try{const w=WAIT()&&!chipC;if(w){const nm=(WAIT().order&&WAIT().order.nm)||'';GD.line(el,'h.take',/아메리카노|라떼|플랫화이트|카푸치노|에스프레소|모카|커피/.test(nm)?(GD.lv('h.take')<1?'주문이 왔어. 고리가 뜬 커피 기계를 눌러.':'주문이 왔어. 커피 기계를 눌러.'):(GD.lv('h.take')<1?'주문이 왔어. 고리가 뜬 기계를 눌러.':'주문이 왔어. 기계를 눌러.'));return}
@@ -14395,6 +14396,17 @@ setInterval(()=>{try{if(!CHO())return;if(S.phase!=='closed'){const e=document.ge
  const near=e=>sp&&has()&&CHO()&&!document.querySelector('#ov.show')&&Math.hypot(e.clientX-sp.x,e.clientY-sp.y)<30;
  addEventListener('pointerdown',e=>{try{if(!near(e))return;clearTimeout(hold);hold=setTimeout(()=>{try{sway=performance.now()+1400;const R=S.rm=S.rm||{n:0,d:0};if(R.d!==S.day){R.d=S.day;R.n++;try{save()}catch(_){}}try{if(navigator.vibrate)navigator.vibrate(6)}catch(_){}}catch(_){}},900)}catch(_){}},true);
  for(const ev of['pointerup','pointercancel'])addEventListener(ev,()=>clearTimeout(hold),true)}
+/* 연필 12/30 「맡겨 둔 커피」: 계산대 위 「다음 사람」 병. 손으로 맞게 낸 잔 뒤 하루 한 번 동전 하나가 들어온다(누가 넣는지는 안 보인다).
+   동전이 있을 때 병을 누르면 지금 기다리는 고객 잔이 「다음 사람 거」가 된다 → 그 고객 한마디 · 평판 +.2. 돈 셈은 건드리지 않는다. 말 · 값은 내 예시, 주사위 없음 */
+{const JX=782,JY=()=>FLOOR-99;let sp=null;const NX=()=>{S.nx=S.nx||{c:0,d:0,g:0,t:0};return S.nx};
+ const f0=W__.__CHFIRST;W__.__CHFIRST=function(h){try{const N=NX();if(CHO()&&N.d!==S.day){N.d=S.day;setTimeout(()=>{try{N.c=Math.min(9,N.c+1);N.fl=Date.now();try{W__.__GDS&&W__.__GDS('stamp',.25)}catch(_){}try{save()}catch(_){}}catch(_){}},4200)}}catch(_){}return f0&&f0.apply(this,arguments)};
+ on('draw',()=>{try{if(!CHO()||!(S.chz&&S.chz.good))return;const N=NX(),y=JY();x.save();x.fillStyle='#EEF0F2';x.beginPath();x.moveTo(JX-7,y-16);x.lineTo(JX+7,y-16);x.lineTo(JX+8,y);x.lineTo(JX-8,y);x.closePath();x.fill();x.fillStyle='#1F4FB8';x.fillRect(JX-8,y-19,16,3.5);
+  x.fillStyle='#F2B90F';for(let i=0;i<Math.min(6,N.c);i++){x.beginPath();x.ellipse(JX-3+(i%3)*3,y-2-Math.floor(i/3)*3-(i%2),2.2,1.1,0,0,7);x.fill()}
+  if(N.fl&&Date.now()-N.fl<900){x.globalAlpha=1-(Date.now()-N.fl)/900;x.beginPath();x.ellipse(JX,y-20-(Date.now()-N.fl)/60,2.2,1.1,0,0,7);x.fill()}
+  x.restore();const cv=x.canvas,rc=cv.getBoundingClientRect(),q=new DOMPoint(JX,y-8).matrixTransform(x.getTransform()),nx=rc.left+q.x*rc.width/cv.width,ny=rc.top+q.y*rc.height/cv.height;if(nx>-40&&nx<document.documentElement.clientWidth+40){sp={x:nx,y:ny};W__.__JAR={x:Math.round(nx),y:Math.round(ny),c:N.c}}}catch(_){}});
+ addEventListener('pointerdown',e=>{try{if(!sp||!CHO()||S.phase!=='open'||document.querySelector('#ov.show')||HS.on||!(S.chz&&S.chz.good)||Math.hypot(e.clientX-sp.x,e.clientY-sp.y)>24)return;const N=NX(),q=WAIT();
+  if(N.c>0&&q&&!q._nx){e.stopPropagation();e.preventDefault();N.c--;N.g++;q._nx=1;{const k=N.g%3;setTimeout(()=>{try{say('tomato',['…받더라. 안 받을 줄 알았는데.','고맙단 말은 안 하고, 잔을 두 손으로 들더라.','나가면서 병에 하나 넣고 갔어. 못 본 척했어.'][k],3.6);if(k===2){N.c=Math.min(9,N.c+1);N.fl=Date.now()}}catch(_){}},2600)}S.rep=clamp(S.rep+.2,0,100);try{repNote(.2,'다음 사람 잔')}catch(_){}try{if(navigator.vibrate)navigator.vibrate(8)}catch(_){}try{save()}catch(_){}return}
+  if(N.t!==S.day){N.t=S.day;e.stopPropagation();say('tomato',N.c>0?'다음 사람 거야. 줄 선 분 있을 때 눌러.':'비었어. 누가 넣는지는 나도 몰라.',3.2)}}catch(_){}},true)}
 }
 
 /* ================= 12/29 빵 숫자 카드 — 「오늘은, 이만큼만 구웠어요.」 =================

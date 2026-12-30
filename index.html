@@ -2092,6 +2092,8 @@ function mnWhole(m){const N=m.items.filter(i=>(i.n||'').trim()&&+i.p>0),cof=N.fi
  for(const f of['유자','딸기','말차','쑥','밤','무화과']){if(N.filter(i=>i.n.includes(f)).length>1)return `\n둘 다 ${f}면, 하나는 안 보여.`}}
  const fd=N.filter(i=>/빵|스콘|쿠키|케이크|휘낭시에|마들렌|토스트|샌드위치|파이|타르트|베이글|크루아상|브라우니|포카치아|머핀|와플|디저트/.test(i.n));
  if(!fd.length)return '\n커피 옆에 손에 쥘 것이 없어. 한 잔이 한 잔으로 끝나.';
+ {/* 잘 맞는 짝: fnb.json advisor.pairs.good — 둘이 만 원 안일 때만, 아니면 아래 값 한마디로 */const has=r=>N.find(i=>r.test(i.n)),GD=[[/소금빵/,/아메리카노|롱블랙/,'짠맛을 쓴맛이 세워.'],[/플랫/,/브라우니/,'쓴맛 옆에 덜 단 코코아.'],[/귀리 ?라떼/,/말차/,'둘 다 곡물 결이야.'],[/쑥/,/두유/,'두유가 쓴맛을 둥글게 해.']];
+  for(const[a,b,t]of GD){const x=has(a),y=has(b);if(x&&y&&x!==y&&+x.p+ +y.p<=10000)return `\n${x.n.trim()} 옆에 ${y.n.trim()}. ${t} 둘이 ${won(+x.p+ +y.p)}, 한 줄에 붙여 두면 같이 나가.`}}
  const c1=cof.reduce((a,b)=>+a.p<=+b.p?a:b),f1=fd.reduce((a,b)=>+a.p<=+b.p?a:b),sm=+c1.p+ +f1.p;
  if(sm>10000)return `\n${c1.n.trim()} + ${f1.n.trim()} = ${won(sm)}. 만 원 위야. 하나를 내려 만 원 안에 넣어 볼 만해.`;
  return `\n${c1.n.trim()} + ${f1.n.trim()} = ${won(sm)}. 만 원 안. 둘이 같이 나가기 좋아.`}
