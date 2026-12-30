@@ -2427,6 +2427,7 @@ const GD=(()=>{let T=performance.now(),AW=null;const seen={};const M=()=>{try{re
   else if(big.length>1){t='하나를 골라 눌러.';tg=big}
   else if(opt.length>=2&&opt.length<=8){t='하나를 골라 눌러.';tg=opt}
   else if(opt.length===1){const n=nm(opt[0]);t=`「${n}」${jo(n)} 눌러.`;tg=opt}
+  /* 앱 시험 손 12/30: 고를 칸이 화면 밖인데 8초 손이 없으면 종이를 그 칸까지 한 번 천천히 굴린다 */try{if(sk==='sub.smb'&&so.length&&isP){if(!P._gs0)P._gs0=Date.now();if(!P._gsc&&far(so[0])&&Date.now()-P._gs0>8000){P._gsc=1;const r=sm.getBoundingClientRect(),pr=P.getBoundingClientRect();P.scrollTo({top:P.scrollTop+(r.top-pr.top)-60,behavior:'smooth'})}}}catch(_){}
   const K=sk||key;CUR={P,k:t?K:''};
   GD.line(W,K,t);clear();if(t&&GD.lv(K)===0)tg.slice(0,8).forEach(b=>b.classList.add('gdp'))}catch(e){W__._gde=String(e&&e.stack||e).slice(0,300)}};
  {let LT=0;const RN=()=>{try{return TZF.real()}catch(_){return performance.now()}},loop=()=>{const r=RN();if(r-LT>=400){LT=r;TICK()}requestAnimationFrame(loop)};requestAnimationFrame(loop)}}
@@ -13040,6 +13041,40 @@ const css=document.createElement('style');css.textContent=`.evp{background:#F4F5
 .evp .evi.on .evpic i{filter:brightness(1.1)}`;document.head.appendChild(css);
 W__.__EVE=()=>{const E=S.eve,L=E&&E.log&&E.log[E.log.length-1];return {cur:E&&E.cur?Object.assign({},E.cur):null,last:L&&L.d===S.day-1?L:null,due:due(),need:need()}};
 W__.__EVEGO=nd=>{try{const P=OV&&OV.querySelector('.paper');if(!P)return 'no paper';const o=P.querySelector('.evp');if(o)o.remove();const E=EV();E.cur=null;block(P,nd);return E.cur.need}catch(e){return String(e)}};
+}
+
+/* ================= 12/30 딸기 값표 — 달 따라 장보기 값 (F&B 줄자, fnb.json month_price · reserve.meringue_cup) =================
+   부서진 머랭 컵(겨울 딸기) 위에 올릴 딸기: 생딸기냐 냉동 졸임이냐. 값표 묶음을 손으로 넘겨 본다.
+   - 값(소매, 원/kg): 11월 28,000(heraldk 2026-11-29, 2kg 상자 56,000) · 12월 20,032(헤럴드경제 2026-12-18, 설향 500g 10,016).
+     냉동 딸기 40g 276원(fnb.json reserve.meringue_cup) → 6,900원/kg. 머랭 컵 5,500원, 딸기 뺀 원가 1,023원.
+   - 출처 없는 달(1월 · 2월 …)은 값표가 비어 있다 → 생딸기 단추가 안 눌린다(지어낸 값 금지 = 게임 규칙).
+   - 달마다 한 번, 문 연 동안 고객이 계산대에 없을 때. 생딸기를 고르면 그달 머랭 컵 원가가 오르고 고객 한마디가 붙는다. 주사위(rand)를 쓰지 않는다. */
+{
+const SB=()=>{S.sbx=S.sbx||{m:{},pick:{}};return S.sbx};
+const MO=()=>{try{return dateOf(S.day).getMonth()+1}catch(_){return 12}};
+const RT={11:28000,12:20032};const FROZ=6900,BASE=1023,PRICE=5500,G=40;
+const tags=m=>{const a=[];for(let i=2;i>=0;i--){const k=((m-1-i+12)%12)+1;a.push(k)}return a};/* 지난 두 달 + 이번 달 */
+let cur=null;
+const won=n=>n.toLocaleString('ko-KR');
+const cup=kg=>BASE+Math.round(kg*G/1000);
+function draw(){const m=cur.m,T=tags(m),i=cur.i,k=T[i],v=RT[k],now=RT[m];
+ const tag=`<div class="sbt ${v?'':'nil'}" data-sbx="flip"><small>${k}월 · 생딸기 1kg</small><b>${v?won(v):'\u00a0'}</b><em>${i<2?'넘긴다':''}</em></div>`;
+ const under=i<2?`<div class="sbt under"></div>`:'';
+ paper(`<div class="vb sbx"><span class="tag">통인시장 · 딸기 값표</span><div class="sbs">${under}${tag}</div><div class="sbd">${T.map((z,j)=>`<i class="${j===i?'on':''}"></i>`).join('')}</div>
+ ${i<2?'':`<div class="vbo two"><button type="button" data-sbx="fresh" ${now?'':'disabled'}><b>생딸기</b><small>${now?`한 컵 원가 ${won(cup(now))}원`:'값표가 비었다'}</small></button><button type="button" data-sbx="froz"><b>냉동 졸임</b><small>한 컵 원가 ${won(cup(FROZ))}원</small></button></div>`}</div>`,'vbp');OV.classList.remove('min');const P=document.querySelector('#ov .paper');if(P)P.style.animation='none'}
+function done(k){const B=SB(),m=cur.m,c=k==='fresh'?cup(RT[m]):cup(FROZ);B.pick[m]={k,c,d:S.day};try{save()}catch(_){}cur=null;
+ const r=Math.round(c/PRICE*100);
+ paper(`<div class="vb sbx"><span class="tag">${m}월 · 머랭 컵</span><h2>${k==='fresh'?'씨가 보이는 딸기.':'졸여서 잼처럼.'}</h2><p class="vbi">한 컵 ${won(c)}원 · ${r}%</p><button class="big" data-sbx="end">계산대로</button></div>`,'vbp');OV.classList.remove('min')}
+OV.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-sbx]');if(!b)return;e.stopPropagation();e.preventDefault();try{const k=b.dataset.sbx;
+ if(k==='end'){shut();const B=SB(),p=B.pick[MO()];if(p&&p.k==='fresh'){setTimeout(()=>{try{say('tree','…생딸기네. 말 안 해도 아는구나.',4.5)}catch(_){}},OPEN_SEC*120);S.rep=clamp(S.rep+.3,0,100);try{repNote(.3,'생딸기')}catch(_){}}return}
+ if(!cur)return;if(k==='flip'&&cur.i<2){cur.i++;draw()}else if(k==='fresh'&&RT[cur.m]){done('fresh')}else if(k==='froz'){done('froz')}}catch(er){console.error(er)}},true);
+function go(){const B=SB(),m=MO();B.m[m]=S.day;try{save()}catch(_){}cur={m,i:0};draw()}
+const due=()=>{try{const B=SB();return !!(S&&S.area&&S.phase==='open'&&S.day>=9&&!B.m[MO()]&&run&&run.t>OPEN_SEC*.4&&!(typeof PR!=='undefined'&&PR)&&!GM&&!(CO&&MYCH()!=='tree')&&!cust.some(c=>c.state==='counter'))}catch(_){return false}};
+let q=0;setInterval(()=>{try{if(cur||!due()){q=0;return}if(ov||document.body.classList.contains('fbon')||(W__.__OUTS&&W__.__OUTS().on)||document.body.classList.contains('focon')){q=0;return}if(++q<6)return;q=0;go()}catch(_){}},300);
+const css=document.createElement('style');css.textContent=`.sbx .sbs{position:relative;height:170px;margin:8px 0 6px}.sbx .sbt{position:absolute;left:50%;top:0;transform:translateX(-50%) rotate(-2deg);width:190px;height:140px;background:#fff;border-radius:6px;box-shadow:0 2px 0 rgba(0,0,0,.08),0 6px 14px rgba(0,0,0,.06);display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;-webkit-user-select:none;user-select:none}
+.sbx .sbt.under{transform:translateX(-46%) rotate(3deg);background:#EEF0F2;cursor:default}.sbx .sbt small{font:500 12px "IBM Plex Sans KR";color:#5b6066}.sbx .sbt b{font:600 34px "IBM Plex Mono",monospace;color:#c8452e;margin-top:6px;min-height:40px}.sbx .sbt em{position:absolute;bottom:8px;font:500 11px "IBM Plex Sans KR";font-style:normal;color:#9aa0a6}
+.sbx .sbt.nil b{width:120px;border-bottom:2px dashed #c9ced4}.sbx .sbd{display:flex;gap:6px;justify-content:center;margin:0 0 10px}.sbx .sbd i{width:6px;height:6px;border-radius:50%;background:#d6d9dd}.sbx .sbd i.on{background:#161716}.sbx .vbo button[disabled]{opacity:.4;cursor:default}`;document.head.appendChild(css);
+W__.__SBX=()=>({S:JSON.parse(JSON.stringify(SB())),cur:cur?Object.assign({},cur):null,due:due()});W__.__SBXGO=m=>{try{cur={m:m||MO(),i:0};draw();return 1}catch(e){return String(e)}};
 }
 
 /* ================= 12/28 올리브유 포카치아 — 둘째 신메뉴 · 손으로 굽는다 =================
