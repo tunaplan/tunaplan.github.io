@@ -13596,6 +13596,43 @@ W__.__EARGO=o=>{try{if(o==='go'){ec={ears:[],cur:null,msg:''};edraw();return 1}e
 W__.__EAR=()=>({cash:S.cash,rep:S.rep,S:JSON.parse(JSON.stringify(ER())),cur:ec?JSON.parse(JSON.stringify(ec)):null});
 }
 
+/* ================= 12/30 말없는 한 시간 — 문 닫은 뒤 불 하나 =================
+   마감 종이 안의 작은 그림 하나. 불빛을 누르고 있는 동안 가게가 어두워지고, 의자에 한 사람씩 앉아 책을 편다. 손을 떼면 끝.
+   말은 없다(그림과 분만). 끝난 뒤 토마토 한마디. 한 번 하면 창가에 작은 쪽지가 남는다.
+   초록이 판만, 사흘째부터 사흘마다(내 예시). 누른 1초 = 5분, 한 시간에서 멈춤, 의자 다섯(내 예시). 주사위를 쓰지 않는다. */
+{
+const INK='#161716',BLU='#1F4FB8';
+const Q=()=>{S.qh=S.qh||{d:0,n:0,m:0,all:0};return S.qh};
+const due=()=>{try{if(!S||!S.cho||(typeof CO!=='undefined'&&CO))return false;const di=S.day-(S.ch1From||S.day);return di>=2&&di%3===2&&Q().d!==S.day}catch(_){return false}};
+const st=document.createElement('style');st.textContent='#ov .paper .hsh{margin:14px 0;padding:14px;border-radius:14px;background:#F4F5F7}#ov .paper .hsh p{margin:0 0 10px;font:400 17px "Gowun Batang",serif;color:#161716}#ov .paper .hsh canvas{display:block;width:100%;border-radius:10px;touch-action:none}#ov .paper .hsh .hsr{margin:10px 0 0;font:400 15px "Gowun Batang",serif;color:#161716;min-height:20px}';document.head.appendChild(st);
+function put(force){const P=document.querySelector('#ov .paper');if(!P||P.querySelector('.hsh')||!/일일 마감/.test(P.textContent))return false;if(!force&&!due())return false;
+ const d=document.createElement('div');d.className='hsh';d.innerHTML='<p>불 하나만.</p><canvas width="600" height="340"></canvas><div class="hsr"></div>';
+ const b=P.querySelector('.smb')||P.querySelector('.prep')||P.querySelector('button.big');if(b)b.parentNode.insertBefore(d,b);else P.appendChild(d);
+ const cv=d.querySelector('canvas'),g=cv.getContext('2d'),out=d.querySelector('.hsr');cv.dataset.act='불빛을 꾹 누르고 있어. 떼면 끝나.';
+ let t=0,on=false,done=false,last=0,raf=0;
+ const seats=[70,180,300,420,530];
+ function draw(){const W=600,H=340,k=Math.min(1,t/2.5),n=Math.min(5,Math.floor(t/2.2)),m=Math.min(60,Math.floor(t*5));
+  g.fillStyle='#EEF0F2';g.fillRect(0,0,W,H);g.fillStyle='#fff';g.fillRect(0,230,W,110);
+  /* 서가 */g.fillStyle=INK;for(let i=0;i<9;i++){g.globalAlpha=.10+((i*37)%5)*.03;g.fillRect(30+i*62,40,44,150)}g.globalAlpha=1;
+  /* 의자 */seats.forEach((sx,i)=>{g.fillStyle=BLU;g.fillRect(sx-22,250,44,8);g.fillRect(sx-20,258,5,40);g.fillRect(sx+15,258,5,40);
+   if(i<n){const a=Math.min(1,(t-i*2.2)/1.2);g.globalAlpha=a;g.fillStyle=INK;g.beginPath();g.arc(sx,196,17,0,7);g.fill();g.beginPath();g.roundRect(sx-20,214,40,38,10);g.fill();g.fillStyle='#fff';g.beginPath();g.roundRect(sx-15,226,30,18,3);g.fill();g.fillStyle=INK;g.fillRect(sx-.5,226,1,18);g.globalAlpha=1}});
+  /* 어둠 */g.fillStyle=INK;g.globalAlpha=.82*k;g.fillRect(0,0,W,H);g.globalAlpha=1;
+  /* 불 */const lx=300,ly=70,gr=g.createRadialGradient(lx,ly+60,10,lx,ly+120,230);gr.addColorStop(0,'rgba(255,255,255,'+(.55*k).toFixed(2)+')');gr.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=gr;g.fillRect(0,0,W,H);
+  g.fillStyle=INK;g.fillRect(lx-1,0,2,ly-14);g.fillStyle='#fff';g.beginPath();g.arc(lx,ly,on?17:15,0,7);g.fill();g.fillStyle=BLU;g.beginPath();g.arc(lx,ly,5,0,7);g.fill();
+  /* 분 */g.fillStyle=k>.5?'#fff':INK;g.font='500 26px "IBM Plex Sans KR",sans-serif';g.textAlign='right';g.fillText(m+'분',W-22,40);g.textAlign='left'}
+ function step(ts){if(!on)return;if(last)t+=Math.min(.1,(ts-last)/1000);last=ts;draw();if(t>=12){end();return}raf=requestAnimationFrame(step)}
+ function end(){if(done)return;on=false;if(t<.4){last=0;draw();return}done=true;const q=Q(),n=Math.min(5,Math.floor(t/2.2)),m=Math.min(60,Math.floor(t*5));q.d=S.day;q.n=n;q.m=m;q.all=(q.all||0)+1;try{save&&save()}catch(_){}
+  draw();out.textContent=m+'분. 책장 넘기는 소리만.';delete cv.dataset.act;
+  setTimeout(()=>{try{say('tomato',m>=60?'한 시간. 기침도 안 했어.':n===0?'…불만 껐네.':'중간에 누가 웃었어. 나야.',3.2)}catch(_){}},1200)}
+ cv.addEventListener('pointerdown',e=>{if(done)return;e.preventDefault();on=true;last=0;try{cv.setPointerCapture(e.pointerId)}catch(_){}raf=requestAnimationFrame(step)});
+ ['pointerup','pointercancel'].forEach(k=>cv.addEventListener(k,()=>{if(on)end()}));
+ draw();W__.__HUSHT=s=>{t=s;on=true;end();return Q()};return true}
+on('dayclose',()=>{try{setTimeout(()=>{try{put(false)}catch(_){}},60)}catch(_){}});
+W__.__HUSH=()=>put(true);
+/* 창가 쪽지: 한 번이라도 했으면 남는다(점 = 한 횟수, 다섯까지) */
+on('draw',()=>{try{if(!S||!S.cho||!S.qh||!S.qh.all)return;const X=846,Y=FLOOR-236;x.save();x.fillStyle='#fff';x.beginPath();x.roundRect(X,Y,30,20,3);x.fill();x.fillStyle=BLU;const c=Math.min(5,S.qh.all);for(let i=0;i<c;i++){x.beginPath();x.arc(X+5+i*5,Y+10,1.6,0,7);x.fill()}x.restore()}catch(_){}});
+}
+
 /* ================= 12/28 올리브유 포카치아 — 둘째 신메뉴 · 손으로 굽는다 =================
    참부장 12/28 21:21~22 「포카치아도. 그리고 서촌 근처 가게들 실제로 나오게 하기」 「이런 것들을 게임처럼 재미있게 하려면」
    - 문제를 고르는 실습이 아니다. 아침에 섞어 두면 반죽이 하루 영업 위에서 익는다: 영업 중에 「접을 때」가 네 번 오고(놓치면 지나간다),
