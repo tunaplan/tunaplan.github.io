@@ -14603,6 +14603,10 @@ setInterval(()=>{try{if(!CHO()||!S||S.phase!=='open'||W__.__SNAP)return;const n=
 /* 돋보기 58: 「오늘 ○원 모자라…」가 잘린 말처럼 읽힌다 — 초록이 판에서는 마침표로 끊는다(무심하게) */
 {const sy=say;say=function(who,t,hold){const r=sy.call(this,who,t,hold);/* 안쪽(cost.js)이 숫자를 다시 셈한 뒤에 말끝만 고친다 */try{if(S&&S.cho&&who==='tomato'&&typeof TO.say==='string'&&/원 모자라…$/.test(TO.say))TO.say=TO.say.replace(/…$/,'.')}catch(_){}return r}}
 W__.__CHST=n=>{try{const h=HS.on;if(h){h.st=n;h.milk=1;h.air=1;h.deg=20;h.a=0;h.run=0}}catch(_){}};/* 시험: 손 판 단계 맞추기 */
+/* 돋보기 62: 마감 뒤 접힌 종이 — ×가 펼치기 옆이라 잘못 눌러 종이를 버리기 쉽다 → 마감 뒤(초록이 판) 접힌 띠에는 ×를 안 보이고, 펼친 직후 0.7초는 종이 안 단추가 안 듣는다(펼치려고 두 번 누른 손가락이 「다음」 단추를 눌러 종이가 넘어가던 것) */
+{const st=document.createElement('style');st.textContent='body.chcl #ov.min .paper .pxc{display:none!important}';document.head.appendChild(st);setInterval(()=>{try{const c=!!(CHO()&&S&&S.phase==='closed');document.body.classList.toggle('chcl',c);/* 「불 하나만.」이 든 날은 접힌 띠만 보고 지나가지 않게 한 번 펼쳐 둔다 */if(c&&OV.classList.contains('min')){const P=OV.querySelector('.paper');if(P&&P.querySelector('.hsh')&&!P._hun){P._hun=1;OV.classList.remove('min')}}}catch(_){}},400);
+let unT=0,was=OV.classList.contains('min');new MutationObserver(()=>{const m=OV.classList.contains('min');if(was&&!m)unT=Date.now();was=m}).observe(OV,{attributes:true,attributeFilter:['class']});
+OV.addEventListener('click',e=>{try{if(!CHO()||OV.classList.contains('min'))return;if(Date.now()-unT<700&&e.target.closest&&e.target.closest('.paper button,.paper [data-a]')){e.stopImmediatePropagation();e.preventDefault()}}catch(_){}},true)}
 }
 
 /* ================= 12/29 빵 숫자 카드 — 「오늘은, 이만큼만 구웠어요.」 =================
