@@ -6138,7 +6138,7 @@ W__.__MNSTART=mnStart;W__.__MN=MN;
 /* ---------- 메뉴판: 잠긴 두 줄은 흐리게 「준비 중」, 열리면 사장이 붙인 이름 + 밑에 작은 원래 이름 ---------- */
 W__.__MBROW=(r,i,ctx)=>{const m=CAFE.find(q=>q.id===r);if(!m)return null;const {row,c1,c1r,Y,P,txt,FNT,soldOut}=ctx;
  if(m.lock&&!mnOpen(m.id)){x.font=`9.5px ${FNT}`;x.fillStyle='#6f6a62';txt(m.nm,c1,Y);x.font=`7.5px ${FNT}`;x.fillStyle='#8f897d';txt('준비 중',c1r,Y,null,'right');return 0}
- if(m.lock){row(mnName(m),P(m),c1,c1r,Y,{off:soldOut(m)});x.font=`7px ${FNT}`;x.fillStyle='#a9a49a';txt(m.nm,c1+2,Y+7.2);return 7.5}
+ if(m.lock){row(mnName(m),P(m),c1,c1r,Y,{off:soldOut(m)});/* 돋보기 12/30: 붙인 이름이 원래 이름과 같으면 밑줄을 또 찍지 않는다(한 줄 밀려 아래가 겹침) */if(String(mnName(m)).trim()===m.nm)return 0;x.font=`7px ${FNT}`;x.fillStyle='#a9a49a';txt(m.nm,c1+2,Y+7.2);return 7.5}
  row(m.nm,P(m),c1,c1r,Y,{off:soldOut(m)});return 0};
 
 /* ---------- 초록이 손: 지금 만드는 것에 따라 ---------- */
@@ -12723,7 +12723,7 @@ const seamDown=st=>{const a=((st.th%(2*Math.PI))+2*Math.PI)%(2*Math.PI);return s
 /* 음악 12/30: 오븐 문을 열 때 문 소리 */document.addEventListener('click',e=>{try{if(e.target.closest&&e.target.closest('[data-fc="pull"],[data-vc="pull"]'))GD.snd('oven',.6)}catch(_){}},true);
 W__.__BN={roll,seamDown,scale,spread,stir,fold,proof,pan,oven,bot:()=>location.hash==='#fast'};
 /* 돋보기 12/30: 아래 안내가 「그림을 손가락으로 만져.」뿐이라 무엇을 할지 모름 → 그림마다 동작 이름을 달아 안내가 그 말을 쓴다(말은 내 것) */
-{const ACT={stir:'볼 안을 손가락으로 빙빙 돌려.',fold:'반죽을 손가락으로 끌어 접어.',proof:'반죽을 손가락으로 눌러 봐.',pan:'반죽을 콕콕 눌러 구멍을 내.',oven:'오븐 유리로 빵 색을 봐.',spread:'반죽을 팬 끝까지 끌어 펴.',scale:'저울을 꾹 누르고 있다가 맞으면 떼.',roll:'반죽을 손가락으로 밀어.'};
+{const ACT={stir:'볼 안을 손가락으로 빙빙 돌려.',fold:'반죽을 손가락으로 끌어 접어.',proof:'반죽을 손가락으로 눌러 봐.',pan:'반죽을 콕콕 눌러 구멍을 내.',oven:'오븐 유리로 빵 색을 봐.',spread:'반죽을 팬 끝까지 끌어 펴.',scale:'그림을 꾹 누르고 있으면 쏟아져. 숫자가 맞으면 떼.',roll:'반죽을 손가락으로 밀어.'};
  for(const k in ACT){const f=W__.__BN[k];W__.__BN[k]=function(host){const r=f.apply(this,arguments);try{const c=host&&host.querySelector&&host.querySelector('canvas');if(c)c.dataset.act=ACT[k]}catch(_){}return r}}};
 }
 
@@ -14407,6 +14407,12 @@ setInterval(()=>{try{if(!CHO())return;if(S.phase!=='closed'){const e=document.ge
  addEventListener('pointerdown',e=>{try{if(!sp||!CHO()||S.phase!=='open'||document.querySelector('#ov.show')||HS.on||!(S.chz&&S.chz.good)||Math.hypot(e.clientX-sp.x,e.clientY-sp.y)>24)return;const N=NX(),q=WAIT();
   if(N.c>0&&q&&!q._nx){e.stopPropagation();e.preventDefault();N.c--;N.g++;q._nx=1;{const k=N.g%3;setTimeout(()=>{try{say('tomato',['…받더라. 안 받을 줄 알았는데.','고맙단 말은 안 하고, 잔을 두 손으로 들더라.','나가면서 병에 하나 넣고 갔어. 못 본 척했어.'][k],3.6);if(k===2){N.c=Math.min(9,N.c+1);N.fl=Date.now()}}catch(_){}},2600)}S.rep=clamp(S.rep+.2,0,100);try{repNote(.2,'다음 사람 잔')}catch(_){}try{if(navigator.vibrate)navigator.vibrate(8)}catch(_){}try{save()}catch(_){}return}
   if(N.t!==S.day){N.t=S.day;e.stopPropagation();say('tomato',N.c>0?'다음 사람 거야. 줄 선 분 있을 때 눌러.':'비었어. 누가 넣는지는 나도 몰라.',3.2)}}catch(_){}},true)}
+/* 12/30: 초록이 판은 화면이 카페 쪽이라 토마토가 화면 밖일 때가 많다 → 토마토 한마디(「방금 그분, 내일 또 온대.」 같은 것)가 통째로 안 보였다.
+   토마토가 화면 밖이면 토마토 쪽 가장자리에 같은 말풍선을 붙인다(앞에 이름) */
+on('draw',()=>{try{W__.__TOS={s:TO.say,t:TO.sayT,x:Math.round(TO.x),lo:Math.round(VIEW.x0),hi:Math.round(VIEW.x1)};if(!CHO()||!(TO.sayT>0)||!TO.say||TO.lie)return;const lo=VIEW.x0,hi=VIEW.x1;if(TO.x>=lo+10&&TO.x<=hi-10)return;const left=TO.x<lo+10,t=String(TO.say),L=[];{let l='';for(const wd of t.split(' ')){if([...(l+' '+wd)].length>13&&l){L.push(l);l=wd}else l=l?l+' '+wd:wd}if(l)L.push(l);if(L.length>1&&[...L[L.length-1]].length<=2){const z=L.pop();L[L.length-1]+=' '+z}}
+ x.save();x.globalAlpha=Math.min(1,TO.sayT*2);x.font='14px "Gowun Batang", serif';let w=0;for(const l of L)w=Math.max(w,x.measureText(l).width);x.font='500 10.5px "IBM Plex Sans KR", sans-serif';w=Math.max(w,x.measureText('토마토').width)+22;const h=L.length*19+30,bx=left?lo+8:hi-8-w,by=FLOOR-352;
+ x.shadowColor='rgba(22,23,22,.18)';x.shadowBlur=10;x.shadowOffsetY=2;x.fillStyle='#fff';x.beginPath();if(x.roundRect)x.roundRect(bx,by,w,h,12);else x.rect(bx,by,w,h);x.fill();x.shadowColor='transparent';
+ x.textAlign='left';x.textBaseline='alphabetic';x.fillStyle='#c8312b';x.beginPath();x.arc(bx+13,by+14,3,0,7);x.fill();x.fillStyle='#5b6170';x.fillText('토마토',bx+21,by+18);x.fillStyle='#161716';x.font='14px "Gowun Batang", serif';L.forEach((l,i)=>x.fillText(l,bx+11,by+38+i*19));x.restore()}catch(_){}});
 }
 
 /* ================= 12/29 빵 숫자 카드 — 「오늘은, 이만큼만 구웠어요.」 =================
