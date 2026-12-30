@@ -14580,6 +14580,12 @@ on('drawTop',()=>{try{if(!PL)return;const a=(performance.now()-PL.t)/1000;if(a>2
  x.restore()}catch(_){}});
 W__.__PLATE=(i,cup)=>{PL={t:performance.now(),i,cup}};
 }
+/* 고른 행주가 계산대 위에 늘 놓인다(흰 면 · 물티슈 상자 · 극세사) */
+on('drawTop',()=>{try{if(!(CHO()||W__.__SNAP)||!S||!S.sm||!S.sm.pick||!S.sm.pick.cloth)return;const i=S.sm.pick.cloth.i,X=W__.__CLX||832,Y=FLOOR-(W__.__CLY||99);x.save();x.translate(X,Y);
+ if(i===0){x.fillStyle='#B9C0CA';x.beginPath();x.moveTo(-15,-1);x.lineTo(14,-2);x.lineTo(16,2);x.lineTo(-14,3);x.closePath();x.fill();x.fillStyle='#FFFFFF';x.beginPath();x.moveTo(-15,-6);x.lineTo(13,-7);x.lineTo(16,0);x.lineTo(-14,1);x.closePath();x.fill();x.fillStyle='#E4E7EC';x.beginPath();x.moveTo(-15,-3);x.lineTo(14,-4);x.lineTo(15,-2.6);x.lineTo(-14.6,-1.6);x.closePath();x.fill()}
+ else if(i===1){x.fillStyle='#8B94A2';x.fillRect(-13,-11,26,12);x.fillStyle='#EEF0F2';x.fillRect(-7,-12.5,14,3);x.fillStyle='#FFFFFF';x.beginPath();x.moveTo(-3,-12);x.lineTo(1,-18);x.lineTo(4,-12);x.closePath();x.fill()}
+ else{x.fillStyle='#17409A';x.beginPath();x.moveTo(-14,-1);x.lineTo(14,-2);x.lineTo(16,2);x.lineTo(-13,3);x.closePath();x.fill();x.fillStyle='#1F4FB8';x.beginPath();x.moveTo(-15,-7);x.lineTo(12,-8);x.lineTo(16,0);x.lineTo(-14,1);x.closePath();x.fill();x.fillStyle='#4A74D0';x.beginPath();x.moveTo(-15,-4);x.lineTo(13.4,-5);x.lineTo(14.2,-3.6);x.lineTo(-14.6,-2.6);x.closePath();x.fill()}
+ x.restore()}catch(_){}});
 }
 
 /* ================= 12/29 빵 숫자 카드 — 「오늘은, 이만큼만 구웠어요.」 =================
