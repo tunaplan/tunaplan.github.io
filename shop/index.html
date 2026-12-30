@@ -13298,7 +13298,7 @@ W__.__SL=()=>({cash:S.cash,rep:S.rep,S:JSON.parse(JSON.stringify(SL())),cur:sc?J
    - 손 = 긋기. 팬 위를 손가락으로 세로 세 번 · 가로 세 번 그으면 열여섯 조각.
      김이 오르는 동안(아홉 초쯤 — 내 예시) 그으면 무너진다. 실패가 아니라 토핑의 몫. 답은 글로 안 쓰고 김으로만 보인다.
    - 그은 자리가 그대로 조각 크기가 된다(고르지 않아도 됨 — 큰 조각부터 나간다).
-   - 5 · 14 · 27일 문 연 동안, 계산대에 고객이 없을 때(다른 부엌 장면 날을 피함). 말 · 날 · 초는 내 예시. 주사위를 쓰지 않는다. */
+   - 끝자리 7인 날(7 · 17 · 27…) 문 연 동안, 계산대에 고객이 없을 때(다른 부엌 장면 날을 피함). 말 · 날 · 초는 내 예시. 주사위를 쓰지 않는다. */
 {
 const BR=()=>{S.brw=S.brw||{d:{},last:null};return S.brw};
 const PAN=7015,COOL=9000;
@@ -13308,7 +13308,7 @@ function binvite(){const l=(S.brw||{}).last;bpaper(`<span class="tag">작업대 
 const lines=()=>bc.v.map(p=>`<i class="cv${bc.warm?' w':''}" style="left:${p}%"></i>`).join('')+bc.h.map(p=>`<i class="ch${bc.warm?' w':''}" style="top:${p}%"></i>`).join('');
 function bdraw(){const done=bc.v.length>=3&&bc.h.length>=3;
  bpaper(`<span class="tag">작업대 · 20cm 사각 팬</span><div class="brpan" data-bp="1" data-act="팬 위를 손가락으로 그어. 세로 세 번, 가로 세 번."><div class="brst"><b></b><b></b><b></b></div><div class="brin${bc.warm?' w':''}">${lines()}</div><em>${done?'':'손가락으로 긋는다 · 세로 '+bc.v.length+'/3 · 가로 '+bc.h.length+'/3'}</em></div><p class="vbn brq">${bc.msg||'\u00a0'}</p>${done?'<button class="big" data-brw="out">판에서 꺼낸다</button>':''}`);bsteam()}
-function bsteam(){try{const e=document.querySelector('#ov .brst');if(!e||!bc)return;const k=Math.max(0,1-(Date.now()-bc.t0)/COOL);e.style.opacity=String(k)}catch(_){}}
+function bsteam(){try{const e=document.querySelector('#ov .brst');if(!e||!bc)return;const k=Math.max(0,1-(Date.now()-bc.t0)/COOL);e.style.opacity=String(k);/* 실제로는 틀째 2시간 + 꺼내서 1시간(fnb.json tofu_brownie.cool, ATK) — 김이 가신 뒤에야 한 줄로 알린다 */if(k===0&&!bc.cool&&!bc.v.length&&!bc.h.length){bc.cool=1;bc.msg='세 시간 지났어. 팬이 차.';const q=document.querySelector('#ov .brq');if(q)q.textContent=bc.msg}}catch(_){}}
 setInterval(()=>{if(bc)bsteam()},250);
 let p0=null;
 OV.addEventListener('pointerdown',e=>{const el=e.target.closest&&e.target.closest('[data-bp]');if(!el||!bc)return;e.preventDefault();p0={x:e.clientX,y:e.clientY}},true);
@@ -13334,7 +13334,7 @@ on('dayopen',()=>{try{const B=S.brw;if(!B||!B.last||B.last.said||B.last.d>=S.day
  S.rep=clamp(S.rep+.3,0,100);try{repNote(.3,'브라우니')}catch(_){}
  const line=r==='crumb'?['tree','부서진 거, 귀리 라떼 위에 올렸어. …그게 먼저 나갔어.']:r==='odd'?['tomato','큰 조각부터 나갔어. 작은 건 내가.']:['tomato','모서리만 달라는 분이 있었어. 넷뿐인데.'];
  try{save()}catch(_){}setTimeout(()=>{try{say(line[0],line[1],5)}catch(_){}},OPEN_SEC*250)}catch(_){}});
-const bdue=()=>{try{const B=BR();return !!(!(S.fnbq&&(S.day<(S.fnbq.until||0)||S.fnbq.day===S.day))&&S&&S.area&&S.phase==='open'&&(S.day===5||S.day===14||S.day===27)&&!B.d[S.day]&&B.seen!==S.day&&run&&run.t>OPEN_SEC*.3&&!(typeof PR!=='undefined'&&PR)&&!GM&&!(CO&&MYCH()!=='tree')&&!cust.some(c=>c.state==='counter')&&!(W__.__CHWAIT&&W__.__CHWAIT()))}catch(_){return false}};
+const bdue=()=>{try{const B=BR();return !!(!(S.fnbq&&(S.day<(S.fnbq.until||0)||S.fnbq.day===S.day))&&S&&S.area&&S.phase==='open'&&S.day>=7&&S.day%10===7/* F&B 날짜판: 영업 부엌 장면이 빈 날은 끝자리 7뿐(12/31) */&&!B.d[S.day]&&B.seen!==S.day&&run&&run.t>OPEN_SEC*.3&&!(typeof PR!=='undefined'&&PR)&&!GM&&!(CO&&MYCH()!=='tree')&&!cust.some(c=>c.state==='counter')&&!(W__.__CHWAIT&&W__.__CHWAIT()))}catch(_){return false}};
 let bq=0;setInterval(()=>{try{if(bc||!bdue()){bq=0;return}if(ov||document.body.classList.contains('fbon')||(W__.__OUTS&&W__.__OUTS().on)||document.body.classList.contains('focon')||document.body.classList.contains('jbgo')){bq=0;return}if(++bq<6)return;bq=0;BR().seen=S.day;(S.fnbq=S.fnbq||{n:0,until:0,day:0}).day=S.day;try{save()}catch(_){}binvite()}catch(_){}},300);
 {const st=document.createElement('style');st.textContent=`.brw .brpan{position:relative;width:236px;height:262px;margin:8px auto 6px;background:#F4F5F7;border-radius:12px;touch-action:none;cursor:crosshair;box-sizing:border-box;padding:18px 18px 44px}
 .brw .brpan.fin{height:216px;padding:8px;width:216px;background:transparent}
@@ -13342,8 +13342,8 @@ let bq=0;setInterval(()=>{try{if(bc||!bdue()){bq=0;return}if(ov||document.body.c
 .brw .brin:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 30% 26%,rgba(255,255,255,.07) 0 18%,transparent 19%),radial-gradient(circle at 68% 60%,rgba(0,0,0,.14) 0 14%,transparent 15%),radial-gradient(circle at 44% 80%,rgba(255,255,255,.05) 0 10%,transparent 11%)}
 .brw .brin i{position:absolute;background:#2A1811;border-radius:2px}.brw .brin i.cv{top:0;bottom:0;width:3px;margin-left:-1.5px}.brw .brin i.ch{left:0;right:0;height:3px;margin-top:-1.5px}
 .brw .brin i.w{background:#6B4A3A;box-shadow:0 0 0 3px rgba(107,74,58,.55),6px 3px 0 -1px #6B4A3A,-5px -4px 0 -1px #6B4A3A}.brw .brin i.cv.w{width:7px;margin-left:-3.5px;border-radius:5px 3px 6px 2px}.brw .brin i.ch.w{height:7px;margin-top:-3.5px;border-radius:3px 6px 2px 5px}
-.brw .brst{position:absolute;left:0;right:0;top:0;height:110px;pointer-events:none;z-index:2;transition:opacity .25s linear}.brw .brst b{position:absolute;bottom:0;width:10px;height:60px;border-radius:50%;border-left:3px solid rgba(120,130,140,.55);animation:brs 2.2s ease-in-out infinite}.brw .brst b:nth-child(1){left:32%}.brw .brst b:nth-child(2){left:50%;animation-delay:.7s}.brw .brst b:nth-child(3){left:68%;animation-delay:1.3s}
-@keyframes brs{0%{transform:translateY(46px) scaleY(.6);opacity:0}40%{opacity:1}100%{transform:translateY(-6px) scaleY(1.1);opacity:0}}
+.brw .brst{position:absolute;left:18px;right:18px;top:22px;height:120px;pointer-events:none;z-index:2;transition:opacity .25s linear}.brw .brst b{position:absolute;bottom:0;width:7px;height:54px;border-radius:7px;background:rgba(255,255,255,.7)!important;filter:blur(2px);animation:brs 2.2s ease-in-out infinite}.brw .brst b:nth-child(1){left:32%}.brw .brst b:nth-child(2){left:50%;animation-delay:.7s}.brw .brst b:nth-child(3){left:68%;animation-delay:1.3s}
+@keyframes brs{0%{transform:translateY(46px) scaleY(.6) skewX(-8deg);opacity:0}40%{opacity:1}100%{transform:translateY(-6px) scaleY(1.1) skewX(10deg);opacity:0}}
 .brw .brpan em{position:absolute;bottom:12px;left:0;right:0;text-align:center;font:500 11.5px "IBM Plex Sans KR";font-style:normal;color:#5b6066}.brw .brq{min-height:18px;text-align:center}`;document.head.appendChild(st)}
 W__.__BRGO=o=>{try{if(o==='go'){bc={v:[],h:[],t0:Date.now(),warm:0,msg:''};bdraw();return 1}binvite();return 1}catch(e){return String(e)}};
 W__.__BR=()=>({cash:S.cash,rep:S.rep,S:JSON.parse(JSON.stringify(BR())),cur:bc?JSON.parse(JSON.stringify(bc)):null});
@@ -14666,7 +14666,7 @@ setInterval(()=>{try{if(!CHO()||!S||S.phase!=='open'||W__.__SNAP)return;const n=
 {const sy=say;say=function(who,t,hold){const r=sy.call(this,who,t,hold);/* 안쪽(cost.js)이 숫자를 다시 셈한 뒤에 말끝만 고친다 */try{if(S&&S.cho&&who==='tomato'&&typeof TO.say==='string'&&/원 모자라…$/.test(TO.say))TO.say=TO.say.replace(/…$/,'.')}catch(_){}return r}}
 W__.__CHST=n=>{try{const h=HS.on;if(h){h.st=n;h.milk=1;h.air=1;h.deg=20;h.a=0;h.run=0}}catch(_){}};/* 시험: 손 판 단계 맞추기 */
 /* 돋보기 62: 마감 뒤 접힌 종이 — ×가 펼치기 옆이라 잘못 눌러 종이를 버리기 쉽다 → 마감 뒤(초록이 판) 접힌 띠에는 ×를 안 보이고, 펼친 직후 0.7초는 종이 안 단추가 안 듣는다(펼치려고 두 번 누른 손가락이 「다음」 단추를 눌러 종이가 넘어가던 것) */
-{const st=document.createElement('style');st.textContent='body.chcl #ov.min .paper .pxc{display:none!important}';document.head.appendChild(st);setInterval(()=>{try{const c=!!(CHO()&&S&&S.phase==='closed');document.body.classList.toggle('chcl',c);/* 「불 하나만.」이 든 날은 접힌 띠만 보고 지나가지 않게 한 번 펼쳐 둔다 */if(c&&OV.classList.contains('min')){const P=OV.querySelector('.paper');if(P&&P.querySelector('.hsh')&&!P._hun){P._hun=1;OV.classList.remove('min')}}}catch(_){}},400);
+{const st=document.createElement('style');st.textContent='body.chcl #ov.min .paper .pxc{display:none!important}body.chom #nvl{display:none!important}body.chob.fbon #ov,body.chob:has(#fbv:not([hidden])) #ov{visibility:hidden!important}body.chom:has(#ov.show.min) #openb,body.chom:has(#ov.show.min) #prepb{display:none!important}';/* 돋보기 65: 아침 영업 전 아래에 다섯 겹 → 접힌 종이가 있는 동안은 그 띠만, 소식 칩은 아침엔 안 띄움 */document.head.appendChild(st);setInterval(()=>{try{const c=!!(CHO()&&S&&S.phase==='closed');document.body.classList.toggle('chcl',c);document.body.classList.toggle('chob',!!CHO());document.body.classList.toggle('chom',!!(CHO()&&S&&S.phase==='morning'));/* 「불 하나만.」이 든 날은 접힌 띠만 보고 지나가지 않게 한 번 펼쳐 둔다 */if(c&&OV.classList.contains('min')){const P=OV.querySelector('.paper');if(P&&P.querySelector('.hsh')&&!P._hun){P._hun=1;OV.classList.remove('min')}}}catch(_){}},400);
 let unT=0,was=OV.classList.contains('min');new MutationObserver(()=>{const m=OV.classList.contains('min');if(was&&!m)unT=Date.now();was=m}).observe(OV,{attributes:true,attributeFilter:['class']});
 OV.addEventListener('click',e=>{try{if(!CHO()||OV.classList.contains('min'))return;if(Date.now()-unT<700&&e.target.closest&&e.target.closest('.paper button,.paper [data-a]')){e.stopImmediatePropagation();e.preventDefault()}}catch(_){}},true)}
 /* 음악 팀 steam_sink(직접 합성, 0.95초): 공기 넣기가 끝나 막대가 우유에 잠기는 순간 한 번 */
