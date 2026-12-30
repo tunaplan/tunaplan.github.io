@@ -550,6 +550,9 @@ html #igm{max-width:calc(100% - 236px)}
 body:has(#ov.show .paper) #fbv{background:#F7F8FA!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 /* 돋보기 58: 종이가 떠 있는 동안 「자리 비운 동안」 쪽지는 안내 줄 위에 겹치지 않게 숨긴다 */
 body:has(#ov.show .paper) #away{display:none!important}
+
+/* 돋보기 76: 고르는 판의 맨 아래 단추 줄(다시 · 다음)은 목록이 길어도 판 아래에 붙어 늘 보인다 */
+#fbv .fbc>.fbb{position:sticky;bottom:-12px;background:#fff;padding:8px 0 12px;margin-bottom:-12px;z-index:2}
 /*}PLUSCSS*/
 </style>
 <script>(function(){const r=document.documentElement.style;try{const p=parent!==window&&getComputedStyle(parent.document.documentElement);const d=p&&p.getPropertyValue('--deep').trim(),y=p&&p.getPropertyValue('--sig').trim();if(d){r.setProperty('--deep',d);if(y)r.setProperty('--sig',y);return}}catch(e){}try{const t=new Date(),k=t.getFullYear()*400+t.getMonth()*31+t.getDate();r.setProperty('--deep',['#0B3A8C','#0A2F72','#103F96','#0C3580','#0E3A82'][k%5]);r.setProperty('--sig',['#F5C518','#F2B90F','#F7CF3A','#F0C21E'][(k*7)%4])}catch(e){}})();</script>
@@ -7677,7 +7680,7 @@ function bqStep1(){BQ.step=1;const z=bqLast(),y=z.y,tw=S.phase==='morning'?'오�
  fbBox(`${bqHead(1,`${tw} 무엇을 굽나`)}<p class="fbs">${tw} ${esc(z.dow)} · ${esc(z.wx)}${z.same?` · 지난주 ${z.dow} ${Object.values(z.same.sold||{}).reduce((a,v)=>a+v,0)}개 팔림`:''}${y?` · 어제 남은 ${y.leftN||0}개${y.outH?` · 품절 ${y.outH}`:''}`:''}</p>${fbTipH(bqTip('kind'))}<div class="fbk">${ks.map(k=>`<button type="button" data-bq="kind" data-v="${k}"><b>${BQK[k].nm}</b><span>${esc(BQK[k].d)}</span></button>`).join('')}</div>`)}
 function bqRow(b){const sel=BQ.pick.includes(b.id),n=b.n||bqLeftOf(b.from),c=bqCost(b,n||1);return `<button type="button" class="fbr${sel?' on':''}" data-bq="pick" data-v="${b.id}"${b.kind==='reuse'&&!bqLeftOf(b.from)?' disabled':''}><span class="t">${esc(b.nm)}</span><span class="m">한 판 ${b.n?`${b.n}${b.unit||'개'}`:`남은 ${esc(bqB(b.from).nm)} ${bqLeftOf(b.from)}개`}, ${esc(b.bake)}<br>한 개 원가 ${won(c.piece)}${b.p?`, 값 ${won(b.p)} (예시)`:', 토스트와 샌드위치용'}</span><span class="s">남으면<br><b style="white-space:nowrap;font-weight:600">${BQL[b.left]}</b></span></button>`}
 function bqStep2(){BQ.step=2;const L=[...BQB.filter(b=>b.kind===BQ.kind),...BQB.filter(b=>b.kind!==BQ.kind)];
- fbBox(`${bqHead(2,'빵 후보 — 쇼케이스 세 칸')}<p class="fbs">고른 것 ${BQ.pick.length}/3</p>${fbTipH(bqTip('list'))}<div class="fbl">${L.map(bqRow).join('')}</div><p class="fbw" id="fbw"></p>
+ fbBox(`${bqHead(2,'빵 후보 — 쇼케이스 세 칸')}<p class="fbs">고른 것 ${BQ.pick.length}/3 · 세 칸까지, 하나만 골라도 돼</p>${fbTipH(bqTip('list'))}<div class="fbl">${L.map(bqRow).join('')}</div><p class="fbw" id="fbw"></p>
  <div class="fbb"><button type="button" data-bq="back1">다시</button><button type="button" class="y" data-bq="go3"${BQ.pick.length?'':' disabled'}>${BQ.pick.length}가지로</button></div>`)}
 const BQDUO={t:['주말이니 두 배.','지난주 같은 요일만큼.','다 팔리는 게 낫지 — 하나 더 굽자.','사진 찍히는 건 위칸에.'],o:['비 온대, 줄여.','남는 게 제일 아까워.','17시 뒤엔 조금씩 사 가. 그만큼만.','처음엔 한 판씩.']};
 function bqStep3(){BQ.step=3;fbBox(`${bqHead(3,'몇 개 · 언제 굽기')}${BQ.duo?`<p class="fbs">책팀장 「${esc(BQ.duo.t)}」<br>나무사장 「${esc(BQ.duo.o)}」</p>`:''}${fbTipH(bqTip('qty'))}
