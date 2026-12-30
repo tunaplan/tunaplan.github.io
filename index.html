@@ -1885,7 +1885,7 @@ function spTalk(P){const w=+P.w,d=+P.d,py=w*d/3.3058,lo=Math.max(w,d)/Math.min(w
  if(P.cafe&&py<14)return '이 넓이에 카페까지 넣으면 책 자리가 반으로 줄어. 대신 고객이 오래 머물러서 한 권이 더 나가.';
  if(lo>=2.2&&d>w)return '길쭉한 가게야. 문에서 안쪽 끝이 한눈에 안 보여. 끝 벽에 불빛 하나가 고객을 안으로 데려가.';
  if(lo>=1.6&&w>d)return '얕고 넓은 가게야. 창이 길어서 밖에서 평대가 다 보여. 창가가 첫 POP가 돼.';
- if(P.cafe&&py<40){/* 도면 숫자 그대로(spLay) + 09 문서 11번 평대 사이 1150 */let n=null;try{n=spLay(P).n}catch(_){}if(n&&n.seats)return `카페 ${n.seats}석 옆에 서가 ${(+n.shelfM).toFixed(1)}m, 책 약 ${n.books.toLocaleString()}권. 평대는 서로 1,150 띄워 둬. 고객이 서서 펼쳐 봐야 앉으러 가.`}
+ if(P.cafe&&py<40){/* 도면 숫자 그대로(spLay) + 09 문서 11번 평대 사이 1150 */let n=null;try{n=spLay(P).n}catch(_){}if(n&&n.seats)return `카페 ${n.seats}석 옆에 서가 ${(+n.shelfM).toFixed(1)}m, 책 약 ${n.books.toLocaleString()}권. 평대 사이는 1m 15cm. 고객이 서서 펼쳐 봐야 앉으러 가.`}
  if(py>=40){let n=null;try{n=spLay(P).n}catch(_){}if(n&&n.books)return `${Math.round(py)}평에 책 약 ${n.books.toLocaleString()}권. 가게를 한 바퀴 돌 수 있어. 도는 중간에 앉을 자리 하나면 고객이 끝까지 돌아.`}
  if(py>=40)return `${Math.round(py)}평. 가게를 한 바퀴 돌 수 있어. 도는 중간에 앉을 자리 하나면 고객이 끝까지 돌아.`;
  if(P.door==='c')return '문이 가운데면 고객이 둘로 갈려. 한쪽에 이유를 하나 주면 길이 생겨. 신간이든, 카페 냄새든.';
