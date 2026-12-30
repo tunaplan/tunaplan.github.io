@@ -6105,8 +6105,8 @@ W__.__GOTLINE=m=>m&&m.got?pick(m.got):null;
 /* ---------- 미션: 메뉴 만들기 → 이름 정하기 ---------- */
 const MNQ={
  van:{t:'바닐라 라떼 만들기',intro:'라떼 고객이 또 물었다. 「바닐라 넣은 거 없어요?」 초록이가 시럽 병을 꺼낸다.',
-  steps:[{k:'bean',q:'원두',o:['이번 주 산지','진한 블렌드']},{k:'milk',q:'우유',o:['서*우유 150ml','서*우유 200ml','오트밀크 200ml']},{k:'syr',q:'바닐라 시럽',o:['반 펌프','한 펌프','두 펌프']}],
-  judge:a=>a.syr==='두 펌프'?'달아. 두 모금 넘기기 힘들어.':a.syr==='반 펌프'?'바닐라가 어디 갔지? 그냥 라떼 같아.':a.milk==='서*우유 150ml'&&a.bean==='진한 블렌드'?'써. 시럽이 쓴맛에 묻혔어.':null,
+  steps:[{k:'bean',q:'원두',o:['이번 주 산지','진한 블렌드']},{k:'milk',q:'우유',o:['우유 150ml','우유 200ml','오트밀크 200ml']},{k:'syr',q:'바닐라 시럽',o:['반 펌프','한 펌프','두 펌프']}],
+  judge:a=>a.syr==='두 펌프'?'달아. 두 모금 넘기기 힘들어.':a.syr==='반 펌프'?'바닐라가 어디 갔지? 그냥 라떼 같아.':a.milk==='우유 150ml'&&a.bean==='진한 블렌드'?'써. 시럽이 쓴맛에 묻혔어.':null,
   ok:'바닐라 향이 먼저 오고, 커피가 뒤에 와. 이거다.',names:['구름 바닐라','책갈피 라떼','튜나 바닐라']},
  drip:{t:'핸드드립 만들기',intro:'원두가 사흘째 넉넉하다. 초록이가 서랍에서 드리퍼를 꺼낸다. 「이참에 한 잔씩 내려 볼까?」',
   steps:[{k:'bean',q:'원두',o:['이번 주 산지','진한 블렌드']},{k:'grind',q:'분쇄 굵기',o:['가늘게','중간','굵게']},{k:'temp',q:'물 온도',o:['85도','92도','100도']},{k:'time',q:'내리는 시간',o:['1분 30초','2분 30초','4분']}],
@@ -7419,7 +7419,7 @@ W__.__BSFETCH=bsFetch;W__.__BSX=()=>({...BSX,url:bsUrl(),cache:bsCache()});
    - 재료 값: 원두 · 우유 · 귀리 음료 · 바닐라 시럽은 게임의 「재료 고르기」 값, 나머지는 예시. 업소용 몰 값은 확인 못 함(표에 적음 — 참부장이 채운다). */
 const LBI={
  bean:{nm:'원두(브*질 블렌드)',q:1000,u:'g',pr:28000,src:'게임 재료 표',st:1000},
- milk:{nm:'서*우유',q:1000,u:'ml',pr:2600,src:'게임 재료 표',st:2000},
+ milk:{nm:'우유',q:1000,u:'ml',pr:2600,src:'게임 재료 표',st:2000},
  oat:{nm:'귀리 음료',q:1000,u:'ml',pr:4980,src:'게임 재료 표',st:0},
  syr:{nm:'바닐라 시럽(1펌프 10ml)',q:1000,u:'ml',pr:19000,src:'게임 재료 표',st:1000},
  vbean:{nm:'바닐라빈 파우더',q:50,u:'g',pr:9800,src:'예시',st:0},
@@ -14500,6 +14500,9 @@ setInterval(()=>{try{if(S&&S.cho&&W__.__CHATON&&W__.__CHWAIT&&W__.__CHWAIT()){/*
 /* 12/30 돋보기 48: 안내 줄이 말하는 단추가 화면에 없으면 그 줄을 지운다(아침 문 열기 전 틈) · 빵 카드가 뜨면 목록 판을 내린다 */
 setInterval(()=>{try{if(!CHO())return;const e=document.getElementById('chg');if(e&&!e.hidden){const m=/^아래 「(.+)」 단추를 눌러\.$/.exec((e.textContent||'').trim());if(m){const ab=document.getElementById('act');if(!ab||ab.offsetParent===null||(ab.textContent||'').trim()!==m[1]){e.hidden=true;e._k=''}}}
  if(document.querySelector('#ov.show .paper.bcp')&&document.body.classList.contains('mopen')){const b=document.getElementById('mtog');b&&b.click()}}catch(_){}},250);
+/* 12/30 첫날 걷기: 첫날 마감 종이가 폰 네 장 — 「오늘의 세 줄」 밑 풀이 줄(손익분기 · 고정비 · 월세 · 입금 예정)은 첫 사흘 동안 「숫자 더 보기」 뒤에 둔다(뺀 것 없음, 사흘은 내 예시) */
+{const st=document.createElement('style');st.textContent='#ov .paper.chfew .pt.pnote,#ov .paper.chfew .pr.pgap{display:none}';document.head.appendChild(st);
+setInterval(()=>{try{if(!CHO())return;const P=document.querySelector('#ov.show .paper');if(!P||P._few||!P.querySelector('.pr.pgap'))return;P._few=1;if(S.day-(S.ch1From||S.day)>2)return;const tb=P.querySelector('button.px.pxt');if(!tb)return;P.classList.add('chfew');const b=document.createElement('button');b.type='button';b.className=tb.className;b.textContent='숫자 더 보기 ▸';b.addEventListener('click',e=>{e.stopPropagation();P.classList.remove('chfew');b.remove()});tb.parentNode.insertBefore(b,tb)}catch(_){}},300)}
 }
 
 /* ================= 12/29 빵 숫자 카드 — 「오늘은, 이만큼만 구웠어요.」 =================
