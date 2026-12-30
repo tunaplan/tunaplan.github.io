@@ -4328,9 +4328,9 @@ function hudPill(t,X,Y,o){o=o||{};x.font=`${o.w||500} ${o.fs||13}px "IBM Plex Sa
  if(typeof t!=='string'||(typeof PR!=='undefined'&&PR)||!S||!S.area)return hd(t,X,al,Y);
  /* 12/17: 걸개 글씨(가게 x 172~268, y 82부터)를 숫자판이 덮지 않게 — 겹치면 걸개 오른쪽에서 시작 */const L0=(typeof VIEW!=='undefined'?VIEW.x0:0)+12,TY0=(typeof VIEW!=='undefined'&&VIEW.y0)||0,RX=(typeof VIEW!=='undefined'?VIEW.x1:W),L=TY0+66>84&&L0<270&&L0+262>170&&RX-276>262?276:L0,R=(typeof VIEW!=='undefined'?VIEW.x1:W)-12,TY=(typeof VIEW!=='undefined'&&VIEW.y0)||0;
  if(/^\d{4}\. /.test(t)){
-  const tm=(t.match(/(\d\d:\d\d)/)||[])[1],d=dstr(S.day).replace(/\(.\)/,'');
-  let a=L;a+=hudPill(tm?`${d}  ${tm}`:`${d}  ${S.phase==='morning'?'문 열기 전':'문 닫음'}`,a,10+TY,{fs:12.5,w:600,h:24,fg:'#1f2430'})+6;
-  {const v=(S.phase==='open'||S.phase==='closed')&&typeof todaySales==='function'?todaySales():0;hudPill(`오늘 매출 ${won(v)}`,a,8+TY,{fs:15,w:700,h:28,px:13,bg:PAL.deep,fg:'#fff'});
+  /* 돋보기 77: 일일 마감 종이가 떠 있는 동안 날이 먼저 넘어가도 알약은 그 종이의 날 · 그날 매출로 둔다 */const _o=W__._hso=W__._hso||{};if(S.phase==='open')_o.d=S.day;if(_o.d===S.day&&typeof todaySales==='function')_o.v=todaySales();const _dd=(W__._cpd&&S.phase!=='open'&&_o.d!=null&&_o.d<S.day)?_o.d:S.day;const tm=_dd!==S.day?null:(t.match(/(\d\d:\d\d)/)||[])[1],d=dstr(_dd).replace(/\(.\)/,'');
+  let a=L;a+=hudPill(tm?`${d}  ${tm}`:`${d}  ${S.phase==='morning'&&_dd===S.day?'문 열기 전':'문 닫음'}`,a,10+TY,{fs:12.5,w:600,h:24,fg:'#1f2430'})+6;
+  {const v=_dd!==S.day?(_o.v||0):(S.phase==='open'||S.phase==='closed')&&typeof todaySales==='function'?todaySales():0;hudPill(`오늘 매출 ${won(v)}`,a,8+TY,{fs:15,w:700,h:28,px:13,bg:PAL.deep,fg:'#fff'});
    /* 밤 작업 3회: 팔린 순간 「+값」을 숫자 바로 앞(「오늘 매출」 글자 자리)에 1초. 알약 크기는 그대로, 1초 안에 또 팔리면 더해서 보인다 */
    const now=performance.now();if(S.phase==='open'&&v>SALEFX.v){SALEFX.d=(now-SALEFX.t0<1000?SALEFX.d:0)+(v-SALEFX.v);SALEFX.t0=now}SALEFX.v=v;
    if(S.phase==='open'&&now-SALEFX.t0<1000&&SALEFX.d>0){x.font='700 15px "IBM Plex Sans KR", sans-serif';const lw=x.measureText('오늘 매출').width;x.fillStyle=PAL.deep;x.fillRect(a+11,8+TY+3,lw+4,22);
@@ -4401,6 +4401,8 @@ setInterval(()=>{if(!S||!S.area)return;if(PREPL==null||Math.abs(S.rep-PREPL)>30)
  let who=PACT;if(typeof TO!=='undefined'&&TO.goal&&!(typeof TR!=='undefined'&&TR.queue&&TR.queue.length))who='tomato';
  S.prep[who]=Math.max(0,Math.min(100,S.prep[who]+d*1.5));const o=who==='tomato'?'tree':'tomato';S.prep[o]=Math.max(0,Math.min(100,S.prep[o]+d*.5))},500);
 W__.__PREP=()=>({prep:S.prep,to:pOf('tomato'),tr:pOf('tree')});
+
+setInterval(()=>{try{const P=document.querySelector('#ov.show .paper');W__._cpd=!!(P&&/일일 마감/.test((P.textContent||'').slice(0,60)))}catch(_){}},400);
 
 /* ================= 더하기: 요즘 이야기 · 재료 고르기 · 회식 · 라디오 (12/12 v39) =================
    원본 game/more.js.
@@ -7755,7 +7757,7 @@ function bqLeft(v){const F=S.bk,D=F.day,left=bqLeftNow();BQ.open=false;const el=
 {const cf=closeFmt;closeFmt=function(){try{const F=S&&S.bk,D=F&&F.day;if(D&&D.d===S.day&&!D.leftPick&&S.phase!=='open'){const left=bqLeftNow();if(Object.values(left).some(v=>v))bqLeft('rule')}}catch(e){console.error(e)}const r=cf.apply(this,arguments);try{const P=OV&&OV.querySelector('.paper'),F=S&&S.bk,D=F&&F.day;if(!P||!D||D.d!==S.day||!/일일 마감/.test((P.querySelector('h2')||{}).textContent||'')||P.querySelector('[data-bq]'))return r;
  const put=Object.keys(D.put).filter(x=>!/_on$/.test(x)).reduce((a,x)=>a+D.put[x],0),sold=Object.values(D.sold).reduce((a,v)=>a+v,0),rate=put?Math.round(sold/put*100):0,out=Object.entries(D.out).map(([id,t])=>`${bqB(id).nm} ${t}`).join(' · ');
  const rows=[pR('판매율',`${sold} / ${put}개 — ${rate}% (목표 85~95%)`),pR('품절',out||'없음'),pR('남은 빵',(()=>{const left=Math.max(0,put-sold),g=[['이월',D.carryN],['러스크 · 아몬드 크림',D.reuse],['묶음 반값',D.bundle],['버림',D.waste]].filter(([,v])=>v);return left||g.length?`${left}개 → ${g.map(([k,v])=>`${k} ${v}`).join(' · ')||'아직 진열대에'}`:'없음'})())];
- if(D.lost)rows.push(pR('못 받은 고객',`${D.lost}명 — ${[D.lostE?`굽기 전(${D.lostAt}시 진열 전) ${D.lostE}`:'',D.lostO?`다 팔린 뒤 ${D.lostO}`:''].filter(Boolean).join(' · ')}`));
+ if(D.lost)rows.push(pR('못 받은 고객',`${D.lost}명 — ${[D.lostE?`굽기 전(${D.lostAt}시 진열 전) ${D.lostE}`:'',D.lostO?`${out?'다 팔린 뒤':'찾는 빵이 진열에 없어서'} ${D.lostO}`:''].filter(Boolean).join(' · ')}`));
  const html=`<div data-bq>${pG('빵 장부',rows,{max:4})}</div>`,a=P.querySelector('[data-lb]')||P.querySelector('[data-fb]')||P.querySelector('[data-job]');if(a)a.insertAdjacentHTML('afterend',html);else (P.querySelector('.meta')||P.querySelector('h2')).insertAdjacentHTML('afterend',html)}catch(e){console.error(e)}return r}}
 function bqMan(D){if(typeof MAN!=='function')return;const M=MAN(),F=S.bk,add=(id,c,t)=>{if(F.man[id]||M.L.some(x=>x.id===id))return;F.man[id]=1;M.L.push({id,k:'카페',c,w:'나무사장',t,tail:'빵 장부에서',d:S.day})};
  const early=Object.values(D.out).some(t=>parseInt(t)<14);if(early)add('bq-early','재고','이른 오후 품절은 수요가 준 게 아니다 — 덜 구웠다. 다음 날 반 판 더.');
