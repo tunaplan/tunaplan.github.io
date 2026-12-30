@@ -2416,7 +2416,7 @@ const GD=(()=>{let T=performance.now(),AW=null;const seen={};const M=()=>{try{re
   W.classList.toggle('gup',isP&&OV.classList.contains('min'));/* 앱 12/30: 접힌 종이 앞에서 누를 것이 셋(펼치기 · 발주서 쓰기 · 목록 열기)이던 것 — 초록이 판에서 펼치기가 익숙해지기 전에는 펼치기만 */try{document.body.classList.toggle('gpk',!!(isP&&OV.classList.contains('min')&&S&&S.cho&&GD.lv('peek')<2&&P.querySelector('.peek i')))}catch(_){}if(isP&&OV.classList.contains('min')){const pk=P.querySelector('.peek i');clear();CUR={P,k:'peek'};GD.line(W,'peek',pk?'종이가 접혀 있어. 「펼치기」를 눌러.':'');if(pk)GD.pulse(pk,'peek',true);return}
   if(isP&&(P.querySelector('.gdl:not([hidden])')||P.classList.contains('chfp')||P.classList.contains('bcp'))){CUR=null;GD.line(W,'peek','');return}
   const h2=((P.querySelector('h2,.fbh b')||{}).textContent||'').trim(),tag=((P.querySelector('.tag,.fbh span')||{}).textContent||'').replace(/[0-9].*$/,'').replace(/\s+/g,'').slice(0,12),key='p.'+(P.id||'')+P.className.replace(/paper|show|on|\s+/g,'')+'.'+(tag||h2.replace(/[0-9\s]+/g,'').slice(0,8));
-  const bigs=[...P.querySelectorAll('button.big,button.y')],big=bigs.filter(vis),cv=[...P.querySelectorAll('canvas,[data-gdact]')].filter(c=>c.offsetParent!==null&&!c.closest('.fwb')&&c.clientHeight>60&&getComputedStyle(c).pointerEvents!=='none'&&getComputedStyle(c).touchAction==='none'),
+  const bigs=[...P.querySelectorAll('button.big,button.y')],big=bigs.filter(b=>vis(b)&&!b.disabled/* 돋보기 73: 안 눌리는 단추는 가리키지 않는다 */),cv=[...P.querySelectorAll('canvas,[data-gdact]')].filter(c=>c.offsetParent!==null&&!c.closest('.fwb')&&c.clientHeight>60&&getComputedStyle(c).pointerEvents!=='none'&&getComputedStyle(c).touchAction==='none'),
    opt=[...P.querySelectorAll('button:not(.big):not(.y):not(.pxc):not(.grab):not(.fbx):not(.evi)')].filter(b=>vis(b)&&(b.textContent||'').trim()&&!b.closest('.peek'));
   const SEL=b=>b.classList.contains('on')||b.classList.contains('sel')||b.getAttribute('aria-pressed')==='true';let t='',tg=[];const nm=b=>((b.querySelector('b')||b).textContent||'').trim().replace(/\s+/g,' ').slice(0,16),far=b=>b.getBoundingClientRect().top>document.documentElement.clientHeight-130;
   /* 긴 종이 안의 작은 판(작은 것 고르기 · 밤 스캐너): 화면에 들어와 있고 아직 안 했으면 그 판의 한 줄이 먼저 */
@@ -7512,8 +7512,8 @@ function lbStep4(){LB.step=4;const c=lbC(LB.id),cs=lbCost(LB.r),rate=LB.p?cs.t/L
  <tr class="lbf" onclick="this.classList.toggle('on')"><td>한 잔 원가</td><th><span>산 값 ÷ 용량 × 쓴 양 (컵 포함)</span></th><td class="lbc"><b>${won(cs.t)}</b></td></tr>
  <tr><td>판매가</td><th><button type="button" class="lbs" data-lb="pdn">−</button><span class="lbv">${won(LB.p)}</span><button type="button" class="lbs" data-lb="pup">+</button></th><td class="lbc"><b class="${rate>.35?'lbbad':''}">${Math.round(rate*100)}%</b></td></tr></table>
  <p class="fbs">원가율은 30~35%가 기준. ${/드립/.test(c.nm)?'핸드드립은 동네 시세가 6,000~7,000원.':'값은 아메리카노 4,500원과 라떼 5,000원 사이에서.'}${LB.tries?`<br>맛본 잔 ${LB.tries}, 버린 잔 ${LB.waste}`:''}</p>
- ${LB.said.length?`<p class="fbs">${LB.said.map(x=>esc(x)).join('<br>')}</p>`:''}<p class="fbw" id="fbw">${lack.length?`${lack.map(k=>LBI[k].nm.replace(/\(.*\)/,'')).join(' · ')} 모자람 — ${lack.every(lbOrdered)?'주문함, 내일 아침 와요':'주문하면 내일 아침'}`:''}</p>
- <div class="fbb">${lack.length&&!lack.every(lbOrdered)?'<button type="button" data-lb="order">주문하기</button>':''}<button type="button" data-lb="back2">후보 다시</button><button type="button" class="y" data-lb="brew"${lack.length?' disabled':''}>한 잔 만들어 맛보기</button>${LB.okd?'<button type="button" class="y" data-lb="go6">이 잔으로</button>':''}</div>`)}
+ ${LB.said.length?`<p class="fbs">${LB.said.map(x=>esc(x)).join('<br>')}${LB.tries===4?'<br>책팀장: 넉 잔째. 저녁은 안 먹어도 되겠다.':''}</p>`:''}<p class="fbw" id="fbw">${lack.length?`${lack.map(k=>LBI[k].nm.replace(/\(.*\)/,'')).join(' · ')} 모자람 — ${lack.every(lbOrdered)?'주문함, 내일 아침 와요':'주문하면 내일 아침'}`:''}</p>
+ <div class="fbb">${lack.length&&!lack.every(lbOrdered)?'<button type="button" class="y" data-lb="order">주문하기</button>':''}<button type="button" data-lb="back2">후보 다시</button><button type="button" class="y" data-lb="brew"${lack.length?' disabled':''}>한 잔 만들어 맛보기</button>${LB.okd?'<button type="button" class="y" data-lb="go6">이 잔으로</button>':''}</div>`)}
 function lbUse(r){const F=LBS();for(const k in r){if(k==='water')continue;F.st[k]=Math.max(0,(F.st[k]||0)-r[k]);F.used[k]=(F.used[k]||0)+r[k]}}
 function lbBrew(){const c=lbC(LB.id);if(lbLack(LB.r).length)return;lbUse(LB.r);LB.tries++;const a=lbLine('t',lbTaste(c,LB.r,12)),b=LB.duo==='duo'?lbLine('o',lbTaste(c,LB.r,-12)):null,mid=lbTaste(c,LB.r,0);
  LB.said=[`책팀장: ${a.s}`].concat(b?[`나무사장: ${b.s}`]:[]);LB.okd=mid.kf===0&&mid.sf===0;if(!LB.okd)LB.waste++;
@@ -13588,6 +13588,44 @@ let pq=0;setInterval(()=>{try{if(pc||!pdue()){pq=0;return}if(ov||document.body.c
 .pnk .pnf{font-size:11px;color:#8a7d68;text-align:left;margin:4px 0 0 6px}.pnk .pnq{min-height:18px;text-align:center}`;document.head.appendChild(st)}
 W__.__PNKGO=o=>{try{if(o==='go'){pc={turn:{},msg:''};pdraw();return 1}pinvite();return 1}catch(e){return String(e)}};
 W__.__PNK=()=>({S:JSON.parse(JSON.stringify(PK())),cur:pc?JSON.parse(JSON.stringify(pc)):null,old:OLD,rep:S.rep});
+}
+
+/* ================= 12/31 마감 뒤 한 잔 흔들기 — 메이플 셰케라토 (F&B 줄자, fnb.json reserve.maple_shakerato) =================
+   셰케라토: 더블 에스프레소를 뜨거울 때 얼음 · 감미료와 셰이커에, 15~20초 세게 흔들어 얼음은 남기고 잔에(Wikipedia Caffè shakerato).
+   - 손 = 흔들기. 마감 종이 「닫는다」 위에 셰이커 하나. 셰이커를 누른 채 위아래로 문지르면 한 번 꺾일 때마다 한 번 흔든 셈.
+     서리가 아래부터 차오른다(숫자 타이머 없음). 손을 떼면 끝.
+   - 15~20초를 「15~20번 꺾기」로 옮김(게임 속도 — 실제 초와 같지 않음). 12번 안이면 「거품이 없어.」, 23번 넘으면 「얼음이 녹았어.」(원문: 오래 흔들면 묽어짐).
+   - 날: 마감 칸이 비는 날(d%6===1, 13일부터 — 마감 한 잔 · 전날 밤 한 손과 안 겹침, 날짜판.py). 안 해도 마감은 된다. 돈은 안 나간다(메이플 2월 병 · 원두 매일).
+   - 맞으면 평판 +0.2(repNote). 주사위(rand)를 쓰지 않는다. */
+{
+const SK=()=>{S.shk=S.shk||{d:{},last:null};return S.shk};
+const due=()=>{try{return !!(S&&S.area&&S.day>=13&&S.day%6===1&&!SK().d[S.day]&&!(typeof PR!=='undefined'&&PR)&&!GM&&!(CO&&MYCH()!=='tree'))}catch(_){return false}};
+function block(P){const B=SK();const el=document.createElement('div');el.className='skp';
+ el.innerHTML=`<div class="skh"><b>불 끄기 전에, 우리 거 한 잔.</b><span>누른 채 위아래로</span></div><div class="skw"><div class="sks"><i class="skf"></i><i class="skc"></i></div><p class="skq">\u00a0</p></div>`;
+ const b=P.querySelector('button.big[data-a="closeok"]');if(b)b.parentNode.insertBefore(el,b);else P.appendChild(el);
+ const sh=el.querySelector('.sks'),fr=el.querySelector('.skf'),q=el.querySelector('.skq');
+ let on=false,n=0,lastY=0,dir=0,done=false;
+ const show=()=>{fr.style.height=Math.min(100,n/20*100)+'%';sh.style.transform=`translateY(${dir>0?4:-4}px)`};
+ const end=()=>{if(!on||done)return;on=false;sh.style.transform='';if(n<3){n=0;show();return}done=true;
+  const res=n<12?'flat':n>22?'thin':'ok';B.last={d:S.day,n,res};B.d[S.day]=res;
+  if(res==='ok'){try{S.rep=clamp(S.rep+.2,0,100);repNote(.2,'셰케라토')}catch(_){}}try{save()}catch(_){}
+  const ln=res==='ok'?['초록','얼음은 셰이커에 두고 와.']:res==='flat'?['토마토','…거품이 없어. 그냥 찬 커피야.']:['초록','얼음이 녹았어. 연해.'];
+  el.classList.add('done',res);q.innerHTML=`<small>${ln[0]}</small>${ln[1]}`};
+ sh.addEventListener('pointerdown',e=>{if(done)return;e.preventDefault();on=true;lastY=e.clientY;dir=0;try{sh.setPointerCapture(e.pointerId)}catch(_){}});
+ sh.addEventListener('pointermove',e=>{if(!on||done)return;const dy=e.clientY-lastY;if(Math.abs(dy)<14)return;const d=dy>0?1:-1;if(d!==dir&&dir!==0){n++;show()}dir=d;lastY=e.clientY});
+ ['pointerup','pointercancel','lostpointercapture'].forEach(t=>sh.addEventListener(t,end));
+ el.addEventListener('click',e=>{if(e.target.closest('.sks')){e.stopPropagation();e.preventDefault()}},true);
+ W__.__SKSET=k=>{n=k;on=true;show();end();return B.last}}
+{const cf=closeFmt;closeFmt=function(){const r=cf.apply(this,arguments);try{const P=OV&&OV.querySelector('.paper');if(P&&due()&&!P.querySelector('.skp')&&/일일 마감/.test((P.querySelector('h2')||{}).textContent||''))block(P)}catch(e){console.error(e)}return r}}
+{const st=document.createElement('style');st.textContent=`.skp{margin:10px 0 12px;padding:10px 12px;border-radius:12px;background:#F4F5F7}
+.skp .skh{display:flex;justify-content:space-between;align-items:baseline;font-size:13px}.skp .skh span{font-size:11px;color:#5b6066}
+.skp .skw{display:flex;align-items:center;gap:14px;margin-top:8px}
+.skp .sks{position:relative;width:52px;height:96px;border-radius:10px 10px 16px 16px;background:linear-gradient(90deg,#9aa0a6,#e4e7ea 40%,#a9afb5);overflow:hidden;cursor:grab;touch-action:none;transition:transform .06s;flex:none}
+.skp .sks .skc{position:absolute;left:14px;right:14px;top:0;height:12px;border-radius:0 0 4px 4px;background:#7d8389}
+.skp .sks .skf{position:absolute;left:0;right:0;bottom:0;height:0;background:linear-gradient(rgba(255,255,255,.55),rgba(255,255,255,.9));transition:height .12s}
+.skp .skq{flex:1;margin:0;font-size:14px;min-height:20px}.skp .skq small{display:block;font-size:11px;color:#5b6066}
+.skp.done .sks{cursor:default}.skp.ok .sks .skf{box-shadow:inset 0 2px 0 rgba(255,255,255,.9)}`;document.head.appendChild(st)}
+W__.__SK=()=>({S:JSON.parse(JSON.stringify(SK())),due:due()});
 }
 
 /* ================= 12/30 겨울 곡물 볼 — 바닥부터 간 (F&B 줄자, fnb.json reserve.grain_bowl) =================
