@@ -2237,10 +2237,11 @@ const dImg=(k,v)=>new Promise(r=>{const i=new Image();if(!v.b)i.crossOrigin='ano
 async function dSheet(t=new Date()){const y=t.getFullYear(),m=t.getMonth(),n=new Date(y,m+1,0).getDate(),pre=dKey(t).slice(0,8),D=await dAll(pre);
  const c=document.createElement('canvas');c.width=1080;c.height=1350;const x=c.getContext('2d'),deep=getComputedStyle(document.documentElement).getPropertyValue('--deep').trim()||'#0B3A8C';
  x.fillStyle=deep;x.fillRect(0,0,1080,1350);x.fillStyle='#EAF1FB';x.font='500 26px "IBM Plex Sans KR", sans-serif';if('letterSpacing' in x)x.letterSpacing='6px';x.fillText(`${y} · ${String(m+1).padStart(2,'0')}`,72,118);x.textAlign='right';x.fillStyle='#BFD9F2';x.fillText(`${Object.keys(D).length} / ${n}`,1008,118);x.textAlign='left';if('letterSpacing' in x)x.letterSpacing='0px';
- const C=7,G=10,W=(1080-144-G*(C-1))/C,rows=Math.ceil(n/C),RH=W+62,top=Math.max(190,(1350-rows*RH)/2+40);
+ const C=7,G=10,W=(1080-144-G*(C-1))/C,rows=Math.ceil(n/C),RH=W+62;/* 12월 한 장 맨 아래: 책장 카드 중 가장 최근 밑줄 한 줄(말 없이). 없으면 칸 없음 */let UL='';if(m===11){try{const c0=bkShelf().find(c=>(c.ul||'').trim());if(c0)UL=c0.ul.trim().replace(/\s+/g,' ')}catch(_){}}const top=Math.max(190,(1350-rows*RH)/2+40-(UL?44:0));
  for(let r=0;r<rows;r++){const sy=top+r*RH;x.fillStyle='rgba(0,0,0,.18)';x.fillRect(60,sy-24,960,W+50);x.fillStyle='rgba(234,241,251,.32)';for(let px=66;px<1014;px+=26)x.fillRect(px,sy-18,12,7);
   for(let j=0;j<C;j++){const i=r*C+j+1;if(i>n)break;const k=pre+String(i).padStart(2,'0'),v=D[k],sx=72+j*(W+G);x.fillStyle='rgba(255,255,255,.05)';x.fillRect(sx,sy,W,W);if(v){const im=await dImg(k,v);if(im)x.drawImage(im,sx,sy,W,W)}
    x.fillStyle=v?'#BFD9F2':'rgba(191,217,242,.45)';x.font='500 17px "IBM Plex Sans KR", sans-serif';x.fillText(String(i),sx+2,sy+W+22)}}
+ if(UL){x.font='400 32px "Gowun Batang", serif';const l=bkCut(bkWrap(x,UL,936),1)[0],ly=Math.min(1290,top+rows*RH+64);x.fillStyle='rgba(191,217,242,.28)';x.fillRect(66,ly+4,x.measureText(l).width+12,12);x.fillStyle='#EAF1FB';x.fillText(l,72,ly)}
  return new Promise(r=>c.toBlob(r,'image/jpeg',.92))}
 /* 한 권: A5 300dpi. 앞 장은 달 이름, 다음부터 하루 한 쪽 */
 async function dBook(){const t=new Date(),pre=dKey(t).slice(0,8),D=await dAll(pre),K=Object.keys(D);if(!K.length)return null;const W=BK.W,H=BK.H,M=BK.M,pages=[];

@@ -614,17 +614,17 @@ const ITEMS=[
  {id:'conv',nm:'불편한 편의점',kind:'book',sp:'lit',p:14000,pop:3,k:'read tour'},
  {id:'jeongseok',nm:'수학의 정석 기본편',kind:'ref',sp:'study',p:18000,pop:4,k:'stud'},
  {id:'gaenyeom',nm:'개념원리 수학',kind:'ref',sp:'study',p:17000,pop:4,k:'stud'},
- {id:'ebs',nm:'E*S 수능특강 국어',kind:'ref',sp:'study',p:9000,pop:5,k:'stud'},
- {id:'jet05',nm:'제트스*림 0.5 검정 단색',kind:'stat',sp:'desk',p:1500,pop:9,k:'stud office'},
- {id:'jet41',nm:'제트스*림 4&1',kind:'stat',sp:'desk',p:9000,pop:3,k:'office'},
- {id:'mona',nm:'모나* 153',kind:'stat',sp:'desk',p:500,pop:6,k:'stud office'},
- {id:'sarasa',nm:'사라* 클립 0.5',kind:'stat',sp:'desk',p:1500,pop:6,k:'stud young'},
- {id:'hitec',nm:'하이*크C 0.4',kind:'stat',sp:'desk',p:3000,pop:3,k:'young'},
- {id:'lumo',nm:'스*들러 루모*라프 연필',kind:'stat',sp:'desk',p:1200,pop:3,k:'stud'},
- {id:'mono',nm:'톰*우 모노 지우개',kind:'stat',sp:'desk',p:1200,pop:5,k:'stud'},
- {id:'ain',nm:'펜* 아인 샤프심 0.5',kind:'stat',sp:'desk',p:1500,pop:6,k:'stud'},
- {id:'md',nm:'미*리 MD노트 A5',kind:'stat',sp:'desk',p:12000,pop:2,k:'read young'},
- {id:'spring',nm:'모닝*리 스프링노트',kind:'stat',sp:'desk',p:2000,pop:5,k:'stud'},
+ {id:'ebs',nm:'수능특강 국어',kind:'ref',sp:'study',p:9000,pop:5,k:'stud'},
+ {id:'jet05',nm:'0.5 볼펜 검정',kind:'stat',sp:'desk',p:1500,pop:9,k:'stud office'},
+ {id:'jet41',nm:'4색 볼펜 겸 샤프',kind:'stat',sp:'desk',p:9000,pop:3,k:'office'},
+ {id:'mona',nm:'오백 원 볼펜',kind:'stat',sp:'desk',p:500,pop:6,k:'stud office'},
+ {id:'sarasa',nm:'젤펜 0.5',kind:'stat',sp:'desk',p:1500,pop:6,k:'stud young'},
+ {id:'hitec',nm:'세필 펜C 0.4',kind:'stat',sp:'desk',p:3000,pop:3,k:'young'},
+ {id:'lumo',nm:'연필 HB',kind:'stat',sp:'desk',p:1200,pop:3,k:'stud'},
+ {id:'mono',nm:'흰 지우개',kind:'stat',sp:'desk',p:1200,pop:5,k:'stud'},
+ {id:'ain',nm:'샤프심 0.5',kind:'stat',sp:'desk',p:1500,pop:6,k:'stud'},
+ {id:'md',nm:'무지 노트 A5',kind:'stat',sp:'desk',p:12000,pop:2,k:'read young'},
+ {id:'spring',nm:'스프링 노트',kind:'stat',sp:'desk',p:2000,pop:5,k:'stud'},
  {id:'tape',nm:'마스킹테이프',kind:'stat',sp:'desk',p:2500,pop:3,k:'young tour'}];
 const IT=id=>ITEMS.find(i=>i.id===id);
 const ALT={trend27:['money','seino'],seino:['money'],money:['seino'],boy:['farewell','mosun'],farewell:['boy'],mosun:['conv'],conv:['mosun'],jeongseok:['gaenyeom'],gaenyeom:['jeongseok'],ebs:[],
@@ -768,9 +768,9 @@ const NPC=[
  {id:'return',nm:'대학생',w:a=>a.young,col:'#a8a594',hair:'#2a2420',open:'이거 어제 샀는데 한 번만 읽었거든요. 반품 돼요?',
   ch:[['읽으신 책은 어려워요. 대신 다음에 오시면 커피 한 잔 드릴게요.','…네 뭐. 커피는 진짜죠?',{rep:.5,cost:1800}],
       ['영수증 있으면 해 드릴게요.','(영수증을 찾는다) …카페 영수증밖에 없네요. 안녕히 계세요.',{rep:-.3}]],idle:'아 그냥 갈게요.'},
- {id:'blueblack',nm:'고등학생',w:a=>a.stud,col:'#d9d6cf',hair:'#161716',open:'사라* 0.5 블루블랙 있어요?',
+ {id:'blueblack',nm:'고등학생',w:a=>a.stud,col:'#d9d6cf',hair:'#161716',open:'젤펜 0.5 블루블랙 있어요?',
   ch:[['블루블랙은 없고 검정이랑 파랑 있어요.','아… 그럼 검정이요. 아니다 그냥 갈게요. 아니에요 검정 주세요.',{buy:'sarasa'}],
-      ['들어오면 연락드릴까요?','아니요 내일 시험이라서… 제트스*림 0.5 검정 주세요.',{buy:'jet05'}]],idle:'(시계를 본다) 학원 늦었다.'},
+      ['들어오면 연락드릴까요?','아니요 내일 시험이라서… 0.5 볼펜 검정 주세요.',{buy:'jet05'}]],idle:'(시계를 본다) 학원 늦었다.'},
  {id:'wifi',nm:'노트북 고객',w:a=>a.young+.2,col:'#ffffff',hair:'#161716',open:'와이파이 비번이 뭐예요? 그리고 콘센트는…',
   ch:[['비번은 영수증에 있어요. 콘센트는 창가요.','아메리카노 한 잔으로 세 시간 있어도 되죠? (농담 아님)',{cafe:1}],
       ['책방이라 콘센트는 따로 없어요.','아… 네. (40분 뒤 배터리 3%로 퇴장)',{rep:-.2}]],idle:'(조용히 콘센트를 찾아 나간다)'},
@@ -778,7 +778,7 @@ const NPC=[
   ch:[['다는 못 읽었어요. 표지는 다 외워요.','하하, 그게 더 어렵겠다. 그럼 사장님이 제일 아끼는 거 하나.',{buy:'farewell',rep:1}],
       ['네, 거의요.','오… (작별하지 않는다를 집어 든다) 이거 결말 말해 주지 마요.',{buy:'farewell'}]],idle:'다음에 하나 추천해 줘요.'},
  {id:'clothes',nm:'동네 주민',w:a=>a.read+.2,col:'#b9b4ba',hair:'#4a3426',open:'여기 원래 옷가게였죠? 그 사장님은 어디 가셨대요?',
-  ch:[['저희도 잘 몰라요. 책방 많이 놀러 오세요.','책방은 오래 해요. 여기 자꾸 바뀌어서. (모나* 153 하나를 산다)',{buy:'mona',reg:1}],
+  ch:[['저희도 잘 몰라요. 책방 많이 놀러 오세요.','책방은 오래 해요. 여기 자꾸 바뀌어서. (오백 원 볼펜 하나를 산다)',{buy:'mona',reg:1}],
       ['장사 안 돼서 나가셨대요.','…아. (주변을 둘러본다) 홧팅!',{rep:.3}]],idle:'오래 해요, 여기.'},
  {id:'sign',nm:'책 좋아하는 고객',w:a=>a.read+.2,col:'#5d6670',hair:'#161716',open:'혹시 사인본 들어오는 거 있어요?',
   ch:[['북토크 하면 작가님 사인회도 해요. 인스타 소식 봐 주세요.','팔로우했어요. 북토크 공짜예요? 작년에 저 동네 책방은 서울형책방이라 공짜던데.',{grantHint:1,reg:1}],
@@ -789,7 +789,7 @@ const NPC=[
 const VISIT=[
  {at:5,who:'도매 담당 과장',open:'대표님, 트렌드 코리아 2027 추가분은 다음 주 화요일요. 큰 서점에 먼저 깔려서… 명세서 틀리면 사진 찍어서 카톡 주세요. 전화하면 제가 운전 중이라.',
   ch:[['네, 카톡으로 드릴게요.','감사합니다. 그리고 이번 달 반품률 30% 넘으면 본사에서 저한테 뭐라 해요. 살살 부탁드려요.',{}],['위탁 말고 한도거래로 바꿀 수 있어요?','한도거래요? 첫 해엔 어렵고요… 1년 거래 실적 보고 다시 얘기해요. 위탁이 대표님한테도 편해요.',{}]]},
- {at:9,who:'문구 총판 박 실장',open:'제트스*림 단가 1월부터 7% 오른대요. 오르기 전에 넉넉히 받아 두실래요?',
+ {at:9,who:'문구 총판 박 실장',open:'0.5 볼펜 단가 1월부터 7% 오른대요. 오르기 전에 넉넉히 받아 두실래요?',
   ch:[['많이 받으면 반품 돼요?','반품은요… 아시잖아요. 안 돼요. (웃음) 그래서 넉넉히는 제가 권하는 거고 결정은 대표님이.',{}],['평소만큼만 할게요.','네 그게 맞아요. 사실 저도 그렇게 해요. 딴 데 가서 말하지 마세요.',{}]]},
  {at:D27(1,5),who:'은재',open:'사장님, 서울형책방 그거 작년에 제 친구 알바하던 책방도 했대요. 서명부 빈칸 남으면 큰일 난다던데요.',
   ch:[['동일인 일괄 작성은 안 된대. 한 사람이 한 줄씩.','아 그럼 제가 다 쓰면 안 되는구나. …농담이에요.',{prep:'learn'}],['그게 뭔데?','서울시에서 책방 행사비 주는 거요. 200만원. 사장님 공고는 맨날 6월에 떠요.',{}]]}];
@@ -1105,7 +1105,7 @@ const dispK=sp=>{if(sp==='desk')return (.7+(eqN('test')?.08:0))*abK(sp);const m=
 const tagMode=()=>{const t=S.tag||'none';return TAGS[t].eq&&!eqN(TAGS[t].eq)?'hand':t};
 const promoBoost=d=>{let b=1;(S.posts||[]).forEach(p=>{const ago=d-p.d;if(ago>=0&&ago<3)b+=p.reach*.05*(3-ago)/3});return Math.min(1.6,b)};
 const AL={nm:'은재',x:628,tx:628,dir:-1,ph:0,say:'',sayT:0,hop:0};
-const ALBA_LINES=['사장님, 포스 또 멈췄어요. 껐다 켤까요?','아까 그 고객 트렌드 코리아 2026이랑 2027 헷갈리셨어요. 작년 거 달래요.','제트스*림 0.5 검정이랑 남색이 섞여 있었어요. 누가 섞었지.','영수증 필요 없대서 버렸는데 회사 제출용이었대요… 다시 뽑아 드렸어요.','직원 할인 커피 반값 되죠? …안 되는구나.','저 다음 주 화요일 시험이라 빠져도 돼요?','이 책 표지만 보고 세 명이 물어봤어요. 사장님 읽어 보셨어요?','방금 고객이 「여기 사장님 둘이에요?」 해서 「네, 토마토랑 나무요」 했어요.','모나* 153 하나 사면서 카드 긁는 고객 오늘 네 번째예요.','사장님, 도매상 상자 테이프가 너무 세게 붙어 있어요. 손톱 나갔어요.'];
+const ALBA_LINES=['사장님, 포스 또 멈췄어요. 껐다 켤까요?','아까 그 고객 트렌드 코리아 2026이랑 2027 헷갈리셨어요. 작년 거 달래요.','0.5 볼펜 검정이랑 남색이 섞여 있었어요. 누가 섞었지.','영수증 필요 없대서 버렸는데 회사 제출용이었대요… 다시 뽑아 드렸어요.','직원 할인 커피 반값 되죠? …안 되는구나.','저 다음 주 화요일 시험이라 빠져도 돼요?','이 책 표지만 보고 세 명이 물어봤어요. 사장님 읽어 보셨어요?','방금 고객이 「여기 사장님 둘이에요?」 해서 「네, 토마토랑 나무요」 했어요.','오백 원 볼펜 하나 사면서 카드 긁는 고객 오늘 네 번째예요.','사장님, 도매상 상자 테이프가 너무 세게 붙어 있어요. 손톱 나갔어요.'];
 const WAGE=10320*4+8256; // 2026 최저시급 × 4시간 + 주휴수당(주 28시간 → 5.6시간/주)(2027 고시액은 확인)
 
 /* ---------- 집기 ---------- */
@@ -1162,7 +1162,7 @@ function skipTo(to){if(ov||S.phase!=='morning')return;const from=S.day;let sales
 /* ---------- 알리기 ---------- */
 const SUBJ=()=>{const a=A(),G=S.grant,top=[...ITEMS].filter(i=>i.kind!=='stat').sort((x,y)=>st(y.id).n-st(x.id).n)[0];const l=[
  {id:'week',t:'이번 주 책',body:`${top?top.nm:'트렌드 코리아 2027'}를 평대 맨 앞에 두었습니다.`},
- {id:'new',t:'입고 소식',body:'도매상 상자가 들어왔습니다. 트렌드 코리아 2027 · 소년이 온다 · 제트스*림 0.5 검정이 다시 있습니다.'}];
+ {id:'new',t:'입고 소식',body:'도매상 상자가 들어왔습니다. 트렌드 코리아 2027 · 소년이 온다 · 0.5 볼펜 검정이 다시 있습니다.'}];
  if(G.result==='pass')G.dates.forEach((d,i)=>{if(d>=S.day)l.push({id:'prog'+i,t:`${G.app.title} ${i+1}회차`,body:`${dstr(d)} 19:00 · ${G.app.sess[i]||''} · 정원 ${G.app.cap}명 · 무료`,prog:i})});return l};
 function postText(sb,tone){const a=A(),hours='매일 09:00~19:00 · 그 밖은 키오스크';
  const grant=sb.prog!=null?'\n\n이 프로그램은 지역서점이 시민들에게 사랑받는 문화공간으로 자리잡을 수 있도록, 서울도서관 <서울형책방> 사업으로 진행됩니다.':'';
@@ -1516,7 +1516,7 @@ function act(){if(GM){gBar();return}const b=$('#act');b.disabled=false;const sk=
  else if(S.phase==='closed'){b.textContent='발주서 쓰기';b.onclick=()=>{if(!ov)orderPaper()}}
  else{b.textContent='새 가게';b.onclick=()=>{S=fresh();save();start()}}}
 let BR=null;try{BR=parent!==window&&parent.TUNA_BRIDGE?parent.TUNA_BRIDGE:(window.TUNA_SHOP_BRIDGE||null)}catch(_){BR=window.TUNA_SHOP_BRIDGE||null}
-const UNBR=s=>s.split('사라사').join('사라*').split('제트스트림').join('제트스*림').split('모나미').join('모나*').split('하이테크').join('하이*크').split('스테들러').join('스*들러').split('루모그라프').join('루모*라프').split('미도리').join('미*리').split('칼리타').join('칼*타').split('톰보우').join('톰*우').split('펜텔').join('펜*').split('모닝글로리').join('모닝*리').split('EBS').join('E*S');/* 말로는 진짜 이름을 부르니 가린 이름으로 맞춘다 */
+const UNBR=s=>s.split('사라사').join('젤펜').split('제트스트림').join('0.5 볼펜').split('모나미').join('오백 원 볼펜').split('하이테크').join('세필 펜').split('스테들러').join('연필').split('루모그라프').join('HB').split('미도리').join('무지').split('칼리타').join('칼*타').split('톰보우').join('문구').split('펜텔').join('문구').split('모닝글로리').join('문구').split('EBS 수능특강').join('수능특강').split('EBS').join('수능특강');/* 말로는 진짜 이름을 부르니 가린 이름으로 맞춘다 */
 const findItem=s=>{s=UNBR(String(s));const t=s.replace(/\s/g,'');return ITEMS.find(i=>t.includes(i.nm.replace(/\s/g,'')))||ITEMS.find(i=>{const k=i.nm.split(' ')[0];return k.length>1&&t.includes(k)&&(i.id!=='jet41'||t.includes('4&1'))})};
 async function hear(text){text=(text||'').trim();if(!text)return;typing(false);if(GM){ME.sayN=(ME.sayN||0)+1;ME.say=text.slice(0,80);ME.sayT=Math.min(7,2.5+text.length*.08);rSent=0;rPub();return}remember(chipC?(chipC.reg?chipC.reg.nm:'고객'):'가게',text);if(chipC&&cust.includes(chipC)){const c=chipC;chipsOff();say(MYCH(),text);respond(c,text);return}say(MYCH(),text);const s=text,it=findItem(s);
  {const pm=s.match(/(\d+)\s*(%|퍼센트|프로)/);if(pm&&/할인|깎|빼/.test(s)&&+pm[1]>10&&!/커피|라떼|토스트|문구|펜/.test(s)){lawCall('discount');return}}
@@ -1569,7 +1569,7 @@ const FB={
  bye:['오늘은 눈으로만 읽을게요.','사진은 찍었어요. 마음은 샀어요.','구경만 해서 죄송해요. 죄송하다고만 할게요.','다음에 올게요. (다음은 오지 않는다)','여기 좋다. 다음 생에 사러 올게요.'],
  order:['{m} 하나요. 연하게… 아니 그냥 보통이요.','제일 빨리 되는 걸로요. {m} 금방 되죠? 그거요.','{m} 하나랑, 와이파이 비번 하나요.','{m}. 오늘 세 번째예요. 말리지 마세요.'],
  got:['아 냄새. 이거면 오늘 버틸 수 있겠다.','(받자마자 사진부터 찍는다)','여기 머그 예쁘다. 훔치진 않을게요.','식빵 냄새 맡으러 왔다가 커피까지 샀네.'],
- alba:['사장님, 포스 또 멈췄어요. 껐다 켤까요? 제 인생처럼.','방금 고객이 「여기 사장님 둘이에요?」 해서 「네, 토마토랑 나무요」 했어요. 아무도 안 웃었어요.','모나* 153 하나 사면서 카드 긁는 고객 오늘 네 번째예요. 수수료가 펜값을 이겨요.','도매상 상자 테이프가 너무 세요. 손톱 나갔어요. 산재 되나요?','성인 열 명 중 여섯이 1년에 책 한 권도 안 읽는대요. 우리 고객은 남은 넷 중에 있어야 돼요.','저 다음 주 화요일 시험이라 빠져도 돼요? 시험 과목이 「창업과 폐업」이에요.','직원 할인 커피 반값 되죠? …아 사장님 표정 보니까 안 되는구나.','아까 그 고객 「트렌드 코리아」 2026이랑 2027 헷갈리셨어요. 트렌드가 너무 빨라요.'],
+ alba:['사장님, 포스 또 멈췄어요. 껐다 켤까요? 제 인생처럼.','방금 고객이 「여기 사장님 둘이에요?」 해서 「네, 토마토랑 나무요」 했어요. 아무도 안 웃었어요.','오백 원 볼펜 하나 사면서 카드 긁는 고객 오늘 네 번째예요. 수수료가 펜값을 이겨요.','도매상 상자 테이프가 너무 세요. 손톱 나갔어요. 산재 되나요?','성인 열 명 중 여섯이 1년에 책 한 권도 안 읽는대요. 우리 고객은 남은 넷 중에 있어야 돼요.','저 다음 주 화요일 시험이라 빠져도 돼요? 시험 과목이 「창업과 폐업」이에요.','직원 할인 커피 반값 되죠? …아 사장님 표정 보니까 안 되는구나.','아까 그 고객 「트렌드 코리아」 2026이랑 2027 헷갈리셨어요. 트렌드가 너무 빨라요.'],
  tree:['원두가 나보다 비싸. 나는 시급으로 치면 0원이고.','컵 세다가 인생 세는 중. 둘 다 모자라.','라떼아트 하트 그리려다 또 감자 됐다. 개성이라고 하자.','손 빌 때마다 한 모금. 오늘 벌써 세 잔째야.','월세 날 세는 것보다 식빵 세는 게 마음 편해.','책방 카페는 책 덕에 커피 팔고, 커피 덕에 책 버티는 거야. 둘 다 버티는 중.',/* 12/28 영상에서 온 초록이 결: 짧게, 사물로 */'(잔 손잡이를 한쪽으로 돌려 놓는다)','식은 잔이 셋. 다 마신 잔은 하나.','(행주를 반으로 접는다) 다 식었어.','오 분만, 이라고 한 주전자가 식었어.','(스팀 소리가 그친다) …조용하네.','컵 뚜껑이 하나 남으면 하루가 맞은 거야.'],
  tomato:['(서가 줄을 맞춘다) 표지가 다 나를 본다.','이 책 세 명이 들었다 놨어. 표지 탓이야, 내 탓이야?','먼지 닦는 게 독서보다 많아.','책 한 권 팔면 커피 한 잔 값 남아. 커피는 네 잔 팔면 책 한 권 값 남고.',/* 12/28 영상에서 온 토마토 결: 퉁명한데 다정, 손이 먼저 */'(띠지를 손끝으로 편다) 구겨진 건 내가 산 걸로 치자.','(책등을 손바닥으로 쓴다) 오늘 한 번도 안 뽑힌 줄이야.','평대 맨 끝 책은 늘 끝에 있어. 그래서 거기 뒀어.','(책갈피 끈을 안으로 넣는다) 누가 여기까지 읽다 갔네.','가격표 떼다 손톱이 먼저 닳겠다.','(식은 커피를 든다) 천천히 마실게. …벌써 식었지만.','서가 맨 아래 칸은 무릎이 먼저 알아.'],
  reg:['또 왔어요. 지난번 {note}… 다 읽었다고 하고 싶다.','사장님 저 기억하세요? {note} 사 간 사람이요.','오늘은 진짜 구경만 할게요. 지난번 {note}, 아직 다 못 읽었거든요.'],
@@ -1733,7 +1733,7 @@ V.sup=()=>`<h3>거래처</h3><p class="note">여기 숫자가 게임 규칙이�
  <h3>상품 정가</h3><p class="note">예시값이다. 책은 교보 · 알라딘, 문구는 판매처 정가를 보고 고친다.</p>
  <div class="card"><table>${ITEMS.map(it=>`<tr><td>${esc(it.nm)}</td><td class="r"><input data-pr="${it.id}" type="number" value="${it.p}" aria-label="${esc(it.nm)} 정가" style="width:110px;min-height:34px;padding:4px 8px"></td><td class="r">재고 ${st(it.id).n}</td></tr>`).join('')}</table></div>`;
 /* 월간 매출보고 — 회의자료 형식: 분야 · 매출 · 전월비 · 전년비, 분야 코멘트, 객주문(미구비), 신규 단골, 다음 달 진열 포인트 */
-const NEXTM={1:'2월 말 신학기 대비: 참고서 기본서 · 샤프심 · 지우개 재고를 늘린다. 3월 신학기 쿠폰과 단골 가입을 함께 받는다.',2:'3월 신학기: 참고서 · 필기구 수요가 한 해 중 가장 크다. 결품이 곧 손실.',3:'4월은 참고서가 꺾인다. 단행본 큐레이션 · 신간 평대로 무게를 옮긴다.',4:'5월 가정의 달: 아동 · 선물 책 평대. 중간고사 뒤 기출 교재는 줄인다.',5:'6월 기말 전 E*S 수능특강 재고 확인. 방학 앞두고 2학기 선행 교재 준비.',6:'7월 방학: 초등 연산 · 독해 교재 노출, 일본 힐링소설 · 시집 평대 유지.',7:'8월: 9월 모평 대비 E*S 재고. 2학기 개강 전 객주문(미구비) 안내를 늘린다.',8:'9월 모평 뒤 E*S 흐름 점검. 인문 · 심리 신간 노출.',9:'10월: 연말 트렌드서 예약 · 평대 자리를 미리 비운다.',10:'11월 수능 뒤 참고서 급감 — 반품 일정을 잡고 선물 책 · 다이어리로 바꾼다.',11:'12월: 다이어리 · 선물 포장 · 트렌드서. 연초 회원 이벤트를 준비한다.',12:'1월: 새해 자기계발 · 재테크 평대, 신학기 재고 계획.'};
+const NEXTM={1:'2월 말 신학기 대비: 참고서 기본서 · 샤프심 · 지우개 재고를 늘린다. 3월 신학기 쿠폰과 단골 가입을 함께 받는다.',2:'3월 신학기: 참고서 · 필기구 수요가 한 해 중 가장 크다. 결품이 곧 손실.',3:'4월은 참고서가 꺾인다. 단행본 큐레이션 · 신간 평대로 무게를 옮긴다.',4:'5월 가정의 달: 아동 · 선물 책 평대. 중간고사 뒤 기출 교재는 줄인다.',5:'6월 기말 전 수능특강 재고 확인. 방학 앞두고 2학기 선행 교재 준비.',6:'7월 방학: 초등 연산 · 독해 교재 노출, 일본 힐링소설 · 시집 평대 유지.',7:'8월: 9월 모평 대비 수능특강 재고. 2학기 개강 전 객주문(미구비) 안내를 늘린다.',8:'9월 모평 뒤 E*S 흐름 점검. 인문 · 심리 신간 노출.',9:'10월: 연말 트렌드서 예약 · 평대 자리를 미리 비운다.',10:'11월 수능 뒤 참고서 급감 — 반품 일정을 잡고 선물 책 · 다이어리로 바꾼다.',11:'12월: 다이어리 · 선물 포장 · 트렌드서. 연초 회원 이벤트를 준비한다.',12:'1월: 새해 자기계발 · 재테크 평대, 신학기 재고 계획.'};
 function mrepHTML(ym,mini){const M=(S.ms||{})[ym]||MS(ym),y=Math.floor(ym/100),m=ym%100,pv=(S.ms||{})[m===1?(y-1)*100+12:ym-1],py=(S.ms||{})[ym-100];
  const ROW=[['trend','경제 · 트렌드'],['lit','소설 · 시'],['study','참고서'],['desk','문구'],['cafe','카페']],sum=o=>o?ROW.reduce((a,[k])=>a+(o[k]||0),0):0;
  const pct=(c,o)=>o?(Math.round((c/o-1)*100)):null,f=v=>v===null?'—':`<span style="color:${v<0?'var(--red)':'inherit'}">${v>0?'+':''}${v}</span>`;
@@ -1774,7 +1774,7 @@ const SIGNS={a:{nm:'가로 간판',mm:'3600 × 600mm',w:1200,h:220,svg:()=>`<rec
  b:{nm:'돌출 간판(원형)',mm:'지름 600mm',w:600,h:600,svg:()=>`<circle cx="300" cy="300" r="296" fill="#0B3A8C"/><circle cx="300" cy="300" r="270" fill="none" stroke="#F5C518" stroke-width="4"/>${ppl('tomato',222,352,1.1)}${ppl('tree',378,352,1.1)}<text x="300" y="432" text-anchor="middle" font-family="Gowun Batang, serif" font-size="64" fill="#fff" letter-spacing="6">튜나문고</text><text x="300" y="472" text-anchor="middle" font-family="IBM Plex Sans KR, sans-serif" font-size="15" fill="#BFD2EF" letter-spacing="3">BOOKS · STATIONERY · COFFEE</text>`},
  d:{nm:'입간판(A보드)',mm:'600 × 900mm',w:600,h:900,svg:()=>`<rect width="600" height="900" fill="#fff"/><rect width="600" height="210" fill="#0B3A8C"/><text x="300" y="130" text-anchor="middle" font-family="Gowun Batang, serif" font-size="72" fill="#fff" letter-spacing="6">튜나문고</text><circle cx="472" cy="80" r="8" fill="#F5C518"/>
  <text x="60" y="290" font-family="Gowun Batang, serif" font-size="34" fill="#161716">이번 주 책</text><text x="60" y="336" font-family="IBM Plex Sans KR, sans-serif" font-size="25" fill="#161716">트렌드 코리아 2027 · 소년이 온다</text>
- <text x="60" y="410" font-family="Gowun Batang, serif" font-size="34" fill="#161716">문구</text><text x="60" y="456" font-family="IBM Plex Sans KR, sans-serif" font-size="25" fill="#161716">제트스*림 · 사라* · 모나* 153</text>
+ <text x="60" y="410" font-family="Gowun Batang, serif" font-size="34" fill="#161716">문구</text><text x="60" y="456" font-family="IBM Plex Sans KR, sans-serif" font-size="25" fill="#161716">0.5 볼펜 · 젤펜 · 오백 원 볼펜</text>
  <text x="60" y="530" font-family="Gowun Batang, serif" font-size="34" fill="#161716">카페</text><text x="60" y="576" font-family="IBM Plex Sans KR, sans-serif" font-size="25" fill="#161716">식빵 토스트 · 아메리카노</text>${ppl('tomato',200,860,1.3)}${ppl('tree',400,860,1.3)}`}};
 const signDoc=k=>{const g=SIGNS[k]||SIGNS.a;return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${g.w} ${g.h}" width="${g.w}" height="${g.h}">${g.svg()}</svg>`};
 V.sign=()=>{if(!SIGNS[S.sign])S.sign='a';return `<h3>간판</h3><p class="note">책팀장(서점 · 문구)과 나무사장(카페). 「모양」 탭에서 로고를 잘라 넣으면 간판에도 그 모양이 들어간다. 인쇄소엔 SVG를 주고 「글자 윤곽선 처리」를 부탁한다.</p>
@@ -1803,7 +1803,7 @@ function shapeInit(){const c=$('#shc');if(!c)return;const g=c.getContext('2d');
 const MAN0=`[입고] 명세서 2장 받기 → 고객 주문분 먼저 → 거래처 · 매입형태 · 도서명 · 가격 · 공급률 · 부수 대조 → 합계 맞으면 확인 도장 → 틀리면 거래처 통화, 비고에 날짜 · 통화자 · 사유 → 전산 등록 → 서고. 같은 바코드라도 연도 · 가격이 다를 수 있다(참고서).
 [반품] 사유 · 시기: 부진 · 파손 · 과재고 · 구판. 집중 반품 5~6월 · 10~11월. 총판 단행본 반품은 매월 1~15일. 직거래 신간은 입고 1개월 뒤부터. 1년 무판매는 반품 후보(주식 · 부동산 · 자기계발 6개월). 파본은 사유를 꼭 적는다. 총판과 먼저 협의(협의 없으면 대부분 회송). 한도 · 잔액대비 거래처는 월말 전에 반품하면 지급액이 준다.
 [공급률] 참고서 서점 매입 보통 75%(좋으면 70%), 사전 65~70% 위탁. 같은 책도 총판마다 5~10%p 차이 — 싼 쪽을 진열. 금요일 급한 재고는 총판에서(마진 5~10%p 손해). 토요일은 배본 없음.
-[참고서] 진열: 국어 → 영어 → 수학 → 사회 → 과학. 시리즈 > 출판사 > 판형. 1학기 · 2학기 붙이지 않는다. 잘 나가는 기출은 평대 뒤쪽. 3월이 1년 최고, 2주 휴무 없음. 자습서 주문은 교육과정 그대로면 전년 70%, 바뀌면 120%. 8월 하순 E*S 파이널 3~4일 품절 — 국 · 영 100%, 수학 80% 선주문. 11월 수능 뒤 급감, 다음 해 1학기 교재 대량 주문. 채택 신호(안 시킨 책 10~20부, 학생 여럿이 같은 책) → 학교 · 학년 · 인원 묻고 당일 총판. 지난 연도 교재는 반품 불가라 주문받지 않는다.
+[참고서] 진열: 국어 → 영어 → 수학 → 사회 → 과학. 시리즈 > 출판사 > 판형. 1학기 · 2학기 붙이지 않는다. 잘 나가는 기출은 평대 뒤쪽. 3월이 1년 최고, 2주 휴무 없음. 자습서 주문은 교육과정 그대로면 전년 70%, 바뀌면 120%. 8월 하순 수능 파이널 3~4일 품절 — 국 · 영 100%, 수학 80% 선주문. 11월 수능 뒤 급감, 다음 해 1학기 교재 대량 주문. 채택 신호(안 시킨 책 10~20부, 학생 여럿이 같은 책) → 학교 · 학년 · 인원 묻고 당일 총판. 지난 연도 교재는 반품 불가라 주문받지 않는다.
 [경제 · 자기계발] 화제 신간 최대 1개월 5~6부, 입구 정면. 베스트 2주마다 교체, 5위 안 10부 이상. 평대 1부 남으면 다른 책으로 받친다. 방학 · 개학 · 연말연초 자기계발 상승, 재테크는 주말. 직거래 신간 2주 안에 2부 팔리면 재주문.
 [문학] 판매의 약 70%가 평대. 안쪽 높게 계단식 3~5부. 대형 신간 2주 중복 진열. 작가 신간 나오면 전작 같이. 베스트 재고는 하루 판매의 2배, 주말 전 3배. 드라마 원작 · 노벨상(10월 초) 즉시 확보. 여름 추리 · 스릴러, 5월 선물책.
 [문구] 필기구는 시필지를 두면 더 팔린다. 신학기(2~3월) 샤프심 · 지우개 · 노트. 서적과 문구를 묶은 기획이 객단가를 올린다.
@@ -4140,7 +4140,7 @@ setInterval(()=>{if(isPr2()||!S||S.ch!==1||S.phase!=='morning'||ov)return;S.note
 /* ---------- 남은 날 ---------- */
 /* (v48) 위 띠 글 덧붙이기는 look.js가 그린다 */
 /* ---------- 나갈 준비: 할 일 카드 ---------- */
-const MKT=['길 건너 카페: 오후 세 시에 자리가 꽉 찬다. 콘센트 자리부터.','역 앞 큰 서점: 문제집이 입구에, 소설은 안쪽에.','골목 빵집: 소금빵이 열한 시에 다 나간다.','동네 문구점: 제트스*림이 계산대 옆에 꽂혀 있다.','새로 연 카페: 메뉴가 셋뿐. 줄은 제일 길다.','독립서점: 책마다 손글씨 한 줄. 다들 그걸 읽고 산다.','프랜차이즈 카페: 테이크아웃 고객이 반 넘게.'];
+const MKT=['길 건너 카페: 오후 세 시에 자리가 꽉 찬다. 콘센트 자리부터.','역 앞 큰 서점: 문제집이 입구에, 소설은 안쪽에.','골목 빵집: 소금빵이 열한 시에 다 나간다.','동네 문구점: 0.5 볼펜이 계산대 옆에 꽂혀 있다.','새로 연 카페: 메뉴가 셋뿐. 줄은 제일 길다.','독립서점: 책마다 손글씨 한 줄. 다들 그걸 읽고 산다.','프랜차이즈 카페: 테이크아웃 고객이 반 넘게.'];
 const EQNOTE={case:'이 서가 좋다. 책등이 눈높이에 다 보인다.',flat:'평대는 하나 더 있어야겠다. 신간이 늘 모자라.',face:'표지진열대 — 표지 보이는 책이 확실히 더 나간다.',machine:'이 머신은 우리한테 좀 크다. 점심 줄엔 딱이지만.',grinder:'그라인더 소리가 커. 고객 자리에서 먼 데 두자.',fridge:'냉장고는 이 크기면 된다. 우유 · 버터 · 계란.',table:'테이블은 2인이 좋다. 붙이면 4인.',pos:'포스는 카드 단말기 붙은 거. 따로면 손이 두 번 간다.',sink:'싱크는 두 칸. 머그 씻는 게 일의 반.',light:'조명은 따뜻한 색. 표지가 산다.',toaster:'토스터 네 구는 아침에 모자라다.',hook:'문구벽은 걸어 두니 고객이 집어 본다.',labeler:'라벨 프린터 — 손글씨 가격표보다 덜 묻는다.',aboard:'입간판은 보도 쪽에 서야 보인다.'};
 const PREP={
  mkt:{nm:'시장조사',x:()=>34,w:0,act:'paper',ms:3200,done:()=>{const nb=NBK(),m=MKT.find(q=>!nb.mkt.includes(q));if(m)nb.mkt.push(m);return m||'동네 한 바퀴. 새로 본 건 없다.'}},
@@ -7425,7 +7425,7 @@ W__.__BSFETCH=bsFetch;W__.__BSX=()=>({...BSX,url:bsUrl(),cache:bsCache()});
    - 메뉴에 들어간 재료는 팔린 잔만큼 마감 때 줄고, 열린 우유 팩 남은 것은 버린 양으로 잡힌다. 금요일 마감 종이에 「새 메뉴 장부」.
    - 재료 값: 원두 · 우유 · 귀리 음료 · 바닐라 시럽은 게임의 「재료 고르기」 값, 나머지는 예시. 업소용 몰 값은 확인 못 함(표에 적음 — 참부장이 채운다). */
 const LBI={
- bean:{nm:'원두(브*질 블렌드)',q:1000,u:'g',pr:28000,src:'게임 재료 표',st:1000},
+ bean:{nm:'원두(브라질 블렌드)',q:1000,u:'g',pr:28000,src:'게임 재료 표',st:1000},
  milk:{nm:'우유',q:1000,u:'ml',pr:2600,src:'게임 재료 표',st:2000},
  oat:{nm:'귀리 음료',q:1000,u:'ml',pr:4980,src:'게임 재료 표',st:0},
  syr:{nm:'바닐라 시럽(1펌프 10ml)',q:1000,u:'ml',pr:19000,src:'게임 재료 표',st:1000},
@@ -9397,16 +9397,16 @@ function pvRecvLine(){try{if(!pvCardOn())return;const P=document.querySelector('
 const PVV={
  bean:{nm:'원두',unit:'1kg',how:['옆 가게에 묻는다','전화로 찾는다','문에 꽂힌 전단'],c:[
   {id:'b1',nm:'ㄱ* 로스터스',p:31000,q:1,min:2,risk:0,d:'볶은 지 닷새 안에 보낸다. 값은 가장 높다.'},
-  {id:'b2',nm:'산* 커피',p:28000,q:0,min:3,risk:1,d:'전 주인이 쓰던 곳. 무난하다.',old:1},
-  {id:'b3',nm:'원두*고',p:24000,q:-1,min:5,risk:2,d:'가장 싸다. 봉투에 볶은 날이 안 적혀 있다.'}]},
+  {id:'b2',nm:'산책 커피',p:28000,q:0,min:3,risk:1,d:'전 주인이 쓰던 곳. 무난하다.',old:1},
+  {id:'b3',nm:'원두곳간',p:24000,q:-1,min:5,risk:2,d:'가장 싸다. 봉투에 볶은 날이 안 적혀 있다.'}]},
  bread:{nm:'식빵',unit:'한 봉(10장)',how:['옆 가게에 묻는다','전화로 찾는다','문에 꽂힌 전단'],c:[
   {id:'r1',nm:'ㅂ* 빵 공방',p:7200,q:1,min:2,risk:0,d:'아침 여덟 시에 그날 구운 것을 직접 가져다준다.'},
-  {id:'r2',nm:'오*브레드',p:6760,q:0,min:3,risk:1,d:'전 주인이 쓰던 곳. 한 주에 세 번 온다.',old:1},
-  {id:'r3',nm:'빵*팩토리',p:5900,q:-1,min:6,risk:2,d:'가장 싸다. 얼린 채 택배로 온다.'}]},
+  {id:'r2',nm:'오후브레드',p:6760,q:0,min:3,risk:1,d:'전 주인이 쓰던 곳. 한 주에 세 번 온다.',old:1},
+  {id:'r3',nm:'빵결팩토리',p:5900,q:-1,min:6,risk:2,d:'가장 싸다. 얼린 채 택배로 온다.'}]},
  book:{nm:'책',unit:'공급률',how:['옆 서점에 묻는다','전화로 찾는다','문에 꽂힌 전단'],c:[
-  {id:'k1',nm:'북* 도매',p:70,q:1,min:0,risk:0,d:'공급률 70%. 반품을 받아 준다. 한 주에 두 번.'},
-  {id:'k2',nm:'한*서적',p:70,q:0,min:0,risk:1,d:'전 주인이 쓰던 곳. 공급률 70%. 반품은 달에 한 번.',old:1},
-  {id:'k3',nm:'책*총판',p:68,q:-1,min:0,risk:2,d:'공급률 68%. 반품하면 수수료를 뗀다.'}]}};
+  {id:'k1',nm:'북새 도매',p:70,q:1,min:0,risk:0,d:'공급률 70%. 반품을 받아 준다. 한 주에 두 번.'},
+  {id:'k2',nm:'한낮서적',p:70,q:0,min:0,risk:1,d:'전 주인이 쓰던 곳. 공급률 70%. 반품은 달에 한 번.',old:1},
+  {id:'k3',nm:'책등총판',p:68,q:-1,min:0,risk:2,d:'공급률 68%. 반품하면 수수료를 뗀다.'}]}};
 const PVK=['bean','bread','book'];
 const pvV=(k,P)=>{P=P||S.prep;const id=P&&P.sup&&P.sup[k];return PVV[k].c.find(c=>c.id===id)||PVV[k].c.find(c=>c.old)};
 /* 미팅에서 고르는 질문 */
@@ -9972,7 +9972,7 @@ function nkWall(){const X0=513,XS=556,X1=646,Y0=130,OAK='#cfa06c',pf=v=>typeof P
   x.fillStyle='#1b1b1d';x.font='700 8.4px "Gowun Batang","Noto Serif KR",serif';x.fillText('초록 샌드위치',bx+8,by+22);
   /* 층별로 띄운 펜 선 그림 */const lx=bx+9,lw=31,L=[[by+34,'bread'],[by+47,'pesto'],[by+57,'ham'],[by+65,'ham'],[by+76,'bread']];L.forEach(([y,k],i)=>{if(k==='bread'){x.fillStyle='#b98250';x.beginPath();x.roundRect?x.roundRect(lx,y,lw,6.4,3):x.rect(lx,y,lw,6.4);x.fill();x.strokeStyle='rgba(22,23,22,.7)';x.lineWidth=.5;x.stroke();x.fillStyle='rgba(60,35,15,.7)';for(let q=0;q<7;q++)x.fillRect(lx+3+q*4+(i?1:0),y+2+(q%2)*1.6,.8,.8)}
    else{x.fillStyle=k==='pesto'?'#5f8f4a':'#d98f86';x.beginPath();x.moveTo(lx,y+3);for(let q=0;q<=8;q++)x.lineTo(lx+q*lw/8,y+(q%2?0:2.2));x.lineTo(lx+lw,y+4.6);x.lineTo(lx,y+4.6);x.closePath();x.fill();x.strokeStyle='rgba(22,23,22,.6)';x.lineWidth=.45;x.stroke()}});
-  /* 지시선 + 재료 셋 */x.strokeStyle='rgba(22,23,22,.75)';x.lineWidth=.45;x.font='4px "IBM Plex Sans KR", sans-serif';[[by+37,'호밀 사워도우','밀*'],[by+49.5,'바질 페스토','위크위크서*'],[by+61,'잠봉','']].forEach(([y,a,b])=>{x.beginPath();x.moveTo(lx+lw+1,y);x.lineTo(lx+lw+7,y);x.stroke();x.fillStyle='#1b1b1d';x.fillText(a,lx+lw+9,y+1.4);if(b){x.fillStyle='#8a8a86';x.font='3.2px "IBM Plex Sans KR", sans-serif';x.fillText(b,lx+lw+9,y+5.6);x.font='4px "IBM Plex Sans KR", sans-serif'}});
+  /* 지시선 + 재료 셋 */x.strokeStyle='rgba(22,23,22,.75)';x.lineWidth=.45;x.font='4px "IBM Plex Sans KR", sans-serif';[[by+37,'호밀 사워도우','골목 빵집'],[by+49.5,'바질 페스토','골목 식료품점'],[by+61,'잠봉','']].forEach(([y,a,b])=>{x.beginPath();x.moveTo(lx+lw+1,y);x.lineTo(lx+lw+7,y);x.stroke();x.fillStyle='#1b1b1d';x.fillText(a,lx+lw+9,y+1.4);if(b){x.fillStyle='#8a8a86';x.font='3.2px "IBM Plex Sans KR", sans-serif';x.fillText(b,lx+lw+9,y+5.6);x.font='4px "IBM Plex Sans KR", sans-serif'}});
   x.fillStyle=BLUE();x.fillRect(bx+9,by+bh-12,22,.9);x.fillStyle='#1b1b1d';x.font='600 5.4px "IBM Plex Sans KR", sans-serif';x.textAlign='right';x.fillText(pf(15.0),bx+bw-6,by+bh-9.4);x.textAlign='left'}
  /* 빵 칸 셋(80~150cm): 벽 쪽으로 살짝 기운 나무 트레이 + 리넨 + 앞판(미닫이) + 까치발 */NKBR.forEach((row,r)=>{const ty=Y0+150+r*36,tx=XS+7,tw=X1-XS-11;
   /* 까치발 */x.fillStyle='#b89468';[tx+4,tx+tw-7].forEach(X=>{x.beginPath();x.moveTo(X,ty+1);x.lineTo(X+3,ty+1);x.lineTo(X+3,ty+9);x.closePath();x.fill()});
@@ -10005,10 +10005,10 @@ W__.__NOOKL=L=>{L.push([TRV.y1-24,0,trayIslandV,0,1],[WB+1,0,nkBanner,0,1],[NBY-
 W__.__NK=()=>({tree:nkTreeOn(),sleep:nkAsleep(),tables:STT.length,readers:nkReaders().length,piles:PILES.length});
 /* ── 12/17 07:48~07:57 계산대 앞면 나무 루버 · 오른쪽 잔 코너(초록이 셀렉션) · 먹색 펜던트 ── */
 const NKCUP=[/* [단, 자리 0..1, 모양, 색, 꼬리표] */
- [0,.14,'mug','#ece7da','○*도요 · 백자 · 3.8'],[0,.42,'cup','#2e2f31','먹*요 · 흑유 · 4.2'],[0,.68,'glass','#cfdadd','유*공방 · 내열 · 2.6'],[0,.90,'cup','#8fa3ad',''],
- [1,.16,'cup','#a07a5c','흙*작업실 · 분청 · 3.4'],[1,.44,'mug','#8fa3ad','청*요 · 회청 · 3.6'],[1,.74,'mug','#ece7da',''],
+ [0,.14,'mug','#ece7da','○*도요 · 백자 · 3.8'],[0,.42,'cup','#2e2f31','먹빛요 · 흑유 · 4.2'],[0,.68,'glass','#cfdadd','유리결공방 · 내열 · 2.6'],[0,.90,'cup','#8fa3ad',''],
+ [1,.16,'cup','#a07a5c','흙손작업실 · 분청 · 3.4'],[1,.44,'mug','#8fa3ad','청회요 · 회청 · 3.6'],[1,.74,'mug','#ece7da',''],
  [2,.10,'glass','#cfdadd',''],[2,.34,'cup','#ece7da','○*도요 · 받침 · 1.8'],[2,.62,'mug','#2e2f31',''],[2,.86,'cup','#a07a5c',''],
- [3,.12,'cup','#ece7da','백*요 · 찻잔 · 4.5'],[3,.42,'mug','#ece7da',''],[3,.64,'glass','#cfdadd',''],[3,.88,'cup','#2e2f31','']];
+ [3,.12,'cup','#ece7da','백토요 · 찻잔 · 4.5'],[3,.42,'mug','#ece7da',''],[3,.64,'glass','#cfdadd',''],[3,.88,'cup','#2e2f31','']];
 function nkCup(cx,by,kind,col){x.fillStyle='rgba(40,25,10,.16)';x.beginPath();x.ellipse(cx+1,by,5.4,1.1,0,0,7);x.fill();x.strokeStyle='rgba(40,40,40,.55)';x.lineWidth=.5;
  if(kind==='glass'){x.fillStyle='rgba(207,218,221,.55)';quad([[cx-3.2,by-9],[cx+3.2,by-9],[cx+2.6,by],[cx-2.6,by]],x.fillStyle);x.beginPath();x.moveTo(cx-3.2,by-9);x.lineTo(cx-2.6,by);x.lineTo(cx+2.6,by);x.lineTo(cx+3.2,by-9);x.stroke();x.fillStyle='rgba(255,255,255,.7)';x.fillRect(cx-2,by-8,.8,6);return}
  if(kind==='mug'){x.beginPath();x.arc(cx+4.6,by-4,2.3,-1.3,1.3);x.lineWidth=1.3;x.strokeStyle=col;x.stroke();x.lineWidth=.5;x.strokeStyle='rgba(40,40,40,.55)';x.fillStyle=col;x.fillRect(cx-4,by-8,8,8);x.strokeRect(cx-4,by-8,8,8);x.fillStyle='rgba(255,255,255,.22)';x.fillRect(cx-3.2,by-7.4,1.1,6.6);x.fillStyle='rgba(0,0,0,.12)';x.fillRect(cx+2.4,by-8,1.6,8)}
