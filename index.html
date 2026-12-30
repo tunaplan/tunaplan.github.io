@@ -1827,7 +1827,7 @@ function spDraw(cv,P,still){const W=cv.width,H=cv.height,x=cv.getContext('2d'),u
  x.fillStyle=C(.75);x.font=`500 ${u*9.5}px ${SANS}`;LS(`${u*3.5}px`);x.fillText('PLAN  ·  가게',m+u*6,m+u*40);LS('0px');x.fillStyle=C(1);x.font=`400 ${u*38}px ${SERIF}`;x.fillText('가게 도면',m+u*4,m+u*86);
  x.fillStyle=C(.75);x.font=`400 ${u*13}px ${SERIF}`;x.fillText(`${P.w} × ${P.d} m  ·  ${L.n.area.toFixed(1)}㎡  ·  ${(L.n.area/3.3058).toFixed(1)}평`,m+u*6,m+u*112);
  /* 평면 자리 */
- const top=m+u*170,AW=W-2*m-u*60,AH=H*.56,k=Math.min(AW/L.W,AH/L.D),ox=m+u*40+(AW-L.W*k)/2,oy=top,_T=(cv._T={ox,oy,k,L}),X=v=>ox+v*k,Y=v=>oy+v*k,S=v=>v*k;
+ const top=m+u*170,AW=W-2*m-u*60,AH=H*.56,k=Math.min(AW/L.W,AH/L.D,AW/6000)/* 작은 가게가 벽 두께째 제목 · 틀 밖으로 부풀지 않게 */,ox=m+u*40+(AW-L.W*k)/2,oy=top,_T=(cv._T={ox,oy,k,L}),X=v=>ox+v*k,Y=v=>oy+v*k,S=v=>v*k;
  const t=Math.max(u*4,150*k);
  const hatch=(X0,Y0,w,h,stp,a,lw)=>{x.save();x.beginPath();x.rect(X0,Y0,w,h);x.clip();x.strokeStyle=C(a);x.lineWidth=lw;x.beginPath();for(let q=-h;q<w;q+=stp){x.moveTo(X0+q,Y0+h);x.lineTo(X0+q+h,Y0)}x.stroke();x.restore()};
  /* 벽: 두 줄 사이 빗금, 문 자리는 비운다 */
