@@ -1857,7 +1857,7 @@ function spDraw(cv,P,still){const W=cv.width,H=cv.height,x=cv.getContext('2d'),u
  /* 숫자 · 주기 · 표제란 */
  const by=Y(L.D)+t+u*40;const n=L.n,fmt=v=>v.toLocaleString('ko-KR');
  x.fillStyle=C(.55);x.font=`500 ${u*6.8}px ${SANS}`;LS(`${u*2.2}px`);x.fillText('어림',m+u*6,by);LS('0px');
- const rows=[`입서가 ${n.shelfM.toFixed(1)} m${n.islM?`  ·  가운데 서가 ${n.islM.toFixed(1)} m 양면`:''}  ·  꽂는 책 ${fmt(n.books)}권`,`평대 ${n.tabs}대${L.disp?' + 입구 진열대':''}  ·  표지가 보이는 책 ${n.face}종`,...(L.zone?[`카페 자리 ${n.seats}석`]:[])];
+ const J=a=>a.filter(Boolean).join('  ·  '),rows=[J([+n.shelfM?`입서가 ${n.shelfM.toFixed(1)} m`:'',n.islM?`가운데 서가 ${n.islM.toFixed(1)} m 양면`:'',n.books?`꽂는 책 ${fmt(n.books)}권`:'']),J([n.tabs?`평대 ${n.tabs}대`:'',L.disp?(n.tabs?'+ 입구 진열대':'입구 진열대'):'',n.face?`표지가 보이는 책 ${n.face}종`:'']),...(L.zone&&n.seats?[`카페 자리 ${n.seats}석`]:[])].filter(Boolean).map(r=>r.replace('  ·  + ',' + '));
  x.fillStyle=C(1);x.font=`400 ${u*12}px ${SERIF}`;rows.forEach((r,i)=>x.fillText(r,m+u*6,by+u*20+i*u*19));
  const ny=by+u*20+rows.length*u*19+u*18;x.fillStyle=C(.55);x.font=`500 ${u*6.8}px ${SANS}`;LS(`${u*2.2}px`);x.fillText('주기',m+u*6,ny);LS('0px');
  const notes=['통로는 950 이상, 평대 사이는 1150.','입서가는 높이 1700 · 손 닿는 5단 · 깊이 420. 가운데 서가는 낮게, 안쪽까지 보이게.','꽂는 서가와 따로, 표지가 보이는 자리를 둔다.','입구 진열대(노란 점)에는 팔리는 것보다 궁금한 것.'];
@@ -1880,6 +1880,7 @@ function spMini(){const cv=document.getElementById('spmini');if(!cv)return;const
  x.fillStyle=deep;x.fillRect(ox+L.D*k-3,oy+(L.W-L.door.x-L.door.w)*k,8,L.door.w*k)}
 /* 12/30 토마토 「컨설트처럼」: 고객이 정한 가게 크기 · 문 · 카페를 읽고 한마디(하나만) */
 function spTalk(P){const w=+P.w,d=+P.d,py=w*d/3.3058,lo=Math.max(w,d)/Math.min(w,d);
+ if(py<10){let n=null;try{n=spLay(P).n}catch(_){}if(n&&!(+n.shelfM))return `${Math.round(py)}평. 서가가 들어갈 벽이 없어. 진열대 하나에 표지만 세우면, 책보다 고르는 사람이 먼저 보이는 가게가 돼.`}
  if(py<10)return `${Math.round(py)}평. 책은 벽에만 두고 가운데는 비워 둬. 두 사람이 비켜 가야 한 권을 더 집어.`;
  if(P.cafe&&py<14)return '이 넓이에 카페까지 넣으면 책 자리가 반으로 줄어. 대신 고객이 오래 머물러서 한 권이 더 나가.';
  if(lo>=2.2&&d>w)return '길쭉한 가게야. 문에서 안쪽 끝이 한눈에 안 보여. 끝 벽에 불빛 하나가 고객을 안으로 데려가.';
