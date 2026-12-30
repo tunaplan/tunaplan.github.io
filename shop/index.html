@@ -1571,7 +1571,7 @@ const FB={
  thinkFb:[]};
 const REGNM=['3층 미용실 원장','202호 대학원생','편의점 야간 알바','은퇴한 국어 선생님','필라테스 강사','배달 라이더','옆 건물 세무사 사무장','고3 엄마','웹툰 어시','동네 약사'];
 let RECENT=[];
-function fill(t,v){/* 12/22 점검: 「핸드드립로 할게요」 — 받침 있으면 「으로」 */if(v&&/빵|토스트|샌드위치|마들렌|쿠키|스콘|케이크|휘낭시에/.test(String(v.m||''))&&/오늘 세 번째예요/.test(t))t='{m} 하나요. 어제 먹고 또 왔어요.';/* 12/22 점검 74: 「토스트. 오늘 세 번째예요. 말리지 마세요.」 — 커피에만 */return String(t).replace(/\{(\w+)\}로/g,(_,k)=>{const w=v&&v[k]!=null?String(v[k]):'',c=w.charCodeAt(w.length-1)-0xAC00,b=c>=0&&c<11172?c%28:0;return w+(b&&b!==8?'으로':'로')}).replace(/\{(\w+)\}/g,(_,k)=>v&&v[k]!=null?v[k]:'')}
+function fill(t,v){/* 12/22 점검: 「핸드드립로 할게요」 — 받침 있으면 「으로」 */if(v&&/빵|토스트|샌드위치|마들렌|쿠키|스콘|케이크|휘낭시에/.test(String(v.m||''))&&/오늘 세 번째예요/.test(t))t=(typeof S!=='undefined'&&S&&S.cho&&S.day===(S.ch1From||S.day))?/* 12/30: 문 연 첫날에 「어제」는 없다 */'{m} 하나요. 밖에서 냄새 맡고 들어왔어요.':'{m} 하나요. 어제 먹고 또 왔어요.';/* 12/22 점검 74: 「토스트. 오늘 세 번째예요. 말리지 마세요.」 — 커피에만 */return String(t).replace(/\{(\w+)\}로/g,(_,k)=>{const w=v&&v[k]!=null?String(v[k]):'',c=w.charCodeAt(w.length-1)-0xAC00,b=c>=0&&c<11172?c%28:0;return w+(b&&b!==8?'으로':'로')}).replace(/\{(\w+)\}/g,(_,k)=>v&&v[k]!=null?v[k]:'')}
 function L(key,v){const g=S.voice&&S.voice.L&&S.voice.L[key],fb=FB[key]||[];const pool=(g&&g.length&&rand()<.7?g:fb).filter(t=>!RECENT.includes(t));const t=pick(pool.length?pool:(g&&g.length?g:fb));RECENT.push(t);if(RECENT.length>24)RECENT.shift();return fill(t,v)}
 function thought(k){const g=S.voice&&S.voice.L&&S.voice.L['th_'+k];return pick(g&&g.length&&rand()<.7?g:COG[k].fb)}
 function remember(who,said,out){S.mem=S.mem||[];S.mem.push({d:S.day,who,said:String(said).slice(0,60),out:out||''});if(S.mem.length>30)S.mem.shift()}
