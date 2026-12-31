@@ -4219,7 +4219,7 @@ function ch2Area(){render();act();const nb=NBK();paper(`<h2>우리 자리 고르
 function eqKnown(id,nb){nb=nb||NBK();const e=EQI(id);return !!nb.eq[id]||(e.cat==='공사'&&nb.quote)||e.cat==='소모품'||e.cat==='비품'||e.cat==='그릇'}
 {const ep=equipPaper;equipPaper=function(){const r=ep();if(S.ch!==2)return r;const nb=NBK();OV.querySelectorAll('.eqc').forEach(c=>{const b=c.querySelector('[data-x="eq"]');if(!b)return;const id=b.dataset.id,h=c.querySelector('.eqd>b');if(!h)return;
   if(nb.eq[id])h.insertAdjacentHTML('beforeend','<i class="nbk2">수첩</i>');else if(!eqKnown(id,nb)){h.insertAdjacentHTML('beforeend','<i class="unk">써 본 적 없음</i>');const dd=c.querySelectorAll('.eqd dd');if(dd[1])dd[1].insertAdjacentHTML('beforeend',' <small>(모르고 사면 더 든다)</small>')}});
- const add=EQ.reduce((a,e)=>a+Math.max(0,((S.eqCart||{})[e.id]||0)-(['cup','bag'].includes(e.id)?0:eqN(e.id)))*e.p,0),bt=OV.querySelector('[data-x="eqbuy"]');if(bt&&S.cash-add<0){bt.disabled=true;bt.textContent='예산 초과'}return r}}
+ const add=EQ.reduce((a,e)=>a+Math.max(0,((S.eqCart||{})[e.id]||0)-(['cup','bag'].includes(e.id)?0:eqN(e.id)))*e.p,0),bt=OV.querySelector('[data-x="eqbuy"]');if(bt&&S.cash-add<-(W__.__MTLIM||0)){bt.disabled=true;bt.textContent='예산 초과'}return r}}
 /* 원근: 둘이 가까우면 토마토가 한 걸음 앞으로 */
 setInterval(()=>{const near=Math.abs(TO.x-TR.x)<70&&TR.x<700,tg=near?16:4;TO.dz=(TO.dz||4)+(tg-(TO.dz||4))*.25},60);
 W__.__ST=()=>({ch:S.ch,day:S.day,from:S.ch1From,end:S.ch1End,wk:wk(),nb:S.nb,deck:(DK.L||[]).map(t=>t.id),eqDone:S.eqDone,area:S.area,cash:S.cash});
@@ -11332,6 +11332,7 @@ function quotePaper(){a2css();const a=A2(),sel=a.qSel||'split',rf=a.rfAsk!=null?
  <button class="big" data-a2q="go">이 견적으로 계약한다</button></div>`,'talk')}
 OV.addEventListener('click',e=>{const b=e.target.closest('[data-a2q]');if(!b)return;e.stopPropagation();const a=A2(),k=b.dataset.a2q;
  if(k==='sel'){a.qSel=b.dataset.id;quotePaper();return}if(k==='loan'){const v=+b.dataset.v;a.loan={amt:v,ask:S.day,at:S.day+16,got:0,rate:.035};a.log.push({d:S.day,t:'정책자금 신청',amt:0});say('tomato','은행에 서류 냈다. 심사가 두 주 넘는대.',3);quotePaper();return}if(k==='rf'){a.rfAsk=+b.dataset.v;quotePaper();return}
+ if(k==='eqloan'){ov=null;loanPaper(+b.dataset.v||0);return}
  if(k==='loan2'||k==='loanno'){if(k==='loan2'){const v=+b.dataset.v;a.loan={amt:v,ask:S.day,at:S.day+16,got:0,rate:.035};a.log.push({d:S.day,t:'정책자금 신청',amt:0});say('tomato','은행에 서류 냈다. 심사가 두 주 넘는대.',3)}else a.lo3=S.day;ov=null;OV.classList.remove('show');OV.innerHTML='';save();render();try{const p=procInit();if(!p.done&&p.st==='wait')procPaper()}catch(_){}return}
  if(k==='go'){const id=a.qSel||'split',q=QT[id],cost=qCost(id);a.q=id;a.qc=cost;a.paid=Math.round(cost*q.dep);S.cash-=a.paid;a.stage=0;a.days=q.days.slice();a.rfAsk=a.rfAsk!=null?a.rfAsk:1;a.rf=0;a.bfrom=S.day;a.done={};
   a.log.push({d:S.day,t:`공사 계약 — ${q.nm}`,amt:-a.paid});ov=null;OV.classList.remove('show');OV.innerHTML='';act();render();
@@ -11446,11 +11447,15 @@ W__.__A2DBG=()=>({lack:(typeof lacking==='function'?lacking():[]),lic:S.lic,proc
 W__.__A2PROCAUTO=()=>{try{procAuto();act()}catch(e){console.error(e)}};W__.__A2OPENDAY=()=>{try{ov=null;OV.classList.remove('show');OV.innerHTML='';S.papers.length=0;document.querySelectorAll('.sop,#sop').forEach(e=>e.remove());openDay()}catch(e){console.error(e)}};
 
 /* 12/31 돋보기: 견적 종이에서 정책자금을 지나친 사람 — 2막에서 통장이 −500만 아래로 가면 한 번만 다시 권한다(값 셈은 moneyBox와 같이 모자란 돈 + 300만, 말은 내 예시) */
-function loanPaper(){const a=A2();a.lo2=S.day;a2css();const need=Math.min(100000000,Math.ceil((-S.cash+3000000)/1e6)*1e6);
+function loanPaper(extra){const a=A2();a.lo2=S.day;a2css();const need=Math.min(100000000,Math.ceil((-S.cash+(extra||0)+3000000)/1e6)*1e6);
  paper(`<div class="a2"><h2>통장이 ${won2(Math.round(S.cash))}</h2><div class="meta">마이너스 통장 한도는 1,000만 원. 넘긴 채 14일이면 문을 닫는다.</div><div class="a2law">소상공인 정책자금(일반경영안정자금)은 지금도 낼 수 있다. 은행이 빌려주고 정부가 이자 2%p를 3년 대신 낸다. 심사에 두 주 남짓.</div><button class="big" data-a2q="loan2" data-v="${need}">${M2(need)} 신청한다</button><button class="pb" data-a2q="loanno" style="margin:10px 0 18px">그냥 간다</button></div>`,'talk');OV.classList.remove('min')}
 setInterval(()=>{try{if(!(W__.__A2ON&&W__.__A2ON())||ov||S.phase!=='morning'||S.cash>-5000000)return;const a=A2();if(a.loan||a.lo2)return;loanPaper()}catch(_){}},3000);
 /* 12/31 돋보기 92: 서류를 기다리는 날은 하루 장사 없이 건너뛰어 한도 셈이 안 돌았다 — 기다린 뒤 통장이 한도를 넘게 되면 먼저 세우고(정책자금 안 냈을 때, 그날 「그냥 간다」면 지나감), 기다린 뒤에는 닫힘 셈을 한 번 돌린다 */
 if(typeof procWait==='function'){const pw=procWait;procWait=function(){try{const p=procInit(),n=Math.max(0,p.at-S.day),a=A2();if(W__.__A2ON&&W__.__A2ON()&&!a.loan&&a.lo3!==S.day&&S.cash-A().rent*10000/30*n<-(W__.__MTLIM||1e7)){ov=null;loanPaper();return}}catch(_){}const r=pw.apply(this,arguments);try{if(W__.__A2ON&&W__.__A2ON())redCheck()}catch(_){}return r}}
+
+/* 12/31 돋보기 95: 2막 집기 「구매」에서 통장이 한도 아래라 「예산 초과」뿐일 때 — 막다른 길 대신 정책자금으로 가는 길(이미 냈으면 들어오는 날, 받고도 모자라면 줄이라는 한 줄). 말은 내 예시 */
+if(typeof equipPaper==='function'){const ep9=equipPaper;equipPaper=function(){const r=ep9.apply(this,arguments);try{const bt=OV.querySelector('[data-x="eqbuy"]'),f=OV.querySelector('.eqf');if(bt&&bt.disabled&&f&&W__.__A2ON&&W__.__A2ON()&&!f.querySelector('.gdl')){const a=A2(),l=a.loan,add=EQ.reduce((q,e)=>q+Math.max(0,((S.eqCart||{})[e.id]||0)-(['cup','bag'].includes(e.id)?0:eqN(e.id)))*e.p,0);
+ f.insertAdjacentHTML('afterbegin',!l?`<p class="gdl">통장으로는 못 사. 정책자금부터 알아봐.</p><button type="button" class="bt pri" data-a2q="eqloan" data-v="${Math.round(add)}" style="margin:0 0 10px">정책자금 알아보기</button>`:!l.got?`<p class="gdl">정책자금이 ${esc(dstr(l.at))}에 들어와. 「나중에 사기」로 기다려.</p>`:'<p class="gdl">빌린 돈으로도 모자라. 수량을 줄이거나 「필수만 담기」.</p>')}}catch(_){}return r}}
 
 /* ===== 둘이 시간이 다를 때 — 누가 나왔나 · 교대 · 인계장 · 맡겨 둔 결정 =====
    docs/둘이_시간이_다를때.md. 우리 가게(2막, 공사 끝난 뒤)부터. 처음 여는 날은 둘이 같이.
@@ -13501,9 +13506,9 @@ function bpaper(h){paper(`<div class="vb bfk">${h}</div>`,'vbp');OV.classList.re
 function binvite(){bpaper(`<span class="tag">계산대 · 고객</span>${(()=>{const l=(S.bfk||{}).last;if(!l)return '<h2>아침 한 접시요. 달걀 빼고.</h2><p class="vbi">원래 없어.</p>';return l.smell==='egg'&&l.tex==='ok'?'<h2>「달걀 아닌 거」 하나요.</h2><p class="vbi">그 말로 주문이 들어온다.</p>':'<h2>아침 한 접시요.</h2><p class="vbi">블랙솔트 통이 불에서 먼 데 있다.</p>'})()}<button class="big" data-bfk="go">팬을 올린다</button><button type="button" class="vbx" data-bfk="skip">다른 걸 권한다</button>`)}
 const pos=i=>{const a=i*2.39996,r=13*Math.sqrt(i);return [Math.round(Math.cos(a)*r),Math.round(Math.sin(a)*r*.72)]};
 function pan(){const P=bc.p,mush=P.length>22,y=bc.ty?1:0;
- return `<div class="bfp ${bc.heat?'on':''}"><div class="bfpan">${P.map((s,i)=>{const [x,yy]=pos(i),w=Math.round(8+s*2.1),h=Math.round(w*.8);return `<i class="bft ${mush?'mush':''}" data-bfk="${bc.ph==='crumb'?'hit':''}" data-v="${i}" style="width:${w}px;height:${h}px;transform:translate(calc(-50% + ${x}px),calc(-50% + ${yy}px))${y?';background:#f1cf55':''}"></i>`}).join('')}</div>${bc.ph==='crumb'?`<em>${P.length===1?'손가락으로 누른다':P.length+'조각'}</em>`:''}</div>`}
+ return `<div class="bfp ${bc.heat?'on':''}"><div class="bfpan">${P.map((s,i)=>{const [x,yy]=pos(i),w=Math.round(8+s*2.1),h=Math.round(w*.8);return `<i class="bft ${mush?'mush':''}" data-bfk="${bc.ph==='crumb'?'hit':''}" data-v="${i}" style="width:${w}px;height:${h}px;transform:translate(calc(-50% + ${x}px),calc(-50% + ${yy}px))${y?';background:#f1cf55':''}"></i>`}).join('')}</div>${bc.ph==='crumb'?`<em>${P.length===1?'':P.length+'조각'}</em>`:''}</div>`}
 function bdraw(){const P=bc.p;
- if(bc.ph==='crumb'){bpaper(`<span class="tag">팬 · 두부 150g · 강황 한 꼬집</span>${pan()}<p class="vbn bfq">${P.length>22?'…죽이야.':'\u00a0'}</p>${P.length>=8?'<button class="big" data-bfk="fry">볶는다 · 3분</button>':''}`);return}
+ if(bc.ph==='crumb'){bpaper(`<span class="tag">팬 · 두부 150g · 강황 한 꼬집</span>${pan()}${P.length===1?'<p class="gdl">두부를 손가락으로 눌러 부숴.</p>':''}<p class="vbn bfq">${P.length>22?'…죽이야.':'\u00a0'}</p>${P.length>=8?'<button class="big" data-bfk="fry">볶는다 · 3분</button>':''}`);return}
  bpaper(`<span class="tag">팬 · ${bc.heat?'불 켜짐':'불 꺼짐'}</span>${pan()}<div class="vbo two"><button type="button" data-bfk="salt" ${bc.salt?'disabled':''}><b>블랙솔트</b><small>한 꼬집</small></button><button type="button" data-bfk="off" ${bc.heat?'':'disabled'}><b>불 끈다</b></button></div>${bc.salt&&!bc.heat?'<button class="big" data-bfk="plate">접시에 담는다</button>':''}`)}
 function bplate(){const n=bc.p.length,tex=n>22?'mush':n<8?'slab':'ok',smell=bc.saltHot?'gone':'egg',B=BF();B.last={d:S.day,tex,smell,n};B.d[S.day]=tex==='ok'&&smell==='egg'?'good':'meh';try{save()}catch(_){}bc=null;
  const said=tex==='ok'&&smell==='egg'?`<div class="vbf ok"><small>고객</small>이거 달걀이에요?</div><div class="vbf ok"><small>초록</small>노란 건 강황이야.</div>`
