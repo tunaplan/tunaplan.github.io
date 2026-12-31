@@ -573,6 +573,10 @@ body.chh #ov.show{visibility:hidden!important}
 .fq small .fqd{display:inline-block;width:7px;height:7px;border-radius:50%;background:#1F4FB8;margin-right:6px;vertical-align:1px}
 #ov .paper .fq .pb.sel{background:#1F4FB8!important;color:#fff!important;opacity:1!important}
 body:has(#cu.on:not(.sm)) #mis,body:has(#cu.on:not(.sm)) #igm{visibility:hidden!important}
+#ov .paper.eqp{padding-bottom:0!important}
+.eqcat button{min-height:36px;padding:8px 14px!important}
+.eqf .gdl{margin:0 0 8px}
+.eqf [data-a2q="eqloan"]{border:0;border-radius:12px;background:#1F4FB8;color:#fff;padding:10px 16px;font:500 14px "IBM Plex Sans KR",sans-serif;min-height:40px}
 /*}PLUSCSS*/
 </style>
 <script>(function(){const r=document.documentElement.style;try{const p=parent!==window&&getComputedStyle(parent.document.documentElement);const d=p&&p.getPropertyValue('--deep').trim(),y=p&&p.getPropertyValue('--sig').trim();if(d){r.setProperty('--deep',d);if(y)r.setProperty('--sig',y);return}}catch(e){}try{const t=new Date(),k=t.getFullYear()*400+t.getMonth()*31+t.getDate();r.setProperty('--deep',['#0B3A8C','#0A2F72','#103F96','#0C3580','#0E3A82'][k%5]);r.setProperty('--sig',['#F5C518','#F2B90F','#F7CF3A','#F0C21E'][(k*7)%4])}catch(e){}})();</script>
@@ -11250,6 +11254,7 @@ setInterval(()=>{try{a2Layout()}catch(e){console.error(e)}},500);on('dayopen',()
 const A2=()=>(S.a2=S.a2||{car:{},rest:{},log:[]});
 const won2=v=>won(Math.round(v/1000)*1000);
 const M2=v=>Math.round(v/10000).toLocaleString('ko-KR')+'만 원';
+W__.__A2X=()=>({A2,won2,M2,a2css});
 function a2css(){if(document.getElementById('a2css'))return;const st=document.createElement('style');st.id='a2css';st.textContent=`
 .a2 h3{font-size:13px;letter-spacing:.14em;color:#6b6f6c;font-weight:500;margin:16px 0 6px}
 .a2r{display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center;padding:9px 0;border-top:1px solid #ecebe6}
@@ -11432,7 +11437,7 @@ if(typeof spawn==='function'){const sp=spawn;spawn=function(){const c=sp.apply(t
 setInterval(()=>{try{const a=S&&S.a2;if(!a||!a.weakElec||a.trip||!A2ON()||!run||S.phase!=='open')return;if(TR.queue.length>=3&&eqN('ice')+eqN('heater')+eqN('toaster')>=1){a.trip=S.day;TR.boost=-20;say('tree','어, 머신이 꺼졌어. 차단기!',3);setTimeout(()=>say('tomato','제빙기랑 같이 돌아서 그래. 증설 안 한 값이다.',3.4),2200);
  setTimeout(()=>{try{TR.boost=0;say('tree','올렸다. 제빙기는 아침에만 돌리자.',3)}catch(_){}},14000);run.lost=(run.lost||0)+2}}catch(_){}},700);
 /* 정책자금: 닷새 뒤 들어오고, 30일마다 이자만(거치 2년) */
-setInterval(()=>{try{const a=S&&S.a2,l=a&&a.loan;if(!l||l.got||S.day<l.at)return;l.got=S.day;S.cash+=l.amt;a.log.push({d:S.day,t:'정책자금 입금',amt:l.amt});say('tomato',`정책자금 ${M2(l.amt)} 들어왔다. 앞 2년은 이자만.`,3.4)}catch(_){}},1000);
+setInterval(()=>{try{const a=S&&S.a2,l=a&&a.loan;if(!l||l.got||S.day<l.at)return;l.got=S.day;S.cash+=l.amt;a.log.push({d:S.day,t:'정책자금 입금',amt:l.amt});say('tomato',`정책자금 ${M2(l.amt)} 들어왔다.`,3.4)}catch(_){}},1000);
 on('dayclose',()=>{try{const l=S.a2&&S.a2.loan;if(!l||!l.got)return;l.pd=l.pd||l.got;if(S.day-l.pd>=30){l.pd=S.day;const i=Math.round(l.amt*l.rate/12);S.cash-=i;S.a2.log.push({d:S.day,t:'정책자금 이자',amt:-i})}}catch(_){}});
 W__.__A2S=()=>JSON.parse(JSON.stringify(S.a2||{}));
 W__.__A2LEAVE=()=>leavePaper();W__.__A2QUOTE=()=>quotePaper();W__.__A2SITEP=()=>sitePaper();
@@ -11446,6 +11451,7 @@ if(typeof act==='function'){const a1=act;act=function(){const r=a1.apply(this,ar
 W__.__A2DBG=()=>({lack:(typeof lacking==='function'?lacking():[]),lic:S.lic,proc:procInit(),phase:S.phase,eqDone:S.eqDone});
 W__.__A2PROCAUTO=()=>{try{procAuto();act()}catch(e){console.error(e)}};W__.__A2OPENDAY=()=>{try{ov=null;OV.classList.remove('show');OV.innerHTML='';S.papers.length=0;document.querySelectorAll('.sop,#sop').forEach(e=>e.remove());openDay()}catch(e){console.error(e)}};
 
+const A2=()=>W__.__A2X().A2(),won2=v=>W__.__A2X().won2(v),M2=v=>W__.__A2X().M2(v),a2css=()=>W__.__A2X().a2css();
 /* 12/31 돋보기: 견적 종이에서 정책자금을 지나친 사람 — 2막에서 통장이 −500만 아래로 가면 한 번만 다시 권한다(값 셈은 moneyBox와 같이 모자란 돈 + 300만, 말은 내 예시) */
 function loanPaper(extra){const a=A2();a.lo2=S.day;a2css();const need=Math.min(100000000,Math.ceil((-S.cash+(extra||0)+3000000)/1e6)*1e6);
  paper(`<div class="a2"><h2>통장이 ${won2(Math.round(S.cash))}</h2><div class="meta">마이너스 통장 한도는 1,000만 원. 넘긴 채 14일이면 문을 닫는다.</div><div class="a2law">소상공인 정책자금(일반경영안정자금)은 지금도 낼 수 있다. 은행이 빌려주고 정부가 이자 2%p를 3년 대신 낸다. 심사에 두 주 남짓.</div><button class="big" data-a2q="loan2" data-v="${need}">${M2(need)} 신청한다</button><button class="pb" data-a2q="loanno" style="margin:10px 0 18px">그냥 간다</button></div>`,'talk');OV.classList.remove('min')}
@@ -11454,7 +11460,8 @@ setInterval(()=>{try{if(!(W__.__A2ON&&W__.__A2ON())||ov||S.phase!=='morning'||S.
 if(typeof procWait==='function'){const pw=procWait;procWait=function(){try{const p=procInit(),n=Math.max(0,p.at-S.day),a=A2();if(W__.__A2ON&&W__.__A2ON()&&!a.loan&&a.lo3!==S.day&&S.cash-A().rent*10000/30*n<-(W__.__MTLIM||1e7)){ov=null;loanPaper();return}}catch(_){}const r=pw.apply(this,arguments);try{if(W__.__A2ON&&W__.__A2ON())redCheck()}catch(_){}return r}}
 
 /* 12/31 돋보기 95: 2막 집기 「구매」에서 통장이 한도 아래라 「예산 초과」뿐일 때 — 막다른 길 대신 정책자금으로 가는 길(이미 냈으면 들어오는 날, 받고도 모자라면 줄이라는 한 줄). 말은 내 예시 */
-if(typeof equipPaper==='function'){const ep9=equipPaper;equipPaper=function(){const r=ep9.apply(this,arguments);try{const bt=OV.querySelector('[data-x="eqbuy"]'),f=OV.querySelector('.eqf');if(bt&&bt.disabled&&f&&W__.__A2ON&&W__.__A2ON()&&!f.querySelector('.gdl')){const a=A2(),l=a.loan,add=EQ.reduce((q,e)=>q+Math.max(0,((S.eqCart||{})[e.id]||0)-(['cup','bag'].includes(e.id)?0:eqN(e.id)))*e.p,0);
+if(typeof equipPaper==='function'){const ep9=equipPaper;equipPaper=function(){const r=ep9.apply(this,arguments);try{const bt=OV.querySelector('[data-x="eqbuy"]'),f=OV.querySelector('.eqf');if(bt&&!bt.disabled&&f&&!f.querySelector('.gdl')&&f.querySelector('.eqmiss'))f.insertAdjacentHTML('afterbegin','<p class="gdl">「필수만 담기」를 누르면 꼭 있어야 하는 것만 담겨.</p>');
+ if(bt&&bt.disabled&&f&&!f.querySelector('.gdl')){const a=A2(),l=a.loan,add=EQ.reduce((q,e)=>q+Math.max(0,((S.eqCart||{})[e.id]||0)-(['cup','bag'].includes(e.id)?0:eqN(e.id)))*e.p,0);
  f.insertAdjacentHTML('afterbegin',!l?`<p class="gdl">통장으로는 못 사. 정책자금부터 알아봐.</p><button type="button" class="bt pri" data-a2q="eqloan" data-v="${Math.round(add)}" style="margin:0 0 10px">정책자금 알아보기</button>`:!l.got?`<p class="gdl">정책자금이 ${esc(dstr(l.at))}에 들어와. 「나중에 사기」로 기다려.</p>`:'<p class="gdl">빌린 돈으로도 모자라. 수량을 줄이거나 「필수만 담기」.</p>')}}catch(_){}return r}}
 
 /* ===== 둘이 시간이 다를 때 — 누가 나왔나 · 교대 · 인계장 · 맡겨 둔 결정 =====
