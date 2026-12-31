@@ -13315,7 +13315,7 @@ const BATCH=3227;
 let sc=null;
 function spaper(h){paper(`<div class="vb slt">${h}</div>`,'vbp');OV.classList.remove('min');const P=document.querySelector('#ov .paper');if(P)P.style.animation='none'}
 function sinvite(){spaper(`<span class="tag">작업대 · 초록</span>${(()=>{const l=(S.slt||{}).last;if(!l)return '<h2>막대가 녹기 전에.</h2><p class="vbi">냉동실에서 방금 꺼냈어.</p>';return l.res==='full'?'<h2>지난번엔 꾹 눌렀지.</h2><p class="vbi">토마토가 손등에 손을 얹는다.</p>':l.res==='leak'?'<h2>바닥 바삭한 거, 또.</h2><p class="vbi">이번엔 일부러 천천히.</p>':'<h2>구멍, 또 낼 거야.</h2><p class="vbi">막대는 어제보다 차가워.</p>'})()}<button class="big" data-slt="go">반죽 편다</button><button type="button" class="vbx" data-slt="skip">오늘은 넘어간다</button>`)}
-const dough=n=>{const h=[150,96,48,0][n];return `<div class="sld" data-sr="1"><div class="slt3" style="height:${h}px;opacity:${h?1:0}"></div><div class="slroll r${n}"><i class="stick ${sc&&sc.soft?'soft':''}"></i>${'<b></b>'.repeat(n)}</div><em>${n<3?'위로 쓸어 만다':''}</em></div>`};
+const dough=n=>{const h=[150,96,48,0][n];return `<div class="sld" data-sr="1"${n<3?' data-gdact="1" data-act="반죽을 위로 쓸어서 말아."':''}><div class="slt3" style="height:${h}px;opacity:${h?1:0}"></div><div class="slroll r${n}"><i class="stick ${sc&&sc.soft?'soft':''}"></i>${'<b></b>'.repeat(n)}</div><em>${n<3?'위로 쓸어 만다':''}</em></div>`};
 function sdraw(){const n=sc.turns.length,last=sc.turns[n-1];
  spaper(`<span class="tag">작업대 · 막대 13g</span>${dough(n)}<p class="vbn slq">${sc.msg||(n?'':'\u00a0')}</p>${n>=3?'<button class="big" data-slt="bake">굽는다 · 190도 25분</button>':''}`)}
 let sy=null,st0=0;
@@ -13627,7 +13627,7 @@ let pc=null;
 function ppaper(h){paper(`<div class="vb pnk">${h}</div>`,'vbp');OV.classList.remove('min');const P=document.querySelector('#ov .paper');if(P)P.style.animation='none'}
 function pinvite(){ppaper(`<span class="tag">창고 · 초록</span><h2>장보기 종이가 두 줄이야.</h2><p class="vbi">나머진 선반에 있대.</p><button class="big" data-pnk="go">선반 본다</button><button type="button" class="vbx" data-pnk="skip">오늘은 넘어간다</button>`)}
 const day=k=>JAR[k][1];
-function pdraw(){ppaper(`<span class="tag">선반 · 병 다섯</span><div class="pnb">${JAR.map((j,i)=>`<div class="pnj ${pc.turn[i]?'on':''}" data-pnk="jar" data-v="${i}"><i class="pnl">${pc.turn[i]?`<b>${j[0]}</b><small>${day(i)}일 전</small>`:''}</i></div>`).join('')}</div>
+function pdraw(){ppaper(`<span class="tag">선반 · 병 다섯</span><div class="pnb" style="touch-action:none" data-gdact="1" data-act="${Object.keys(pc.turn).length?'돌아선 병을 한 번 더 눌러. 맨 앞으로 와.':'병을 눌러서 돌려 봐.'}">${JAR.map((j,i)=>`<div class="pnj ${pc.turn[i]?'on':''}" data-pnk="jar" data-v="${i}"><i class="pnl">${pc.turn[i]?`<b>${j[0]}</b><small>${day(i)}일 전</small>`:''}</i></div>`).join('')}</div>
  <p class="vbn pnq">${pc.msg||(Object.keys(pc.turn).length?'돌아선 병을 한 번 더 — 맨 앞으로':'병을 눌러 돌린다')}</p>`)}
 function pdone(k){const B=PK(),res=k===OLD?'old':'new',seen=Object.keys(pc.turn).length;B.last={d:S.day,res,pick:k,seen};B.d[S.day]=res;
  if(res==='old'){try{S.rep=clamp(S.rep+.2,0,100);repNote(.2,'창고 앞 칸')}catch(_){}}try{save()}catch(_){}pc=null;
@@ -13763,8 +13763,8 @@ function einvite(){epaper(`<span class="tag">작업대 · 초록</span>${(()=>{c
 const eshape=e=>{const w=26+(e.L%13),h=Math.round(w*.78),r=(e.h%50)-25;return `width:${w}px;height:${h}px;transform:rotate(${r}deg)`};
 function edraw(){const n=ec.ears.length;
  const wall=(ec.wall||[]).map((w,i)=>`<b class="ewl${i===ec.wall.length-1&&ec.fresh?' new':''}" style="left:${w.x}%;${eshape(w)}"></b>`).join('');
- const work=ec.cur?`<div class="erz" data-et="1">${wall}<span class="eov ${ec.cur.t}" style="width:${Math.min(90,40+ec.cur.L/5)}px"></span><em>엄지로 꾹 눌렀다 뗀다</em></div>`
-  :`<div class="erz" data-ek="1">${wall}<span class="elog"></span><i class="eknife" style="width:0"></i><em>${n<6?'칼을 옆으로 끈다':''}</em></div>`;
+ const work=ec.cur?`<div class="erz" data-et="1" data-gdact="1" data-act="엄지로 꾹 눌렀다 떼.">${wall}<span class="eov ${ec.cur.t}" style="width:${Math.min(90,40+ec.cur.L/5)}px"></span><em>엄지로 꾹 눌렀다 뗀다</em></div>`
+  :`<div class="erz" data-ek="1"${n<6?' data-gdact="1" data-act="칼을 옆으로 끌어."':''}>${wall}<span class="elog"></span><i class="eknife" style="width:0"></i><em>${n<6?'칼을 옆으로 끈다':''}</em></div>`;
  epaper(`<span class="tag">작업대 · ${n}/6</span>${work}<div class="etray">${ec.ears.map((e,i)=>`<b class="${e.t}" data-ei="${i}" style="${eshape(e)}"></b>`).join('')}${'<span class="eslot"></span>'.repeat(6-n)}</div><p class="vbn erq">${ec.msg||'\u00a0'}</p>${n>=6?'<button class="big" data-ear="boil">삶는다 · 3분</button>':''}`)}
 let ex=null,et=0,ew=null;
 OV.addEventListener('pointerdown',e=>{if(!ec)return;const w=e.target.closest&&e.target.closest('.etray [data-ei]');if(w){e.preventDefault();ew={i:+w.dataset.ei,y:e.clientY,t:performance.now()};return}if(ec.ears.length>=6)return;const k=e.target.closest&&e.target.closest('[data-ek]'),t=e.target.closest&&e.target.closest('[data-et]');
