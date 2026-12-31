@@ -1121,7 +1121,7 @@ OV.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.ta
  if(a==='dis'){const p=S.papers[0];p.mark[b.dataset.i]=!p.mark[b.dataset.i];openPaper();return}
  if(a==='settle'){stampThen(()=>{settleDone();save();shut()});return}
  if(a==='area'){pickArea(b.dataset.id);return}
- if(a==='more'){S.yrs=(S.yrs|0)+1;S.phase='closed';ov=null;OV.classList.remove('show');OV.innerHTML='';S.day++;morning();return}
+ if(a==='more'){S.yrs=(S.yrs|0)+1;S.phase='closed';ov=null;OV.classList.remove('show');OV.innerHTML='';S.day++;morning();/* 이어 간 해 첫 아침 한마디(내 예시 — 판단판) */setTimeout(()=>{try{say('tomato','달력 새로 걸었어.',3.2)}catch(_){}},2600);return}
  if(a==='again'){if(!b.dataset.sure){b.dataset.sure='1';b.textContent='지금까지 한 것이 지워져 · 한 번 더 누르기';return}S=fresh();save();ov=null;OV.classList.remove('show');start();return}});
 OV.addEventListener('change',e=>{if(e.target.dataset.a==='ssup'){S.statSup=e.target.value;orderPaper()}});
 function stampThen(f){const s=$('#stp');OV.querySelectorAll('.big').forEach(b=>b.disabled=true);if(!s){f();return}s.classList.add('go');setTimeout(f,650)}
@@ -2826,7 +2826,7 @@ async function keepToApp(blob,title,kind){if(!BR||!BR.keep)return false;try{retu
 {const op=openPaper;openPaper=function(){const p=S.papers[0];if(!p||ov)return;if(p.t==='meet'){meetPaper(p);return}if(p.t==='mres'){paper(`<h2>${p.ok?'잘됐다':'별로였다'} — ${esc(p.h)}</h2><div class="meta">사흘 뒤 · 장부 ${won(p.g)} · 고객 반응 ${p.ok?'좋음':'시큰둥'}</div>${p.ok?`<p class="note">${CHN[p.ch]} ${abNm(p.ch,p.stat)} +1</p>`:''}<button class="big" data-x="mres">장부에 적기</button>`);return}return op()}}
 on('dayclose',()=>redCheck());
 on('dayopen',()=>{const T=OPEN_SEC*1000;const fire=()=>{if(S.phase==='open'&&!ov)caseFire();else if(S.phase==='open')setTimeout(fire,3000)};if(rand()<(location.hash==='#fast'?.5:.6))setTimeout(fire,rnd(.25,.7)*T)});
-{const en=end;end=function(){en();const ok=S.reg>=GOAL.reg;const p=OV.querySelector('.paper');if(p)p.insertAdjacentHTML('afterbegin',`<p class="halt" style="color:${ok?'var(--deep)':'var(--ink)'}">${ok?'목표 달성.':'목표 못 미침.'}</p><p>${GOAL.t} — ${S.reg}명</p>`)}}
+{const en=end;end=function(){en();const ok=S.reg>=GOAL.reg;const p=OV.querySelector('.paper'),m=p&&p.querySelector('.meta');/* 12/31: 종이 맨 위 손잡이 위에 얹히던 것 — 제목 · 가게 이름 아래로 */if(p)(m||p).insertAdjacentHTML(m?'afterend':'afterbegin',`<p class="halt" style="color:${ok?'var(--deep)':'var(--ink)'};margin-top:10px">${ok?'목표 달성.':'목표 못 미침.'}</p><p>${GOAL.t} — ${S.reg}명</p>`)}}
 
 /* ---------- 손잡이: 단추 ---------- */
 OV.addEventListener('click',e=>{const b=e.target.closest('[data-x]');if(!b)return;const a=b.dataset.x;
