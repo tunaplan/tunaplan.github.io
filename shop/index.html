@@ -14513,7 +14513,9 @@ function applyD1(){const P=document.querySelector('#ov.show .paper');if(!P||!(S&
 function applyCho(){const P=document.querySelector('#ov.show .paper');if(!P||P._pbk||!(S&&S.cho&&S.day>(S.ch1From||1))||!/일일 마감/.test((P.querySelector('h2')||{}).textContent||''))return;const KEEP=['오늘의 세 줄','돈','내일'];let n=0,last=null;for(const g of P.querySelectorAll('.pg')){const l=g.querySelector(':scope>.pl');if(!l)continue;last=g;const t=l.textContent.replace(/^\s*\d+\s*/,'').trim();if(KEEP.includes(t)||g.querySelector('button:not(.px),canvas,input,.smb,.hsh,.ntb'))continue;g.classList.add('pbh');n++}if(!n||!last)return;P._pbk=1;P.classList.add('pd1','pbk');const b=document.createElement('button');b.type='button';b.className='pbkb';b.dataset.pbk='1';b.textContent=`장부 펼치기 · ${n}칸`;last.insertAdjacentElement('afterend',b)}
 {const c3=document.createElement('style');c3.textContent='#ov .paper.pbk .pg.pbh{display:none}#ov .paper .pbkb{display:block;width:100%;min-height:44px;margin:10px 0 0;border:0;border-radius:12px;background:#EEF0F2;color:#1F4FB8;font:600 14px "IBM Plex Sans KR",sans-serif}#ov .paper .ptoc [data-toc]{min-height:32px}';document.head.appendChild(c3)}
 OV.addEventListener('click',e=>{try{const b=e.target.closest&&e.target.closest('[data-pbk]');if(b){e.stopPropagation();const P=b.closest('.paper');P.classList.remove('pbk','pd1');b.remove()}}catch(_){}},true);
-setInterval(()=>{try{apply();applyD1();applyCho()}catch(_){}},300);
+/* 돋보기 84: 마감 뒤 한 잔(.fwb)이 종이 맨 아래 묻혀 지나쳤다 → 초록이 판 둘째 날부터는 제목 바로 아래(오늘의 장면 자리)로 올린다 */
+function cupUp(){const P=document.querySelector('#ov.show .paper');if(!P||!(S&&S.cho&&S.day>(S.ch1From||1))||!/일일 마감/.test((P.querySelector('h2')||{}).textContent||''))return;const fw=P.querySelector('.fwb');if(!fw||fw._up)return;const g=P.querySelector('.pg:not(.pbh)')||P.querySelector('.pg');if(!g||!g.parentNode)return;fw._up=1;g.parentNode.insertBefore(fw,g)}
+setInterval(()=>{try{apply();applyD1();applyCho();cupUp()}catch(_){}},300);
 OV.addEventListener('click',e=>{try{const l=e.target.closest&&e.target.closest('.pg[data-pfd]>.pl');if(l){l.parentNode.classList.toggle('pfd');return}
  const b=e.target.closest&&e.target.closest('.ptoc [data-toc]');if(b){const nm=b.textContent.replace(/^\s*\d+\s*/,'').trim();const g=[...document.querySelectorAll('#ov .paper .pg[data-pfd]')].find(q=>q.querySelector(':scope>.pl').textContent.replace(/^\s*\d+\s*/,'').trim()===nm);if(g)g.classList.remove('pfd')}}catch(_){}},true);
 }
@@ -14847,6 +14849,9 @@ on('drawTop',()=>{try{if(!(CHO()||W__.__SNAP)||!S||!S.sm||!S.sm.pick||!S.sm.pick
 /* 돋보기 78(12/31): 초록이 판에서는 들어온 상자를 아무도 검수하지 않아 문 옆에 계단처럼 쌓이고(열두 겹) 책 · 재료가 선반에 안 들어갔다.
    초록이 판은 「책 쪽은 토마토가 본다」 — 상자는 토마토가 푼다(다 잡아낸 것으로 셈). 말은 한 번. */
 setInterval(()=>{try{if(!S||!S.cho||!S.boxes||!S.boxes.length||ov||S.phase==='closed'||(W__.__CHHON&&W__.__CHHON()))return;const n=S.boxes.length;let g=0;while(S.boxes.length&&g++<40){const b=S.boxes[0];b.mark=b.mark||[];(b.lines||[]).forEach((l,i)=>{if((l.real-l.dmg)!==l.n)b.mark[i]='no';else if(b.mark[i]==='no')b.mark[i]=''});W__.finishX()}say('tomato',n>1?`상자 ${n}개, 풀어 놨어.`:'상자, 풀어 놨어.',3);try{save()}catch(_){}}catch(_){}},2500);
+
+/* 돋보기 79 · 83: 영업 중 반죽 카드(.foc)가 떠 있을 때 커피 손 판이나 고객 물음이 오면 카드가 그 위를 덮었다 → 그동안 카드를 가린다(끝나면 그 자리 그대로) */
+{const c=document.createElement('style');c.textContent='body.chh .foc,body.chq .foc{visibility:hidden!important}';document.head.appendChild(c);setInterval(()=>{try{const q=!!(S&&S.cho&&S.phase==='open'&&typeof chipC!=='undefined'&&chipC&&document.querySelector('#chips button'));if(document.body.classList.contains('chq')!==q)document.body.classList.toggle('chq',q)}catch(_){}},300)}
 
 /* ================= 12/29 빵 숫자 카드 — 「오늘은, 이만큼만 구웠어요.」 =================
    연필 POP(/tuna-book48/POP_빵숫자카드/, 18:00) → 게임: 아침에 문을 열 때 카드에 구운 수를 손가락으로 쓴다(한 동작).
