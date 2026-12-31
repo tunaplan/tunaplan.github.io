@@ -14910,7 +14910,7 @@ setInterval(()=>{try{if(!S||!S.cho||!S.boxes||!S.boxes.length||ov||S.phase==='cl
 {const c=document.createElement('style');c.textContent='body.chh .foc,body.chq .foc{visibility:hidden!important}';document.head.appendChild(c);setInterval(()=>{try{const q=!!(S&&S.cho&&S.phase==='open'&&typeof chipC!=='undefined'&&chipC&&document.querySelector('#chips button'));if(document.body.classList.contains('chq')!==q)document.body.classList.toggle('chq',q)}catch(_){}},300)}
 
 /* 12/31 돋보기 96: 초록이 판에서 손으로 만드는 종이(.vbp)가 펼쳐져 있는 동안 토마토 말풍선이 종이 윗변에 걸려 잘렸다 → 그동안 말풍선을 거둔다 */
-setInterval(()=>{try{if(S&&S.cho&&TO.sayT>0&&OV.classList.contains('show')&&!OV.classList.contains('min')&&OV.querySelector('.paper.vbp'))TO.sayT=0}catch(_){}},300);
+setInterval(()=>{try{if(S&&S.cho&&(TO.sayT>0||TR.sayT>0)&&OV.classList.contains('show')&&!OV.classList.contains('min')&&OV.querySelector('.paper.vbp')){TO.sayT=0;/* 돋보기 112: 초록이 혼잣말도 같이 */TR.sayT=0}}catch(_){}},300);
 
 /* 12/31 돋보기 107: 해가 넘어가도 「트렌드 코리아 2027」이 그대로였다 — 실제로는 가을(10월)에 다음 해 판이 나온다. 책 이름과 말 속 연도가 게임 날짜를 따라간다(2027년 9월까지는 그대로 2027) */
 {const TKY=()=>{try{const d=dateOf(S.day);return d.getFullYear()+(d.getMonth()>=9?1:0)}catch(_){return 2027}};
