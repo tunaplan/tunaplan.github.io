@@ -569,6 +569,8 @@ body.chh #ov.show{visibility:hidden!important}
 #ov .paper .nxg button.fl{background:#7C8CA6!important;color:#fff!important}
 #ov .paper .nxg button.bar{background:#1F4FB8!important;color:#fff!important}
 #ov .paper .nxg button.tb{background:#9A6B3F!important;color:#fff!important}
+
+.fq small .fqd{display:inline-block;width:7px;height:7px;border-radius:50%;background:#1F4FB8;margin-right:6px;vertical-align:1px}
 /*}PLUSCSS*/
 </style>
 <script>(function(){const r=document.documentElement.style;try{const p=parent!==window&&getComputedStyle(parent.document.documentElement);const d=p&&p.getPropertyValue('--deep').trim(),y=p&&p.getPropertyValue('--sig').trim();if(d){r.setProperty('--deep',d);if(y)r.setProperty('--sig',y);return}}catch(e){}try{const t=new Date(),k=t.getFullYear()*400+t.getMonth()*31+t.getDate();r.setProperty('--deep',['#0B3A8C','#0A2F72','#103F96','#0C3580','#0E3A82'][k%5]);r.setProperty('--sig',['#F5C518','#F2B90F','#F7CF3A','#F0C21E'][(k*7)%4])}catch(e){}})();</script>
@@ -2551,9 +2553,10 @@ function procPaper(){const p=procInit();if(p.done)return false;const x=PROC[p.i]
  const steps=PROC.map((y,i)=>`<span class="${i<p.i?'ok':i===p.i?'now':'lock'}">${i<p.i?'✓':i===p.i?'▶':'🔒'} ${esc(y.nm)}</span>`).join('');
  paper(`<div class="steps">${steps}</div>${guideHead(x.g,x.l[0],x.l[1])}
  <details class="src" style="margin:0 0 8px"><summary>쉽게 · 법 · 실전</summary>${exBox(procEx(x))}</details><h2>${esc(x.nm)} 신청서</h2><div class="meta">가상 구청 양식 · 개인정보 칸 없음 · ${x.link[1]?`<a href="${x.link[1]}" target="_blank" rel="noopener">${esc(x.link[0])}</a>`:`<button class="pb" data-x="prref">${esc(x.link[0])}</button>`}${p.st==='fix'?' · <b style="color:var(--red)">보완 요청</b>':''}</div>
- ${x.f.map((f,i)=>`<div class="fq"><small>${esc(f.q)}</small><div>${f.o.map((o,j)=>[o,j]).map((_,k,A0)=>A0[(k+i+p.i+1)%A0.length]).map(([o,j])=>`<button class="pb ${a[i]===j?'sel':''}" data-x="pra" data-i="${i}" data-j="${j}">${esc(o)}</button>`).join('')}</div>${p.st==='fix'&&p.bad&&p.bad.includes(i)?`<small class="bad">${esc(f.why)}</small>`:''}</div>`).join('')}
+ ${x.f.every((f,i)=>a[i]!=null)?'':`<p class="gdl">칸마다 하나씩 골라. 다 고르면 「제출」.</p>`}
+ ${x.f.map((f,i)=>`<div class="fq"><small>${a[i]==null?'<i class="fqd"></i>':''}${esc(f.q)}</small><div>${f.o.map((o,j)=>[o,j]).map((_,k,A0)=>A0[(k+i+p.i+1)%A0.length]).map(([o,j])=>`<button class="pb ${a[i]===j?'sel':''}" data-x="pra" data-i="${i}" data-j="${j}">${esc(o)}</button>`).join('')}</div>${p.st==='fix'&&p.bad&&p.bad.includes(i)?`<small class="bad">${esc(f.why)}</small>`:''}</div>`).join('')}
  <p class="note" style="margin:8px 0 0">${x.fee?won(x.fee)+' · ':''}${esc(x.feeNote||'')}${x.days?` · 처리 ${x.days}일`:''}</p>
- <button class="big" data-x="prsub" ${x.f.every((f,i)=>a[i]!=null)?'':'disabled'}>제출</button>`);return true}
+ <button class="big" data-x="prsub" style="margin-bottom:18px" ${x.f.every((f,i)=>a[i]!=null)?'':'disabled'}>제출</button>`);return true}
 function procSubmit(){const p=procInit(),x=PROC[p.i],a=p.ans[x.id];p.bad=x.f.map((f,i)=>a[i]===f.ok?-1:i).filter(i=>i>=0);
  if(x.fee&&!p.paid){S.cash-=x.fee;p.paid=1}p.sent=S.day;p.at=S.day+Math.max(sk('서류 감')&&p.bad.length?0:0,x.days,p.bad.length&&!sk('서류 감')?1:0);
  if(!x.days&&!p.bad.length)return procResult();p.st='wait';save();procPaper()}
