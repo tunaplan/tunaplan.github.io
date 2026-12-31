@@ -576,7 +576,9 @@ body:has(#cu.on:not(.sm)) #mis,body:has(#cu.on:not(.sm)) #igm{visibility:hidden!
 #ov .paper.eqp{padding-bottom:0!important}
 .eqcat button{min-height:36px;padding:8px 14px!important}
 .eqf .gdl{margin:0 0 8px}
-.eqf [data-a2q="eqloan"]{border:0;border-radius:12px;background:#1F4FB8;color:#fff;padding:10px 16px;font:500 14px "IBM Plex Sans KR",sans-serif;min-height:40px}
+.eqf [data-a2q="eqloan"],.eqf [data-a2q="eqwait"]{border:0;border-radius:12px;background:#1F4FB8;color:#fff;padding:10px 16px;font:500 14px "IBM Plex Sans KR",sans-serif;min-height:40px}
+/* 12/31 돋보기 101: 가까이 보는 그림이 떠 있는 동안 왼쪽 「미션 · …」 단추도 숨김 */
+body:has(#cu.on:not(.sm)) button[data-t^="p_"]{visibility:hidden!important}
 /*}PLUSCSS*/
 </style>
 <script>(function(){const r=document.documentElement.style;try{const p=parent!==window&&getComputedStyle(parent.document.documentElement);const d=p&&p.getPropertyValue('--deep').trim(),y=p&&p.getPropertyValue('--sig').trim();if(d){r.setProperty('--deep',d);if(y)r.setProperty('--sig',y);return}}catch(e){}try{const t=new Date(),k=t.getFullYear()*400+t.getMonth()*31+t.getDate();r.setProperty('--deep',['#0B3A8C','#0A2F72','#103F96','#0C3580','#0E3A82'][k%5]);r.setProperty('--sig',['#F5C518','#F2B90F','#F7CF3A','#F0C21E'][(k*7)%4])}catch(e){}})();</script>
@@ -1661,7 +1663,7 @@ function opsMorning(){const o=opsInit(),t=dateOf(S.day),m=t.getMonth()+1,d=t.get
  ADM.forEach(a=>{const k=a.id+key;if(m===a.m&&d>=a.d-7&&!o.adm[k]){o.adm[k]='open';S.papers.push({t:'adm',id:a.id,k})}});
  const late=FAC.filter(f=>S.day-o.fac[f.id]>f.ev*2);
  {const qk='q'+t.getFullYear()+(m<9?'s':'w');if((m===6||m===11)&&d>=3&&!o.adm[qk]){o.adm[qk]='open';S.papers.push({t:'quote',k:qk,w:m===11})}}
- if(S.day-o.fac.mach>4&&rand()<.25){S.papers.push({t:'fix'});o.fac.mach=S.day}
+ if(S.day-o.fac.mach>4&&rand()<.25){if(S.eqDone&&eqN('machine')>0)S.papers.push({t:'fix'});o.fac.mach=S.day}
  else if(late.length&&rand()<.5){const f=pick(late);S.rep=Math.max(0,S.rep-1);setTimeout(()=>say('tree',`${f.sp||f.nm} ${S.day-o.fac[f.id]}일째 못 했어. ${/면 /.test(f.bad)?'':'이러면 '}${String(f.bad).replace(/진다$/,'져').replace(/간다$/,'가').replace(/팔린다$/,'팔려').replace(/받는다$/,'받아').replace(/오른다$/,'올라').replace(/탁해$/,'탁해')}.`),3200)/* 12/22 점검: 반말 끝에 「…약해진다.」 같은 글말이 붙던 것 */}}
 function opsDone(id){const o=opsInit(),f=FAC.find(x=>x.id===id);o.fac[id]=S.day;opsLog('시설',f.nm);if(id==='stock'||id==='floor')S.rep=Math.min(100,S.rep+.3)}
 function opsView(){const o=opsInit(),t=dateOf(S.day),ym=YM(S.day),M=(S.ms||{})[ym]||{},h=S.hist.slice(-30),days=h.length,sum=k=>h.reduce((a,x)=>a+(x[k]||0),0),G=S.grant,pr=G.sess||[],last=(S.posts||[]).slice(-6).reverse(),off=o.off;
@@ -3610,7 +3612,7 @@ on('draw',function(){const now=performance.now()/1000;if(TR.mopT>performance.now
 const MUREF='6aef64beae12fb0220ec962673434054cf29ff0f';
 const MUSIC=[{t:'Wait You Out',cr:'만든 사람 책실장',f:'music/wait-you-out.mp3',b:'0ade28c0741859da1eba1c0355019131'},{t:"Tokyo Lounge '96",cr:'작곡 책실장',f:'music/tokyo-lounge-96.mp3',b:'ecb5d30ff96825527e0ae9af42a2e7ce'},{t:'눈빛 사이',cr:'만든 사람 책실장',f:'music/nunbit-sai.mp3',b:'b0a822aa1a75383f9d7dcc4be9d59499'}];
 /* 가게 음반(12/30, 음악 팀 음반.json A면 · 90초 판): 곡 파일이 곁에 있을 때만 고르기 판에 나온다. 한 면(석 곡)을 끝까지 들으면 도장(S.vin) */
-const VINYL=[['문 여는 판','아침',[73,41,23]],['점심 줄 선 판','점심',[75,68,60]],['볕 드는 오후','오후',[66,3,74]],['말없이 웃는 판','한가할 때',[76,70,65]],['비 오는 날','비',[44,25,24],'rain'],['마감 뒤','저녁',[77,51,78]],['눈 오는 날','눈',[100,53,25],'snow'],['흐린 날','흐림',[101,8,69],'haze'],['불 하나 남기고','밤',[91,92,93]],['첫 김','아침',[94,95,96]],['첫 줄','점심',[117,118,119]]];
+const VINYL=[['문 여는 판','아침',[73,41,23]],['점심 줄 선 판','점심',[75,68,60]],['볕 드는 오후','오후',[66,3,74]],['말없이 웃는 판','한가할 때',[76,70,65]],['비 오는 날','비',[44,25,24],'rain'],['마감 뒤','저녁',[77,51,78]],['눈 오는 날','눈',[100,53,25],'snow'],['흐린 날','흐림',[101,8,69],'haze'],['불 하나 남기고','밤',[91,92,93]],['첫 김','아침',[94,95,96]],['첫 줄','점심',[117,118,119]],['늦잠 잔 일요일','한가할 때',[134,137,139]],['반쯤 녹은 각설탕','점심',[136,138,140]],['빵 봉투가 따뜻해','오후',[141,135,'140B']]];
 /* 음악 12/30: 날씨와 판이 맞으면 가게 안 고객 한 사람이 알아챈다(하루 한 번, 안내 없음 — 초록이가 스스로 찾는 것). 대사 · 값은 내 예시 */
 const VINWX={rain:['밖이랑 같은 노래네요.','우산 접는 소리까지 들어 있네요.'],snow:['창밖이 이 곡 빠르기로 내려요.','…눈 오는 줄 알고 트신 거죠.'],haze:['오늘 하늘이 이 판 색이에요.','흐린 날엔 이게 맞죠.']};
 function vinWx(m){try{if(!m.wx||S.phase!=='open'||S.vinw===S.day||(W__.__WX||(typeof wet==='function'?wet():null))!==m.wx)return;setTimeout(()=>{try{if(MU.cur==null||MUSIC[MU.cur]!==m||S.phase!=='open'||S.vinw===S.day)return;const c=cust.find(q=>q.state!=='out'&&!q.talking&&!(q.sayT>0));if(!c)return;S.vinw=S.day;const L=VINWX[m.wx];custSay(c,L[(S.day+(S.vin&&S.vin[m.t]||0))%L.length],3.6);try{W__.__GDS&&W__.__GDS('w'+m.wx,.25)}catch(_){}S.rep=clamp(S.rep+.2,0,100);try{repNote(.2,'날씨에 맞는 판')}catch(_){}}catch(_){}},9000)}catch(_){}}
@@ -11338,6 +11340,7 @@ function quotePaper(){a2css();const a=A2(),sel=a.qSel||'split',rf=a.rfAsk!=null?
 OV.addEventListener('click',e=>{const b=e.target.closest('[data-a2q]');if(!b)return;e.stopPropagation();const a=A2(),k=b.dataset.a2q;
  if(k==='sel'){a.qSel=b.dataset.id;quotePaper();return}if(k==='loan'){const v=+b.dataset.v;a.loan={amt:v,ask:S.day,at:S.day+16,got:0,rate:.035};a.log.push({d:S.day,t:'정책자금 신청',amt:0});say('tomato','은행에 서류 냈다. 심사가 두 주 넘는대.',3);quotePaper();return}if(k==='rf'){a.rfAsk=+b.dataset.v;quotePaper();return}
  if(k==='eqloan'){ov=null;loanPaper(+b.dataset.v||0);return}
+ if(k==='eqwait'){/* 12/31 돋보기 99: 문을 못 여는 날, 정책자금 들어오는 날까지 한 번에 넘긴다(하루치 월세씩 나감 — procWait와 같은 셈) */const l=a.loan,n=l&&!l.got?Math.max(0,l.at-S.day):0;if(n>0){S.day+=n;S.cash-=A().rent*10000/30*n;a.log.push({d:S.day,t:`문 닫고 ${n}일 기다림`,amt:-Math.round(A().rent*10000/30*n)})}S.eqCart=null;ov=null;OV.classList.remove('show');OV.innerHTML='';save();render();return}
  if(k==='loan2'||k==='loanno'){if(k==='loan2'){const v=+b.dataset.v;a.loan={amt:v,ask:S.day,at:S.day+16,got:0,rate:.035};a.log.push({d:S.day,t:'정책자금 신청',amt:0});say('tomato','은행에 서류 냈다. 심사가 두 주 넘는대.',3)}else a.lo3=S.day;ov=null;OV.classList.remove('show');OV.innerHTML='';save();render();try{const p=procInit();if(!p.done&&p.st==='wait')procPaper()}catch(_){}return}
  if(k==='go'){const id=a.qSel||'split',q=QT[id],cost=qCost(id);a.q=id;a.qc=cost;a.paid=Math.round(cost*q.dep);S.cash-=a.paid;a.stage=0;a.days=q.days.slice();a.rfAsk=a.rfAsk!=null?a.rfAsk:1;a.rf=0;a.bfrom=S.day;a.done={};
   a.log.push({d:S.day,t:`공사 계약 — ${q.nm}`,amt:-a.paid});ov=null;OV.classList.remove('show');OV.innerHTML='';act();render();
@@ -11462,7 +11465,7 @@ if(typeof procWait==='function'){const pw=procWait;procWait=function(){try{const
 /* 12/31 돋보기 95: 2막 집기 「구매」에서 통장이 한도 아래라 「예산 초과」뿐일 때 — 막다른 길 대신 정책자금으로 가는 길(이미 냈으면 들어오는 날, 받고도 모자라면 줄이라는 한 줄). 말은 내 예시 */
 if(typeof equipPaper==='function'){const ep9=equipPaper;equipPaper=function(){const r=ep9.apply(this,arguments);try{const bt=OV.querySelector('[data-x="eqbuy"]'),f=OV.querySelector('.eqf');if(bt&&!bt.disabled&&f&&!f.querySelector('.gdl')&&f.querySelector('.eqmiss'))f.insertAdjacentHTML('afterbegin','<p class="gdl">「필수만 담기」를 누르면 꼭 있어야 하는 것만 담겨.</p>');
  if(bt&&bt.disabled&&f&&!f.querySelector('.gdl')){const a=A2(),l=a.loan,add=EQ.reduce((q,e)=>q+Math.max(0,((S.eqCart||{})[e.id]||0)-(['cup','bag'].includes(e.id)?0:eqN(e.id)))*e.p,0);
- f.insertAdjacentHTML('afterbegin',!l?`<p class="gdl">통장으로는 못 사. 정책자금부터 알아봐.</p><button type="button" class="bt pri" data-a2q="eqloan" data-v="${Math.round(add)}" style="margin:0 0 10px">정책자금 알아보기</button>`:!l.got?`<p class="gdl">정책자금이 ${esc(dstr(l.at))}에 들어와. 「나중에 사기」로 기다려.</p>`:'<p class="gdl">빌린 돈으로도 모자라. 수량을 줄이거나 「필수만 담기」.</p>')}}catch(_){}return r}}
+ f.insertAdjacentHTML('afterbegin',!l?`<p class="gdl">통장으로는 못 사. 정책자금부터 알아봐.</p><button type="button" class="bt pri" data-a2q="eqloan" data-v="${Math.round(add)}" style="margin:0 0 10px">정책자금 알아보기</button>`:!l.got?`<p class="gdl">정책자금이 ${esc(dstr(l.at))}에 들어와. 그날까지 문을 닫고 기다릴 수 있어.</p>${l.at>S.day?`<button type="button" class="bt pri" data-a2q="eqwait" style="margin:0 0 10px">${esc(dstr(l.at))}까지 기다리기</button>`:''}`:'<p class="gdl">빌린 돈으로도 모자라. 수량을 줄이거나 「필수만 담기」.</p>')}}catch(_){}return r}}
 
 /* ===== 둘이 시간이 다를 때 — 누가 나왔나 · 교대 · 인계장 · 맡겨 둔 결정 =====
    docs/둘이_시간이_다를때.md. 우리 가게(2막, 공사 끝난 뒤)부터. 처음 여는 날은 둘이 같이.
