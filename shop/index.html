@@ -2554,7 +2554,7 @@ function procPaper(){const p=procInit();if(p.done)return false;const x=PROC[p.i]
  paper(`<div class="steps">${steps}</div>${guideHead(x.g,x.l[0],x.l[1])}
  <details class="src" style="margin:0 0 8px"><summary>쉽게 · 법 · 실전</summary>${exBox(procEx(x))}</details><h2>${esc(x.nm)} 신청서</h2><div class="meta">가상 구청 양식 · 개인정보 칸 없음 · ${x.link[1]?`<a href="${x.link[1]}" target="_blank" rel="noopener">${esc(x.link[0])}</a>`:`<button class="pb" data-x="prref">${esc(x.link[0])}</button>`}${p.st==='fix'?' · <b style="color:var(--red)">보완 요청</b>':''}</div>
  ${x.f.every((f,i)=>a[i]!=null)?'':`<p class="gdl">칸마다 하나씩 골라. 다 고르면 「제출」.</p>`}
- ${x.f.map((f,i)=>`<div class="fq"><small>${a[i]==null?'<i class="fqd"></i>':''}${esc(f.q)}</small><div>${f.o.map((o,j)=>[o,j]).map((_,k,A0)=>A0[(k+i+p.i+1)%A0.length]).map(([o,j])=>`<button class="pb ${a[i]===j?'sel':''}" data-x="pra" data-i="${i}" data-j="${j}">${esc(o)}</button>`).join('')}</div>${p.st==='fix'&&p.bad&&p.bad.includes(i)?`<small class="bad">${esc(f.why)}</small>`:''}</div>`).join('')}
+ ${x.f.map((f,i)=>`<div class="fq"><small>${a[i]==null?'<i class="fqd"></i>':''}${esc(f.q)}</small><div>${f.o.map((o,j)=>[o,j]).map((_,k,A0)=>A0[(k+i+p.i+1)%A0.length]).map(([o,j])=>`<button class="pb ${a[i]===j?'sel':''}" data-x="pra" data-i="${i}" data-j="${j}">${esc(o)}</button>`).join('')}</div>${p.st==='fix'&&p.bad&&p.bad.includes(i)?`<small class="bad">${esc(f.why)}${p.nf&&p.nf[x.id]>=2?` 정 행정사가 짚어 준다 — 「${esc(f.o[f.ok])}」.`:''}</small>`:''}</div>`).join('')}
  <p class="note" style="margin:8px 0 0">${x.fee?won(x.fee)+' · ':''}${esc(x.feeNote||'')}${x.days?` · 처리 ${x.days}일`:''}</p>
  <button class="big" data-x="prsub" style="margin-bottom:18px" ${x.f.every((f,i)=>a[i]!=null)?'':'disabled'}>제출</button>`);return true}
 function procSubmit(){const p=procInit(),x=PROC[p.i],a=p.ans[x.id];p.bad=x.f.map((f,i)=>a[i]===f.ok?-1:i).filter(i=>i>=0);
@@ -2562,7 +2562,7 @@ function procSubmit(){const p=procInit(),x=PROC[p.i],a=p.ans[x.id];p.bad=x.f.map
  if(!x.days&&!p.bad.length)return procResult();p.st='wait';save();procPaper()}
 function procWait(){const p=procInit(),n=p.at-S.day;if(n>0){S.day+=n;S.cash-=A().rent*10000/30*n}procResult()}
 function procResult(){const p=procInit(),x=PROC[p.i];
- if(p.bad.length){p.st='fix';say('tomato',`${x.nm} 보완 요청 왔어…`);save();procPaper();return}
+ if(p.bad.length){p.st='fix';p.nf=p.nf||{};p.nf[x.id]=(p.nf[x.id]||0)+1;say('tomato',`${x.nm} 보완 요청 왔어…`);save();procPaper();return}
  caseLogPush({id:'proc-'+x.id,t:x.nm+' 승인',v:'O',ch:'tomato',stat:'mgmt'});abUp(x.id==='biz'||x.id==='vendor'?'tomato':x.id==='sign'||x.id==='lease'?'tomato':'tree','mgmt',1);
  p.i++;p.st='todo';p.paid=0;p.bad=null;
  if(p.i>=PROC.length){p.done=1;S.lic=1;S.law=S.law||{};S.law.cafe='fixed';S.law.signb='fixed';save();paper(`${guideHead('jung','이제 문 열어도 돼요.','신고증은 계산대 옆 벽에.')}<h2>개점 준비 끝</h2><div class="meta">${dstr(S.day)} · 영업신고증 · 사업자등록증 · 거래처 계좌</div><p>${GOAL.t}. 실패는 ${GOAL.ft}.</p><button class="big" data-x="prend">문 열 준비</button>`);return}
@@ -11317,18 +11317,20 @@ function eqNeedCost(){try{return EQ.reduce((s,e)=>s+(e.need?e.p*Math.max(0,e.nee
 function moneyFor(id){const q=QT[id],c=qCost(id),days=q.days.reduce((s,v)=>s+v,0),rent=Math.round(A().rent*10000/30*days),eq=eqNeedCost(),loan=A2().loan&&!A2().loan.got?A2().loan.amt:0;return {c,eq,rent,left:Math.round(S.cash+loan-c-eq-rent)}}
 function moneyBox(id){const m=moneyFor(id),a=A2(),need=m.left<0?Math.min(70000000,Math.ceil((-m.left+3000000)/1e6)*1e6):0;
  return `<h3>돈이 되나</h3><div class="a2m"><span>통장</span><i>${won2(Math.round(S.cash))}</i><span>이 견적</span><i>${won2(-m.c)}</i><span>꼭 사야 할 집기</span><i>${won2(-m.eq)}</i><span>공사 날 월세</span><i>${won2(-m.rent)}</i>${a.loan&&!a.loan.got?`<span>정책자금</span><i>${won2(a.loan.amt)}</i>`:''}<span>남는 돈</span><i class="${m.left<0?'neg':'sum'}">${won2(m.left)}</i></div>
- ${need&&!a.loan?`<div class="a2law"><b>모자란다</b> — 이대로면 문 열기 전에 통장이 빈다. 소상공인 정책자금(일반경영안정자금)은 업력을 묻지 않고 한 해 7천만 원까지, 5년 가운데 앞 2년은 이자만 낸다. 금리는 정책자금 기준금리에 0.6%p를 더한 변동금리.<br><span class="a2t" style="margin-top:8px"><button data-a2q="loan" data-v="${need}">${M2(need)} 신청한다</button></span></div>`:''}
+ ${need&&!a.loan?`<div class="a2law"><b>모자란다</b> — 이대로면 문 열기 전에 통장이 빈다. 소상공인 정책자금(일반경영안정자금)은 업력을 묻지 않고 한 해 7천만 원까지, 5년 가운데 앞 2년은 이자만 낸다. 금리는 정책자금 기준금리에 0.6%p를 더한 변동금리.<br><span class="a2t" style="margin-top:8px"><button class="on" data-a2q="loan" data-v="${need}">${M2(need)} 신청한다</button></span></div>`:''}
  ${a.loan&&!a.loan.got?`<p class="a2note">정책자금 ${M2(a.loan.amt)} 신청함 — ${esc(dstr(a.loan.at))}에 들어온다. 잔금 전이다.</p>`:''}`}
 function quotePaper(){a2css();const a=A2(),sel=a.qSel||'split',rf=a.rfAsk!=null?a.rfAsk:1;
  const card=id=>{const q=QT[id];return `<div class="a2q ${sel===id?'on':''}" data-a2q="sel" data-id="${id}"><b>${q.nm}</b><div class="a2m"><span>견적</span><i>${M2(qCost(id))}</i><span>기간</span><i>${q.days.reduce((s,v)=>s+v,0)}일</i><span>계약금</span><i>${Math.round(q.dep*100)}% — ${M2(qCost(id)*q.dep)}</i></div>${q.p.map(t=>`<p>${esc(t)}</p>`).join('')}</div>`};
  paper(`<div class="a2"><h2>공사 — 누구에게 맡기나</h2><div class="meta">${esc((G().site||{}).nm||'')} ${pyOf()}평. 견적 셋을 받았다. 잔금은 다 끝난 날 낸다.</div>
+ ${moneyFor(sel).left<0&&!a.loan?'<p class="gdl">돈이 모자라. 견적 아래 「돈이 되나」에서 「신청한다」부터 눌러.</p>':''}
  ${['turn','split','self'].map(card).join('')}
+  ${moneyBox(sel)}
  <h3>임대인에게 한 줄</h3><div class="a2r"><b>공사하는 동안 월세</b><span class="a2t"><button data-a2q="rf" data-v="1" class="${rf?'on':''}">빼 달라고 한다</button><button data-a2q="rf" data-v="0" class="${rf?'':'on'}">그냥 낸다</button></span><small>공사 기간 월세를 받지 않는 것(렌트프리)은 계약 때 묻는다. 답은 내일 온다.</small></div>
   <p class="a2note">하루 월세 ${won2(A().rent*10000/30)}. 공사 날만큼 나간다.</p>
-  ${moneyBox(sel)}
  <button class="big" data-a2q="go">이 견적으로 계약한다</button></div>`,'talk')}
 OV.addEventListener('click',e=>{const b=e.target.closest('[data-a2q]');if(!b)return;e.stopPropagation();const a=A2(),k=b.dataset.a2q;
  if(k==='sel'){a.qSel=b.dataset.id;quotePaper();return}if(k==='loan'){const v=+b.dataset.v;a.loan={amt:v,ask:S.day,at:S.day+5,got:0,rate:.035};a.log.push({d:S.day,t:'정책자금 신청',amt:0});say('tomato','공단 센터에 서류 냈다. 닷새 걸린대.',3);quotePaper();return}if(k==='rf'){a.rfAsk=+b.dataset.v;quotePaper();return}
+ if(k==='loan2'||k==='loanno'){if(k==='loan2'){const v=+b.dataset.v;a.loan={amt:v,ask:S.day,at:S.day+5,got:0,rate:.035};a.log.push({d:S.day,t:'정책자금 신청',amt:0});say('tomato','공단 센터에 서류 냈다. 닷새 걸린대.',3)}ov=null;OV.classList.remove('show');OV.innerHTML='';save();render();return}
  if(k==='go'){const id=a.qSel||'split',q=QT[id],cost=qCost(id);a.q=id;a.qc=cost;a.paid=Math.round(cost*q.dep);S.cash-=a.paid;a.stage=0;a.days=q.days.slice();a.rfAsk=a.rfAsk!=null?a.rfAsk:1;a.rf=0;a.bfrom=S.day;a.done={};
   a.log.push({d:S.day,t:`공사 계약 — ${q.nm}`,amt:-a.paid});ov=null;OV.classList.remove('show');OV.innerHTML='';act();render();
   say('tomato',id==='self'?'칠은 우리가 한다. 롤러부터 사자.':id==='turn'?'맡겼다. 우리는 책이랑 원두 고르자.':'내일부터 현장 출근이다.',3);setTimeout(()=>say('tree','먹줄 치는 날은 둘 다 가자.',2.6),2400)}},true);
@@ -11440,6 +11442,10 @@ if(typeof act==='function'){const a1=act;act=function(){const r=a1.apply(this,ar
 }
 W__.__A2DBG=()=>({lack:(typeof lacking==='function'?lacking():[]),lic:S.lic,proc:procInit(),phase:S.phase,eqDone:S.eqDone});
 W__.__A2PROCAUTO=()=>{try{procAuto();act()}catch(e){console.error(e)}};W__.__A2OPENDAY=()=>{try{ov=null;OV.classList.remove('show');OV.innerHTML='';S.papers.length=0;document.querySelectorAll('.sop,#sop').forEach(e=>e.remove());openDay()}catch(e){console.error(e)}};
+
+/* 12/31 돋보기: 견적 종이에서 정책자금을 지나친 사람 — 2막에서 통장이 −500만 아래로 가면 한 번만 다시 권한다(값 셈은 moneyBox와 같이 모자란 돈 + 300만, 말은 내 예시) */
+setInterval(()=>{try{if(!(W__.__A2ON&&W__.__A2ON())||ov||S.phase!=='morning'||S.cash>-5000000)return;const a=A2();if(a.loan||a.lo2)return;a.lo2=S.day;a2css();const need=Math.min(70000000,Math.ceil((-S.cash+3000000)/1e6)*1e6);
+ paper(`<div class="a2"><h2>통장이 ${won2(Math.round(S.cash))}</h2><div class="meta">마이너스 통장 한도는 1,000만 원. 넘긴 채 14일이면 문을 닫는다.</div><div class="a2law">소상공인 정책자금(일반경영안정자금)은 지금도 낼 수 있다. 나오기까지 닷새, 5년 가운데 앞 2년은 이자만 낸다.</div><button class="big" data-a2q="loan2" data-v="${need}">${M2(need)} 신청한다</button><button class="pb" data-a2q="loanno" style="margin:10px 0 18px">그냥 간다</button></div>`,'talk');OV.classList.remove('min')}catch(_){}},3000);
 
 /* ===== 둘이 시간이 다를 때 — 누가 나왔나 · 교대 · 인계장 · 맡겨 둔 결정 =====
    docs/둘이_시간이_다를때.md. 우리 가게(2막, 공사 끝난 뒤)부터. 처음 여는 날은 둘이 같이.
