@@ -556,6 +556,19 @@ body:has(#ov.show .paper) #away{display:none!important}
 
 /* 돋보기 79: 커피 손 판이 떠 있는 동안 종이(반죽 카드 등)는 통째로 가린다 — 잔을 내면 그 자리 그대로 돌아온다 */
 body.chh #ov.show{visibility:hidden!important}
+
+/* 돋보기 85: 한 달 마감 물음에서 고른 값이 흐린 회색으로 보였다 → 고른 것은 코발트 바탕 흰 글자 */
+#ov .paper .mk .pb.sel{background:#1F4FB8!important;color:#fff!important;opacity:1!important}
+
+/* 돋보기 88: 2막 도면 칸 — 종이 단추 공통 규칙에 덮여 놓은 것(서가 · 평대 · 바 · 탁자)과 벽 · 물 쓰는 곳이 모두 같은 회색으로 보였다. 색면으로 가른다 */
+#ov .paper .nxg button{background:#F4F5F7!important;color:#161716!important;border:0!important;border-radius:3px!important;min-height:0!important}
+#ov .paper .nxg button.wl{background:#DDE1E7!important}
+#ov .paper .nxg button.wt{background:#CFE0F7!important;box-shadow:none!important}
+#ov .paper .nxg button.dr{background:#fff!important;color:#1F4FB8!important;box-shadow:inset 0 0 0 2px #1F4FB8!important}
+#ov .paper .nxg button.sh{background:#2B2F36!important;color:#fff!important}
+#ov .paper .nxg button.fl{background:#7C8CA6!important;color:#fff!important}
+#ov .paper .nxg button.bar{background:#1F4FB8!important;color:#fff!important}
+#ov .paper .nxg button.tb{background:#9A6B3F!important;color:#fff!important}
 /*}PLUSCSS*/
 </style>
 <script>(function(){const r=document.documentElement.style;try{const p=parent!==window&&getComputedStyle(parent.document.documentElement);const d=p&&p.getPropertyValue('--deep').trim(),y=p&&p.getPropertyValue('--sig').trim();if(d){r.setProperty('--deep',d);if(y)r.setProperty('--sig',y);return}}catch(e){}try{const t=new Date(),k=t.getFullYear()*400+t.getMonth()*31+t.getDate();r.setProperty('--deep',['#0B3A8C','#0A2F72','#103F96','#0C3580','#0E3A82'][k%5]);r.setProperty('--sig',['#F5C518','#F2B90F','#F7CF3A','#F0C21E'][(k*7)%4])}catch(e){}})();</script>
@@ -10527,7 +10540,7 @@ W__.__PPCQ=(id)=>{try{const q=CQ.find(q=>q.id===id),r=cqFire(q,99);return r||JSO
   paper(`<h2>빈 공간 — ${s.nm} ${s.py}평</h2><div class="meta">아무것도 없다. 도면 위에 놓아 본다. 놓을 것을 고르고 칸을 누른다. 놓인 것을 다시 누르면 치운다.</div>
   <div class="nxp">${Object.keys(KIND).map(k=>`<button data-nx="tool" data-k="${k}" class="${P.tool===k?'sel':''}">${KIND[k][0]} ${R.cnt[k]}</button>`).join('')}</div>
   <div class="nxg" style="grid-template-columns:repeat(${P.w},${cell}px);width:${P.w*cell+(P.w-1)*2}px">${g}</div>
-  <p class="nxn">서가는 벽에 붙은 칸에만. 바는 물 쓰는 곳(파란 테두리) 안에만. 문 칸은 비워 둔다.</p>
+  ${Object.values(R.cnt).some(v=>v)?'':'<p class="gdl">위 「서가」를 누르고 도면 빈칸을 눌러.</p>'}<p class="nxn">서가는 벽에 붙은 칸에만. 바는 물 쓰는 곳(파란 테두리) 안에만. 문 칸은 비워 둔다.</p>
   <p class="nxn">책 자리 ${R.books.toLocaleString('ko-KR')}권쯤 · 앉는 자리 ${R.seats} · 빈칸 ${R.free}</p>
   ${R.msg.map(m=>`<p class="nxn bad">${m}</p>`).join('')}${N.warn?`<p class="nxn bad">${esc(N.warn)}</p>`:''}
   <button class="big" data-nx="open" ${R.ok?'':'disabled'}>이대로 연다</button><p class="lsn">서가 한 칸 200권 · 평대 한 칸 60권 · 탁자 한 칸 두 자리는 게임 값.</p>`);N.warn=''}
@@ -11263,7 +11276,7 @@ function leaveCost(){const a=A2(),L=haveOurs(),vol=L.filter(k=>a.car[k]).reduce(
 function leavePaper(){a2css();const a=A2(),L=haveOurs();L.forEach(k=>{if(a.car[k]==null)a.car[k]=CARRY[k].how==='carry'?1:0});const C=leaveCost();
  const row=k=>{const c=CARRY[k],on=!!a.car[k];return `<div class="a2r"><b>${esc(c.nm)}</b><span class="a2t"><button data-a2l="car" data-k="${k}" data-v="1" class="${on?'on':''}">${c.how==='wall'?'떼어 간다':'들고 간다'}</button><button data-a2l="car" data-k="${k}" data-v="0" class="${on?'':'on'}">두고 간다</button></span>
   <small>${on?'새 가게에서 — '+esc(c.give):c.how==='wall'?'주인: 「'+esc(c.ow)+'」':'전 주인 창고에 남긴다'}${on&&c.must?`<br>형광등을 다시 달아 놓아야 한다. <span class="a2t" style="display:inline-flex;margin-top:4px"><button data-a2l="rest" data-k="${k}" data-v="do" class="${a.rest[k]==='do'?'on':''}">둘이 단다(한 시간)</button><button data-a2l="rest" data-k="${k}" data-v="pay" class="${a.rest[k]!=='do'?'on':''}">주인이 달고 보증금에서</button></span>`:''}</small></div>`};
- paper(`<div class="a2"><h2>비우는 날</h2><div class="meta">열쇠를 돌려주기 전. 한 달 동안 바꾼 것 가운데 무엇을 들고 나갈지 정한다.</div>
+ paper(`<div class="a2"><h2>비우는 날</h2><div class="meta">열쇠를 돌려주기 전. 한 달 동안 바꾼 것 가운데 무엇을 들고 나갈지 정한다.</div><p class="gdl">줄마다 들고 갈지 두고 갈지 골라. 다 보면 맨 아래 「열쇠 돌려주기」.</p>
  <h3>우리 것</h3>${L.map(row).join('')}
  <h3>나가며 내는 돈</h3><div class="a2m"><span>용달 1톤</span><i>${C.vol?`${C.trips}번 ${won2(C.truck)}`:'부르지 않음'}</i><span>원상복구</span><i class="${C.rest?'neg':''}">${C.rest?won2(C.rest):'없음'}</i><span>공과금 정산</span><i>${won2(C.util)}</i><span>합계</span><i class="sum">${won2(C.tot)}</i></div>
  <div class="a2law"><b>원상복구</b> — 계약서에 원상복구가 적혀 있으면, 전에 있던 사람이 단 것이라도 나가는 사람이 떼고 처음처럼 돌려놓아야 한다. 대법원 2019. 8. 30. 선고 2017다268142 판결.</div>
