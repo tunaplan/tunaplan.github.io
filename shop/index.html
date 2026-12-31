@@ -4370,7 +4370,7 @@ function hudPill(t,X,Y,o){o=o||{};x.font=`${o.w||500} ${o.fs||13}px "IBM Plex Sa
   let a=L;const Y2=40+TY;
   /* 밤 작업 4회: 위 띠 알약은 셋 — 날짜와 시각 · 오늘 매출 · 하나 더. 「하나 더」는 평판이고, 위험할 때(문 닫기까지 · 통장 마이너스)는 그 알림이 대신 선다.
      사람별 Lv · 빌린 가게 남은 날은 띠에서 빼고 목록(사람 · 머리 말)에서 본다 */
-  let warn='';const LP_=S.a2&&S.a2.loan&&!S.a2.loan.got?S.a2.loan:null;/* 12/31 돋보기 98: 정책자금 심사 중엔 닫힘 대신 들어오는 날 */if(LP_&&S.cash<0&&!S.lowFrom)warn=`정책자금 ${dstr(LP_.at)}`;else if(S.redFrom||S.lowFrom){const n=Math.min(S.redFrom?GOAL.fail-(S.day-S.redFrom):99,S.lowFrom?GOAL.fail-(S.day-S.lowFrom):99);warn=`문 닫기까지 ${Math.max(0,n)}일`}else if(S.cash<0)warn=`한도까지 ${man(Math.max(0,(W__.__MTLIM||1e7)+S.cash))} 원`;
+  let warn='';const LP_=S.a2&&S.a2.loan&&!S.a2.loan.got?S.a2.loan:null;/* 12/31 돋보기 98: 정책자금 심사 중엔 닫힘 대신 들어오는 날 */if(LP_&&S.cash<0&&!S.lowFrom)warn=`정책자금 ${dstr(LP_.at)}`;else if((S.redFrom&&S.cash<-(W__.__MTLIM||1e7))||S.lowFrom){const n=Math.min(S.redFrom&&S.cash<-(W__.__MTLIM||1e7)?GOAL.fail-(S.day-S.redFrom):99,S.lowFrom?GOAL.fail-(S.day-S.lowFrom):99);warn=`문 닫기까지 ${Math.max(0,n)}일`}else if(S.cash<0)warn=`한도까지 ${man(Math.max(0,(W__.__MTLIM||1e7)+S.cash))} 원`;
   /* 12/15 참부장: 가진 돈(통장)은 처음부터 늘 보인다. 늘고 주는 것은 통장 옆에 「+4,500」 「−12,000」으로 잠깐 */
   const cashPill=()=>{const now=performance.now(),v=Math.round(S.cash||0);if(CASHFX.v==null)CASHFX.v=v;if(v!==CASHFX.v){CASHFX.d=(now-CASHFX.t0<1000?CASHFX.d:0)+(v-CASHFX.v);CASHFX.t0=now;CASHFX.v=v}
    /* 차례 11: 까닭이 있으면 까닭과 함께, 조금 더 오래(2.4초) */const wy_=W__.__CASHWHY?W__.__CASHWHY():'',k=(now-CASHFX.t0)/(wy_?2400:1400),fl=k<1&&CASHFX.d,lab=fl?`${CASHFX.d>0?'+':'−'}${wy_?wy_+' ':''}${Math.abs(CASHFX.d).toLocaleString('ko-KR')}원`:'통장';
@@ -4381,7 +4381,7 @@ function hudPill(t,X,Y,o){o=o||{};x.font=`${o.w||500} ${o.fs||13}px "IBM Plex Sa
     /* 12/16 프로젝트 세션: 꼬리표가 통장 옆에서 가게 이름을 덮었다 → 통장 칸 바로 아래로 내린다(1.4초) */
     let t=lab;if(a0+8+x.measureText(t).width+12>R+10&&Math.abs(D)>=1e4)t=wy_?sg+wy_+' '+short.slice(1):short;
     /* 12/18 화면 정리: 평판 알약이 빠진 자리 — 통장 바로 오른쪽에 들어가면 거기에(아래로 내리면 가게 이름을 가렸다) */x.font='700 11px "IBM Plex Sans KR", sans-serif';const tw=x.measureText(t).width+12;if(a+tw<R)hudPill(t,a,Y2+2,{fs:11,w:700,h:20,px:6,bg:D>0?PAL.deep:PAL.red,fg:'#fff'});else hudPill(t,a0+8,Y2+26,{fs:11,w:700,h:20,px:6,bg:D>0?PAL.deep:PAL.red,fg:'#fff'})}};
-  if(warn){a+=hudPill(warn,a,Y2,{fs:12.5,w:700,h:24,px:11,bg:PAL.red})+6;cashPill();return}
+  if(warn){a+=hudPill(warn,a,Y2,{fs:12.5,w:700,h:24,px:11,bg:/^정책자금/.test(warn)?'#1F4FB8':PAL.red})+6;cashPill();return}
   /* 12/18 화면 정리 셋 1: 위 띠는 날짜 · 시각 · 오늘 매출 · 통장까지. 평판은 마감 종이 · 장부 · 한 달 끝 종이에 */cashPill();return;
   /* 바뀐 순간 반짝 */
   if(typeof LFX!=='undefined'&&LFX.length){const f=LFX[LFX.length-1],k=(performance.now()-f.t0)/1600;if(k<1&&f.d){x.globalAlpha=1-k;hudPill(`${f.d>0?'+':'−'}${Math.abs(f.d)}`,a,Y2,{fs:13,w:700,h:24,bg:f.d>0?PAL.deep:PAL.red});x.globalAlpha=1;a+=48}}
@@ -11440,7 +11440,7 @@ if(typeof spawn==='function'){const sp=spawn;spawn=function(){const c=sp.apply(t
 setInterval(()=>{try{const a=S&&S.a2;if(!a||!a.weakElec||a.trip||!A2ON()||!run||S.phase!=='open')return;if(TR.queue.length>=3&&eqN('ice')+eqN('heater')+eqN('toaster')>=1){a.trip=S.day;TR.boost=-20;say('tree','어, 머신이 꺼졌어. 차단기!',3);setTimeout(()=>say('tomato','제빙기랑 같이 돌아서 그래. 증설 안 한 값이다.',3.4),2200);
  setTimeout(()=>{try{TR.boost=0;say('tree','올렸다. 제빙기는 아침에만 돌리자.',3)}catch(_){}},14000);run.lost=(run.lost||0)+2}}catch(_){}},700);
 /* 정책자금: 닷새 뒤 들어오고, 30일마다 이자만(거치 2년) */
-setInterval(()=>{try{const a=S&&S.a2,l=a&&a.loan;if(!l||l.got||S.day<l.at)return;l.got=S.day;S.cash+=l.amt;a.log.push({d:S.day,t:'정책자금 입금',amt:l.amt});say('tomato',`정책자금 ${M2(l.amt)} 들어왔다.`,3.4)}catch(_){}},1000);
+setInterval(()=>{try{const a=S&&S.a2,l=a&&a.loan;if(!l||l.got||S.day<l.at)return;l.got=S.day;S.cash+=l.amt;a.log.push({d:S.day,t:'정책자금 입금',amt:l.amt});say('tomato',`정책자금 ${M2(l.amt)} 들어왔다.`,3.4);try{if(S.cash>=-(W__.__MTLIM||1e7))S.redFrom=0}catch(_){}}catch(_){}},1000);
 on('dayclose',()=>{try{const l=S.a2&&S.a2.loan;if(!l||!l.got)return;l.pd=l.pd||l.got;if(S.day-l.pd>=30){l.pd=S.day;const i=Math.round(l.amt*l.rate/12);S.cash-=i;S.a2.log.push({d:S.day,t:'정책자금 이자',amt:-i})}}catch(_){}});
 W__.__A2S=()=>JSON.parse(JSON.stringify(S.a2||{}));
 W__.__A2LEAVE=()=>leavePaper();W__.__A2QUOTE=()=>quotePaper();W__.__A2SITEP=()=>sitePaper();
@@ -11463,7 +11463,7 @@ setInterval(()=>{try{if(!(W__.__A2ON&&W__.__A2ON())||ov||S.phase!=='morning'||S.
 if(typeof procWait==='function'){const pw=procWait;procWait=function(){try{const p=procInit(),n=Math.max(0,p.at-S.day),a=A2();if(W__.__A2ON&&W__.__A2ON()&&!a.loan&&a.lo3!==S.day&&S.cash-A().rent*10000/30*n<-(W__.__MTLIM||1e7)){ov=null;loanPaper();return}}catch(_){}const r=pw.apply(this,arguments);try{if(W__.__A2ON&&W__.__A2ON())redCheck()}catch(_){}return r}}
 
 /* 12/31 돋보기 95: 2막 집기 「구매」에서 통장이 한도 아래라 「예산 초과」뿐일 때 — 막다른 길 대신 정책자금으로 가는 길(이미 냈으면 들어오는 날, 받고도 모자라면 줄이라는 한 줄). 말은 내 예시 */
-if(typeof equipPaper==='function'){const ep9=equipPaper;equipPaper=function(){const r=ep9.apply(this,arguments);try{const bt=OV.querySelector('[data-x="eqbuy"]'),f=OV.querySelector('.eqf');if(bt&&!bt.disabled&&f&&!f.querySelector('.gdl')&&f.querySelector('.eqmiss'))f.insertAdjacentHTML('afterbegin','<p class="gdl">「필수만 담기」를 누르면 꼭 있어야 하는 것만 담겨.</p>');
+if(typeof equipPaper==='function'){const ep9=equipPaper;equipPaper=function(){const r=ep9.apply(this,arguments);try{const bt=OV.querySelector('[data-x="eqbuy"]'),f=OV.querySelector('.eqf');if(bt&&!bt.disabled&&f&&!f.querySelector('.gdl')&&f.querySelector('.eqmiss'))f.insertAdjacentHTML('afterbegin','<p class="gdl" data-eq2="need">「필수만 담기」를 누르면 꼭 있어야 하는 것만 담겨.</p>');
  if(bt&&bt.disabled&&f&&!f.querySelector('.gdl')){const a=A2(),l=a.loan,add=EQ.reduce((q,e)=>q+Math.max(0,((S.eqCart||{})[e.id]||0)-(['cup','bag'].includes(e.id)?0:eqN(e.id)))*e.p,0);
  f.insertAdjacentHTML('afterbegin',!l?`<p class="gdl">통장으로는 못 사. 정책자금부터 알아봐.</p><button type="button" class="bt pri" data-a2q="eqloan" data-v="${Math.round(add)}" style="margin:0 0 10px">정책자금 알아보기</button>`:!l.got?`<p class="gdl">정책자금이 ${esc(dstr(l.at))}에 들어와. 그날까지 문을 닫고 기다릴 수 있어.</p>${l.at>S.day?`<button type="button" class="bt pri" data-a2q="eqwait" style="margin:0 0 10px">${esc(dstr(l.at))}까지 기다리기</button>`:''}`:'<p class="gdl">빌린 돈으로도 모자라. 수량을 줄이거나 「필수만 담기」.</p>')}}catch(_){}return r}}
 
