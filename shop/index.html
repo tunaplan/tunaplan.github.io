@@ -4368,7 +4368,7 @@ function hudPill(t,X,Y,o){o=o||{};x.font=`${o.w||500} ${o.fs||13}px "IBM Plex Sa
   let a=L;const Y2=40+TY;
   /* 밤 작업 4회: 위 띠 알약은 셋 — 날짜와 시각 · 오늘 매출 · 하나 더. 「하나 더」는 평판이고, 위험할 때(문 닫기까지 · 통장 마이너스)는 그 알림이 대신 선다.
      사람별 Lv · 빌린 가게 남은 날은 띠에서 빼고 목록(사람 · 머리 말)에서 본다 */
-  let warn='';if(S.redFrom||S.lowFrom){const n=Math.min(S.redFrom?GOAL.fail-(S.day-S.redFrom):99,S.lowFrom?GOAL.fail-(S.day-S.lowFrom):99);warn=`문 닫기까지 ${Math.max(0,n)}일`}else if(S.cash<0)warn=`한도까지 ${man(Math.max(0,(W__.__MTLIM||1e7)+S.cash))} 원`;
+  let warn='';const LP_=S.a2&&S.a2.loan&&!S.a2.loan.got?S.a2.loan:null;/* 12/31 돋보기 98: 정책자금 심사 중엔 닫힘 대신 들어오는 날 */if(LP_&&S.cash<0&&!S.lowFrom)warn=`정책자금 ${dstr(LP_.at)}`;else if(S.redFrom||S.lowFrom){const n=Math.min(S.redFrom?GOAL.fail-(S.day-S.redFrom):99,S.lowFrom?GOAL.fail-(S.day-S.lowFrom):99);warn=`문 닫기까지 ${Math.max(0,n)}일`}else if(S.cash<0)warn=`한도까지 ${man(Math.max(0,(W__.__MTLIM||1e7)+S.cash))} 원`;
   /* 12/15 참부장: 가진 돈(통장)은 처음부터 늘 보인다. 늘고 주는 것은 통장 옆에 「+4,500」 「−12,000」으로 잠깐 */
   const cashPill=()=>{const now=performance.now(),v=Math.round(S.cash||0);if(CASHFX.v==null)CASHFX.v=v;if(v!==CASHFX.v){CASHFX.d=(now-CASHFX.t0<1000?CASHFX.d:0)+(v-CASHFX.v);CASHFX.t0=now;CASHFX.v=v}
    /* 차례 11: 까닭이 있으면 까닭과 함께, 조금 더 오래(2.4초) */const wy_=W__.__CASHWHY?W__.__CASHWHY():'',k=(now-CASHFX.t0)/(wy_?2400:1400),fl=k<1&&CASHFX.d,lab=fl?`${CASHFX.d>0?'+':'−'}${wy_?wy_+' ':''}${Math.abs(CASHFX.d).toLocaleString('ko-KR')}원`:'통장';
@@ -15287,7 +15287,7 @@ document.addEventListener('click',e=>{try{const a=e.target&&e.target.closest&&e.
  try{GOAL.ft='마이너스 통장 한도 1,000만 원을 넘긴 채 14일'}catch(_){}
  redCheck=function(){if(!S.area||S.phase==='over')return;
   if(S.cash<0&&!S.mtOn){S.mtOn=S.day;try{say('tomato','통장이 바닥을 뚫었다. 은행이 지하 1층을 빌려준대.',4);setTimeout(()=>{try{say('tree','지하는 1,000만 원까지. 내려간 만큼 날마다 이자야.',4)}catch(_){}},4300)}catch(_){}}
-  if(S.cash<-LIM){if(!S.redFrom)S.redFrom=S.day;if(S.day-S.redFrom>=GOAL.fail){failEnd('cash');return true}}else S.redFrom=0;
+  if(S.cash<-LIM){if(!S.redFrom||(S.a2&&S.a2.loan&&!S.a2.loan.got))S.redFrom=S.day;/* 심사 중인 정책자금이 있으면 닫힘 셈을 멈춘다(돋보기 98) */if(S.day-S.redFrom>=GOAL.fail){failEnd('cash');return true}}else S.redFrom=0;
   if(S.rep<15){if(!S.lowFrom)S.lowFrom=S.day;if(S.day-S.lowFrom>=GOAL.fail){failEnd('rep');return true}}else S.lowFrom=0};
  on('dayclose',()=>{try{if(!(S.cash<0))return;const i=Math.max(1,Math.round(-S.cash*RATE/365));S.cash-=i;S.mtInt=(S.mtInt||0)+i;S.mtDay=i}catch(_){}});
  /* 마감 종이: 마통을 쓰는 날은 쓴 돈 · 오늘 이자 · 한도까지 */
