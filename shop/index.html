@@ -13355,7 +13355,7 @@ const BR=()=>{S.brw=S.brw||{d:{},last:null};return S.brw};
 const PAN=7015,COOL=9000;
 let bc=null;
 function bpaper(h){paper(`<div class="vb brw">${h}</div>`,'vbp');OV.classList.remove('min');const P=document.querySelector('#ov .paper');if(P)P.style.animation='none'}
-function binvite(){const l=(S.brw||{}).last;bpaper(`<span class="tag">작업대 · 초록</span>${!l?'<h2>오븐에서 방금 나왔어.</h2><p class="vbi">두부 브라우니 한 판. 팬이 뜨거워.</p>':l.res==='mine'?'<h2>큰 건 내가 먹었어.</h2><p class="vbi">한 판 더 나왔어.</p>':l.res==='crumb'?'<h2>토핑은 아직 남았어.</h2><p class="vbi">이번 판은 조각으로.</p>':'<h2>모서리 조각, 또 찾더라.</h2><p class="vbi">한 판 더 나왔어.</p>'}<button class="big" data-brw="go">팬을 꺼낸다</button><button type="button" class="vbx" data-brw="skip">오늘은 넘어간다</button>`)}
+function binvite(){const l=(S.brw||{}).last;bpaper(`<span class="tag">작업대 · 초록</span>${!l?'<h2>오븐에서 방금 나왔어.</h2><p class="vbi">두부 브라우니 한 판. 팬이 뜨거워.</p>':l.res==='gave'?'<h2>서랍에 반 남았대.</h2><p class="vbi">한 판 더 나왔어.</p>':l.res==='mine'?'<h2>큰 건 내가 먹었어.</h2><p class="vbi">한 판 더 나왔어.</p>':l.res==='crumb'?'<h2>토핑은 아직 남았어.</h2><p class="vbi">이번 판은 조각으로.</p>':'<h2>모서리 조각, 또 찾더라.</h2><p class="vbi">한 판 더 나왔어.</p>'}<button class="big" data-brw="go">팬을 꺼낸다</button><button type="button" class="vbx" data-brw="skip">오늘은 넘어간다</button>`)}
 const lines=()=>{const L=bc.pl,x=(vert,i,n)=>L&&L.vert===vert&&i===n-1?(vert?`;top:${L.a}%;bottom:${100-L.b}%`:`;left:${L.a}%;right:${100-L.b}%`):'';return bc.v.map((p,i)=>`<i class="cv${bc.warm?' w':''}" style="left:${p}%${x(true,i,bc.v.length)}"></i>`).join('')+bc.h.map((p,i)=>`<i class="ch${bc.warm?' w':''}" style="top:${p}%${x(false,i,bc.h.length)}"></i>`).join('')};
 function bdraw(){const done=bc.v.length>=3&&bc.h.length>=3;
  bpaper(`<span class="tag">작업대 · 20cm 사각 팬</span><div class="brpan" data-bp="1"${done?'':' data-gdact="1" data-act="손가락으로 세로로 세 번, 가로로 세 번 그어."'}><div class="brst"><b></b><b></b><b></b></div><div class="brin${bc.warm?' w':''}${bc.cool?' c':''}">${lines()}${!bc.v.length&&!bc.h.length&&Object.keys(BR().d).length<2?'<u class="brh"></u>':''}</div><em>${done?'':'손가락으로 긋는다 · 세로 '+bc.v.length+'/3 · 가로 '+bc.h.length+'/3'}</em></div><p class="vbn brq">${bc.msg||'\u00a0'}</p>${done?'<button class="big" data-brw="out">판에서 꺼낸다</button>':''}`);bsteam()}
@@ -13383,15 +13383,16 @@ function bout(){const mm=bc.pl?bc.pl.m:0,res=bc.warm?'crumb':mm?'mine':uneven()?
   :res==='crumb'?`<h2>조각이 안 서.</h2>${pic}<div class="vbf ok"><small>초록</small>…토핑이야, 이건. 귀리 라떼에 올릴래.</div>`
   :res==='odd'?`<h2>열여섯 조각. 크기는 제각각.</h2>${pic}<div class="vbf ok"><small>토마토</small>큰 거 내 거.</div>`
   :`<h2>열여섯 조각.</h2>${pic}<div class="vbf ok"><small>초록</small>모서리가 넷, 가운데가 넷.</div>`;
- bpaper(`<span class="tag">두부 브라우니 · 한 판 ${PAN.toLocaleString('ko-KR')}원</span>${end}<button class="big" data-brw="end">계산대로</button>`)}
+ bpaper(`<span class="tag">두부 브라우니 · 한 판 ${PAN.toLocaleString('ko-KR')}원</span>${end}${res==='mine'&&mm===1?'<button type="button" class="pb" data-brw="give" style="margin:0 0 10px">「큰 거 너.」</button>':''}<button class="big" data-brw="end">계산대로</button>`)}
 OV.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-brw]');if(!b)return;e.stopPropagation();e.preventDefault();try{const k=b.dataset.brw;
  if(k==='go'){bc={v:[],h:[],t0:Date.now(),warm:0,msg:''};bdraw();return}
  if(k==='skip'||k==='end'){(k==='skip'?((S.fnbq=S.fnbq||{n:0,until:0,day:0}).n++,S.fnbq.n>=2&&(S.fnbq.until=S.day+3,S.fnbq.n=0)):(S.fnbq&&(S.fnbq.n=0)));bc=null;shut();return}
+ if(k==='give'){/* 우표 재료 「큰 거 너.」: 큰 조각을 토마토에게 건넨다(말은 내 예시 — 판단판) */const B=BR();if(B.last){B.last.res='gave';B.d[B.last.d]='gave'}if(S.fnbq)S.fnbq.n=0;try{save()}catch(_){}bc=null;shut();try{say('tomato','…진짜?',2.4)}catch(_){}return}
  if(k==='out'&&bc&&bc.v.length>=3&&bc.h.length>=3)bout()}catch(er){console.error(er)}},true);
 setInterval(()=>{if(bc&&!document.querySelector('#ov.show .brw'))bc=null},1000);
 on('dayopen',()=>{try{const B=S.brw;if(!B||!B.last||B.last.said||B.last.d>=S.day)return;B.last.said=1;const r=B.last.res;
  S.rep=clamp(S.rep+.3,0,100);try{repNote(.3,'브라우니')}catch(_){}
- const line=r==='mine'?['tomato','작은 건 다 나갔어. …큰 건 어디 갔어?']:r==='crumb'?['tree','부서진 거, 귀리 라떼 위에 올렸어. …그게 먼저 나갔어.']:r==='odd'?['tomato','큰 조각부터 나갔어. 작은 건 내가.']:['tomato','모서리만 달라는 분이 있었어. 넷뿐인데.'];
+ const line=r==='gave'?['tomato','어제 큰 거, 반은 서랍에 있어.']:r==='mine'?['tomato','작은 건 다 나갔어. …큰 건 어디 갔어?']:r==='crumb'?['tree','부서진 거, 귀리 라떼 위에 올렸어. …그게 먼저 나갔어.']:r==='odd'?['tomato','큰 조각부터 나갔어. 작은 건 내가.']:['tomato','모서리만 달라는 분이 있었어. 넷뿐인데.'];
  try{save()}catch(_){}setTimeout(()=>{try{say(line[0],line[1],5)}catch(_){}},OPEN_SEC*250)}catch(_){}});
 const bdue=()=>{try{const B=BR();return !!(!(S.fnbq&&(S.day<(S.fnbq.until||0)||S.fnbq.day===S.day))&&S&&S.area&&S.phase==='open'&&S.day>=7&&S.day%10===7/* F&B 날짜판: 영업 부엌 장면이 빈 날은 끝자리 7뿐(12/31) */&&!B.d[S.day]&&B.seen!==S.day&&run&&run.t>OPEN_SEC*.3&&!(typeof PR!=='undefined'&&PR)&&!GM&&!(CO&&MYCH()!=='tree')&&!cust.some(c=>c.state==='counter')&&!(W__.__CHWAIT&&W__.__CHWAIT())&&!(W__.__CHHON&&W__.__CHHON())/* 돋보기 71: 잔을 내리는 도중엔 안 뜬다 */)}catch(_){return false}};
 let bq=0;setInterval(()=>{try{if(bc||!bdue()){bq=0;return}if(ov||document.body.classList.contains('fbon')||(W__.__OUTS&&W__.__OUTS().on)||document.body.classList.contains('focon')||document.body.classList.contains('jbgo')){bq=0;return}if(++bq<6)return;bq=0;BR().seen=S.day;(S.fnbq=S.fnbq||{n:0,until:0,day:0}).day=S.day;try{save()}catch(_){}binvite()}catch(_){}},300);
@@ -14895,6 +14896,9 @@ setInterval(()=>{try{if(!S||!S.cho||!S.boxes||!S.boxes.length||ov||S.phase==='cl
 
 /* 돋보기 79 · 83: 영업 중 반죽 카드(.foc)가 떠 있을 때 커피 손 판이나 고객 물음이 오면 카드가 그 위를 덮었다 → 그동안 카드를 가린다(끝나면 그 자리 그대로) */
 {const c=document.createElement('style');c.textContent='body.chh .foc,body.chq .foc{visibility:hidden!important}';document.head.appendChild(c);setInterval(()=>{try{const q=!!(S&&S.cho&&S.phase==='open'&&typeof chipC!=='undefined'&&chipC&&document.querySelector('#chips button'));if(document.body.classList.contains('chq')!==q)document.body.classList.toggle('chq',q)}catch(_){}},300)}
+
+/* 12/31 돋보기 96: 초록이 판에서 손으로 만드는 종이(.vbp)가 펼쳐져 있는 동안 토마토 말풍선이 종이 윗변에 걸려 잘렸다 → 그동안 말풍선을 거둔다 */
+setInterval(()=>{try{if(S&&S.cho&&TO.sayT>0&&OV.classList.contains('show')&&!OV.classList.contains('min')&&OV.querySelector('.paper.vbp'))TO.sayT=0}catch(_){}},300);
 
 /* ================= 12/29 빵 숫자 카드 — 「오늘은, 이만큼만 구웠어요.」 =================
    연필 POP(/tuna-book48/POP_빵숫자카드/, 18:00) → 게임: 아침에 문을 열 때 카드에 구운 수를 손가락으로 쓴다(한 동작).
