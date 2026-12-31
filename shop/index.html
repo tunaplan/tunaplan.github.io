@@ -13673,7 +13673,7 @@ W__.__PNK=()=>({S:JSON.parse(JSON.stringify(PK())),cur:pc?JSON.parse(JSON.string
 const SK=()=>{S.shk=S.shk||{d:{},last:null};return S.shk};
 const due=()=>{try{return !!(S&&S.area&&S.day>=13&&S.day%6===1&&!SK().d[S.day]&&!(typeof PR!=='undefined'&&PR)&&!GM&&!(CO&&MYCH()!=='tree'))}catch(_){return false}};
 function block(P){const B=SK();const el=document.createElement('div');el.className='skp';
- el.innerHTML=`<div class="skh"><b>불 끄기 전에, 우리 거 한 잔.</b><span>누른 채 위아래로</span></div><div class="skw"><div class="sks"><i class="skf"></i><i class="skc"></i></div><p class="skq">\u00a0</p></div>`;
+ el.innerHTML=`<div class="skh"><b>불 끄기 전에, 우리 거 한 잔.</b><span>누른 채 위아래로</span></div><div class="skw"><div class="sks" data-gdact="1" data-act="셰이커를 누른 채 위아래로 흔들어."><i class="skf"></i><i class="skc"></i></div><p class="skq">\u00a0</p></div>`;
  const b=P.querySelector('button.big[data-a="closeok"]');if(b)b.parentNode.insertBefore(el,b);else P.appendChild(el);
  const sh=el.querySelector('.sks'),fr=el.querySelector('.skf'),q=el.querySelector('.skq');
  let on=false,n=0,lastY=0,dir=0,done=false;
@@ -14090,7 +14090,7 @@ function cdraw(cv,k,gap){const x=cv.getContext('2d'),W=cv.width,H=cv.height,dpr=
  if(gap<=0){const l=cx-hw,r=cx+hw;x.beginPath();x.moveTo(l,cy+bh/2);x.lineTo(l,cy-bh/2+9);x.quadraticCurveTo(l,cy-bh/2,l+9,cy-bh/2);x.lineTo(r-9,cy-bh/2);x.quadraticCurveTo(r,cy-bh/2,r,cy-bh/2+9);x.lineTo(r,cy+bh/2);x.closePath();x.fillStyle='#c98a43';x.fill();x.strokeStyle='rgba(120,70,30,.35)';x.lineWidth=1.2;for(let i=-2;i<=2;i++){x.beginPath();x.arc(cx+i*44,cy-bh/2+14,3,0,7);x.stroke()}return}
  half(cx-gap,-1);half(cx+gap,1)}
 function cmount(box){if(box.querySelector('.crk'))return;const h2=box.querySelector('h2');if(!h2)return;const D=S.fo&&S.fo.d,k=ckind(D);
- const wr=document.createElement('div');wr.className='crk';wr.innerHTML='<canvas data-crk="loaf"></canvas><p class="crt">벌려 봐.</p>';h2.after(wr);
+ const wr=document.createElement('div');wr.className='crk';wr.innerHTML='<canvas data-crk="loaf" data-act="빵 위에 두 손가락을 대고 벌려."></canvas><p class="crt">벌려 봐.</p>';h2.after(wr);
  const cv=wr.querySelector('canvas'),d=Math.min(2,window.devicePixelRatio||1);cv._d=d;cv.width=300*d;cv.height=96*d;cv.style.width='300px';cv.style.height='96px';cdraw(cv,k,0);
  const pts=new Map();let d0=0,gap=0,done=false;
  const fin=()=>{if(done)return;done=true;const C=CRK();C.n++;C.last={k,day:S.day};try{save()}catch(_){}
@@ -14103,7 +14103,7 @@ function cmount(box){if(box.querySelector('.crk'))return;const h2=box.querySelec
 new MutationObserver(()=>{try{const b=document.querySelector('#ov .vb.fo');if(b&&b.querySelector('.vbl'))cmount(b)}catch(_){}}).observe(document.getElementById('ov'),{childList:true,subtree:true});
 W__.__CRK=()=>{const w=document.querySelector('#ov .crk');return{S:JSON.parse(JSON.stringify(CRK())),on:!!w,open:!!(w&&w.classList.contains('on')),txt:w?w.querySelector('.crt').textContent:''}};
 W__.__CRKT=o=>{try{S.fo=S.fo||{on:0,seen:0,n:0,best:0,tour:[],oil:0,pan:0,stock:0};const R={};['mix','oil','fold','pan','dimple','top','bake','cool'].forEach(k=>R[k]=1);if(o.bk===0)R.bake=0;S.fo.d=Object.assign({R,folds:4,to:1,bk:1,day:S.day,res:1},o);return 1}catch(e){return String(e)}};
-{const st=document.createElement('style');st.textContent=`.crk{margin:6px auto 2px;text-align:center}.crk canvas{display:block;margin:0 auto;cursor:ew-resize}.crk .crt{font:400 14px "Gowun Batang",serif;color:#8a8f96;margin:2px 0 0}.crk.on .crt{color:#3c4046}`;document.head.appendChild(st)}
+{const st=document.createElement('style');st.textContent=`.crk{margin:6px auto 2px;text-align:center}.crk canvas{display:block;margin:0 auto;cursor:ew-resize;touch-action:none}.crk .crt{font:400 14px "Gowun Batang",serif;color:#8a8f96;margin:2px 0 0}.crk.on .crt{color:#3c4046}`;document.head.appendChild(st)}
 }
 
 /* ================= 12/29 밤 — 스캐너가 혼자 「삑」 =================
