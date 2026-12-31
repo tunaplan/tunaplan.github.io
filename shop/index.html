@@ -1080,7 +1080,7 @@ function orderPaper(){const missed=S.lastMissed||{},d=S.draft;
  <table><tr><th>품명</th><th class="r">재고</th><th class="r">수량</th></tr>${show.filter(i=>i.kind==='stat').map(row).join('')||'<tr><td colspan="3">없음</td></tr>'}</table>
  <p style="margin:4px 0 12px;font-size:13px">매입가 ${won(ss)}${ss&&ssp.min&&ss<ssp.min?` · <b>최소 주문 ${won(ssp.min)} 미달 — 안 보내 준다</b>`:''}${ss&&ss<ssp.free?` · 배송비 ${won(ssp.ship)}`:''}</p>
  <b>카페 → 빵 · 원두</b> <small>현금</small>
- <table><tr><td>${BREAD.nm} <small>${won(BREAD.p)}/봉 · ${BREAD.src}</small></td><td class="r">${S.bread}장</td><td class="r"><span class="step"><button data-a="q" data-id="bread" data-d="-1">−</button><span>${d.bread}</span><button data-a="q" data-id="bread" data-d="1">+</button></span></td></tr>
+ <table><tr><td>${BREAD.nm} <small>${won(BREAD.p)}/봉<br>${BREAD.src}</small></td><td class="r">${S.bread}장</td><td class="r"><span class="step"><button data-a="q" data-id="bread" data-d="-1">−</button><span>${d.bread}</span><button data-a="q" data-id="bread" data-d="1">+</button></span></td></tr>
  <tr><td>${BEAN.nm} <small>${won(BEAN.p)}</small></td><td class="r">${S.bean.toFixed(1)}kg</td><td class="r"><span class="step"><button data-a="q" data-id="bean" data-d="-1">−</button><span>${d.bean}</span><button data-a="q" data-id="bean" data-d="1">+</button></span></td></tr></table>
  <p style="margin:8px 0 0"><button class="pb" data-a="all">${S.showAll?'필요한 것만':'전체 품목 보기'}</button></p>
  <div class="stamp" id="stp">발주</div><button class="big" data-a="send">도장 찍고 팩스 보내기</button>`)}
