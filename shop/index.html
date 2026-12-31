@@ -13995,6 +13995,51 @@ OV.addEventListener('change',e=>{try{const i=e.target.closest&&e.target.closest(
 W__.__FOSET=()=>{try{mp=mp||{};mp.set={lb:'',pr:0,w:[]};fset();return 1}catch(e){return String(e)}};W__.__FOMP=()=>mp&&mp.set?JSON.parse(JSON.stringify(mp.set)):null;
 }
 
+/* ================= 12/31 F&B 줄자 — 포카치아 「갈라 보기」 =================
+   포카치아 결과 종이(.vb.fo)가 뜨면 제목 아래에 아직 안 가른 빵 한 덩이. 두 손가락을 벌리면(마우스는 가운데서 옆으로 끌기) 반으로 갈라지고 속이 보인다.
+   속 그림은 그날 판에서 정해진다(글로 답을 주지 않고 그림으로 읽게):
+     - 일찍 꺼냄(D.bk===0) → 가운데 회색으로 젖은 띠, 큰 구멍 몇 개만 위에 — 「끈적」
+     - 접기 두 번 이하(D.folds<3) → 구멍이 숨은 촘촘한 속 — 「촘촘」 (접기와 속의 관계는 내 판단, 출처 없음)
+     - 그 밖 → 고른 큰 구멍 — 「고름」(fnb.json recipes.focaccia.crumb: Perfect Loaf 2026-01-15 · Myhrvold)
+   한 줄만: 고름 「구멍이 고르네.」 / 끈적 「칼에 묻어.」(종이 위 빨간 줄이 이미 「일찍 꺼냈다」고 말하니 같은 말을 두 번 하지 않음) / 촘촘 「구멍이 숨었어.」
+   rand는 게임 것을 쓰지 않는다(그림 rand가 평판을 흔든 일 — code-session 12/26). 상태 S.crk={n,last:{k,day}}. 내보내기 W__.__CRK / __CRKT(시험용).
+*/
+{
+const CRK=()=>{S.crk=S.crk||{n:0,last:null};return S.crk};
+const CRL={open:'구멍이 고르네.',gum:'칼에 묻어.',tight:'구멍이 숨었어.'};
+const ckind=D=>!D?'open':D.bk===0?'gum':(D.folds||0)<3?'tight':'open';
+function lcg(s){return()=>{s=(s*1664525+1013904223)>>>0;return s/4294967296}}
+function cdraw(cv,k,gap){const x=cv.getContext('2d'),W=cv.width,H=cv.height,dpr=cv._d||1;x.setTransform(dpr,0,0,dpr,0,0);const w=W/dpr,h=H/dpr;x.clearRect(0,0,w,h);
+ const bw=240,bh=48,cx=w/2,cy=h/2+6,hw=bw/2;
+ const half=(sx,side)=>{x.save();const l=side<0?sx-hw:sx,r=side<0?sx:sx+hw;
+  x.beginPath();x.moveTo(l,cy+bh/2);x.lineTo(l,cy-bh/2+9);x.quadraticCurveTo(l,cy-bh/2,l+9,cy-bh/2);x.lineTo(r-9,cy-bh/2);x.quadraticCurveTo(r,cy-bh/2,r,cy-bh/2+9);x.lineTo(r,cy+bh/2);x.closePath();
+  if(gap<=0){x.fillStyle='#c98a43';x.fill();x.restore();return}
+  x.fillStyle='#b8783a';x.fill();x.clip();
+  x.fillStyle='#f3e4c4';x.fillRect(l+4,cy-bh/2+5,r-l-8,bh-8);
+  const rnd=lcg(side<0?7:11);
+  if(k==='gum'){x.fillStyle='rgba(150,140,120,.55)';x.fillRect(l+4,cy+2,r-l-8,13);for(let i=0;i<3;i++){x.fillStyle='#e6d3ad';x.beginPath();x.ellipse(l+18+rnd()*(r-l-36),cy-bh/2+11+rnd()*4,8+rnd()*6,3+rnd()*2,rnd()*.6-.3,0,7);x.fill()}}
+  else if(k==='tight'){x.fillStyle='#ddc9a1';for(let i=0;i<70;i++){x.beginPath();x.arc(l+8+rnd()*(r-l-16),cy-bh/2+8+rnd()*(bh-14),.9+rnd()*1,0,7);x.fill()}}
+  else{for(let i=0;i<12;i++){x.fillStyle='#e3cc9c';x.beginPath();x.ellipse(l+12+rnd()*(r-l-24),cy-bh/2+11+rnd()*(bh-22),5+rnd()*4,3+rnd()*2.5,rnd()*1.2,0,7);x.fill()}}
+  x.restore()};
+ if(gap<=0){const l=cx-hw,r=cx+hw;x.beginPath();x.moveTo(l,cy+bh/2);x.lineTo(l,cy-bh/2+9);x.quadraticCurveTo(l,cy-bh/2,l+9,cy-bh/2);x.lineTo(r-9,cy-bh/2);x.quadraticCurveTo(r,cy-bh/2,r,cy-bh/2+9);x.lineTo(r,cy+bh/2);x.closePath();x.fillStyle='#c98a43';x.fill();x.strokeStyle='rgba(120,70,30,.35)';x.lineWidth=1.2;for(let i=-2;i<=2;i++){x.beginPath();x.arc(cx+i*44,cy-bh/2+14,3,0,7);x.stroke()}return}
+ half(cx-gap,-1);half(cx+gap,1)}
+function cmount(box){if(box.querySelector('.crk'))return;const h2=box.querySelector('h2');if(!h2)return;const D=S.fo&&S.fo.d,k=ckind(D);
+ const wr=document.createElement('div');wr.className='crk';wr.innerHTML='<canvas data-crk="loaf"></canvas><p class="crt">벌려 봐.</p>';h2.after(wr);
+ const cv=wr.querySelector('canvas'),d=Math.min(2,window.devicePixelRatio||1);cv._d=d;cv.width=300*d;cv.height=96*d;cv.style.width='300px';cv.style.height='96px';cdraw(cv,k,0);
+ const pts=new Map();let d0=0,gap=0,done=false;
+ const fin=()=>{if(done)return;done=true;const C=CRK();C.n++;C.last={k,day:S.day};try{save()}catch(_){}
+  let g=gap;const t=()=>{g=Math.min(18,g+2);cdraw(cv,k,g);if(g<18)requestAnimationFrame(t)};t();wr.querySelector('.crt').textContent=CRL[k];wr.classList.add('on')};
+ const upd=()=>{if(done)return;const a=[...pts.values()];let s=0;if(a.length>=2)s=Math.abs(a[0].x-a[1].x)-d0;else if(a.length===1)s=Math.abs(a[0].x-a[0].x0)*.8;gap=Math.max(0,Math.min(18,s/4));cdraw(cv,k,gap);if(s>66)fin()};
+ cv.addEventListener('pointerdown',e=>{e.preventDefault();try{cv.setPointerCapture(e.pointerId)}catch(_){}pts.set(e.pointerId,{x:e.clientX,x0:e.clientX});const a=[...pts.values()];if(a.length===2)d0=Math.abs(a[0].x-a[1].x)});
+ cv.addEventListener('pointermove',e=>{const p=pts.get(e.pointerId);if(!p)return;p.x=e.clientX;upd()});
+ const up=e=>{pts.delete(e.pointerId);if(!done&&!pts.size){gap=0;cdraw(cv,k,0)}};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+ cv.style.touchAction='none'}
+new MutationObserver(()=>{try{const b=document.querySelector('#ov .vb.fo');if(b&&b.querySelector('.vbl'))cmount(b)}catch(_){}}).observe(document.getElementById('ov'),{childList:true,subtree:true});
+W__.__CRK=()=>{const w=document.querySelector('#ov .crk');return{S:JSON.parse(JSON.stringify(CRK())),on:!!w,open:!!(w&&w.classList.contains('on')),txt:w?w.querySelector('.crt').textContent:''}};
+W__.__CRKT=o=>{try{S.fo=S.fo||{on:0,seen:0,n:0,best:0,tour:[],oil:0,pan:0,stock:0};const R={};['mix','oil','fold','pan','dimple','top','bake','cool'].forEach(k=>R[k]=1);if(o.bk===0)R.bake=0;S.fo.d=Object.assign({R,folds:4,to:1,bk:1,day:S.day,res:1},o);return 1}catch(e){return String(e)}};
+{const st=document.createElement('style');st.textContent=`.crk{margin:6px auto 2px;text-align:center}.crk canvas{display:block;margin:0 auto;cursor:ew-resize}.crk .crt{font:400 14px "Gowun Batang",serif;color:#8a8f96;margin:2px 0 0}.crk.on .crt{color:#3c4046}`;document.head.appendChild(st)}
+}
+
 /* ================= 12/29 밤 — 스캐너가 혼자 「삑」 =================
    영상 「바코드」(일요일 편)에서 받음: 마감 뒤 스캐너가 혼자 울고 자리 번호가 뜬다. 앱 책 카드 자리 번호(71760ba)와 같은 규칙.
    - 번호는 칸-단-번: 칸 1 입구 진열대 · 2 평대 · 3 벽 서가 · 4 계산대 옆, 단은 위에서부터, 번은 왼쪽에서부터. 처음 울 때는 영상과 같은 3-2-07.
@@ -14790,6 +14835,10 @@ on('drawTop',()=>{try{if(!(CHO()||W__.__SNAP)||!S||!S.sm||!S.sm.pick||!S.sm.pick
  else{x.fillStyle='#1F4FB8';x.fillRect(-10,-9,20,9);x.fillStyle='#173F96';x.fillRect(-10,-2,20,2);x.fillStyle='#FFFFFF';x.beginPath();x.moveTo(-4,-9);x.quadraticCurveTo(-3,-17,0,-14);x.quadraticCurveTo(3,-18,4,-9);x.closePath();x.fill()}
  x.restore()}catch(_){}});
 }
+
+/* 돋보기 78(12/31): 초록이 판에서는 들어온 상자를 아무도 검수하지 않아 문 옆에 계단처럼 쌓이고(열두 겹) 책 · 재료가 선반에 안 들어갔다.
+   초록이 판은 「책 쪽은 토마토가 본다」 — 상자는 토마토가 푼다(다 잡아낸 것으로 셈). 말은 한 번. */
+setInterval(()=>{try{if(!S||!S.cho||!S.boxes||!S.boxes.length||ov||S.phase==='closed'||(W__.__CHHON&&W__.__CHHON()))return;const n=S.boxes.length;let g=0;while(S.boxes.length&&g++<40){const b=S.boxes[0];b.mark=b.mark||[];(b.lines||[]).forEach((l,i)=>{if((l.real-l.dmg)!==l.n)b.mark[i]='no';else if(b.mark[i]==='no')b.mark[i]=''});W__.finishX()}say('tomato',n>1?`상자 ${n}개, 풀어 놨어.`:'상자, 풀어 놨어.',3);try{save()}catch(_){}}catch(_){}},2500);
 
 /* ================= 12/29 빵 숫자 카드 — 「오늘은, 이만큼만 구웠어요.」 =================
    연필 POP(/tuna-book48/POP_빵숫자카드/, 18:00) → 게임: 아침에 문을 열 때 카드에 구운 수를 손가락으로 쓴다(한 동작).
