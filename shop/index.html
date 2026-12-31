@@ -1547,7 +1547,7 @@ async function roomInit(){if(!BR||!BR.room)return;let r=null;try{r=await BR.room
 /* ================= 아래 버튼 · 말하기 ================= */
 function act(){if(GM){gBar();return}const b=$('#act');b.disabled=false;const sk=$('#skip');if(sk){const nx=S.area&&S.eqDone&&S.phase==='morning'?nextEvent():0;sk.hidden=!(nx&&nx-S.day>=1&&S.day<EDAY());if(!sk.hidden){sk.textContent=`${dstr(nx)}까지 건너뛰기`;sk.onclick=()=>skipTo(nx)}}
  if(!S.area){b.textContent='동네 고르기';b.onclick=()=>start()}
- else if(S.phase==='morning'){b.textContent=!S.eqDone?'구매':S.boxes.length?`영업 시작 · 상자 ${S.boxes.length}`:'영업 시작';b.onclick=!S.eqDone?()=>{S.eqCart={...S.eq};equipPaper()}:openDay}
+ else if(S.phase==='morning'){b.textContent=!S.eqDone?'구매':S.boxes.length&&!S.cho/* 돋보기 115: 초록이 판은 상자를 토마토가 풀어 둔다 — 폰에서 잘리던 상자 수를 뺀다 */?`영업 시작 · 상자 ${S.boxes.length}`:'영업 시작';b.onclick=!S.eqDone?()=>{S.eqCart={...S.eq};equipPaper()}:openDay}
  else if(S.phase==='open'){b.textContent='영업 중';b.disabled=true;b.onclick=null}
  else if(S.phase==='closed'){b.textContent='발주서 쓰기';b.onclick=()=>{if(!ov)orderPaper()}}
  else if(!S.failed){b.textContent='한 해 끝 · 종이 보기';b.onclick=()=>{if(!ov)end()}}
@@ -7772,7 +7772,7 @@ on('tick',()=>{const F=S&&S.bk,D=F&&F.day;if(!D||D.d!==S.day||S.phase!=='open'||
  for(const id in D.at){if(D.put[id+'_on'])continue;if(h>=D.at[id]){D.put[id+'_on']=1;const k=bqKey(id);S[k]=(S[k]||0)+D.baked[id];D.put[id]=(D.put[id]||0)+D.baked[id]}}
  const sc=S.soldC||{};D.sc0=D.sc0||{...sc};for(const k of ['scone','cookie','madel','pie','bkn']){const n=(sc[k]||0)-(D.sc0[k]||0);if(n>0){D.sc0[k]=sc[k];const id=k==='bkn'?D.slotId:k;if(id){D.sold[id]=(D.sold[id]||0)+n;if(typeof S[k]==='number'){S[k]=Math.max(0,S[k]-n);if(S[k]===0&&!D.out[id]&&!D.leftPick)D.out[id]=`${Math.floor(h)}:${String(Math.floor((h%1)*60)).padStart(2,'0')}`}}}}
  for(const c of TR.queue){const m=c.order;if(m&&m.bag&&typeof S[m.id]==='number'&&S[m.id]<=0&&!c._bq){c._bq=1;D.lost++;{const pend=Object.keys(D.at).filter(i=>bqKey(i)===m.id&&!D.put[i+'_on']);if(pend.length){D.lostE=(D.lostE||0)+1;D.lostAt=Math.min(D.lostAt||99,...pend.map(i=>D.at[i]))}else D.lostO=(D.lostO||0)+1}if(!F.lostSaid||F.lostSaid!==S.day){F.lostSaid=S.day;custSay(c,pick(['벌써 다 나갔어요?','아 그거 없어요? 아침에 올걸.','내일은 몇 시에 나와요?']),2.6)}const alt=CAFE.find(q=>q.id==='ame');if(alt)c.order=alt}}
- if(h>=17&&!D.at17){D.at17=1;const left=bqLeftNow();if(Object.values(left).some(v=>v>0))setTimeout(()=>bqLeftAsk(),300)}
+ if(h>=17&&!D.at17){D.at17=1;const left=bqLeftNow();if(Object.values(left).some(v=>v>0)){/* 돋보기 114: 커피 손 판 · 주문 대기 중에는 잔을 낸 뒤에 묻는다 */const go=()=>{try{if(!S||S.phase!=='open'||D.at19)return;if((W__.__CHHON&&W__.__CHHON())||(W__.__CHWAIT&&W__.__CHWAIT())){setTimeout(go,1500);return}bqLeftAsk()}catch(_){}};setTimeout(go,300)}}
  if(h>=19&&!D.at19){D.at19=1;if(BQ.open&&BQ.step===17)bqLeft('rule')}});
 function bqLeftNow(){const D=S.bk.day,o={};for(const id in D.put){if(/_on$/.test(id))continue;const k=bqKey(id);const tot=Object.keys(D.put).filter(x=>!/_on$/.test(x)&&bqKey(x)===k).reduce((a,x)=>a+D.put[x],0);o[id]=Math.max(0,Math.min(D.put[id],(S[k]||0)*(D.put[id]/Math.max(1,tot))))|0}return o}
 function bqLeftAsk(){if(BQ.open||FBX.open||(typeof LB!=='undefined'&&LB.open)||(typeof PZ!=='undefined'&&PZ.on))return;const left=bqLeftNow();BQ.open=true;BQ.step=17;
