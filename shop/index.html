@@ -571,6 +571,8 @@ body.chh #ov.show{visibility:hidden!important}
 #ov .paper .nxg button.tb{background:#9A6B3F!important;color:#fff!important}
 
 .fq small .fqd{display:inline-block;width:7px;height:7px;border-radius:50%;background:#1F4FB8;margin-right:6px;vertical-align:1px}
+#ov .paper .fq .pb.sel{background:#1F4FB8!important;color:#fff!important;opacity:1!important}
+body:has(#cu.on:not(.sm)) #mis,body:has(#cu.on:not(.sm)) #igm{visibility:hidden!important}
 /*}PLUSCSS*/
 </style>
 <script>(function(){const r=document.documentElement.style;try{const p=parent!==window&&getComputedStyle(parent.document.documentElement);const d=p&&p.getPropertyValue('--deep').trim(),y=p&&p.getPropertyValue('--sig').trim();if(d){r.setProperty('--deep',d);if(y)r.setProperty('--sig',y);return}}catch(e){}try{const t=new Date(),k=t.getFullYear()*400+t.getMonth()*31+t.getDate();r.setProperty('--deep',['#0B3A8C','#0A2F72','#103F96','#0C3580','#0E3A82'][k%5]);r.setProperty('--sig',['#F5C518','#F2B90F','#F7CF3A','#F0C21E'][(k*7)%4])}catch(e){}})();</script>
@@ -11330,7 +11332,7 @@ function quotePaper(){a2css();const a=A2(),sel=a.qSel||'split',rf=a.rfAsk!=null?
  <button class="big" data-a2q="go">이 견적으로 계약한다</button></div>`,'talk')}
 OV.addEventListener('click',e=>{const b=e.target.closest('[data-a2q]');if(!b)return;e.stopPropagation();const a=A2(),k=b.dataset.a2q;
  if(k==='sel'){a.qSel=b.dataset.id;quotePaper();return}if(k==='loan'){const v=+b.dataset.v;a.loan={amt:v,ask:S.day,at:S.day+5,got:0,rate:.035};a.log.push({d:S.day,t:'정책자금 신청',amt:0});say('tomato','공단 센터에 서류 냈다. 닷새 걸린대.',3);quotePaper();return}if(k==='rf'){a.rfAsk=+b.dataset.v;quotePaper();return}
- if(k==='loan2'||k==='loanno'){if(k==='loan2'){const v=+b.dataset.v;a.loan={amt:v,ask:S.day,at:S.day+5,got:0,rate:.035};a.log.push({d:S.day,t:'정책자금 신청',amt:0});say('tomato','공단 센터에 서류 냈다. 닷새 걸린대.',3)}ov=null;OV.classList.remove('show');OV.innerHTML='';save();render();return}
+ if(k==='loan2'||k==='loanno'){if(k==='loan2'){const v=+b.dataset.v;a.loan={amt:v,ask:S.day,at:S.day+5,got:0,rate:.035};a.log.push({d:S.day,t:'정책자금 신청',amt:0});say('tomato','공단 센터에 서류 냈다. 닷새 걸린대.',3)}else a.lo3=S.day;ov=null;OV.classList.remove('show');OV.innerHTML='';save();render();try{const p=procInit();if(!p.done&&p.st==='wait')procPaper()}catch(_){}return}
  if(k==='go'){const id=a.qSel||'split',q=QT[id],cost=qCost(id);a.q=id;a.qc=cost;a.paid=Math.round(cost*q.dep);S.cash-=a.paid;a.stage=0;a.days=q.days.slice();a.rfAsk=a.rfAsk!=null?a.rfAsk:1;a.rf=0;a.bfrom=S.day;a.done={};
   a.log.push({d:S.day,t:`공사 계약 — ${q.nm}`,amt:-a.paid});ov=null;OV.classList.remove('show');OV.innerHTML='';act();render();
   say('tomato',id==='self'?'칠은 우리가 한다. 롤러부터 사자.':id==='turn'?'맡겼다. 우리는 책이랑 원두 고르자.':'내일부터 현장 출근이다.',3);setTimeout(()=>say('tree','먹줄 치는 날은 둘 다 가자.',2.6),2400)}},true);
@@ -11444,8 +11446,11 @@ W__.__A2DBG=()=>({lack:(typeof lacking==='function'?lacking():[]),lic:S.lic,proc
 W__.__A2PROCAUTO=()=>{try{procAuto();act()}catch(e){console.error(e)}};W__.__A2OPENDAY=()=>{try{ov=null;OV.classList.remove('show');OV.innerHTML='';S.papers.length=0;document.querySelectorAll('.sop,#sop').forEach(e=>e.remove());openDay()}catch(e){console.error(e)}};
 
 /* 12/31 돋보기: 견적 종이에서 정책자금을 지나친 사람 — 2막에서 통장이 −500만 아래로 가면 한 번만 다시 권한다(값 셈은 moneyBox와 같이 모자란 돈 + 300만, 말은 내 예시) */
-setInterval(()=>{try{if(!(W__.__A2ON&&W__.__A2ON())||ov||S.phase!=='morning'||S.cash>-5000000)return;const a=A2();if(a.loan||a.lo2)return;a.lo2=S.day;a2css();const need=Math.min(70000000,Math.ceil((-S.cash+3000000)/1e6)*1e6);
- paper(`<div class="a2"><h2>통장이 ${won2(Math.round(S.cash))}</h2><div class="meta">마이너스 통장 한도는 1,000만 원. 넘긴 채 14일이면 문을 닫는다.</div><div class="a2law">소상공인 정책자금(일반경영안정자금)은 지금도 낼 수 있다. 나오기까지 닷새, 5년 가운데 앞 2년은 이자만 낸다.</div><button class="big" data-a2q="loan2" data-v="${need}">${M2(need)} 신청한다</button><button class="pb" data-a2q="loanno" style="margin:10px 0 18px">그냥 간다</button></div>`,'talk');OV.classList.remove('min')}catch(_){}},3000);
+function loanPaper(){const a=A2();a.lo2=S.day;a2css();const need=Math.min(70000000,Math.ceil((-S.cash+3000000)/1e6)*1e6);
+ paper(`<div class="a2"><h2>통장이 ${won2(Math.round(S.cash))}</h2><div class="meta">마이너스 통장 한도는 1,000만 원. 넘긴 채 14일이면 문을 닫는다.</div><div class="a2law">소상공인 정책자금(일반경영안정자금)은 지금도 낼 수 있다. 나오기까지 닷새, 5년 가운데 앞 2년은 이자만 낸다.</div><button class="big" data-a2q="loan2" data-v="${need}">${M2(need)} 신청한다</button><button class="pb" data-a2q="loanno" style="margin:10px 0 18px">그냥 간다</button></div>`,'talk');OV.classList.remove('min')}
+setInterval(()=>{try{if(!(W__.__A2ON&&W__.__A2ON())||ov||S.phase!=='morning'||S.cash>-5000000)return;const a=A2();if(a.loan||a.lo2)return;loanPaper()}catch(_){}},3000);
+/* 12/31 돋보기 92: 서류를 기다리는 날은 하루 장사 없이 건너뛰어 한도 셈이 안 돌았다 — 기다린 뒤 통장이 한도를 넘게 되면 먼저 세우고(정책자금 안 냈을 때, 그날 「그냥 간다」면 지나감), 기다린 뒤에는 닫힘 셈을 한 번 돌린다 */
+if(typeof procWait==='function'){const pw=procWait;procWait=function(){try{const p=procInit(),n=Math.max(0,p.at-S.day),a=A2();if(W__.__A2ON&&W__.__A2ON()&&!a.loan&&a.lo3!==S.day&&S.cash-A().rent*10000/30*n<-(W__.__MTLIM||1e7)){ov=null;loanPaper();return}}catch(_){}const r=pw.apply(this,arguments);try{if(W__.__A2ON&&W__.__A2ON())redCheck()}catch(_){}return r}}
 
 /* ===== 둘이 시간이 다를 때 — 누가 나왔나 · 교대 · 인계장 · 맡겨 둔 결정 =====
    docs/둘이_시간이_다를때.md. 우리 가게(2막, 공사 끝난 뒤)부터. 처음 여는 날은 둘이 같이.
