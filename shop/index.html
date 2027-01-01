@@ -2041,7 +2041,7 @@ function treeGuy(c){const DP=W__.__DPOSE?W__.__DPOSE(c):null,X=c.x,mv=Math.abs(c
  c._okp=!busy&&!WP&&TF.F&&TF.F.k==='ok'&&TF.F.e>.5&&c._hd&&!mv?[...c._hd[TF.F.s<0?0:1],TF.F.s]:null;
  if(BA){BA.cup&&BA.cup()}else if(busy){x.fillStyle='#fff';x.fillRect(X+22,Y-70-w,9,10);x.strokeStyle='#fff';x.lineWidth=2;x.beginPath();x.arc(X+32,Y-65-w,3,-1.5,1.5);x.stroke()}
  // 머리: 토마토처럼 나무 왕관이 곧 얼굴. 속을 채우고 귀엽게
- const TFF=TF.F;x.save();if(TFF){x.translate(X+TFF.hx,Y-96+TFF.hy);x.rotate(TFF.rot);x.translate(-X,-(Y-96))}const hy=Y-114,im=HIMG.tree,ok=im&&im.complete&&im.naturalWidth,o=view==='side'?dir*10:dir*3;
+ const TFF=TF.F;x.save();if(TFF){x.translate(X+TFF.hx,Y-96+TFF.hy);x.rotate(TFF.rot);x.translate(-X,-(Y-96))}/* 1/2 토마토 「앞으로 초록이는 작은 머리야」: 영상 엔진과 같은 비율, 목에서 줄임 */{const K=W__.__CHOSC||.6;x.translate(X,Y-84);x.scale(K,K);x.translate(-X,-(Y-84))}const hy=Y-114,im=HIMG.tree,ok=im&&im.complete&&im.naturalWidth,o=view==='side'?dir*10:dir*3;
  x.fillStyle='#7a5a3e';x.fillRect(X-4,Y-96,8,14);
  const g=x.createRadialGradient(X-12,hy-12,4,X,hy,42);g.addColorStop(0,'#c6ece2');g.addColorStop(1,'#62b5ab');x.fillStyle=g;
  [[0,0,30],[-21,8,20],[21,8,20],[-14,-17,19],[14,-17,19],[0,16,21]].forEach(([dx,dy,r])=>{x.beginPath();x.arc(X+dx,hy+dy+Math.sin(c.ph*.5+dx)*.8,r,0,7);x.fill()});
