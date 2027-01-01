@@ -14948,6 +14948,7 @@ setInterval(()=>{try{if(S&&S.cho&&(TO.sayT>0||TR.sayT>0)&&OV.classList.contains(
  {const c0=custSay;custSay=function(c,t,s){return c0.call(this,c,fx(t),s)}}
  W__.__TKY=TKY}
 ;(()=>{try{document.addEventListener('pointerdown',e=>{const m=document.getElementById('mpick');if(!m||m.contains(e.target))return;if(e.target.closest&&e.target.closest('#np,#sndb,#smenu'))return;const x=m.querySelector('button.x');if(x)x.click()},true)}catch(_){}})();
+;(()=>{try{let rs=0;setTimeout(()=>{try{if(S&&S.phase==='closed'&&S.hist&&S.hist.length&&S.hist[S.hist.length-1].d===S.day)rs=1}catch(_){}try{put()}catch(_){}},0);[800,2000,4000].forEach(t=>setTimeout(()=>{try{put()}catch(_){}},t));const put=()=>{try{if(!rs)return;const h=OV.querySelector('.paper h2');if(!h||h.textContent.trim()!=='발주서'||OV.querySelector('.clsum'))return;const H=S.hist[S.hist.length-1];if(!H||H.d!==S.day){rs=0;return}const m=OV.querySelector('.paper .meta')||h;const d=document.createElement('p');d.className='clsum';d.style.cssText='margin:6px 0 10px;padding:9px 12px;border-radius:10px;background:#EEF0F2;font:500 13px \"IBM Plex Sans KR\",sans-serif;color:#14171C;word-break:keep-all';d.textContent='오늘 마감 · 매출 '+won(H.sales)+' · 이익 '+won(H.net);m.after(d)}catch(_){}};new MutationObserver(put).observe(OV,{childList:true});setInterval(()=>{try{if(rs&&S.phase!=='closed')rs=0}catch(_){}},1000)}catch(_){}})();
 
 /* ================= 12/29 빵 숫자 카드 — 「오늘은, 이만큼만 구웠어요.」 =================
    연필 POP(/tuna-book48/POP_빵숫자카드/, 18:00) → 게임: 아침에 문을 열 때 카드에 구운 수를 손가락으로 쓴다(한 동작).
