@@ -1080,7 +1080,7 @@ function orderPaper(){const missed=S.lastMissed||{},d=S.draft;
  <table><tr><th>품명</th><th class="r">재고</th><th class="r">수량</th></tr>${show.filter(i=>i.kind==='stat').map(row).join('')||'<tr><td colspan="3">없음</td></tr>'}</table>
  <p style="margin:4px 0 12px;font-size:13px">매입가 ${won(ss)}${ss&&ssp.min&&ss<ssp.min?` · <b>최소 주문 ${won(ssp.min)} 미달 — 안 보내 준다</b>`:''}${ss&&ss<ssp.free?` · 배송비 ${won(ssp.ship)}`:''}</p>
  <b>카페 → 빵 · 원두</b> <small>현금</small>
- <table><tr><td>${BREAD.nm} <small>${won(BREAD.p)}/봉<br>${BREAD.src}</small></td><td class="r">${S.bread}장</td><td class="r"><span class="step"><button data-a="q" data-id="bread" data-d="-1">−</button><span>${d.bread}</span><button data-a="q" data-id="bread" data-d="1">+</button></span></td></tr>
+ <table><tr><th>품명</th><th class="r">재고</th><th class="r">수량</th></tr><tr><td>${BREAD.nm} <small>${won(BREAD.p)}/봉<br>${BREAD.src}</small></td><td class="r">${S.bread}장</td><td class="r"><span class="step"><button data-a="q" data-id="bread" data-d="-1">−</button><span>${d.bread}</span><button data-a="q" data-id="bread" data-d="1">+</button></span></td></tr>
  <tr><td>${BEAN.nm} <small>${won(BEAN.p)}</small></td><td class="r">${S.bean.toFixed(1)}kg</td><td class="r"><span class="step"><button data-a="q" data-id="bean" data-d="-1">−</button><span>${d.bean}</span><button data-a="q" data-id="bean" data-d="1">+</button></span></td></tr></table>
  <p style="margin:8px 0 0"><button class="pb" data-a="all">${S.showAll?'필요한 것만':'전체 품목 보기'}</button></p>
  <div class="stamp" id="stp">발주</div><button class="big" data-a="send">도장 찍고 팩스 보내기</button>`)}
@@ -14567,7 +14567,9 @@ W__.__TF=()=>({S:JSON.parse(JSON.stringify(TF())),due:due(),ui:UI?UI.get():null}
 const FOLD=['통장','마감 순서','고객 읽기'];
 const css=document.createElement('style');css.textContent=`#ov .paper .pg.pfd>:not(.pl){display:none}#ov .paper .pg[data-pfd]>.pl{cursor:pointer;display:flex;align-items:center;gap:0}#ov .paper .pg[data-pfd]>.pl::after{content:'접기';font:500 11.5px "IBM Plex Sans KR",sans-serif;letter-spacing:0;color:#1F4FB8;margin-left:auto}#ov .paper .pg.pfd>.pl::after{content:'펼치기'}#ov .paper .pg.pfd{padding-bottom:0!important;min-height:0!important}#ov .paper .pg.pfd>.pl{margin-bottom:0!important;border-radius:inherit}`;document.head.appendChild(css);
 /* 12/29 회의: 초록이 문(S.cho) 첫날 밤 발주서는 주인 쪽지 「숫자만 보고 넘겨요」 한 장으로 — 묶음(도서 · 문구 · 카페)은 이름 줄로 접어 두고 누르면 그대로 펼친다(뺀 것 없음) */
-function applyOrd(P){if(!(S&&S.cho&&S.day===1))return;for(const g of P.querySelectorAll('.pg:not([data-pfd])')){if(!g.querySelector(':scope>.pl'))continue;g.dataset.pfd='1';g.classList.add('pfd')}}
+/* 1/1: 펼친 묶음에서 수량을 누르면 종이가 다시 그려져 도로 접혔다 → 그날 펼친 묶음 이름을 기억해 둔다 */
+const ORDO={d:0,o:{}};const ordT=g=>{const P=g.closest('.paper');return P?[...P.querySelectorAll('.pg')].indexOf(g):-1};
+function applyOrd(P){if(!(S&&S.cho&&S.day===1))return;if(ORDO.d!==S.day){ORDO.d=S.day;ORDO.o={}}for(const g of P.querySelectorAll('.pg:not([data-pfd])')){if(!g.querySelector(':scope>.pl'))continue;g.dataset.pfd='1';if(!ORDO.o[ordT(g)])g.classList.add('pfd')}}
 function apply(){const P=document.querySelector('#ov.show .paper');if(P&&/발주서/.test((P.querySelector('h2')||{}).textContent||'')){applyOrd(P);return}if(!P||!/일일 마감/.test((P.querySelector('h2')||{}).textContent||''))return;
  for(const g of P.querySelectorAll('.pg:not([data-pfd])')){const l=g.querySelector(':scope>.pl');if(!l)continue;const t=l.textContent.replace(/^\s*\d+\s*/,'').trim();if(!FOLD.includes(t))continue;g.dataset.pfd='1';g.classList.add('pfd')}}
 /* 돋보기 12/30: 초록이 판 첫날 마감은 셋(오늘의 미션 · 돈 · 내일)만 펼친 채 — 나머지는 이름 줄로 접어 둔다(뺀 것 없음), 목차 줄은 그날만 숨김 */
@@ -14580,7 +14582,9 @@ OV.addEventListener('click',e=>{try{const b=e.target.closest&&e.target.closest('
 /* 돋보기 84: 마감 뒤 한 잔(.fwb)이 종이 맨 아래 묻혀 지나쳤다 → 초록이 판 둘째 날부터는 제목 바로 아래(오늘의 장면 자리)로 올린다 */
 function cupUp(){const P=document.querySelector('#ov.show .paper');if(!P||!(S&&S.cho&&S.day>(S.ch1From||1))||!/일일 마감/.test((P.querySelector('h2')||{}).textContent||''))return;const fw=P.querySelector('.fwb');if(!fw||fw._up)return;const g=P.querySelector('.pg:not(.pbh)')||P.querySelector('.pg');if(!g||!g.parentNode)return;fw._up=1;g.parentNode.insertBefore(fw,g)}
 setInterval(()=>{try{apply();applyD1();applyCho();cupUp()}catch(_){}},300);
-OV.addEventListener('click',e=>{try{const l=e.target.closest&&e.target.closest('.pg[data-pfd]>.pl');if(l){l.parentNode.classList.toggle('pfd');return}
+/* 1/1: 종이가 그려지는 그 자리에서 바로 접는다 — 고리(300ms)가 늦게 돌면 펼쳐진 발주서가 몇 초 보였다가 접혔다 */
+try{new MutationObserver(()=>{try{apply();applyD1();applyCho();cupUp()}catch(_){}}).observe(OV,{childList:true,subtree:true})}catch(_){}
+OV.addEventListener('click',e=>{try{const l=e.target.closest&&e.target.closest('.pg[data-pfd]>.pl');if(l){l.parentNode.classList.toggle('pfd');try{if(/발주서/.test((l.closest('.paper').querySelector('h2')||{}).textContent||''))ORDO.o[ordT(l.parentNode)]=!l.parentNode.classList.contains('pfd')}catch(_){}return}
  const b=e.target.closest&&e.target.closest('.ptoc [data-toc]');if(b){const nm=b.textContent.replace(/^\s*\d+\s*/,'').trim();const g=[...document.querySelectorAll('#ov .paper .pg[data-pfd]')].find(q=>q.querySelector(':scope>.pl').textContent.replace(/^\s*\d+\s*/,'').trim()===nm);if(g)g.classList.remove('pfd')}}catch(_){}},true);
 }
 
