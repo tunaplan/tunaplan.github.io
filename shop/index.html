@@ -1011,7 +1011,7 @@ function checkout(c){if(c.state!=='counter')return;if(c.type==='pickup'){S.rep=c
 /* ================= 토마토 조작 ================= */
 function targetAt(X,Y){
  for(const c of cust)if(c.state!=='out'&&Math.abs(X-c.x)<24&&Y>FLOOR-110&&Y<FLOOR+8)return {t:'cust',c,x:c.x+(TO.x<c.x?-36:36)};
- if(S.boxes.length&&X<95&&Y>FLOOR-80&&Y<FLOOR+10)return {t:'box',x:80};
+ if(S.boxes.length&&/* 1/1: 기사가 아직 오는 중이면(상자 그림이 없을 때) 빈 문 앞을 눌러도 검수 종이가 안 뜬다 */!(boxHide&&vis.some(v=>v.kind==='box'&&v.stage==='in'))&&X<95&&Y>FLOOR-80&&Y<FLOOR+10)return {t:'box',x:80};
  for(const[k,s]of Object.entries(SPOT))if(Math.abs(X-s.x)<s.w/2&&Y<FLOOR+6&&Y>110)return {t:k==='counter'?'counter':k==='cafe'?'cafe':'spot',sp:k,x:k==='cafe'?710:k==='counter'?s.x+32:s.x};
  return null}
 function tap(X,Y){if(ov)return;if(GM){guestTap(X,Y);return}if(CO&&MYCH()==='tree'){TR.tx=clamp(X,20,940);rSent=0;rPub();return}if(CO&&!DRIVER){TO.tx=clamp(X,30,710);rSent=0;rPub();return}TO.idle=0;TO.tidyT=0;TO.tidyNext=0;const g=targetAt(X,Y);if(g){TO.goal=g;TO.tx=clamp(g.x,30,710)}else{TO.goal=null;TO.tx=clamp(X,30,710)}}
