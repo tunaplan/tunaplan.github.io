@@ -12536,7 +12536,7 @@ const jh=d=>{let h=Math.imul(d+11,2654435761)>>>0;h^=h>>>15;return (h%100)/100};
 /* 그날 시장: 0 물 좋음(값 −15%) · 1 보통 · 2 올랐다(+30%) */
 const jcond=d=>{const r=jh(d);return r<.3?0:r<.75?1:2};
 const jprice=(id,pl,d)=>{const it=JI[id],b=it.p[pl];if(b==null)return null;if(pl!=='market'||!it.f)return b;const k=[.85,1,1.3][jcond(d)]*((JS().mv||0)>=3?.92:1);return Math.round(b*k/100)*100};
-const jdue=()=>{try{return !!(S&&S.area&&S.phase==='morning'&&S.day>=2&&S.day%3===2&&(S.hist||[]).length&&!(typeof PR!=='undefined'&&PR)&&!GM&&!(S.prep&&S.prep.on)&&!(S.ch===1&&S.ch1End&&S.day>=S.ch1End)&&!(CO&&MYCH()!=='tree'))}catch(_){return false}};
+const jdue=()=>{try{return !!(S&&S.area&&S.phase==='morning'&&!(W__.__A2SHUT&&W__.__A2SHUT())&&S.day>=2&&S.day%3===2&&(S.hist||[]).length&&!(typeof PR!=='undefined'&&PR)&&!GM&&!(S.prep&&S.prep.on)&&!(S.ch===1&&S.ch1End&&S.day>=S.ch1End)&&!(CO&&MYCH()!=='tree'))}catch(_){return false}};
 function jnew(){const J=JS(),d=S.day,items=JTRIP[J.n%JTRIP.length],pick={};let all=0;
  for(const id of items){pick[id]=JI[id].p.mart!=null?'mart':Object.keys(JI[id].p)[0];all+=JI[id].p.mart||0}
  J.cur={d,items,pick,bud:Math.floor(all*.9/500)*500};return J.cur}
@@ -13686,7 +13686,7 @@ W__.__PNK=()=>({S:JSON.parse(JSON.stringify(PK())),cur:pc?JSON.parse(JSON.string
    - 맞으면 평판 +0.2(repNote). 주사위(rand)를 쓰지 않는다. */
 {
 const SK=()=>{S.shk=S.shk||{d:{},last:null};return S.shk};
-const due=()=>{try{return !!(S&&S.area&&S.day>=13&&S.day%6===1&&!SK().d[S.day]&&!(typeof PR!=='undefined'&&PR)&&!GM&&!(CO&&MYCH()!=='tree'))}catch(_){return false}};
+const due=()=>{try{return !!(S&&S.area&&!(W__.__A2SHUT&&W__.__A2SHUT())&&S.day>=13&&S.day%6===1&&!SK().d[S.day]&&!(typeof PR!=='undefined'&&PR)&&!GM&&!(CO&&MYCH()!=='tree'))}catch(_){return false}};
 function block(P){const B=SK();const el=document.createElement('div');el.className='skp';
  el.innerHTML=`<div class="skh"><b>불 끄기 전에, 우리 거 한 잔.</b><span>누른 채 위아래로</span></div><div class="skw"><div class="sks" data-gdact="1" data-act="셰이커를 누른 채 위아래로 흔들어."><i class="skf"></i><i class="skc"></i></div><p class="skq">\u00a0</p></div>`;
  const b=P.querySelector('button.big[data-a="closeok"]');if(b)b.parentNode.insertBefore(el,b);else P.appendChild(el);
