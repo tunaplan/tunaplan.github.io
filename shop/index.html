@@ -1120,7 +1120,7 @@ OV.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.ta
  if(a==='mk'){S.boxes[0].mark[b.dataset.i]=b.dataset.v;inspect();return}
  if(a==='insp'){stampThen(()=>{const res=finishInspect();paper(`<h2>검수 결과</h2><div class="meta">${esc(res.sp.nm)}</div>${res.out.length?res.out.map(t=>`<p style="margin:4px 0">${esc(t)}</p>`).join(''):'<p>명세와 실물이 모두 맞다.</p>'}<p class="meta" style="border:0">${res.sp.sold?'판매분 정산 거래처: 팔린 만큼만 다음 달 결제':res.sp.pay?`${won(res.charge)} 외상(${res.sp.pay}일)`:`${won(res.charge)} 현금 결제`}</p><button class="big" data-a="${S.boxes.length?'next':'close'}">${S.boxes.length?'다음 상자':'닫기'}</button>`);save()});return}
  if(a==='closeok'){stampThen(()=>progIdx()>=0&&!(S.grant.sess&&S.grant.sess[progIdx()])?progStart():orderPaper());return}
- if(a==='q'){const id=b.dataset.id;S.draft[id]=Math.max(0,(S.draft[id]||0)+ +b.dataset.d);orderPaper();return}
+ if(a==='q'){const id=b.dataset.id;S.draft[id]=Math.max(0,(S.draft[id]||0)+ +b.dataset.d);try{save()}catch(_){}orderPaper();return}
  if(a==='all'){S.showAll=!S.showAll;orderPaper();return}
  if(a==='send'){const pp=OV.querySelector('.paper');/* 12/18: 발주서를 두 번 누르면 주문이 두 번 나가고 하루가 건너뛰던 것 — 한 번만 */if(!pp||pp.dataset.sent||(W__.__SENTD&&W__.__SENTD.d===S.day&&performance.now()-W__.__SENTD.t<5000))return;pp.dataset.sent='1';W__.__SENTD={d:S.day,t:performance.now()};/* 종이를 닫았다 다시 열어 곧바로 또 보내도 한 번만(5초) */stampThen(()=>{sendOrder();pp.classList.add('fax');setTimeout(()=>{ov=null;OV.classList.remove('show');OV.innerHTML='';if(S.day>=EDAY()){end();return}S.day++;morning()},900)});return}
  if(a==='dis'){const p=S.papers[0];p.mark[b.dataset.i]=!p.mark[b.dataset.i];openPaper();return}
@@ -11364,8 +11364,11 @@ OV.addEventListener('click',e=>{const b=e.target.closest('[data-a2q]');if(!b)ret
 /* 공사 중: 아침마다 「현장에 간다」 하나 */
 const building=()=>A2ON()&&S.a2&&S.a2.q&&S.a2.stage!=null&&S.a2.stage<STG.length;
 W__.__A2BUILDING=building;
-if(typeof act==='function'){const a0=act;act=function(){const r=a0.apply(this,arguments);try{if(building()&&S.phase==='morning'){const b=document.getElementById('act');if(b){const st=STG[S.a2.stage];b.textContent=`현장 — ${st.nm}`;b.disabled=false;b.onclick=()=>{if(!ov)sitePaper()}}}}catch(_){}return r}}
-if(typeof openDay==='function'){const od=openDay;openDay=function(){if(building()){if(!ov)sitePaper();return}return od.apply(this,arguments)}}
+const needQ=()=>A2ON()&&!!S.a2&&!!S.a2.left&&!S.a2.q&&!S.a2.built;
+if(typeof act==='function'){const a0=act;act=function(){const r=a0.apply(this,arguments);try{if(building()&&S.phase==='morning'){const b=document.getElementById('act');if(b){const st=STG[S.a2.stage];b.textContent=`현장 — ${st.nm}`;b.disabled=false;b.onclick=()=>{if(!ov)sitePaper()}}}else if(needQ()&&S.phase==='morning'){const b=document.getElementById('act');if(b){b.textContent='공사 견적 보기';b.disabled=false;b.onclick=()=>{if(!ov)quotePaper()}}}}catch(_){}return r}}
+if(typeof openDay==='function'){const od=openDay;openDay=function(){if(building()){if(!ov)sitePaper();return}if(needQ()){if(!ov)quotePaper();return}return od.apply(this,arguments)}}
+/* 1/1 돋보기 130: 견적을 아직 안 고른 2막 아침 — 껐다 켜도 공사 종이가 다시 뜨고, 고르기 전에는 문이 안 열린다 */
+setTimeout(()=>{try{if(needQ()&&S.phase==='morning'&&!ov){quotePaper();try{act()}catch(_){}}}catch(_){}},1600);
 function rentDays(n){const a=A2(),day=A().rent*10000/30;let pay=0;for(let i=0;i<n;i++){if(a.rfLeft>0){a.rfLeft--;continue}pay+=day}pay=Math.round(pay/10)*10;if(pay){S.cash-=pay;a.log.push({d:S.day,t:`공사 중 월세 ${n}일`,amt:-pay})}return pay}
 function waterDist(){const P=S.nx.plan;let m=0;for(const k in P.cells)if(P.cells[k]==='bar'){const [i,j]=k.split(',').map(Number);m=Math.max(m,Math.abs(i-P.water[0])+Math.abs(j-P.water[1]))}return m}
 function sitePaper(){a2css();const a=A2(),st=STG[a.stage],q=QT[a.q],tot=q.days.reduce((s,v)=>s+v,0),gone=q.days.slice(0,a.stage).reduce((s,v)=>s+v,0);
