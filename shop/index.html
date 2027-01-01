@@ -2823,7 +2823,7 @@ function wallDraw(x){if(!WALL.length)return;const spots=[[300,96],[350,104],[402
 async function keepToApp(blob,title,kind){if(!BR||!BR.keep)return false;try{return await BR.keep(blob,{title,kind:kind||'POP'})}catch(_){return false}}
 
 /* ---------- 손잡이: 하루 흐름에 끼워 넣기 ---------- */
-{const od=openDay;openDay=function(){if(S.phase==='morning'&&!ov&&S.area&&!procInit().done){if(!S.eqDone){S.eqCart={...S.eq};equipPaper();return}procPaper();return}return od()}}
+{const od=openDay;openDay=function(){if(S.phase==='morning'&&!ov&&S.area&&!procInit().done){if(!S.eqDone){/* 1/1: 닫았다 다시 열어도 담아 둔 것이 그대로 */S.eqCart=S.eqCart||{...S.eq};equipPaper();return}procPaper();return}return od()}}
 {const ac=act;act=function(){ac();if(!GM&&S.area&&S.phase==='morning'&&S.eqDone&&!procInit().done){const b=$('#act');b.textContent=`개점 준비 · ${PROC[procInit().i].nm}`;const k=$('#skip');if(k)k.hidden=true}}}
 {const mo=morning;morning=function(){mo();meetDue();if(redCheck())return;const t=dateOf(S.day);if(S.area&&procInit().done&&t.getDay()===1&&S.lastMeet!==S.day&&!S.papers.some(p=>p.t==='meet')&&S.hist.length>=2){S.lastMeet=S.day;S.papers.push({t:'meet',kind:meetKind()});}if(S.papers.length&&!ov)setTimeout(openPaper,950)}}
 {const op=openPaper;openPaper=function(){const p=S.papers[0];if(!p||ov)return;if(p.t==='meet'){meetPaper(p);return}if(p.t==='mres'){paper(`<h2>${p.ok?'잘됐다':'별로였다'} — ${esc(p.h)}</h2><div class="meta">사흘 뒤 · 장부 ${won(p.g)} · 고객 반응 ${p.ok?'좋음':'시큰둥'}</div>${p.ok?`<p class="note">${CHN[p.ch]} ${abNm(p.ch,p.stat)} +1</p>`:''}<button class="big" data-x="mres">장부에 적기</button>`);return}return op()}}
@@ -6735,7 +6735,7 @@ Object.assign(S7DEF,{cons:'cons:yes',bask:'bask:yes'});
  if(k==='cons'){S.consOn=v==='yes'?1:0;S.s7.consPick=v;CSUPX();setTimeout(()=>v==='yes'?say('tomato','디자인 문구는 다음 주문부터 수수료로. 재고 돈이 안 들어.',3):say('tree','몫이 큰 게 남는 거야. 대신 잘 골라.',3),400)}
  if(k==='bask'){const c=baskCands().filter(x=>p.ids.includes(x.id));if(v==='yes'&&c.length){S.bask=S.bask||{};for(const x of c)S.bask[x.id]=x.n;setTimeout(()=>say('tomato',`${c.length}종 바구니로. 맨 아래 칸은 비웠어.`,3),400)}else setTimeout(()=>say('tree','다음 달에 다시 보자.',3),400);S.s7.baskPick=v}
  if(!quiet)shut()}}
-W__.sendOrderX=()=>{ov=null;sendOrder()};W__.finishX=()=>finishInspect();W__.closeX=()=>{const r=run;try{closeDay()}catch(e){}};W__.__CONS=()=>({consOn:S.consOn,cn:Object.fromEntries(CONS.map(id=>[id,st(id).cn||0])),bask:S.bask,ap:S.ap.filter(a=>a.sup==='stD'),sup:SUP('stD')&&{...SUP('stD')}});
+W__.sendOrderX=()=>{ov=null;sendOrder()};W__.finishX=()=>finishInspect();/* 1/1 돋보기: 검수 종이 시험용 */W__.__INSPECT=()=>inspect();W__.__BOXES=()=>S.boxes.length;W__.closeX=()=>{const r=run;try{closeDay()}catch(e){}};W__.__CONS=()=>({consOn:S.consOn,cn:Object.fromEntries(CONS.map(id=>[id,st(id).cn||0])),bask:S.bask,ap:S.ap.filter(a=>a.sup==='stD'),sup:SUP('stD')&&{...SUP('stD')}});
 
 /* ================= 7-4: 현매 · 학원가 참고서(넘길것_유통구조 4 · 10, 11 §1 · §3) ================= */
 /* 현매: 거래 없는 작가가 사인본을 들고 온다. 그 자리 현금(70%), 반품 안 됨. 위탁을 청하면 「사인본은 반품이 안 돼서요」 */
@@ -11349,6 +11349,7 @@ function quotePaper(){a2css();const a=A2(),sel=a.qSel||'split',rf=a.rfAsk!=null?
  <h3>임대인에게 한 줄</h3><div class="a2r"><b>공사하는 동안 월세</b><span class="a2t"><button data-a2q="rf" data-v="1" class="${rf?'on':''}">빼 달라고 한다</button><button data-a2q="rf" data-v="0" class="${rf?'':'on'}">그냥 낸다</button></span><small>공사 기간 월세를 받지 않는 것(렌트프리)은 계약 때 묻는다. 답은 내일 온다.</small></div>
   <p class="a2note">하루 월세 ${won2(A().rent*10000/30)}. 공사 날만큼 나간다.</p>
  <button class="big" data-a2q="go">이 견적으로 계약한다</button></div>`,'talk')}
+/* 1/1: 구매 종이에서 담고 뺄 때마다 적어 둔다(아침 종이 단계는 주기 저장이 안 돈다) */OV.addEventListener('click',e=>{try{if(S&&S.eqCart&&e.target.closest&&e.target.closest('.paper')&&e.target.closest('button'))setTimeout(()=>{try{if(S.eqCart)save()}catch(_){}},60)}catch(_){}},true);
 OV.addEventListener('click',e=>{const b=e.target.closest('[data-a2q]');if(!b)return;e.stopPropagation();const a=A2(),k=b.dataset.a2q;
  if(k==='sel'){a.qSel=b.dataset.id;/* 1/1: 아침 종이 단계는 주기 저장이 안 돈다 — 고른 자리에서 적어 둔다 */try{save()}catch(_){}quotePaper();return}if(k==='loan'){const v=+b.dataset.v;a.loan={amt:v,ask:S.day,at:S.day+16,got:0,rate:.035};a.log.push({d:S.day,t:'정책자금 신청',amt:0});say('tomato','은행에 서류 냈다. 심사가 두 주 넘는대.',3);try{save()}catch(_){}quotePaper();return}if(k==='rf'){a.rfAsk=+b.dataset.v;try{save()}catch(_){}quotePaper();return}
  if(k==='eqloan'){ov=null;loanPaper(+b.dataset.v||0);return}
