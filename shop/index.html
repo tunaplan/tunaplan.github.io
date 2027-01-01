@@ -2835,7 +2835,7 @@ on('dayopen',()=>{const T=OPEN_SEC*1000;const fire=()=>{if(S.phase==='open'&&!ov
 
 /* ---------- 손잡이: 단추 ---------- */
 OV.addEventListener('click',e=>{const b=e.target.closest('[data-x]');if(!b)return;const a=b.dataset.x;
- if(a==='pra'){const p=procInit(),x=PROC[p.i];p.ans[x.id][+b.dataset.i]=+b.dataset.j;procPaper();return}
+ if(a==='pra'){const p=procInit(),x=PROC[p.i];p.ans[x.id][+b.dataset.i]=+b.dataset.j;try{save()}catch(_){}procPaper();return}
  if(a==='prsub'){procSubmit();return}if(a==='prwait'){procWait();return}
  if(a==='prnext'){ov=null;procPaper()||shut();return}if(a==='prend'){morning();shut();return}
  if(a==='prref'){shut();refOpen('supply');return}
@@ -11387,7 +11387,7 @@ function sitePaper(){a2css();const a=A2(),st=STG[a.stage],q=QT[a.q],tot=q.days.r
  const pr=procInit(),px=!pr.done&&PROC[pr.i],docs=px?`<h3>서류 — 공사하는 동안</h3><div class="a2r"><b>${esc(px.nm)}</b><span class="a2t"><button data-a2s="proc">${pr.st==='wait'?(S.day>=pr.at?'결과 보기':'접수함 · '+dstr(pr.at)):pr.st==='fix'?'보완하기':'쓰기'}</button></span><small>${PROC.slice(pr.i).map(q=>esc(q.nm)).join(' → ')}</small></div>`:'<p class="a2note">서류는 다 끝났다.</p>';
  paper(`<div class="a2"><h2>현장 — ${esc(st.nm)}</h2><div class="meta">${esc(q.nm)}. ${gone}일째 / ${tot}일.</div><div class="a2bar"><i style="width:${Math.round(gone/tot*100)}%"></i></div>${who}${body}${docs}${btn}</div>`,'talk')}
 OV.addEventListener('click',e=>{const b=e.target.closest('[data-a2s]');if(!b)return;e.stopPropagation();const a=A2(),k=b.dataset.a2s;
- if(k==='elec'){a.elec=+b.dataset.v;sitePaper();return}if(k==='wall'){a.wallc=b.dataset.v;sitePaper();return}
+ if(k==='elec'){a.elec=+b.dataset.v;try{save()}catch(_){}sitePaper();return}if(k==='wall'){a.wallc=b.dataset.v;try{save()}catch(_){}sitePaper();return}
  if(k==='replan'){a.replan=1;try{W__.__NXPLAN&&W__.__NXPLAN()}catch(er){console.error(er)}return}
  if(k==='buy'){S.eqCart={...S.eq};a.cart=0;equipPaper();return}
  if(k==='proc'){const pr=procInit();if(pr.st==='wait'&&S.day>=pr.at){procResult();return}procPaper();return}
