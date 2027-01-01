@@ -4370,8 +4370,8 @@ function hudPill(t,X,Y,o){o=o||{};x.font=`${o.w||500} ${o.fs||13}px "IBM Plex Sa
  /* 12/17: 걸개 글씨(가게 x 172~268, y 82부터)를 숫자판이 덮지 않게 — 겹치면 걸개 오른쪽에서 시작 */const L0=(typeof VIEW!=='undefined'?VIEW.x0:0)+12,TY0=(typeof VIEW!=='undefined'&&VIEW.y0)||0,RX=(typeof VIEW!=='undefined'?VIEW.x1:W),L=TY0+66>84&&L0<270&&L0+262>170&&RX-276>262?276:L0,R=(typeof VIEW!=='undefined'?VIEW.x1:W)-12,TY=(typeof VIEW!=='undefined'&&VIEW.y0)||0;
  if(/^\d{4}\. /.test(t)){
   /* 돋보기 77: 일일 마감 종이가 떠 있는 동안 날이 먼저 넘어가도 알약은 그 종이의 날 · 그날 매출로 둔다 */const _o=W__._hso=W__._hso||{};if(S.phase==='open')_o.d=S.day;if(_o.d===S.day&&typeof todaySales==='function')_o.v=todaySales();const _dd=(W__._cpd&&S.phase!=='open'&&_o.d!=null&&_o.d<S.day)?_o.d:S.day;const tm=_dd!==S.day?null:(t.match(/(\d\d:\d\d)/)||[])[1],d=dstr(_dd).replace(/\(.\)/,'');
-  let a=L;a+=hudPill(tm?`${d}  ${tm}`:`${d}  ${S.phase==='morning'&&_dd===S.day?'문 열기 전':'문 닫음'}`,a,10+TY,{fs:12.5,w:600,h:24,fg:'#1f2430'})+6;
-  {const v=_dd!==S.day?(_o.v||0):(S.phase==='open'||S.phase==='closed')&&typeof todaySales==='function'?todaySales():0;hudPill(`오늘 매출 ${won(v)}`,a,8+TY,{fs:15,w:700,h:28,px:13,bg:PAL.deep,fg:'#fff'});
+  let a=L;a+=hudPill(tm?`${d}  ${tm}`:`${d}  ${S.phase==='morning'&&_dd===S.day?(W__.__A2PILL&&W__.__A2PILL()?'공사 날':'문 열기 전'):'문 닫음'}`,a,10+TY,{fs:12.5,w:600,h:24,fg:'#1f2430'})+6;
+  {const v=_dd!==S.day?(_o.v||0):(S.phase==='open'||S.phase==='closed')&&typeof todaySales==='function'?todaySales():0;hudPill((_dd===S.day&&W__.__A2PILL&&W__.__A2PILL())||`오늘 매출 ${won(v)}`,a,8+TY,{fs:15,w:700,h:28,px:13,bg:PAL.deep,fg:'#fff'});
    /* 밤 작업 3회: 팔린 순간 「+값」을 숫자 바로 앞(「오늘 매출」 글자 자리)에 1초. 알약 크기는 그대로, 1초 안에 또 팔리면 더해서 보인다 */
    const now=performance.now();if(S.phase==='open'&&v>SALEFX.v){SALEFX.d=(now-SALEFX.t0<1000?SALEFX.d:0)+(v-SALEFX.v);SALEFX.t0=now}SALEFX.v=v;
    if(S.phase==='open'&&now-SALEFX.t0<1000&&SALEFX.d>0){x.font='700 15px "IBM Plex Sans KR", sans-serif';const lw=x.measureText('오늘 매출').width;x.fillStyle=PAL.deep;x.fillRect(a+11,8+TY+3,lw+4,22);
@@ -11366,6 +11366,7 @@ const building=()=>A2ON()&&S.a2&&S.a2.q&&S.a2.stage!=null&&S.a2.stage<STG.length
 W__.__A2BUILDING=building;
 const needQ=()=>A2ON()&&!!S.a2&&!!S.a2.left&&!S.a2.q&&!S.a2.built;
 W__.__A2SHUT=()=>{try{return !!(building()||needQ())}catch(_){return false}};
+W__.__A2PILL=()=>{try{if(S.phase!=='morning')return null;if(needQ())return '공사 전';if(!building())return null;const a=S.a2,t=(a.days||[]).reduce((x,y)=>x+y,0);const n=a.bfrom!=null?Math.max(1,S.day-a.bfrom+1):0;return n&&t?'공사 '+Math.min(n,t)+'일째 / '+t+'일':'공사 중'}catch(_){return null}};
 W__.__ONM=()=>{let t='영업 시작';try{if(S.phase==='morning'){const a=document.getElementById('act');const s=((a&&a.textContent)||'').trim().split(' — ')[0];if(s)t=s}}catch(_){}const c=t.charCodeAt(t.length-1);const j=c>=0xAC00&&c<=0xD7A3&&(c-0xAC00)%28?'을':'를';return '아래 「'+t+'」'+j+' 눌러.'};
 {const st=document.createElement('style');st.textContent='body.a2bd #mis,body.a2bd #deck,body.a2bd #igm,body.a2bd #openb{display:none!important}';document.head.appendChild(st);setInterval(()=>{try{document.body.classList.toggle('a2bd',!!((building()||needQ())&&S.phase==='morning'))}catch(_){}},300)}
 if(typeof act==='function'){const a0=act;act=function(){const r=a0.apply(this,arguments);try{if(building()&&S.phase==='morning'){const b=document.getElementById('act');if(b){const st=STG[S.a2.stage];b.textContent=`현장 — ${st.nm}`;b.disabled=false;b.onclick=()=>{if(!ov)sitePaper()}}}else if(needQ()&&S.phase==='morning'){const b=document.getElementById('act');if(b){b.textContent='공사 견적 보기';b.disabled=false;b.onclick=()=>{if(!ov)quotePaper()}}}}catch(_){}return r}}
