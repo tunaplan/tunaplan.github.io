@@ -10583,7 +10583,7 @@ W__.__PPCQ=(id)=>{try{const q=CQ.find(q=>q.id===id),r=cqFire(q,99);return r||JSO
  if(typeof ch2Area==='function'){const ca=ch2Area;ch2Area=function(){if(off())return ca.apply(this,arguments);try{render();act()}catch(_){}sitesPaper()}}
  OV.addEventListener('click',e=>{const b=e.target.closest('[data-nx]');if(!b||b.disabled)return;e.stopPropagation();try{const k=b.dataset.nx,N=NX();
    if(k==='see'){N.seen[b.dataset.id]=1;sitesPaper();const el=OV.querySelector(`[data-site="${b.dataset.id}"]`);if(el&&el.scrollIntoView)el.scrollIntoView({block:'nearest'})}
-   else if(k==='pick')pick(b.dataset.id);else if(k==='tool'){N.plan.tool=b.dataset.k;planPaper()}else if(k==='cell'){place(+b.dataset.x,+b.dataset.y);planPaper()}else if(k==='open')openIt()}catch(er){console.error(er)}},true);
+   else if(k==='pick')pick(b.dataset.id);else if(k==='tool'){N.plan.tool=b.dataset.k;planPaper()}else if(k==='cell'){place(+b.dataset.x,+b.dataset.y);planPaper()}else if(k==='open')openIt();/* 1/1: 본 자리 · 놓은 칸을 그 자리에서 적어 둔다(아침 종이 단계는 주기 저장이 안 돈다) */if(k!=='open')try{save()}catch(_){}}catch(er){console.error(er)}},true);
  W__.__NX=()=>{const N=NX();return {sites:SITES.map(s=>({id:s.id,py:s.py,need:need(s),can:S.cash>=need(s)})),seen:Object.keys(N.seen),pick:N.pick,plan:N.plan?planCheck(N.plan):null,done:N.done||null,cash:S.cash,area:S.area}};
  W__.__NXOPEN=()=>{sitesPaper()};W__.__NXPLAN=()=>{if(NX().plan)planPaper()};}
 
