@@ -5919,7 +5919,7 @@ function menuBoard(){const X0=708,X1=798,Y0=80,Y1=250,MF=W__.__MBF?W__.__MBF():n
  const FG=MF?MF.fg:'#ebe6da',SUB=MF?MF.sub:'#9d998f',c1=X0+11,c1r=X1-8,c2=c1,c2r=c1r,lh=11.5;
  const G=id=>CAFE.find(m=>m.id===id),P=m=>MF?MF.P(m):(m.p/1000).toFixed(1),EN=id=>MF&&MF.en?MF.en[id]:null;
  const hd=(t,X,Y)=>{x.font=`500 7px ${PF}`;x.fillStyle=SUB;x.textAlign='left';let cx=X;for(const ch of t){x.fillText(ch,cx,Y);cx+=x.measureText(ch).width+1.6}};
- const row=(nm,p,X,R,Y,o={})=>{x.textAlign='left';x.font=`9px ${FF}`;x.fillStyle=o.off?SUB:FG;const n=MBN[o.id]||nm;txt(n,X,Y,R-X-22);if(o.off){const w=Math.min(R-X-22,x.measureText(n).width);x.strokeStyle=SUB;x.lineWidth=.8;x.beginPath();x.moveTo(X-1,Y-3);x.lineTo(X+w+1,Y-3.6);x.stroke()}if(o.sig){x.fillStyle='#0B3A8C';x.beginPath();x.arc(X-5,Y-3,1.6,0,7);x.fill()}
+ const row=(nm,p,X,R,Y,o={})=>{x.textAlign='left';x.font=`9px ${FF}`;x.fillStyle=o.off?SUB:FG;const n=MBN[o.id]||nm;txt(n,X,Y,R-X-22);if(o.off){const w=Math.min(R-X-22,x.measureText(n).width);x.strokeStyle=SUB;x.lineWidth=.8;x.beginPath();x.moveTo(X-1,Y-3);x.lineTo(X+w+1,Y-3.6);x.stroke()}if(o.sig){x.fillStyle='#0B3A8C';x.beginPath();x.arc(X-5,Y-3,1.6,0,7);x.fill()}/* 1/2 단골 흔적: 사흘 이어 같은 걸 찾은 고객의 메뉴 줄에 작은 노란 점(말 없음, cho.js W__.__CHREG) */try{if(o.id&&W__.__CHREG&&W__.__CHREG(o.id)){x.fillStyle='#F2B90F';x.beginPath();x.arc(o.sig?X-9.5:X-5,Y-3,1.7,0,7);x.fill()}}catch(_){}
   const en=o.en&&MF&&MF.en?o.en:null;if(en){const w=x.measureText(n).width;x.font=`6.5px ${PF}`;if(w+x.measureText(en).width+4<R-X-22){x.fillStyle=SUB;x.fillText(en,X+w+3,Y)}}
   x.font=`7.5px ${PF}`;x.fillStyle=o.off?SUB:(MF&&MF.board!=='chalk'?'#4A4D4B':'#c9c4b8');/* 12/30 우표: 찰칵 그림에는 값을 쓰지 않는다 */if(!W__.__SNAP||o.off)txt(o.off?'다 나감':p,R,Y,null,'right')};
  let y=Y0+15;hd('커피',c1,y);let dy=0;
@@ -14962,19 +14962,20 @@ setInterval(()=>{try{if(S&&S.cho&&(TO.sayT>0||TR.sayT>0)&&OV.classList.contains(
 /* 돋보기 141: 낸 뒤 다른 말(첫 잔 한마디 · 책 찾는 말)에 1~2초 만에 덮였다 → 덮이면 한 번 더 *//* 돋보기 147: 다음 잔 손 판이 곧바로 떠서 20초를 다 기다리다 놓침 → 종이는 6초까지만 기다리고, 손 판이 떠 있으면 그 판 아래 줄에 적는다 */const BSY=(t,d,w)=>{const k=w||'tomato',O=()=>k==='tree'?TR:TO,busy=()=>!!document.querySelector('#cu.on:not(.sm),#ov.show:not(.min)'),HL=()=>document.querySelector('#chm.on .ln,#tsw.on .ln'),put=()=>{const L=HL();if(!L)return 0;L.innerHTML=esc(t)+` <span style="font:500 11.5px 'IBM Plex Sans KR',sans-serif;color:#5b6170">${k==='tree'?'초록':'토마토'}</span>`;L._bsy=t;return 1};let t0=Date.now();W__.__BSYT=Date.now()+6000;const go=()=>{try{if(busy()&&Date.now()-t0<6000){setTimeout(go,400);return}W__.__BSYT=Date.now();if(put()){setTimeout(()=>{try{const L=HL();if(L&&!L.textContent.trim())put()}catch(_){}},1400)}for(const ms of[0,1400,2900])setTimeout(()=>{try{if(ms===0||O().say!==t)say(k,t,d)}catch(_){}},ms)}catch(_){}};setTimeout(go,1700)};
 W__.__CHBKT=c=>{if(!S||!S.cho||S.phase!=='open')return 0;const B=BK();if(B.bd===S.day)return 0;{const M=B.miss;if(M&&M.d===S.day-1){const o=CAFE.find(q=>q.id===M.id&&q.r&&q.r.bean);if(o){B.bd=S.day;c.order=o;c._bk=2;return 2}}}const Y=B.days[S.day-1];if(!Y)return 0;let id=null,n=0;for(const k in Y){const q=CAFE.find(o=>o.id===k);if(q&&q.r&&q.r.bean&&Y[k]>n){n=Y[k];id=k}}const o=id&&CAFE.find(q=>q.id===id&&q.r&&q.r.bean);if(!o)return 0;B.bd=S.day;c.order=o;c._bk=1;return 1};
 /* 1/2 어제 샌드위치를 맞힌 고객: 어제 커피 기록이 없고 샌드위치만 있으면 오늘 첫 샌드위치 주문이 그분 */
+W__.__CHREG=id=>{try{return !!(S&&S.cho&&S.chbk&&S.chbk.reg&&S.chbk.reg.id===id)}catch(_){return false}};
 W__.__CHBKE=c=>{if(!S||!S.cho||S.phase!=='open'||!c||!c.order||c.order.id!=='egg')return 0;const B=BK();if(B.bd===S.day)return 0;const M=B.miss;if(M&&M.d===S.day-1&&M.id==='egg'){B.bd=S.day;c._bk=2;return 2}const Y=B.days[S.day-1];if(!Y||!Y.egg)return 0;for(const k in Y){const q=CAFE.find(o=>o.id===k);if(q&&q.r&&q.r.bean)return 0}B.bd=S.day;c._bk=1;return 1};
 W__.__CHBK=(h,ok)=>{const B=BK(),c=h&&h.c,id=c&&c.order&&c.order.id;if(!id)return;
  if(ok){const T=B.days[S.day]=B.days[S.day]||{};T[id]=(T[id]||0)+1;for(const k in B.days)if(+k<S.day-3)delete B.days[k]}
  if(!c._bk)return;const two=c._bk===2,M=B.miss;c._bk=0;B.miss=null;const nm0=(c.order.nm||'').replace(/^튜나 /,'');setTimeout(()=>{try{B.td={d:S.day,ok:ok?1:0,two:two?1:0,nm:nm0,st:B.st||0}}catch(_){}},0);
  if(ok&&two){B.st=((M&&M.was)||0)+1;B.best=Math.max(B.best||0,B.st);S.rep=clamp(S.rep+.25,0,100);try{repNote(.25,'다시 와 준 고객')}catch(_){}BSY('이거였대. 어제 건 못 본 걸로 하신대.',3.4)}
  else if(ok){B.st=(B.st||0)+1;B.best=Math.max(B.best||0,B.st);let t='어제랑 같대. 그 맛 찾아왔대.',r=.15;
-  const SW=id==='egg';if(B.st===3&&SW){t='사흘째 같은 샌드위치. 그분 건 이제 네 손이야.';r=.5}
+  const SW=id==='egg';if(B.st>=3)B.reg={id,d:B.reg&&B.reg.id===id?B.reg.d:S.day};if(B.st===3&&SW){t='사흘째 같은 샌드위치. 그분 건 이제 네 손이야.';r=.5}
   else if(B.st===3){t='사흘째 같은 잔. 그분 잔은 이제 네 거야.';r=.5;{const nm=c.order.nm.replace(/^튜나 /,'');setTimeout(()=>{try{if(W__.__JNASK&&W__.__JNASK('사흘째 같은 '+nm+'. 잔을 정해 드리자.','사흘 같은 '+nm+'를 찾던 분'))S.reg=(S.reg||0)+1}catch(_){}},5200)}try{W__.__IGMOMENT&&W__.__IGMOMENT('cup',{t:c.order.nm})}catch(_){}}
   else if(B.st===7){t='이레째. 출근길을 우리 골목으로 바꿨대.';r=1}
   if(B.st>=7&&B.st%7===0&&S.chz&&S.chz.good){/* 「다음 사람」 병에 동전을 넣는 사람이 처음 보인다 — 늘 안 보이던 손 */const N=S.nx=S.nx||{c:0,d:0,g:0,t:0};setTimeout(()=>{try{N.c=Math.min(9,(N.c||0)+1);N.fl=Date.now();try{W__.__GDS&&W__.__GDS('stamp',.25)}catch(_){}say('tomato',B.st===7?'병에 동전 넣는 사람, 처음 봤어. 그분이었어.':'그분 또 병에 하나.',3.4);try{save()}catch(_){}}catch(_){}},6200)}
   else if(B.st>3&&B.st%5===0)t=B.st+(SW?'일째 같은 샌드위치.':'일째 같은 잔.');
   S.rep=clamp(S.rep+r,0,100);try{repNote(r,SW?'어제 그 샌드위치를 찾아온 고객':'어제 그 잔을 찾아온 고객')}catch(_){}BSY(t,3.4)}
- else if(two){B.st=0;S.rep=clamp(S.rep-.2,0,100);BSY('두 번은 안 오실 거야.',3.2)}
+ else if(two){B.st=0;B.reg=null;S.rep=clamp(S.rep-.2,0,100);BSY('두 번은 안 오실 거야.',3.2)}
  else{const was=B.st||0;B.st=0;B.miss={d:S.day,id,was};S.rep=clamp(S.rep-.15,0,100);BSY(was>=2?was+'일 이어졌는데. 그분 오늘은 말없이 갔어.':'어제 그 맛 기억하고 왔는데.',3.4)}
  try{save()}catch(_){}};
 }
