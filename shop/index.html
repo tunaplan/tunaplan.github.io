@@ -14967,6 +14967,7 @@ W__.__CHBK=(h,ok)=>{const B=BK(),c=h&&h.c,id=c&&c.order&&c.order.id;if(!id)retur
  else if(ok){B.st=(B.st||0)+1;B.best=Math.max(B.best||0,B.st);let t='어제랑 같대. 그 맛 찾아왔대.',r=.15;
   if(B.st===3){t='사흘째 같은 잔. 그분 잔은 이제 네 거야.';r=.5;{const nm=c.order.nm.replace(/^튜나 /,'');setTimeout(()=>{try{if(W__.__JNASK&&W__.__JNASK('사흘째 같은 '+nm+'. 잔을 정해 드리자.','사흘 같은 '+nm+'를 찾던 분'))S.reg=(S.reg||0)+1}catch(_){}},5200)}try{W__.__IGMOMENT&&W__.__IGMOMENT('cup',{t:c.order.nm})}catch(_){}}
   else if(B.st===7){t='이레째. 출근길을 우리 골목으로 바꿨대.';r=1}
+  if(B.st>=7&&B.st%7===0&&S.chz&&S.chz.good){/* 「다음 사람」 병에 동전을 넣는 사람이 처음 보인다 — 늘 안 보이던 손 */const N=S.nx=S.nx||{c:0,d:0,g:0,t:0};setTimeout(()=>{try{N.c=Math.min(9,(N.c||0)+1);N.fl=Date.now();try{W__.__GDS&&W__.__GDS('stamp',.25)}catch(_){}say('tomato',B.st===7?'병에 동전 넣는 사람, 처음 봤어. 그분이었어.':'그분 또 병에 하나.',3.4);try{save()}catch(_){}}catch(_){}},6200)}
   else if(B.st>3&&B.st%5===0)t=B.st+'일째 같은 잔.';
   S.rep=clamp(S.rep+r,0,100);try{repNote(r,'어제 그 잔을 찾아온 고객')}catch(_){}setTimeout(()=>{try{say('tomato',t,3.4)}catch(_){}},1700)}
  else if(two){B.st=0;S.rep=clamp(S.rep-.2,0,100);setTimeout(()=>{try{say('tomato','두 번은 안 오실 거야.',3.2)}catch(_){}},1700)}
