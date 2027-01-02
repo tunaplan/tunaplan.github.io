@@ -16,7 +16,7 @@ root = pathlib.Path(__file__).resolve().parent.parent
 src_path = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else root.parent / 'tuna-src' / 'index.html'
 src = src_path.read_text(encoding='utf-8')
 SITE = 'https://tunaplan.github.io'
-CLOSED = True   # 닫아 둠(12/12, 게임 만드는 동안). 열 때 False 로 하고 다시 만든다. 안내는 tools/closed.html
+CLOSED = False  # 1/2 토마토 「앱 열어이제」로 엶(12/12~1/2 닫혀 있었음). 다시 닫을 땐 True, 안내는 tools/closed.html
 
 HEAD = '''<script>(function(){var h=location.hash,q=location.search,m=h.match(/[#&]k=([\\w-]+)/);if(m){try{localStorage.setItem('nn-key',m[1])}catch(e){}history.replaceState(null,'','/#relay')}else if(/[?&](roll|demo|card)\\b/.test(q)){window.__relayQ=q.slice(1);history.replaceState(null,'','/#relay')}})();</script>
 <script src="/local.js"></script>
