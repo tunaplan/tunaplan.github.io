@@ -14669,7 +14669,7 @@ W__.__CHOHOLD=c=>{try{if(!CHO()||S.phase!=='open'||!c||c._chok)return false;cons
  if(GD.lv('h.take')<2&&!c._chg&&c._che>1200){c._chg=1;say('tomato',GD.lv('h.take')===0?'주문 왔어. 커피 기계를 눌러.':'주문. 기계를 눌러.',3.4)}
  if(c._che>(c._chs||0)*14000+9000){c._chs=(c._chs||0)+1;say('tomato',GD.lv('h.take')<2?'커피 기계를 눌러.':c._chs>1?'초록—. 기다리셔.':'초록, 주문.',2.6)}
  return true}catch(_){return false}};
-function take(){const c=TR.queue&&TR.queue[0];if(!c||c._chok)return false;if(HS.on||(W__.__TSWON&&W__.__TSWON()))return true;try{GD.ok('h.take')}catch(_){}if(c.order&&c.order.r&&c.order.r.bean&&!W__.__CHNOHAND){let bk=0;try{bk=W__.__CHBKT&&W__.__CHBKT(c)}catch(_){}TR.tx=786;TR._er=null;hand(c);if(bk)try{line(bk===2?'「어제는 좀 달랐어요. 한 번 더.」':'「어제 그거요. 같은 걸로.」','어제 그 고객')}catch(_){}return true}/* 1/2 튜나 샌드위치 손 판(tsw.js) */if(c.order&&c.order.id==='egg'&&!W__.__CHNOHAND&&W__.__TSW&&W__.__TSW(c)){CH().n++;try{const bk=W__.__CHBKE&&W__.__CHBKE(c),L=bk&&document.querySelector('#tsw .ln');if(L)L.innerHTML=esc(bk===2?'「어제는 좀 눅눅했어요. 한 번 더.」':'「어제 그 샌드위치요.」')+' <span>어제 그 고객</span>'}catch(_){}TR.tx=786;TR._er=null;return true}c._chok=1;CH().n++;TR.tx=786;TR._er=null;TR.wipeT=0;try{navigator.vibrate&&navigator.vibrate(12)}catch(_){}
+function take(){const c=TR.queue&&TR.queue[0];if(!c||c._chok)return false;if(HS.on||(W__.__TSWON&&W__.__TSWON()))return true;try{GD.ok('h.take')}catch(_){}if(c.order&&c.order.r&&c.order.r.bean&&!W__.__CHNOHAND){let bk=0;try{bk=W__.__CHBKT&&W__.__CHBKT(c)}catch(_){}TR.tx=786;TR._er=null;hand(c);if(bk)try{line(bk===2?'「어제는 좀 달랐어요. 한 번 더.」':'「어제 그거요. 같은 걸로.」','어제 그 고객')}catch(_){}return true}/* 1/2 튜나 샌드위치 손 판(tsw.js) */if(c.order&&c.order.id==='egg'&&!W__.__CHNOHAND&&W__.__TSW&&W__.__TSW(c,(()=>{try{return W__.__CHBKE?W__.__CHBKE(c):0}catch(_){return 0}})())){CH().n++;try{const bk=c._bk||0,L=bk&&document.querySelector('#tsw .ln');if(L)L.innerHTML=esc(bk===2?'「어제는 좀 눅눅했어요. 한 번 더.」':'「어제 그 샌드위치요.」')+' <span>어제 그 고객</span>'}catch(_){}TR.tx=786;TR._er=null;return true}c._chok=1;CH().n++;TR.tx=786;TR._er=null;TR.wipeT=0;try{navigator.vibrate&&navigator.vibrate(12)}catch(_){}
  try{say('tree',(c.order&&c.order.nm?c.order.nm+' 하나.':'한 잔.'),1.8)}catch(_){}return true}
 /* ---------- 손으로 한 잔(커피 주문): 그라인더를 누르고 있어 저울 18.0g → 추출을 눌러 시작 · 다시 눌러 멈춤(25~35초) ----------
    F&B barista_hands ④ ⑦ — 첫날은 이 둘만 초록이 손. 숫자는 저울과 추출 시계만 보인다. 틀린 곳은 고객 한마디로 하나만. 시계는 줄여서 돈다(1초에 열 칸). 값 · 대사는 F&B 기준에 내가 맞춘 것 */
@@ -14974,8 +14974,8 @@ W__.__CHBK=(h,ok)=>{const B=BK(),c=h&&h.c,id=c&&c.order&&c.order.id;if(!id)retur
   if(B.st>=7&&B.st%7===0&&S.chz&&S.chz.good){/* 「다음 사람」 병에 동전을 넣는 사람이 처음 보인다 — 늘 안 보이던 손 */const N=S.nx=S.nx||{c:0,d:0,g:0,t:0};setTimeout(()=>{try{N.c=Math.min(9,(N.c||0)+1);N.fl=Date.now();try{W__.__GDS&&W__.__GDS('stamp',.25)}catch(_){}say('tomato',B.st===7?'병에 동전 넣는 사람, 처음 봤어. 그분이었어.':'그분 또 병에 하나.',3.4);try{save()}catch(_){}}catch(_){}},6200)}
   else if(B.st>3&&B.st%5===0)t=B.st+(SW?'일째 같은 샌드위치.':'일째 같은 잔.');
   S.rep=clamp(S.rep+r,0,100);try{repNote(r,SW?'어제 그 샌드위치를 찾아온 고객':'어제 그 잔을 찾아온 고객')}catch(_){}BSY(t,3.4)}
- else if(two){B.st=0;S.rep=clamp(S.rep-.2,0,100);BSY('두 번은 안 오실 거야.',3.2,'tree')}
- else{const was=B.st||0;B.st=0;B.miss={d:S.day,id,was};S.rep=clamp(S.rep-.15,0,100);BSY(was>=2?was+'일 이어졌는데. 그분 오늘은 말없이 갔어.':'어제 그 맛 기억하고 왔는데.',3.4,'tree')}
+ else if(two){B.st=0;S.rep=clamp(S.rep-.2,0,100);BSY('두 번은 안 오실 거야.',3.2)}
+ else{const was=B.st||0;B.st=0;B.miss={d:S.day,id,was};S.rep=clamp(S.rep-.15,0,100);BSY(was>=2?was+'일 이어졌는데. 그분 오늘은 말없이 갔어.':'어제 그 맛 기억하고 왔는데.',3.4)}
  try{save()}catch(_){}};
 }
 
@@ -14994,37 +14994,41 @@ W__.__CHBK=(h,ok)=>{const B=BK(),c=h&&h.c,id=c&&c.order&&c.order.id;if(!id)retur
 const INK='#161716',BLU='#1F4FB8',G2='#EEF0F2',G1='#F4F5F7',YEL='#F2B90F';
 let el=null,cv=null,x2=null,H=null,raf=0;
 const TOAST=[2.2,3.4],DRAIN=1.3;
-const CAP=['식빵 두 장을 구워. 누르고 있다가 노릇하면 떼.','참치 기름을 빼. 체 위 캔을 꾹 누르고 있어.','덮어서 반으로. 칼로 한 번에 그어.'];
+const CAP=['식빵 두 장을 구워. 누르고 있다가 노릇하면 떼.','참치 기름을 빼. 체 위 캔을 꾹 누르고 있어.','덮어서 반으로. 칼로 한 번에 그어.','마요는 한 숟갈. 볼을 한 번만 톡.'];
+/* 1/2 단골(「어제 그 샌드위치」 사흘째부터)은 한 걸음 더: 마요 한 숟갈(F&B guide 「느끼해요.」). 판 번호 H.K = 걸음 차례 */
+const KS=()=>H.K||[0,1,2],NOW=()=>KS()[H.i||0];
 function ui(){if(el)return el;el=document.createElement('div');el.id='tsw';el.innerHTML='<p class="hd"><b>튜나 샌드위치</b><span></span></p><p class="gdl"><i></i><span></span></p><canvas></canvas><p class="ln"></p>';document.body.appendChild(el);cv=el.querySelector('canvas');cv.width=600;cv.height=340;x2=cv.getContext('2d');x2.scale(2,2);
  const pt=e=>{const r=cv.getBoundingClientRect();return [(e.clientX-r.left)*(300/r.width),(e.clientY-r.top)*(170/r.height)]};
- cv.addEventListener('pointerdown',e=>{if(!H||H.done)return;e.preventDefault();e.stopPropagation();try{cv.setPointerCapture(e.pointerId)}catch(_){}const[px,py]=pt(e);H.dn=1;H.t0=performance.now();if(H.st===2){H.cut=[[px,py]]}try{navigator.vibrate&&navigator.vibrate(6)}catch(_){}});
- cv.addEventListener('pointermove',e=>{if(!H||!H.dn||H.st!==2)return;const[px,py]=pt(e);H.cut.push([px,py])});
+ cv.addEventListener('pointerdown',e=>{if(!H||H.done)return;e.preventDefault();e.stopPropagation();try{cv.setPointerCapture(e.pointerId)}catch(_){}const[px,py]=pt(e);H.dn=1;H.t0=performance.now();if(NOW()===2){H.cut=[[px,py]]}if(NOW()===3){H.my=(H.my||0)+1;H.myT=performance.now();H.dn=0;line(H.my>1?'「앗, 한 숟갈 더.」':'「톡.」','초록');clearTimeout(H.myTo);H.myTo=setTimeout(()=>{try{if(H&&NOW()===3){nx(1)}}catch(_){}},1100);return}try{navigator.vibrate&&navigator.vibrate(6)}catch(_){}});
+ cv.addEventListener('pointermove',e=>{if(!H||!H.dn||NOW()!==2)return;const[px,py]=pt(e);H.cut.push([px,py])});
  const up=e=>{if(!H||!H.dn)return;H.dn=0;const s=(performance.now()-H.t0)/1000;
-  if(H.st===0){H.toast=s;H.st=1;line(s<TOAST[0]?'「덜 구웠어.」':s>TOAST[1]?'「앗, 진해.」':'「노릇해.」','초록');step()}
-  else if(H.st===1){H.drain=s;H.st=2;line(s<DRAIN?'「덜 짰어.」':'「기름 다 빠졌어.」','초록');step()}
-  else if(H.st===2){const c=H.cut||[],a=c[0],b=c[c.length-1];const len=a&&b?Math.hypot(b[0]-a[0],b[1]-a[1]):0;if(len<120){line('「한 번에 끝까지.」','초록');H.cut=null;return}H.st=3;end()}};
+  if(NOW()===0){H.toast=s;nx(1);line(s<TOAST[0]?'「덜 구웠어.」':s>TOAST[1]?'「앗, 진해.」':'「노릇해.」','초록')}
+  else if(NOW()===1){H.drain=s;nx(1);line(s<DRAIN?'「덜 짰어.」':'「기름 다 빠졌어.」','초록')}
+  else if(NOW()===2){const c=H.cut||[],a=c[0],b=c[c.length-1];const len=a&&b?Math.hypot(b[0]-a[0],b[1]-a[1]):0;if(len<120){line('「한 번에 끝까지.」','초록');H.cut=null;return}H.st=9;H.i=KS().length;end()}};
  cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
  return el}
 function line(t,who){if(!el)return;el.querySelector('.ln').innerHTML=t?esc(t)+(who?` <span>${esc(who)}</span>`:''):''}
-function step(){el.querySelector('.hd span').textContent=(Math.min(H.st,2)+1)+' / 3';const g=el.querySelector('.gdl');g.hidden=false;g.querySelector('span').textContent=CAP[Math.min(H.st,2)]}
+function nx(q){H.i=(H.i||0)+1;H.st=NOW();step();if(!q)line('','')}
+function step(){const n=KS().length;el.querySelector('.hd span').textContent=Math.min((H.i||0)+1,n)+' / '+n;const g=el.querySelector('.gdl');g.hidden=false;g.querySelector('span').textContent=CAP[NOW()]}
 function draw(){if(!H){raf=0;return}const x=x2,W=300,Hh=170,now=performance.now();x.clearRect(0,0,W,Hh);x.fillStyle=G1;x.beginPath();x.roundRect(0,0,W,Hh,12);x.fill();
  const held=H.dn?(now-H.t0)/1000:0;
  if(H.st===0){/* 토스터와 빵 두 장: 누르는 동안 빵이 내려가고 색이 짙어진다 */x.fillStyle='#D9DCE1';x.beginPath();x.roundRect(80,70,140,80,14);x.fill();const k=Math.min(1,held/4.2),dn=H.dn?18:0;
   const col=(r0,g0,b0,r1,g1,b1)=>`rgb(${Math.round(r0+(r1-r0)*k)},${Math.round(g0+(g1-g0)*k)},${Math.round(b0+(b1-b0)*k)})`;x.fillStyle=col(244,236,220,158,98,44);[105,155].forEach(bx=>{x.beginPath();x.roundRect(bx,40+dn,40,50,8);x.fill()});x.fillStyle='#D9DCE1';x.fillRect(80,70,140,22);x.fillStyle=INK;x.fillRect(228,H.dn?104:84,14,8);
   if(H.dn){const w=Math.min(1,held/TOAST[1]);x.fillStyle=G2;x.fillRect(80,158,140,5);x.fillStyle=held>TOAST[1]?'#8a3b2a':BLU;x.fillRect(80,158,140*w,5)}}
+ else if(H.st===3){/* 볼 속 참치: 톡 할 때마다 마요 한 숟갈이 얹힌다 */x.fillStyle='#D9DCE1';x.beginPath();x.ellipse(150,110,78,30,0,0,7);x.fill();x.fillStyle='#fff';x.beginPath();x.ellipse(150,102,68,22,0,0,7);x.fill();x.fillStyle='#E8D2B0';x.beginPath();x.ellipse(150,102,52,14,0,0,7);x.fill();x.fillStyle='#FBF6E4';for(let i=0;i<Math.min(6,H.my||0);i++){x.beginPath();x.ellipse(132+i*9,97-(i%2)*4,12,6,0,0,7);x.fill()}x.fillStyle='#C9CDD3';x.beginPath();x.roundRect(214,48,12,52,6);x.fill();x.beginPath();x.ellipse(220,46,14,9,0,0,7);x.fill()}
  else if(H.st===1){/* 체 위 참치 캔: 누르는 동안 기름 방울이 떨어지다 멎는다 */x.fillStyle='#D9DCE1';x.beginPath();x.ellipse(150,112,70,16,0,0,7);x.fill();x.fillStyle='#fff';x.beginPath();x.roundRect(115,H.dn?66:58,70,44,8);x.fill();x.fillStyle=BLU;x.fillRect(115,(H.dn?66:58)+16,70,10);
   const left=Math.max(0,1-held/DRAIN);if(H.dn&&left>0){x.fillStyle=YEL;for(let i=0;i<3;i++){const yy=130+((now/6+i*13)%30);x.globalAlpha=left;x.beginPath();x.arc(140+i*10,yy,2.6,0,7);x.fill()}x.globalAlpha=1}}
  else{/* 덮은 샌드위치: 긋는 선 */x.fillStyle='#E9C99A';x.beginPath();x.roundRect(70,40,160,96,14);x.fill();x.fillStyle='#F4ECDC';x.beginPath();x.roundRect(76,46,148,84,10);x.fill();
   if(H.cut&&H.cut.length>1){x.strokeStyle=INK;x.lineWidth=2.4;x.beginPath();x.moveTo(H.cut[0][0],H.cut[0][1]);for(const p of H.cut)x.lineTo(p[0],p[1]);x.stroke()}
-  if(H.st===3){x.fillStyle='#fff';x.fillRect(148,44,4,88);x.fillStyle='#EFD9A8';x.fillRect(146,70,8,12);x.fillStyle='#8FBF7A';x.fillRect(146,82,8,6)}}
+  if(H.st===9){x.fillStyle='#fff';x.fillRect(148,44,4,88);x.fillStyle='#EFD9A8';x.fillRect(146,70,8,12);x.fillStyle='#8FBF7A';x.fillRect(146,82,8,6)}}
  raf=requestAnimationFrame(draw)}
-function end(){H.done=1;let ok=1,t='…이거예요.';if(H.toast<TOAST[0]){ok=0;t='빵이 젖어요.'}else if(H.toast>TOAST[1]){ok=0;t='탔어요.'}else if(H.drain<DRAIN){ok=0;t='질척해요.'}
+function end(){H.done=1;let ok=1,t='…이거예요.';if(H.toast<TOAST[0]){ok=0;t='빵이 젖어요.'}else if(H.toast>TOAST[1]){ok=0;t='탔어요.'}else if(H.drain<DRAIN){ok=0;t='질척해요.'}else if(KS().includes(3)&&(H.my||0)!==1){ok=0;t='느끼해요.'}
  el.querySelector('.gdl').hidden=true;line('「'+t+'」','고객');const h={c:H.c,ok};try{custSay(H.c,t,3)}catch(_){}try{S.rep=clamp(S.rep+(ok?.06:-.04),0,100)}catch(_){}try{W__.__CHBK&&W__.__CHBK(h,ok)}catch(_){}try{navigator.vibrate&&navigator.vibrate(ok?[8,30,8]:30)}catch(_){}
  const c=H.c;setTimeout(()=>{try{c._chok=1;close()}catch(_){}},1400)}
 function close(){H=null;if(el)el.classList.remove('on')}
 W__.__TSWON=()=>!!H;
-W__.__TSW=c=>{try{if(!S||!S.cho||H||W__.__CHNOHAND)return 0;ui();H={c,st:0,dn:0};el.classList.add('on');line('','');step();if(!raf)raf=requestAnimationFrame(draw);return 1}catch(e){console.error(e);return 0}};
-W__.__TSWT=o=>{try{Object.assign(H,o);if(H.st>=3)end();return 1}catch(e){return String(e)}};
+W__.__TSW=(c,bk)=>{try{if(!S||!S.cho||H||W__.__CHNOHAND)return 0;ui();H={c,st:0,dn:0,i:0};if(bk===1&&((S.chbk&&S.chbk.st)||0)>=2)H.K=[0,1,3,2];el.classList.add('on');line('','');step();if(!raf)raf=requestAnimationFrame(draw);return 1}catch(e){console.error(e);return 0}};
+W__.__TSWT=o=>{try{Object.assign(H,o);if(H.st>=9)end();return 1}catch(e){return String(e)}};
 const css=document.createElement('style');css.textContent=`#tsw{position:fixed;left:10px;right:10px;bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:45;background:#fff;border-radius:18px;box-shadow:0 6px 28px rgba(10,20,50,.22);padding:12px 14px 14px;display:none;touch-action:none;-webkit-user-select:none;user-select:none;max-width:520px;margin:0 auto}#tsw.on{display:block}#tsw .hd{display:flex;justify-content:space-between;align-items:baseline;margin:0 0 6px}#tsw .hd b{font:400 18px "Gowun Batang",serif;color:${INK}}#tsw .hd span{font:500 12px "IBM Plex Sans KR",sans-serif;color:#5b6170}#tsw .gdl[hidden]{display:none}#tsw .gdl{display:flex;gap:8px;align-items:flex-start;margin:0 0 8px;font:500 14px/1.45 "IBM Plex Sans KR",sans-serif;color:${BLU};word-break:keep-all}#tsw .gdl i{flex:none;width:8px;height:8px;border-radius:50%;background:${BLU};margin-top:6px}#tsw canvas{display:block;width:100%;aspect-ratio:300/170;border-radius:12px;touch-action:none;cursor:pointer}#tsw .ln{margin:8px 0 0;min-height:22px;font:400 15px "Gowun Batang",serif;color:${INK}}#tsw .ln span{font:500 11.5px "IBM Plex Sans KR",sans-serif;color:#5b6170}`;document.head.appendChild(css);
 }
 
