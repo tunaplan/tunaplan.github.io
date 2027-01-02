@@ -14962,7 +14962,7 @@ setInterval(()=>{try{if(S&&S.cho&&(TO.sayT>0||TR.sayT>0)&&OV.classList.contains(
 W__.__CHBKT=c=>{if(!S||!S.cho||S.phase!=='open')return 0;const B=BK();if(B.bd===S.day)return 0;{const M=B.miss;if(M&&M.d===S.day-1){const o=CAFE.find(q=>q.id===M.id&&q.r&&q.r.bean);if(o){B.bd=S.day;c.order=o;c._bk=2;return 2}}}const Y=B.days[S.day-1];if(!Y)return 0;let id=null,n=0;for(const k in Y)if(Y[k]>n){n=Y[k];id=k}const o=id&&CAFE.find(q=>q.id===id&&q.r&&q.r.bean);if(!o)return 0;B.bd=S.day;c.order=o;c._bk=1;return 1};
 W__.__CHBK=(h,ok)=>{const B=BK(),c=h&&h.c,id=c&&c.order&&c.order.id;if(!id)return;
  if(ok){const T=B.days[S.day]=B.days[S.day]||{};T[id]=(T[id]||0)+1;for(const k in B.days)if(+k<S.day-3)delete B.days[k]}
- if(!c._bk)return;const two=c._bk===2,M=B.miss;c._bk=0;B.miss=null;
+ if(!c._bk)return;const two=c._bk===2,M=B.miss;c._bk=0;B.miss=null;const nm0=(c.order.nm||'').replace(/^튜나 /,'');setTimeout(()=>{try{B.td={d:S.day,ok:ok?1:0,two:two?1:0,nm:nm0,st:B.st||0}}catch(_){}},0);
  if(ok&&two){B.st=((M&&M.was)||0)+1;B.best=Math.max(B.best||0,B.st);S.rep=clamp(S.rep+.25,0,100);try{repNote(.25,'다시 와 준 고객')}catch(_){}setTimeout(()=>{try{say('tomato','이거였대. 어제 건 못 본 걸로 하신대.',3.4)}catch(_){}},1700)}
  else if(ok){B.st=(B.st||0)+1;B.best=Math.max(B.best||0,B.st);let t='어제랑 같대. 그 맛 찾아왔대.',r=.15;
   if(B.st===3){t='사흘째 같은 잔. 그분 잔은 이제 네 거야.';r=.5;{const nm=c.order.nm.replace(/^튜나 /,'');setTimeout(()=>{try{if(W__.__JNASK&&W__.__JNASK('사흘째 같은 '+nm+'. 잔을 정해 드리자.','사흘 같은 '+nm+'를 찾던 분'))S.reg=(S.reg||0)+1}catch(_){}},5200)}try{W__.__IGMOMENT&&W__.__IGMOMENT('cup',{t:c.order.nm})}catch(_){}}
@@ -14974,6 +14974,11 @@ W__.__CHBK=(h,ok)=>{const B=BK(),c=h&&h.c,id=c&&c.order&&c.order.id;if(!id)retur
  else{const was=B.st||0;B.st=0;B.miss={d:S.day,id,was};S.rep=clamp(S.rep-.15,0,100);setTimeout(()=>{try{say('tomato',was>=2?was+'일 이어졌는데. 그분 오늘은 말없이 갔어.':'어제 그 맛 기억하고 왔는데.',3.4)}catch(_){}},1700)}
  try{save()}catch(_){}};
 }
+
+/* 마감 종이 「오늘의 미션」 아래 한 줄: 어제 그 고객(같은 걸로)이 오늘 어땠나 */
+{const put=()=>{try{const B=S.chbk,T=B&&B.td;if(!S.cho||!T||T.d!==S.day||S.phase!=='closed')return;const P=OV.querySelector('.paper');if(!P||P.querySelector('[data-bkr]'))return;const g=P.querySelector('[data-mis]');if(!g)return;
+ const v=T.ok?(T.two?'되찾음 · ':'')+T.nm+' '+T.st+'일째':T.two?'다시 안 옴':'오늘 끊김 · 내일 한 번 더';const rs=g.querySelectorAll('.pr'),last=rs[rs.length-1],h=pR('어제 그 고객',v).replace('<div class="pr','<div data-bkr class="pr');if(last)last.insertAdjacentHTML('afterend',h);else g.insertAdjacentHTML('beforeend',h)}catch(_){}};
+ new MutationObserver(()=>setTimeout(put,60)).observe(OV,{childList:true,subtree:true})}
 
 /* ================= 12/29 빵 숫자 카드 — 「오늘은, 이만큼만 구웠어요.」 =================
    연필 POP(/tuna-book48/POP_빵숫자카드/, 18:00) → 게임: 아침에 문을 열 때 카드에 구운 수를 손가락으로 쓴다(한 동작).
