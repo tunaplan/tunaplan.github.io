@@ -14669,7 +14669,7 @@ W__.__CHOHOLD=c=>{try{if(!CHO()||S.phase!=='open'||!c||c._chok)return false;cons
  if(GD.lv('h.take')<2&&!c._chg&&c._che>1200){c._chg=1;say('tomato',GD.lv('h.take')===0?'주문 왔어. 커피 기계를 눌러.':'주문. 기계를 눌러.',3.4)}
  if(c._che>(c._chs||0)*14000+9000){c._chs=(c._chs||0)+1;say('tomato',GD.lv('h.take')<2?'커피 기계를 눌러.':c._chs>1?'초록—. 기다리셔.':'초록, 주문.',2.6)}
  return true}catch(_){return false}};
-function take(){const c=TR.queue&&TR.queue[0];if(!c||c._chok)return false;if(HS.on)return true;try{GD.ok('h.take')}catch(_){}if(c.order&&c.order.r&&c.order.r.bean&&!W__.__CHNOHAND){let bk=0;try{bk=W__.__CHBKT&&W__.__CHBKT(c)}catch(_){}TR.tx=786;TR._er=null;hand(c);if(bk)try{line('「어제 그거요. 같은 걸로.」','어제 그 고객')}catch(_){}return true}c._chok=1;CH().n++;TR.tx=786;TR._er=null;TR.wipeT=0;try{navigator.vibrate&&navigator.vibrate(12)}catch(_){}
+function take(){const c=TR.queue&&TR.queue[0];if(!c||c._chok)return false;if(HS.on)return true;try{GD.ok('h.take')}catch(_){}if(c.order&&c.order.r&&c.order.r.bean&&!W__.__CHNOHAND){let bk=0;try{bk=W__.__CHBKT&&W__.__CHBKT(c)}catch(_){}TR.tx=786;TR._er=null;hand(c);if(bk)try{line(bk===2?'「어제는 좀 달랐어요. 한 번 더.」':'「어제 그거요. 같은 걸로.」','어제 그 고객')}catch(_){}return true}c._chok=1;CH().n++;TR.tx=786;TR._er=null;TR.wipeT=0;try{navigator.vibrate&&navigator.vibrate(12)}catch(_){}
  try{say('tree',(c.order&&c.order.nm?c.order.nm+' 하나.':'한 잔.'),1.8)}catch(_){}return true}
 /* ---------- 손으로 한 잔(커피 주문): 그라인더를 누르고 있어 저울 18.0g → 추출을 눌러 시작 · 다시 눌러 멈춤(25~35초) ----------
    F&B barista_hands ④ ⑦ — 첫날은 이 둘만 초록이 손. 숫자는 저울과 추출 시계만 보인다. 틀린 곳은 고객 한마디로 하나만. 시계는 줄여서 돈다(1초에 열 칸). 값 · 대사는 F&B 기준에 내가 맞춘 것 */
@@ -14959,16 +14959,18 @@ setInterval(()=>{try{if(S&&S.cho&&(TO.sayT>0||TR.sayT>0)&&OV.classList.contains(
    어제 가장 많이 맞힌 커피를 마신 고객 한 명이 오늘 첫 커피 주문으로 와서 「같은 걸로」. 같은 맛을 또 내면 이어지고(사흘 · 이레째 장면), 틀리면 끊긴다.
    손으로 낸 잔이 없던 날 다음엔 오지 않는다(주사위 없음). 기록 S.chbk = {days:{날:{메뉴 id:맞힌 수}}, bd:온 날, st:이어진 날, best} */
 {const BK=()=>{const B=S.chbk=S.chbk||{};B.days=B.days||{};return B};
-W__.__CHBKT=c=>{if(!S||!S.cho||S.phase!=='open')return 0;const B=BK();if(B.bd===S.day)return 0;const Y=B.days[S.day-1];if(!Y)return 0;let id=null,n=0;for(const k in Y)if(Y[k]>n){n=Y[k];id=k}const o=id&&CAFE.find(q=>q.id===id&&q.r&&q.r.bean);if(!o)return 0;B.bd=S.day;c.order=o;c._bk=1;return 1};
+W__.__CHBKT=c=>{if(!S||!S.cho||S.phase!=='open')return 0;const B=BK();if(B.bd===S.day)return 0;{const M=B.miss;if(M&&M.d===S.day-1){const o=CAFE.find(q=>q.id===M.id&&q.r&&q.r.bean);if(o){B.bd=S.day;c.order=o;c._bk=2;return 2}}}const Y=B.days[S.day-1];if(!Y)return 0;let id=null,n=0;for(const k in Y)if(Y[k]>n){n=Y[k];id=k}const o=id&&CAFE.find(q=>q.id===id&&q.r&&q.r.bean);if(!o)return 0;B.bd=S.day;c.order=o;c._bk=1;return 1};
 W__.__CHBK=(h,ok)=>{const B=BK(),c=h&&h.c,id=c&&c.order&&c.order.id;if(!id)return;
  if(ok){const T=B.days[S.day]=B.days[S.day]||{};T[id]=(T[id]||0)+1;for(const k in B.days)if(+k<S.day-3)delete B.days[k]}
- if(!c._bk)return;c._bk=0;
- if(ok){B.st=(B.st||0)+1;B.best=Math.max(B.best||0,B.st);let t='어제랑 같대. 그 맛 찾아왔대.',r=.15;
+ if(!c._bk)return;const two=c._bk===2,M=B.miss;c._bk=0;B.miss=null;
+ if(ok&&two){B.st=((M&&M.was)||0)+1;B.best=Math.max(B.best||0,B.st);S.rep=clamp(S.rep+.25,0,100);try{repNote(.25,'다시 와 준 고객')}catch(_){}setTimeout(()=>{try{say('tomato','이거였대. 어제 건 못 본 걸로 하신대.',3.4)}catch(_){}},1700)}
+ else if(ok){B.st=(B.st||0)+1;B.best=Math.max(B.best||0,B.st);let t='어제랑 같대. 그 맛 찾아왔대.',r=.15;
   if(B.st===3){t='사흘째 같은 잔. 그분 잔은 이제 네 거야.';r=.5;{const nm=c.order.nm.replace(/^튜나 /,'');setTimeout(()=>{try{if(W__.__JNASK&&W__.__JNASK('사흘째 같은 '+nm+'. 잔을 정해 드리자.','사흘 같은 '+nm+'를 찾던 분'))S.reg=(S.reg||0)+1}catch(_){}},5200)}try{W__.__IGMOMENT&&W__.__IGMOMENT('cup',{t:c.order.nm})}catch(_){}}
   else if(B.st===7){t='이레째. 출근길을 우리 골목으로 바꿨대.';r=1}
   else if(B.st>3&&B.st%5===0)t=B.st+'일째 같은 잔.';
   S.rep=clamp(S.rep+r,0,100);try{repNote(r,'어제 그 잔을 찾아온 고객')}catch(_){}setTimeout(()=>{try{say('tomato',t,3.4)}catch(_){}},1700)}
- else{const was=B.st||0;B.st=0;S.rep=clamp(S.rep-.15,0,100);setTimeout(()=>{try{say('tomato',was>=2?was+'일 이어졌는데. 그분 오늘은 말없이 갔어.':'어제 그 맛 기억하고 왔는데.',3.4)}catch(_){}},1700)}
+ else if(two){B.st=0;S.rep=clamp(S.rep-.2,0,100);setTimeout(()=>{try{say('tomato','두 번은 안 오실 거야.',3.2)}catch(_){}},1700)}
+ else{const was=B.st||0;B.st=0;B.miss={d:S.day,id,was};S.rep=clamp(S.rep-.15,0,100);setTimeout(()=>{try{say('tomato',was>=2?was+'일 이어졌는데. 그분 오늘은 말없이 갔어.':'어제 그 맛 기억하고 왔는데.',3.4)}catch(_){}},1700)}
  try{save()}catch(_){}};
 }
 
