@@ -14959,7 +14959,7 @@ setInterval(()=>{try{if(S&&S.cho&&(TO.sayT>0||TR.sayT>0)&&OV.classList.contains(
    어제 가장 많이 맞힌 커피를 마신 고객 한 명이 오늘 첫 커피 주문으로 와서 「같은 걸로」. 같은 맛을 또 내면 이어지고(사흘 · 이레째 장면), 틀리면 끊긴다.
    손으로 낸 잔이 없던 날 다음엔 오지 않는다(주사위 없음). 기록 S.chbk = {days:{날:{메뉴 id:맞힌 수}}, bd:온 날, st:이어진 날, best} */
 {const BK=()=>{const B=S.chbk=S.chbk||{};B.days=B.days||{};return B};
-/* 돋보기 141: 낸 뒤 다른 말(첫 잔 한마디 · 책 찾는 말)에 1~2초 만에 덮였다 → 덮이면 한 번 더 */const BSY=(t,d)=>{setTimeout(()=>{try{say('tomato',t,d)}catch(_){}},1700);setTimeout(()=>{try{if(TO.say!==t)say('tomato',t,d)}catch(_){}},3100)};
+/* 돋보기 141: 낸 뒤 다른 말(첫 잔 한마디 · 책 찾는 말)에 1~2초 만에 덮였다 → 덮이면 한 번 더 */const BSY=(t,d,w)=>{const k=w||'tomato',O=()=>k==='tree'?TR:TO;for(const ms of[1700,3100,4600])setTimeout(()=>{try{if(ms===1700||O().say!==t)say(k,t,d)}catch(_){}},ms)};
 W__.__CHBKT=c=>{if(!S||!S.cho||S.phase!=='open')return 0;const B=BK();if(B.bd===S.day)return 0;{const M=B.miss;if(M&&M.d===S.day-1){const o=CAFE.find(q=>q.id===M.id&&q.r&&q.r.bean);if(o){B.bd=S.day;c.order=o;c._bk=2;return 2}}}const Y=B.days[S.day-1];if(!Y)return 0;let id=null,n=0;for(const k in Y)if(Y[k]>n){n=Y[k];id=k}const o=id&&CAFE.find(q=>q.id===id&&q.r&&q.r.bean);if(!o)return 0;B.bd=S.day;c.order=o;c._bk=1;return 1};
 W__.__CHBK=(h,ok)=>{const B=BK(),c=h&&h.c,id=c&&c.order&&c.order.id;if(!id)return;
  if(ok){const T=B.days[S.day]=B.days[S.day]||{};T[id]=(T[id]||0)+1;for(const k in B.days)if(+k<S.day-3)delete B.days[k]}
@@ -14971,8 +14971,8 @@ W__.__CHBK=(h,ok)=>{const B=BK(),c=h&&h.c,id=c&&c.order&&c.order.id;if(!id)retur
   if(B.st>=7&&B.st%7===0&&S.chz&&S.chz.good){/* 「다음 사람」 병에 동전을 넣는 사람이 처음 보인다 — 늘 안 보이던 손 */const N=S.nx=S.nx||{c:0,d:0,g:0,t:0};setTimeout(()=>{try{N.c=Math.min(9,(N.c||0)+1);N.fl=Date.now();try{W__.__GDS&&W__.__GDS('stamp',.25)}catch(_){}say('tomato',B.st===7?'병에 동전 넣는 사람, 처음 봤어. 그분이었어.':'그분 또 병에 하나.',3.4);try{save()}catch(_){}}catch(_){}},6200)}
   else if(B.st>3&&B.st%5===0)t=B.st+'일째 같은 잔.';
   S.rep=clamp(S.rep+r,0,100);try{repNote(r,'어제 그 잔을 찾아온 고객')}catch(_){}BSY(t,3.4)}
- else if(two){B.st=0;S.rep=clamp(S.rep-.2,0,100);BSY('두 번은 안 오실 거야.',3.2)}
- else{const was=B.st||0;B.st=0;B.miss={d:S.day,id,was};S.rep=clamp(S.rep-.15,0,100);BSY(was>=2?was+'일 이어졌는데. 그분 오늘은 말없이 갔어.':'어제 그 맛 기억하고 왔는데.',3.4)}
+ else if(two){B.st=0;S.rep=clamp(S.rep-.2,0,100);BSY('두 번은 안 오실 거야.',3.2,'tree')}
+ else{const was=B.st||0;B.st=0;B.miss={d:S.day,id,was};S.rep=clamp(S.rep-.15,0,100);BSY(was>=2?was+'일 이어졌는데. 그분 오늘은 말없이 갔어.':'어제 그 맛 기억하고 왔는데.',3.4,'tree')}
  try{save()}catch(_){}};
 }
 
